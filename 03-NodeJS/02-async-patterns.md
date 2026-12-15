@@ -63,7 +63,9 @@ async function processFiles() {
 
 ## Concurrency Patterns
 
-### Promise.all — Parallel execution, fail fast
+> **Terminology check before this section:** "parallel" below means *concurrently in flight* (many operations overlapping in time), not *executing at the same instant on multiple threads*. `Promise.all`/`allSettled`/`race`/`any` aggregate already-started Promises and create no threads themselves — whether the underlying work is genuinely concurrent (I/O) or stays serial on the main thread (CPU work) depends on what `fetchUser` etc. actually do, not on the combinator. See [`01-event-loop.md` §13](./01-event-loop.md#13-concurrency-vs-parallelism) for the full concurrency-vs-parallelism distinction — not restated here.
+
+### Promise.all — concurrent execution, fail fast
 ```javascript
 async function fetchAllUsers(ids) {
     const promises = ids.map(id => fetchUser(id));
@@ -74,7 +76,7 @@ async function fetchAllUsers(ids) {
 // Use when: all results needed, any failure is fatal
 ```
 
-### Promise.allSettled — Parallel execution, no fail
+### Promise.allSettled — concurrent execution, no fail
 ```javascript
 async function fetchAllUsersSafe(ids) {
     const results = await Promise.allSettled(ids.map(id => fetchUser(id)));

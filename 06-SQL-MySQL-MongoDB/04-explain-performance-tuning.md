@@ -1,5 +1,18 @@
 # MySQL & MongoDB — EXPLAIN Plans, Query Optimization & Performance Tuning
 
+`EXPLAIN` (below) only makes sense once you know what it's showing you a snapshot of — the path your query actually takes before a single row comes back:
+
+```mermaid
+flowchart LR
+    C["Client sends SQL"] --> P["Parser — syntax + validity"]
+    P --> O["Optimizer — chooses an execution plan"]
+    O --> EP["Execution Plan — this is what EXPLAIN shows you"]
+    EP --> SE["Storage Engine — InnoDB reads/writes rows, uses indexes"]
+    SE --> R["Result set returned to client"]
+```
+
+`EXPLAIN` doesn't run your query differently — it asks the optimizer to show its homework: which indexes it considered, which one it picked, and in what order it plans to touch the tables. Reading the table below is reading that decision.
+
 ## MySQL EXPLAIN Deep Dive
 ```sql
 EXPLAIN SELECT u.name, COUNT(o.id) AS order_count

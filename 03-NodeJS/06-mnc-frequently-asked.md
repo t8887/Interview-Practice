@@ -14,9 +14,14 @@
 > So Node.js as a **platform** is multi-threaded. Only your **JS code** runs on one thread.
 > **Where asked:** Literally every Node.js interview.
 
+### Q1b: What's the difference between V8 and Node.js?
+> **A:** V8 is the JavaScript *engine* — it parses, compiles/JIT-executes JS, and owns the heap/GC. It has no concept of a file, a socket, or an HTTP request. Node.js *embeds* V8 and builds an entire runtime around it: Node core APIs (`node:fs`, `node:http`, ...), native bindings, and **libuv** for async I/O and the event loop. Chrome also embeds V8, with a completely different surrounding runtime (DOM, Web APIs) bolted on instead. Full architecture: [`01-event-loop.md` §2–§4](./01-event-loop.md#2-v8--the-javascript-engine).
+> **Where asked:** Senior rounds probing whether you actually understand the runtime vs. just knowing async/await syntax.
+
 ### Q2: Explain the event loop phases in order
 > **A:** timers → pending callbacks → idle/prepare → **poll** → check → close callbacks
-> Microtasks (nextTick, Promises) drain **between every phase**.
+> Microtasks (nextTick, Promises) drain **after every operation**, not just between phases — and `process.nextTick()` is technically not one of these phases at all; it's a separate queue Node drains before letting the loop proceed. Full derivation: [`01-event-loop.md` §8–§9](./01-event-loop.md#8-the-event-loops-phases).
+> **Version note:** on Node 20+ (libuv ≥1.45), timers run *after* poll each iteration rather than before — a change from older Node versions most existing write-ups (this one included, before 2026-09-08) don't mention.
 > **Follow-up:** What is the difference between nextTick and setImmediate?
 > - `nextTick`: runs after current operation, before event loop continues (can starve I/O)
 > - `setImmediate`: runs in check phase (after poll), yields to event loop
@@ -223,7 +228,17 @@ process.on('SIGTERM', () => {
 > - `clinic.js` for profiling
 
 ### Q23: What is the `UV_THREADPOOL_SIZE` and when would you change it?
-> **A:** Default is 4 threads in libuv thread pool. Increase for apps with heavy `fs`, `crypto`, or `dns.lookup` operations. Set via `process.env.UV_THREADPOOL_SIZE = 8`. Max 1024. Don't set too high — threads have memory overhead.
+> **A:** Default is 4 threads in the libuv thread pool (max 1024). Increase it for apps genuinely bottlenecked on `fs`, select `crypto` ops, `zlib`, or `dns.lookup()` — the operations that actually use this pool ([`01-event-loop.md` §10](./01-event-loop.md#10-the-libuv-thread-pool)). Set it as a **startup-time environment variable**, before the process starts: `UV_THREADPOOL_SIZE=8 node app.js`. Setting `process.env.UV_THREADPOOL_SIZE = 8` from inside a running script is unreliable — the pool may already be sized by the time that line runs. It also does nothing for network I/O (§11 — sockets never touch this pool) or for arbitrary CPU-heavy JavaScript (§15 — that needs Worker Threads, not a bigger pool). Don't set it too high regardless — more threads costs real memory and scheduling overhead.
+
+### Q23b: Does every async operation use the libuv thread pool?
+> **A:** No — this is one of the most common wrong assumptions. Only specific operations do: `fs` (async variants), select `crypto` (`pbkdf2`, `scrypt`, `randomBytes`, ...), `zlib`, and `dns.lookup()`/`dns.lookupService()`. Ordinary network sockets (HTTP, database connections, `dns.resolve()`) are handled by the event loop talking directly to OS readiness mechanisms — epoll/kqueue/IOCP — and never occupy a thread-pool worker. Full list and the reasoning: [`01-event-loop.md` §10–§11](./01-event-loop.md#10-the-libuv-thread-pool).
+> **Follow-up:** What happens if all 4 default thread-pool workers are busy? A 5th `fs`/`crypto`/`dns.lookup()` job queues and waits for one to free up — it doesn't get its own thread, and it doesn't block the main JS thread either, just its own completion.
+
+### Q23c: What's the difference between the libuv thread pool and Worker Threads?
+> **A:** The thread pool runs a *fixed set of native operations* (above) and never executes your application's JavaScript. `node:worker_threads` spins up a separate V8 isolate that *does* run your JS, in parallel with the main thread — that's the tool for offloading a CPU-heavy computation, not a bigger `UV_THREADPOOL_SIZE`. Full comparison table: [`01-event-loop.md` §16](./01-event-loop.md#16-libuv-thread-pool-vs-worker-threads) · implementation: [`03-streams-workers.md`](./03-streams-workers.md).
+
+### Q23d: Does `await` block Node.js?
+> **A:** No — `await` suspends only the continuation of *that async function*; it returns control to the event loop immediately rather than blocking the process. Other requests, timers, and I/O completions keep being serviced on the same thread while this function's continuation waits to be resumed. What actually blocks Node is synchronous CPU-bound work with no `await` in it at all — a tight loop, `JSON.parse` on a huge string, a `*Sync` API call. Full walkthrough: [`01-event-loop.md` §12](./01-event-loop.md#12-how-node-handles-thousands-of-concurrent-requests).
 
 ---
 

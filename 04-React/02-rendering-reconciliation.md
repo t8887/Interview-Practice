@@ -17,6 +17,20 @@ Trigger → Render Phase → Commit Phase → Browser Paint
 4. BROWSER PAINT → Run useEffect
 ```
 
+The same pipeline, as a diagram — the render phase can be interrupted/discarded (that's Fiber, below); the commit phase cannot:
+
+```mermaid
+flowchart LR
+    T["Trigger — state/prop/context change"] --> R["Render Phase — pure, interruptible"]
+    R --> Rec["Reconciliation — diff old vs new tree"]
+    Rec --> C["Commit Phase — apply DOM changes"]
+    C --> LE["useLayoutEffect — runs synchronously here"]
+    LE --> P["Browser Paint"]
+    P --> E["useEffect — runs after paint"]
+```
+
+**Why `useLayoutEffect` vs `useEffect` matters, in one line:** anything in `useLayoutEffect` blocks the paint until it finishes; `useEffect` runs after the user has already seen the frame — that's the entire reason both exist.
+
 ### What Triggers a Re-render?
 ```jsx
 // 1. setState / setCount
@@ -110,6 +124,17 @@ flushSync(() => setCount(c => c + 1));
 ```
 
 ## Fiber Architecture
+
+### 🎥 Recommended Video — Fiber, Visually
+
+[![Watch: A Cartoon Intro to Fiber - React Conf 2017](https://img.youtube.com/vi/ZCuYPiUIONs/hqdefault.jpg)](https://www.youtube.com/watch?v=ZCuYPiUIONs)
+
+**A Cartoon Intro to Fiber** — Lin Clark, React Conf 2017 (Meta Developers)
+**Level:** 🟡 Intermediate · **Watch after:** the pipeline diagram above · **Key topics:** `Fiber` · `interruptible rendering` · `reconciliation` · `priority`
+
+**Why watch:** This is the talk that introduced Fiber to the React community, and it's still the clearest explanation of *why* it exists — interruptible units of work, not just a rename of the old reconciler. Genuinely a Meta/React-team-adjacent source, not a third-party guess at internals.
+**⚠️ Version note:** recorded in 2017, before React 18's concurrent features (`useTransition`, `useDeferredValue`, §"Concurrent Features" below) existed as public APIs. The Fiber architecture explained here is the same foundation those features are built on — nothing in the talk is wrong, it's simply the "why Fiber" story, not the "what you can do with it today" story. Read this file's Concurrent Features section for the modern API surface.
+
 ```
 Fiber = unit of work in React's reconciliation
 

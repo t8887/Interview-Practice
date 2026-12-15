@@ -44,6 +44,27 @@ useEffect(() => {
 - `useLayoutEffect`: runs synchronously BEFORE paint (blocks visual update)
 - Use `useLayoutEffect` for: DOM measurements, preventing visual flicker
 
+The cleanup-then-rerun cycle, which is where the "infinite loop" pitfall above actually comes from:
+
+```mermaid
+flowchart LR
+    R["Render"] --> C["Commit + Paint"]
+    C --> Eff["Effect runs"]
+    Eff --> Dep{"Dependency changes?"}
+    Dep -->|"yes"| Clean["Cleanup runs first"]
+    Clean --> Eff2["Effect runs again"]
+    Dep -->|"component unmounts"| Clean2["Cleanup runs, nothing after"]
+```
+
+### 🎥 Recommended Video — useEffect, End to End
+
+[![Watch: Learn useEffect In 13 Minutes](https://img.youtube.com/vi/0ZJgIjIuY7U/hqdefault.jpg)](https://youtu.be/0ZJgIjIuY7U)
+
+**Learn useEffect In 13 Minutes** — Web Dev Simplified
+**Level:** 🟢 Beginner–🟡 Intermediate · **Duration:** ~13 min · **Watch after:** the code block above · **Key topics:** `dependency array` · `cleanup function` · `effect timing`
+
+**Why watch:** Covers exactly the cases above — the dependency array, why cleanup runs before the *next* effect and on unmount, and the infinite-loop trap — with more worked examples than fit in this file. Web Dev Simplified is a consistently accurate, no-filler channel for this kind of hook mechanics.
+
 ## useRef
 ```jsx
 // 1. Accessing DOM elements
