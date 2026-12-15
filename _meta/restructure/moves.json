@@ -557,5 +557,96 @@
   "to": [
    "16-DSA-Practice/design/03-trie.md"
   ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "10-Interview-Prep/02-managerial-technical-round-prep.md"
+  ],
+  "to": [
+   "10-Interview-Prep/02-managerial-technical-round/01-the-five-finalised-ans-to-technical-deep-dive.md",
+   "10-Interview-Prep/02-managerial-technical-round/02-system-design.md",
+   "10-Interview-Prep/02-managerial-technical-round/03-behavioral-managerial.md",
+   "10-Interview-Prep/02-managerial-technical-round/04-ownership-delivery.md",
+   "10-Interview-Prep/02-managerial-technical-round/05-weak-areas-to-shore-up-before-interviews.md",
+   "10-Interview-Prep/02-managerial-technical-round/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/capgemini-L2-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/capgemini-l2/01-l2-interview-breakdown-to-self-introduction.md",
+   "12-Company/capgemini-l2/02-resume-project-defense-critical-part-1.md",
+   "12-Company/capgemini-l2/03-resume-project-defense-critical-part-2.md",
+   "12-Company/capgemini-l2/04-resume-project-defense-critical-part-3.md",
+   "12-Company/capgemini-l2/05-project-deep-dive-cros-to-last-2-days-revision-p.md",
+   "12-Company/capgemini-l2/06-quick-revision-cheatsh-to-capgemini-liberty-mutu.md",
+   "12-Company/capgemini-l2/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/recro-cheq-nodejs-prep.md"
+  ],
+  "to": [
+   "12-Company/recro-cheq/01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md",
+   "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "12-Company/recro-cheq/03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md",
+   "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "12-Company/recro-cheq/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/particle41/particle41-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/particle41/01-do-not-enter-the-asses-to-javascript.md",
+   "12-Company/particle41/02-javascript-output-quiz-to-node-js-memory-leaks.md",
+   "12-Company/particle41/03-worker-threads-vs-clus-to-html-css-the-reported.md",
+   "12-Company/particle41/04-dsa-live-coding-26-pro-to-sql.md",
+   "12-Company/particle41/05-database-performance-t-to-authentication-securit.md",
+   "12-Company/particle41/06-testing-jd-required-re-to-aws-cloud.md",
+   "12-Company/particle41/07-system-design-to-behavioral-the-elite-v.md",
+   "12-Company/particle41/08-team-lead-manager-roun-to-reported-versus-predic.md",
+   "12-Company/particle41/09-top-50-questions-to-pr-to-post-interview-close-t.md",
+   "12-Company/particle41/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/prutech-john-deere/prutech-john-deere-nodejs-aws-prep.md"
+  ],
+  "to": [
+   "12-Company/prutech-john-deere/01-top-25-must-know-to-company-client-context.md",
+   "12-Company/prutech-john-deere/02-my-positioning.md",
+   "12-Company/prutech-john-deere/03-aws-deep-dive-the-core-part-1.md",
+   "12-Company/prutech-john-deere/04-aws-deep-dive-the-core-part-2.md",
+   "12-Company/prutech-john-deere/05-aws-deep-dive-the-core-part-3.md",
+   "12-Company/prutech-john-deere/06-aws-deep-dive-the-core-part-4.md",
+   "12-Company/prutech-john-deere/07-aws-deep-dive-the-core-part-5.md",
+   "12-Company/prutech-john-deere/08-aws-deep-dive-the-core-part-6.md",
+   "12-Company/prutech-john-deere/09-aws-deep-dive-the-core-part-7.md",
+   "12-Company/prutech-john-deere/10-aws-deep-dive-the-core-part-8.md",
+   "12-Company/prutech-john-deere/11-aws-deep-dive-the-core-part-9.md",
+   "12-Company/prutech-john-deere/12-aws-deep-dive-the-core-part-10.md",
+   "12-Company/prutech-john-deere/13-aws-deep-dive-the-core-part-11.md",
+   "12-Company/prutech-john-deere/14-system-design-aws-centric-part-1.md",
+   "12-Company/prutech-john-deere/15-system-design-aws-centric-part-2.md",
+   "12-Company/prutech-john-deere/16-node-js-deep-dive.md",
+   "12-Company/prutech-john-deere/17-react.md",
+   "12-Company/prutech-john-deere/18-databases-to-docker-kubernetes.md",
+   "12-Company/prutech-john-deere/19-java-c-bridge-to-coding-round.md",
+   "12-Company/prutech-john-deere/20-behavioral-star.md",
+   "12-Company/prutech-john-deere/21-vendor-hr-round-prutec-to-cheat-sheets.md",
+   "12-Company/prutech-john-deere/22-study-plan-to-sources-further-readin.md",
+   "12-Company/prutech-john-deere/README.md"
+  ]
  }
 ]

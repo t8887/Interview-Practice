@@ -12,7 +12,7 @@ sources_verified: 2026-09-07 pass 3 (IC3 JD = recruiter paste, no URL — unveri
 > **Rule of this file:** anything already covered by a topic file is a link, not a restatement. Only KP-specific content lives here.
 
 **Prerequisites:** [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md) · [03-NodeJS/05-express-design.md](../../03-NodeJS/05-express-design.md) · [06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md)
-**Related:** [recro-cheq-nodejs-prep.md](../recro-cheq-nodejs-prep.md) (§4 Python/Shell, §8 Docker/K8s/CI-CD — **the highest-reuse file for this req**) · [HCLTech MERN](../hcltech-mern/README.md) (§4B.3 Docker, Next.js one-liners) · [encora-L2-backend-engineer.md](../encora-l2-backend/README.md) (K8s Q&A) · [EY→HDFC-Ergo](../ey-hdfc-ergo-apigee/README.md) (Apigee/Postgres — **now parked**, see §3.10) · [healthsystems](../healthsystems/README.md) (FHIR/HL7)
+**Related:** [recro-cheq-nodejs-prep.md](../recro-cheq/README.md) (§4 Python/Shell, §8 Docker/K8s/CI-CD — **the highest-reuse file for this req**) · [HCLTech MERN](../hcltech-mern/README.md) (§4B.3 Docker, Next.js one-liners) · [encora-L2-backend-engineer.md](../encora-l2-backend/README.md) (K8s Q&A) · [EY→HDFC-Ergo](../ey-hdfc-ergo-apigee/README.md) (Apigee/Postgres — **now parked**, see §3.10) · [healthsystems](../healthsystems/README.md) (FHIR/HL7)
 
 > **What changed on 2026-09-07 (pass 3):** a **third KP stack** arrived — an **IC3 / Engineer III** JD naming MongoDB, Jenkins/GitLab CI, Docker, Python/Bash/Ruby and Next.js. It contradicts the Engineer IV req this file was rebuilt around eight hours ago (Apigee, Cosmos, AKS/KEDA, GitHub Actions). §0 is net-new and explains why. §1–§3 and §5–§9 are re-cut for IC3. The Engineer IV material is **parked in §3.10, not deleted** — same treatment the SQL Server/Oracle material got, and for the same reason.
 
@@ -64,7 +64,7 @@ Search also surfaces sibling titles: *IT Applications Engineer IV, Full-Stack (A
 **Two things to read off this JD that most candidates will miss:**
 
 - **The Docker sentence is a task description, not a skill bullet.** "Should be able to set up a local development environment… build and run Docker containers in their local environment" is how you write a req when someone in the loop is going to *watch you do it*, or grill you on what you typed last week. Per this repo's own rule, having read a Dockerfile is not evidence you can write one — **§3.2 is a drill, not a reading list.**
-- **"Kubernetes (Exposure)" is permission to be honest.** KP wrote the level qualifier into the JD themselves. The right answer is the honest-framing script in [recro-cheq §8.3](../recro-cheq-nodejs-prep.md) — object model fluency, no production claim. Do **not** oversell K8s here; at IC3 it buys nothing and costs credibility.
+- **"Kubernetes (Exposure)" is permission to be honest.** KP wrote the level qualifier into the JD themselves. The right answer is the honest-framing script in [recro-cheq §8.3](../recro-cheq/README.md) — object model fluency, no production claim. Do **not** oversell K8s here; at IC3 it buys nothing and costs credibility.
 
 ### 1.2 ⚠️ The level trap — Engineer III vs IV, with verified numbers
 
@@ -121,19 +121,19 @@ Rebuilt against the IC3 must-have list. Line-level evidence cited where a claim 
 | JD requirement (IC3) | Repo coverage | Status |
 |---|---|---|
 | **Node.js backend** (primary) | [01-event-loop](../../03-NodeJS/01-event-loop.md) · [02-async-patterns](../../03-NodeJS/02-async-patterns.md) · [03-streams-workers](../../03-NodeJS/03-streams-workers.md) · [04-error-handling](../../03-NodeJS/04-error-handling.md) · [06-mnc-FAQ](../../03-NodeJS/06-mnc-frequently-asked.md) | ✅ strongest area |
-| **Express.js** | [05-express-design](../../03-NodeJS/05-express-design.md) · security hardening in [recro §3F](../recro-cheq-nodejs-prep.md) | ✅ |
-| **MongoDB** (the JD's named DB) | [03-mongodb-schema-aggregation](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md) · [recro §6B Q9–Q14](../recro-cheq-nodejs-prep.md) · [in-depth/03-databases](../../07-System-Design/05-deep-dives/03-databases.md) | ✅ — **and this replaces Cosmos/Postgres as your DB story. §3.6 has the KP-specific angle** |
-| **Python (preferred) / Bash / Ruby** — *"strong scripting"* | **[recro-cheq §4](../recro-cheq-nodejs-prep.md) is a complete Python + Shell crash course** — honest framing script (§4.1), 20-min primer (§4.2), Node↔Python cheat sheet (§4.3), cron (§4.4), **8 hand-write scripts (§4.5)** | ⚠️ **notes exist, ability does not — §3.1. Ruby: nothing anywhere** |
-| **Docker** — local dev env, containerize, build & run | [recro §8.2](../recro-cheq-nodejs-prep.md) (multi-stage Dockerfile, `USER node`, `CMD ["node"]` vs npm/SIGTERM) · [HCLTech §4B.3](../hcltech-mern/README.md) (image/container/registry, `.dockerignore`, compose with Mongo+Redis) | ⚠️ **duplicated across two company files, no topic file, and unverified by practice — §3.2 + create ①** |
-| **Kubernetes (exposure)** | [recro §8.3](../recro-cheq-nodejs-prep.md) (object table + Deployment/HPA YAML + probes) · [encora Q1/Q9/Q10](../encora-l2-backend/README.md) (honest framing, full manifest, Service vs Ingress) · [19-Distributed-Systems/README.md](../../19-Distributed-Systems/README.md) is **a plan, not content** | ⚠️ adequate **for exposure level** — don't over-invest |
-| **CI/CD: Jenkins, GitLab CI, pipeline automation** | **[15-AWS-Services/iac-devops.md:56](../../15-AWS-Services/06-iac-devops.md) is one sentence naming them.** Narrative only: [recro §8.4](../recro-cheq-nodejs-prep.md), [encora Q4](../encora-l2-backend/README.md) (GH Actions/Jenkins sketch), [coforge:412](../coforge-tech-lead/README.md) (trunk-based gates) | ❌ **the true zero of this JD — §3.3 is the stopgap, create ②** |
-| **Git, GitHub, Bitbucket, branching strategies, workflows** | One-liners only: [recro:129](../recro-cheq-nodejs-prep.md) (trunk vs GitFlow), [encora:34](../encora-l2-backend/README.md) (5-env branching), [coforge:412](../coforge-tech-lead/README.md). **Bitbucket: zero mentions repo-wide** | ⚠️ **§3.5 — 10 minutes closes it** |
+| **Express.js** | [05-express-design](../../03-NodeJS/05-express-design.md) · security hardening in [recro §3F](../recro-cheq/README.md) | ✅ |
+| **MongoDB** (the JD's named DB) | [03-mongodb-schema-aggregation](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md) · [recro §6B Q9–Q14](../recro-cheq/README.md) · [in-depth/03-databases](../../07-System-Design/05-deep-dives/03-databases.md) | ✅ — **and this replaces Cosmos/Postgres as your DB story. §3.6 has the KP-specific angle** |
+| **Python (preferred) / Bash / Ruby** — *"strong scripting"* | **[recro-cheq §4](../recro-cheq/README.md) is a complete Python + Shell crash course** — honest framing script (§4.1), 20-min primer (§4.2), Node↔Python cheat sheet (§4.3), cron (§4.4), **8 hand-write scripts (§4.5)** | ⚠️ **notes exist, ability does not — §3.1. Ruby: nothing anywhere** |
+| **Docker** — local dev env, containerize, build & run | [recro §8.2](../recro-cheq/README.md) (multi-stage Dockerfile, `USER node`, `CMD ["node"]` vs npm/SIGTERM) · [HCLTech §4B.3](../hcltech-mern/README.md) (image/container/registry, `.dockerignore`, compose with Mongo+Redis) | ⚠️ **duplicated across two company files, no topic file, and unverified by practice — §3.2 + create ①** |
+| **Kubernetes (exposure)** | [recro §8.3](../recro-cheq/README.md) (object table + Deployment/HPA YAML + probes) · [encora Q1/Q9/Q10](../encora-l2-backend/README.md) (honest framing, full manifest, Service vs Ingress) · [19-Distributed-Systems/README.md](../../19-Distributed-Systems/README.md) is **a plan, not content** | ⚠️ adequate **for exposure level** — don't over-invest |
+| **CI/CD: Jenkins, GitLab CI, pipeline automation** | **[15-AWS-Services/iac-devops.md:56](../../15-AWS-Services/06-iac-devops.md) is one sentence naming them.** Narrative only: [recro §8.4](../recro-cheq/README.md), [encora Q4](../encora-l2-backend/README.md) (GH Actions/Jenkins sketch), [coforge:412](../coforge-tech-lead/README.md) (trunk-based gates) | ❌ **the true zero of this JD — §3.3 is the stopgap, create ②** |
+| **Git, GitHub, Bitbucket, branching strategies, workflows** | One-liners only: [recro:129](../recro-cheq/README.md) (trunk vs GitFlow), [encora:34](../encora-l2-backend/README.md) (5-env branching), [coforge:412](../coforge-tech-lead/README.md). **Bitbucket: zero mentions repo-wide** | ⚠️ **§3.5 — 10 minutes closes it** |
 | **Next.js** | Scattered one-liners: [coforge:235](../coforge-tech-lead/README.md) (SSR yes/no + the Node render-tier ops cost), [HCLTech:310](../hcltech-mern/README.md) (SSR/SSG/ISR/App Router/RSC). **No topic file** | ❌ **§3.4 stopgap, create ③** |
 | **React** | [01-hooks](../../04-React/01-hooks-deep-dive.md) · [02-rendering-reconciliation](../../04-React/02-rendering-reconciliation.md) · [03-memoization](../../04-React/03-memoization-performance.md) · [04-state-management](../../04-React/04-state-management.md) · [06-mnc-FAQ](../../04-React/06-mnc-frequently-asked.md) · [08-testing](../../04-React/07-testing.md) | ✅ |
 | **Angular** (JD says "React **/ Angular**") | Nothing. Named in **both** fetched reqs, so it is real in the estate | ⚠️ **accepted gap.** Say once, cleanly: *"React depth; Angular-conversant — components/DI/RxJS map to hooks/context/observables."* Then move on |
 | **SDLC / DevOps, 3+ yrs** | [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) filtered through §3.8 | ✅ |
 | REST API + microservices | [05-express-design](../../03-NodeJS/05-express-design.md) · [in-depth/05-system-architecture](../../07-System-Design/05-deep-dives/05-system-architecture.md) · [03-architecture-scenarios](../../07-System-Design/03-architecture-scenarios.md) | ✅ |
-| Auth / API security | [01-auth-caching-api](../../07-System-Design/01-auth-caching-api.md) · [15-AWS-Services/security.md](../../15-AWS-Services/07-security.md) · [recro §3F](../recro-cheq-nodejs-prep.md) | ✅ |
+| Auth / API security | [01-auth-caching-api](../../07-System-Design/01-auth-caching-api.md) · [15-AWS-Services/security.md](../../15-AWS-Services/07-security.md) · [recro §3F](../recro-cheq/README.md) | ✅ |
 | Caching / performance / incident triage | [20-Redis-OpenSearch](../../20-Redis-OpenSearch/01-redis/README.md) · [in-depth/04-caching](../../07-System-Design/05-deep-dives/04-caching.md) · [03-streams-workers](../../03-NodeJS/03-streams-workers.md) + your 2s→200ms OpenSearch story | ✅ |
 | Messaging / queues | [in-depth/06-message-queues](../../07-System-Design/05-deep-dives/06-message-queues.md) · [02-queues-scaling-observability](../../07-System-Design/02-queues-scaling-observability.md) | ✅ — **still prep Kafka**: it's a top-reported KP topic even though this JD omits it |
 | Healthcare / regulated domain | [healthsystems](../healthsystems/README.md) (ABDM/DPDP, FHIR R4, HL7) — **US HIPAA → §3.7** | ✅/⚠️ |
@@ -144,7 +144,7 @@ Rebuilt against the IC3 must-have list. Line-level evidence cited where a claim 
 
 | # | File to create | Why, and what it consolidates |
 |---|---|---|
-| ① | **`19-Distributed-Systems/01-docker-kubernetes.md`** | Still #1 but **re-scoped Docker-first**: local dev env, multi-stage Dockerfile, compose (app + Mongo), registry, then K8s at *exposure* depth. Consolidates the duplicated [recro §8.2/8.3](../recro-cheq-nodejs-prep.md) + [HCLTech §4B.3](../hcltech-mern/README.md) + [encora Q9/Q10](../encora-l2-backend/README.md) into one topic file. **Drop the KEDA/AKS emphasis** — that was the IC4 req |
+| ① | **`19-Distributed-Systems/01-docker-kubernetes.md`** | Still #1 but **re-scoped Docker-first**: local dev env, multi-stage Dockerfile, compose (app + Mongo), registry, then K8s at *exposure* depth. Consolidates the duplicated [recro §8.2/8.3](../recro-cheq/README.md) + [HCLTech §4B.3](../hcltech-mern/README.md) + [encora Q9/Q10](../encora-l2-backend/README.md) into one topic file. **Drop the KEDA/AKS emphasis** — that was the IC4 req |
 | ② | **`19-Distributed-Systems/02-cicd-jenkins-gitlab.md`** | The genuine zero: repo has **one sentence** on Jenkins/GitLab CI ([iac-devops.md:56](../../15-AWS-Services/06-iac-devops.md)). Vendor-neutral CI/CD belongs here, not in `15-AWS-Services/` which should stay AWS-scoped. Must include a Jenkinsfile, a `.gitlab-ci.yml`, and branching strategies (folds in §3.3 + §3.5) |
 | ③ | **`04-React/09-nextjs-rendering.md`** | Named in the JD; zero topic-file coverage. SSR/SSG/ISR/RSC, App vs Pages router, when *not* to use it, and the ops cost of a Node render tier |
 | — | ~~`06-SQL-MySQL-MongoDB/06-cosmos-postgres-delta.md`~~ | **Cancelled for this req** — that was the Engineer IV stack. Revive only if you interview for req 1428450 (§3.10) |
@@ -160,7 +160,7 @@ Run `/prep-curriculum` for ① and ② before this interview. ③ if time remain
 
 The JD says *"Python (Preferred), Bash/Ruby — **Strong scripting and programming experience**."* Bolded in their own text. Your production scripting is **Node**, not Python, and **Ruby is a zero**.
 
-**Do not write anything new — [recro-cheq §4](../recro-cheq-nodejs-prep.md) already solves this exact problem** and is the highest-value reuse in the repo for this req:
+**Do not write anything new — [recro-cheq §4](../recro-cheq/README.md) already solves this exact problem** and is the highest-value reuse in the repo for this req:
 
 | You need | Where it already is |
 |---|---|
@@ -174,7 +174,7 @@ Three KP-specific adjustments to that material:
 
 - **The ask is softer here.** Recro demanded "2+ years Python and Shell"; KP says "Python **(Preferred)**" in a Node-primary role. So the framing is lighter: *"My scripting is production Node — cron jobs, batch consumers, migration scripts. Python I write comfortably for tooling and automation; it's not where my production years are."* Then let a script prove it.
 - **Ruby: answer in one sentence and stop.** *"No Ruby. Given Python and Bash are the primary ask, I'd pick it up if the team's tooling needs it."* Do not invent exposure — a Ruby follow-up you can't survive costs more than the admission.
-- **Tie scripting to the Docker bullet.** The JD pairs scripting with "configure/run CI/CD pipelines." The connection they want: *"Most of my automation is shell in pipeline steps and Node/Python for data-shaped jobs."* [recro §3D:627](../recro-cheq-nodejs-prep.md) already gives you the `child_process.spawn` → Python bridge line.
+- **Tie scripting to the Docker bullet.** The JD pairs scripting with "configure/run CI/CD pipelines." The connection they want: *"Most of my automation is shell in pipeline steps and Node/Python for data-shaped jobs."* [recro §3D:627](../recro-cheq/README.md) already gives you the `child_process.spawn` → Python bridge line.
 
 ⚠️ **Per this repo's rule 1: reading recro §4 is exposure, not ability. Hand-write at least 3 of the 8 scripts before the loop or this stays a ⚠️.**
 
@@ -182,7 +182,7 @@ Three KP-specific adjustments to that material:
 
 Read the JD's Docker sentence again: *"set up a local development environment, containerize applications using Docker, deploy them, and configure/run CI/CD pipelines. Candidates should be able to **build and run Docker containers in their local environment**."* That is written by someone who has been burned by candidates who can only talk about Docker.
 
-**Your content is already written** — [recro §8.2](../recro-cheq-nodejs-prep.md) (multi-stage Dockerfile with `npm ci`, layer-cache ordering, `USER node`, `HEALTHCHECK`, and the `CMD ["node"]` vs `npm start` SIGTERM point) and [HCLTech §4B.3](../hcltech-mern/README.md) (image/container/registry, `.dockerignore`, compose with Mongo + Redis). Don't re-read them a third time. **Run them.**
+**Your content is already written** — [recro §8.2](../recro-cheq/README.md) (multi-stage Dockerfile with `npm ci`, layer-cache ordering, `USER node`, `HEALTHCHECK`, and the `CMD ["node"]` vs `npm start` SIGTERM point) and [HCLTech §4B.3](../hcltech-mern/README.md) (image/container/registry, `.dockerignore`, compose with Mongo + Redis). Don't re-read them a third time. **Run them.**
 
 **The 45-minute drill that converts this to ability:**
 
@@ -192,13 +192,13 @@ Read the JD's Docker sentence again: *"set up a local development environment, c
 4. Say the before/after out loud. That narration *is* the answer to §5 Q12.
 
 **The three answers that land, all already in the repo, none of which most IC3 candidates give:**
-- **Layer caching order** — lockfile before source, so dependency layers rebuild only when deps change ([recro §8.2](../recro-cheq-nodejs-prep.md)).
-- **`npm start` swallows SIGTERM**, so your graceful shutdown never runs and the orchestrator SIGKILLs you 10s later ([recro §8.2 ↔ §3-Q25](../recro-cheq-nodejs-prep.md)).
+- **Layer caching order** — lockfile before source, so dependency layers rebuild only when deps change ([recro §8.2](../recro-cheq/README.md)).
+- **`npm start` swallows SIGTERM**, so your graceful shutdown never runs and the orchestrator SIGKILLs you 10s later ([recro §8.2 ↔ §3-Q25](../recro-cheq/README.md)).
 - **The container memory limit and V8's heap are different numbers** — set `--max-old-space-size` below the limit or you get OOMKilled with no Node-level error. (Carried over from the Engineer IV pass; it is the best Node-in-a-container answer there is, and it survives the stack change intact.)
 
 ### 3.3 Jenkins + GitLab CI — the true zero (stopgap until create ②)
 
-The repo's entire coverage is [iac-devops.md:56](../../15-AWS-Services/06-iac-devops.md): *"Jenkins for on-prem or heavily customized pipelines."* Your CI/CD narrative ([recro §8.4](../recro-cheq-nodejs-prep.md), [encora Q4](../encora-l2-backend/README.md)) is strong but tool-agnostic. This JD names **two specific tools**, so learn their nouns.
+The repo's entire coverage is [iac-devops.md:56](../../15-AWS-Services/06-iac-devops.md): *"Jenkins for on-prem or heavily customized pipelines."* Your CI/CD narrative ([recro §8.4](../recro-cheq/README.md), [encora Q4](../encora-l2-backend/README.md)) is strong but tool-agnostic. This JD names **two specific tools**, so learn their nouns.
 
 **Start from what you know — the same pipeline, three vocabularies:**
 
@@ -274,7 +274,7 @@ deploy:prod:
 
 **Five talking points that matter more than the YAML:**
 1. **Declarative over scripted Jenkins** — declarative is reviewable and the default; scripted Groovy is an escape hatch that becomes unmaintainable.
-2. **Build once, promote the same artifact** — tag images by commit SHA, never rebuild per environment. This is your UTEC 5-environment story ([recro §8.4](../recro-cheq-nodejs-prep.md)) told in their nouns.
+2. **Build once, promote the same artifact** — tag images by commit SHA, never rebuild per environment. This is your UTEC 5-environment story ([recro §8.4](../recro-cheq/README.md)) told in their nouns.
 3. **Jenkins' real-world failure mode** is snowflake agents and plugin drift — the fix is ephemeral Docker agents plus pipeline-as-code in the repo. Naming that is a "has actually maintained Jenkins" signal.
 4. **Secrets never in the pipeline file** — Jenkins credentials / GitLab masked+protected variables, injected at step scope.
 5. **Rollback is redeploying the previous SHA**, and it is rehearsed. (Your existing line — keep it.)
@@ -292,13 +292,13 @@ Named in the JD's frameworks bullet with Express. You have one-liners at [coforg
 
 The JD lists *"Git, GitHub, Bitbucket, branching strategies, Git workflows"* as a must-have. The repo has three scattered one-liners and **zero Bitbucket mentions**. What to have ready:
 
-- **The strategies, with an opinion:** **GitFlow** (main/develop/feature/release/hotfix — heavy, suits stage-gated releases and therefore *does* appear at regulated enterprises like KP) vs **trunk-based + short-lived branches behind feature flags** (fast, needs strong CI) vs **GitHub Flow** (branch → PR → main → deploy). Your line from [recro:129](../recro-cheq-nodejs-prep.md) + [coforge:412](../coforge-tech-lead/README.md): *"I've run branch-per-environment across 5 envs at UTEC; my default preference is trunk-based with short branches, but in a stage-gated release train GitFlow's release branches earn their cost."* **Do not scoff at GitFlow at KP** — §3.8.
+- **The strategies, with an opinion:** **GitFlow** (main/develop/feature/release/hotfix — heavy, suits stage-gated releases and therefore *does* appear at regulated enterprises like KP) vs **trunk-based + short-lived branches behind feature flags** (fast, needs strong CI) vs **GitHub Flow** (branch → PR → main → deploy). Your line from [recro:129](../recro-cheq/README.md) + [coforge:412](../coforge-tech-lead/README.md): *"I've run branch-per-environment across 5 envs at UTEC; my default preference is trunk-based with short branches, but in a stage-gated release train GitFlow's release branches earn their cost."* **Do not scoff at GitFlow at KP** — §3.8.
 - **Bitbucket vs GitHub, honestly:** same Git underneath; Bitbucket has **pull requests** (not "PRs on GitHub" semantics differences worth arguing), **Bitbucket Pipelines** as its built-in CI, Jira integration via smart commits (`PROJ-123 #done`), and branch permissions/merge checks instead of GitHub's rulesets. If asked: *"I've worked in GitHub and GitLab; Bitbucket is the same model with Jira-native workflows — a day to be productive."*
 - **Merge mechanics you should not fumble:** merge commit vs **squash** vs **rebase**; why rebasing a shared branch is destructive; `git revert` (safe, forward-moving, correct for a released commit) vs `git reset` (rewrites history); and what a **hotfix on a release branch that also needs to land on main** looks like. That last one is the actual enterprise question.
 
 ### 3.6 MongoDB at KP — the healthcare-specific angle
 
-Schema/index/aggregation fundamentals: [03-mongodb-schema-aggregation.md](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md) and [recro §6B](../recro-cheq-nodejs-prep.md). Don't restate them. What's *KP-specific* and worth having:
+Schema/index/aggregation fundamentals: [03-mongodb-schema-aggregation.md](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md) and [recro §6B](../recro-cheq/README.md). Don't restate them. What's *KP-specific* and worth having:
 
 - **Embed vs reference, in patient-domain terms.** A member/patient document with embedded address and preferences = read-optimal, one query. **Do not embed unbounded histories** — encounters, lab results, claims lines grow without limit and will hit the 16MB document cap; those are separate collections referenced by `memberId`. That bounded-vs-unbounded reasoning *is* the answer they're grading, and it's the same instinct as your DynamoDB partition-key thinking.
 - **Index the access pattern, not the field.** A compound index on `{ memberId: 1, encounterDate: -1 }` serves "latest encounters for a member" and, by prefix, "all encounters for a member" — one index, two queries. Say **ESR** (Equality, Sort, Range) for compound-key ordering.
@@ -360,7 +360,7 @@ Kept because req **1428450** is real and KP may route you to it. **Skip entirely
 | **Apigee** — proxy anatomy, policies, shared flows, fault rules, API products, 10 spoken answers | [EY→HDFC-Ergo §3](../ey-hdfc-ergo-apigee/README.md) | The req names Apigee |
 | **PostgreSQL** — indexing, `EXPLAIN ANALYZE`, isolation, `pg-pool`, N+1 | [EY §5](../ey-hdfc-ergo-apigee/README.md) + [04-explain-performance-tuning](../../06-SQL-MySQL-MongoDB/04-explain-performance-tuning.md) | Req names Postgres |
 | **Cosmos DB** — 20GB logical partition cap, RU/s + 429 retry, five consistency levels (**Session** = read-your-own-writes), change feed ≈ DynamoDB Streams, Mongo API | *This bullet is the whole note; the planned delta file is cancelled* | Req names Cosmos |
-| **AKS + KEDA** — pods/probes, requests vs limits, KEDA event-scaling to zero (Kafka lag, Service Bus depth, change feed), `CrashLoopBackOff` triage | [recro §8.3](../recro-cheq-nodejs-prep.md) · [encora Q9/Q10](../encora-l2-backend/README.md) | Req names AKS/KEDA. **The V8-heap-vs-container-limit point stays live (§3.2)** |
+| **AKS + KEDA** — pods/probes, requests vs limits, KEDA event-scaling to zero (Kafka lag, Service Bus depth, change feed), `CrashLoopBackOff` triage | [recro §8.3](../recro-cheq/README.md) · [encora Q9/Q10](../encora-l2-backend/README.md) | Req names AKS/KEDA. **The V8-heap-vs-container-limit point stays live (§3.2)** |
 | **Mutation testing** — Stryker; SonarQube = quality gates, Karate = BDD API tests, qTest = test-case management | *This bullet is the whole note* | Req names them |
 | **Azure↔AWS map** — Functions/Service Bus/Event Grid/Cosmos/Blob/Bicep/Monitor/Entra ID/AKS | *One line: the primitives map 1:1; KP has a multiyear Azure partnership with Microsoft + Accenture* | Any KP req mentioning Azure — worth 2 minutes even here, since both fetched reqs list Azure/AWS/GCP |
 | **SQL Server / Oracle** — `OFFSET…FETCH`, `IDENTITY`/`SEQUENCE`, `MERGE`, T-SQL/PL/SQL, `mssql`/`oracledb` drivers | *Insurance only; their .NET/SQL Server estate is large* | A different KP req |
@@ -444,8 +444,8 @@ Write the Reflection line for all four stories: Lambda migration, OpenSearch, EY
 1. 🎯 **Reverse a string** — two-pointer swap, `O(n)`/`O(1)` beyond the array; JS strings are immutable so `[...s]` costs `O(n)` space → [08-DSA/03-two-pointers.md](../../08-DSA/03-two-pointers.md)
 2. 🎯 **Remove duplicates from an array** — `Set` for unsorted `O(n)/O(n)`; in-place two-pointer for sorted `O(n)/O(1)`. **Ask which input** — that question is the actual signal → [08-DSA/02-hash-maps.md](../../08-DSA/02-hash-maps.md)
 3. 🎯 **Write/consume a REST endpoint** — `async/await`, error handling, timeout, status codes → [05-express-design](../../03-NodeJS/05-express-design.md) · [04-error-handling](../../03-NodeJS/04-error-handling.md)
-4. Closures / `this` / output puzzles → [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-tricky-output-puzzles.md)
-5. **A small Python or Bash script** (log parsing, file cleanup, a cron-shaped job) — plausible given the JD's scripting bullet → [recro §4.5's eight scripts](../recro-cheq-nodejs-prep.md)
+4. Closures / `this` / output puzzles → [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-output-puzzles.md)
+5. **A small Python or Bash script** (log parsing, file cleanup, a cron-shaped job) — plausible given the JD's scripting bullet → [recro §4.5's eight scripts](../recro-cheq/README.md)
 
 **Node / JavaScript**
 
@@ -453,22 +453,22 @@ Write the Reflection line for all four stories: Lambda migration, OpenSearch, EY
 7. Event loop phases, microtasks vs macrotasks, what blocks → [01-event-loop](../../03-NodeJS/01-event-loop.md)
 8. Promise combinators + async error handling in Express → [02-async-patterns](../../03-NodeJS/02-async-patterns.md)
 9. Streams/backpressure for bulk file or batch processing (HL7/claims files) → [03-streams-workers](../../03-NodeJS/03-streams-workers.md)
-10. Graceful shutdown, `SIGTERM`, uncaught exceptions → [04-error-handling](../../03-NodeJS/04-error-handling.md) · [recro §3-Q25](../recro-cheq-nodejs-prep.md) — **ties directly to §3.2's Docker point**
+10. Graceful shutdown, `SIGTERM`, uncaught exceptions → [04-error-handling](../../03-NodeJS/04-error-handling.md) · [recro §3-Q25](../recro-cheq/README.md) — **ties directly to §3.2's Docker point**
 
 **MongoDB (the JD's database)**
 
 11. **Embed vs reference for a member/encounter model**, and the 16MB document limit → §3.6 + [03-mongodb-schema-aggregation](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md)
-12. Aggregation pipeline — `$match` early, `$lookup` cost, `$facet`; compound indexes and **ESR** → same files + [recro §6B](../recro-cheq-nodejs-prep.md)
+12. Aggregation pipeline — `$match` early, `$lookup` cost, `$facet`; compound indexes and **ESR** → same files + [recro §6B](../recro-cheq/README.md)
 13. Mongo transactions vs document-level atomicity; when you actually need one → [02-transactions-isolation](../../06-SQL-MySQL-MongoDB/02-transactions-isolation.md)
 14. SQL vs NoSQL for patient/appointment data — the honest answer, incl. **FHIR-is-JSON** → §3.6 + [in-depth/03-databases](../../07-System-Design/05-deep-dives/03-databases.md)
 
 **Docker & CI/CD (highest-probability net-new for this req)**
 
-15. **"Containerize this Node app — walk me through your Dockerfile"** — multi-stage, layer-cache order, non-root, `CMD ["node"]` → **§3.2 drill** + [recro §8.2](../recro-cheq-nodejs-prep.md) · [HCLTech §4B.3](../hcltech-mern/README.md)
+15. **"Containerize this Node app — walk me through your Dockerfile"** — multi-stage, layer-cache order, non-root, `CMD ["node"]` → **§3.2 drill** + [recro §8.2](../recro-cheq/README.md) · [HCLTech §4B.3](../hcltech-mern/README.md)
 16. **"How do you run this locally with MongoDB?"** — compose, service-name networking, seed data, and *de-identified/synthetic data* (§3.7 point 9) → §3.2
-17. **"Design the CI/CD pipeline for this service in Jenkins (or GitLab)"** — stages, credentials, image tagged by commit SHA, promote-not-rebuild, manual prod gate → **§3.3** + [recro §8.4](../recro-cheq-nodejs-prep.md) · [encora Q4](../encora-l2-backend/README.md)
+17. **"Design the CI/CD pipeline for this service in Jenkins (or GitLab)"** — stages, credentials, image tagged by commit SHA, promote-not-rebuild, manual prod gate → **§3.3** + [recro §8.4](../recro-cheq/README.md) · [encora Q4](../encora-l2-backend/README.md)
 18. **"What branching strategy do you use and why?"** — GitFlow vs trunk-based, and the release-branch hotfix → **§3.5**
-19. **K8s at exposure depth** — pod, deployment, service, liveness vs readiness. Frame honestly, don't oversell → [recro §8.3](../recro-cheq-nodejs-prep.md) · [encora Q1/Q9/Q10](../encora-l2-backend/README.md)
+19. **K8s at exposure depth** — pod, deployment, service, liveness vs readiness. Frame honestly, don't oversell → [recro §8.3](../recro-cheq/README.md) · [encora Q1/Q9/Q10](../encora-l2-backend/README.md)
 
 **Frontend**
 
@@ -527,8 +527,8 @@ Reading is not evidence. Per repo rule 1, each row below is a place to actually 
 
 ### 6.4 Python / Bash
 
-- **Drill:** hand-write **3 of the 8 scripts** in [recro §4.5](../recro-cheq-nodejs-prep.md) — log rotation (shell), CSV reconciliation (Python), retry-with-backoff poller (Python). Not read. Typed, run, debugged.
-- [Python docs tutorial](https://docs.python.org/3/tutorial/) only if the [recro §4.2](../recro-cheq-nodejs-prep.md) primer leaves a gap. Don't take a course; you need script fluency, not the language.
+- **Drill:** hand-write **3 of the 8 scripts** in [recro §4.5](../recro-cheq/README.md) — log rotation (shell), CSV reconciliation (Python), retry-with-backoff poller (Python). Not read. Typed, run, debugged.
+- [Python docs tutorial](https://docs.python.org/3/tutorial/) only if the [recro §4.2](../recro-cheq/README.md) primer leaves a gap. Don't take a course; you need script fluency, not the language.
 
 ### 6.5 Kubernetes (exposure only — timebox it)
 
@@ -545,7 +545,7 @@ Reading is not evidence. Per repo rule 1, each row below is a place to actually 
 | 1 | **Docker** — §3.2 drill, all four steps | You've built, composed with Mongo, and broken/fixed it; you can narrate layer caching and the SIGTERM point without notes |
 | 2 | **Jenkins or GitLab CI** — §6.2 drill + §3.3 table | You can whiteboard a Jenkinsfile and say the three-vocabulary mapping cold |
 | 3 | **MongoDB** — §6.3 drill + §3.6 | You can defend embed-vs-reference on a patient model and read an `explain()` aloud |
-| 4 | **Python/Bash** — 3 scripts from [recro §4.5](../recro-cheq-nodejs-prep.md) + the §3.1 framing line | You've typed and run 3 scripts; the honest framing sentence is one breath long |
+| 4 | **Python/Bash** — 3 scripts from [recro §4.5](../recro-cheq/README.md) + the §3.1 framing line | You've typed and run 3 scripts; the honest framing sentence is one breath long |
 | 5 | **Node + design** — Q6 translation answer, Q23/24/25, one whiteboard run timed at 30 min | Three design runs out loud |
 | 6 | **Behavioral** — four STARR Reflection lines, §3.9 facts, §7.4 questions, §3.5 Git answer | You can say the mission statement cold |
 | 7 | **Mock** (`/prep-mock`) + Next.js §3.4 + K8s §6.5 timebox + cram sheet §9 | Mock scored, gaps listed |

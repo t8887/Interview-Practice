@@ -17,19 +17,19 @@ next_review: 2026-08-20
 
 ## 1. LRU Cache → moved
 
-Full content, unchanged: [`16-DSA-Practice/design/lru-cache.js`](../16-DSA-Practice/design/lru-cache.js) (both the quick Map-only version and the classic DLL+HashMap version).
+Full content, unchanged: [`16-DSA-Practice/design/lru-cache.js`](../16-DSA-Practice/design/01-lru-cache.md) (both the quick Map-only version and the classic DLL+HashMap version).
 
 ---
 
 ## 2. LFU Cache → moved
 
-Full content, unchanged: [`16-DSA-Practice/design/lfu-cache.js`](../16-DSA-Practice/design/lfu-cache.js).
+Full content, unchanged: [`16-DSA-Practice/design/lfu-cache.js`](../16-DSA-Practice/design/02-lfu-cache.md).
 
 ---
 
 ## 3. Trie (Prefix Tree) → moved
 
-Full content, unchanged: [`16-DSA-Practice/design/trie.js`](../16-DSA-Practice/design/trie.js) — includes `delete()`, which the theory-layer Trie in [`08-DSA/07-trees.md`](../08-DSA/07-trees.md) doesn't have.
+Full content, unchanged: [`16-DSA-Practice/design/trie.js`](../16-DSA-Practice/design/03-trie.md) — includes `delete()`, which the theory-layer Trie in [`08-DSA/07-trees.md`](../08-DSA/07-trees.md) doesn't have.
 
 ---
 
@@ -216,9 +216,9 @@ function rateLimitMiddleware(req, res, next) {
 
 | Problem | get/put | Space | Key Insight | Where |
 |---|---|---|---|---|
-| LRU Cache | O(1) | O(n) | Doubly linked list + HashMap | [`16-DSA-Practice/design/lru-cache.js`](../16-DSA-Practice/design/lru-cache.js) |
-| LFU Cache | O(1) | O(n) | 3 Maps: key→val, key→freq, freq→keys | [`16-DSA-Practice/design/lfu-cache.js`](../16-DSA-Practice/design/lfu-cache.js) |
-| Trie | O(L) per op | O(N×L) | Children map at each node | [`16-DSA-Practice/design/trie.js`](../16-DSA-Practice/design/trie.js) |
+| LRU Cache | O(1) | O(n) | Doubly linked list + HashMap | [`16-DSA-Practice/design/lru-cache.js`](../16-DSA-Practice/design/01-lru-cache.md) |
+| LFU Cache | O(1) | O(n) | 3 Maps: key→val, key→freq, freq→keys | [`16-DSA-Practice/design/lfu-cache.js`](../16-DSA-Practice/design/02-lfu-cache.md) |
+| Trie | O(L) per op | O(N×L) | Children map at each node | [`16-DSA-Practice/design/trie.js`](../16-DSA-Practice/design/03-trie.md) |
 | Twitter Feed | O(n log n) | O(n) | Merge k sorted lists for scale | This file, §4 |
 | URL Shortener | O(1) | O(n) | Base62 encoding + counter | This file, §5 |
 | Rate Limiter | O(1) amortized | O(n) | Token bucket or sliding window | This file, §6 |

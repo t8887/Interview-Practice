@@ -13,7 +13,7 @@ sources_verified: 2026-09-16 — voyatek.com (india, revhub, revenue-economic-de
 
 **Prerequisites (read these first if cold):** [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md) · [01-JavaScript/02-advanced-senior-level.md](../../01-JavaScript/02-advanced-senior-level.md) · [06-SQL-MySQL-MongoDB/02-transactions-isolation.md](../../06-SQL-MySQL-MongoDB/02-transactions-isolation.md) · [07-System-Design/in-depth/05-system-architecture.md](../../07-System-Design/05-deep-dives/05-system-architecture.md)
 
-**Highest-reuse sibling files:** [teksystems-hsbc (banking Node/architect — idempotency, audit, security)](../teksystems-hsbc/nodejs-backend-guide.md) · [kaiser-permanente (Node + NoSQL + K8s/CI-CD)](../kaiser-permanente/README.md) · [particle41 (SQL + NoSQL + testing gaps)](../particle41/particle41-interview-prep.md) · [encora-L2 (Kubernetes Q&A)](../encora-l2-backend/README.md) · [coforge-tech-lead (lead/mentoring depth)](../coforge-tech-lead/README.md) · [EY→HDFC Ergo (PostgreSQL)](../ey-hdfc-ergo-apigee/README.md)
+**Highest-reuse sibling files:** [teksystems-hsbc (banking Node/architect — idempotency, audit, security)](../teksystems-hsbc/nodejs-backend-guide.md) · [kaiser-permanente (Node + NoSQL + K8s/CI-CD)](../kaiser-permanente/README.md) · [particle41 (SQL + NoSQL + testing gaps)](../particle41/README.md) · [encora-L2 (Kubernetes Q&A)](../encora-l2-backend/README.md) · [coforge-tech-lead (lead/mentoring depth)](../coforge-tech-lead/README.md) · [EY→HDFC Ergo (PostgreSQL)](../ey-hdfc-ergo-apigee/README.md)
 
 ---
 
@@ -55,7 +55,7 @@ Ordered by **(probability it is asked) × (damage if you fumble it)** against *t
 
 ### Day 1 — JavaScript + Node (the mandatory core)
 - [ ] §5 Core JavaScript, all of it. Do the output puzzles **on paper before reading answers**.
-- [ ] Cross-drill: [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-tricky-output-puzzles.md) → [06-answers.md](../../01-JavaScript/06-answers.md)
+- [ ] Cross-drill: [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-output-puzzles.md) → [06-answers.md](../../01-JavaScript/05-output-puzzles.md)
 - [ ] §6 Node internals + [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md), [03-streams-workers.md](../../03-NodeJS/03-streams-workers.md)
 - [ ] §18 coding: two-sum, longest-substring, group-anagrams, flatten, valid-parens — **timed, 15 min each**
 - [ ] §18 async set: `promiseAll`, retry-with-backoff, concurrency limiter, LRU — these are the Node-senior favourites
@@ -195,7 +195,7 @@ My priority calls, not a rubber-stamp of the draft categorisation. Changes I mad
 
 | JD Requirement | Priority | My Current Level | Evidence From My Experience | Gap | What To Study | Likely Interview Question |
 |---|---|---|---|---|---|---|
-| **Very strong core JavaScript** | **P0** | Strong (4/5) | Node/React across UTEC, EY Risk.ai, VKonnect; repo has 6 JS files incl. polyfills + output puzzles | Internals vocabulary (TDZ, realms, GC, WeakMap semantics) under pressure | §5 end-to-end + [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-tricky-output-puzzles.md) | "Predict the output" + "explain closures to a junior" |
+| **Very strong core JavaScript** | **P0** | Strong (4/5) | Node/React across UTEC, EY Risk.ai, VKonnect; repo has 6 JS files incl. polyfills + output puzzles | Internals vocabulary (TDZ, realms, GC, WeakMap semantics) under pressure | §5 end-to-end + [01-JavaScript/05-tricky-output-puzzles.md](../../01-JavaScript/05-output-puzzles.md) | "Predict the output" + "explain closures to a junior" |
 | **Node.js, 4+ yrs** | **P0** | Strong (4/5) | 5 yrs, primary language; 245+ Lambdas (VKonnect), UTEC backend ownership | Threadpool/worker-threads depth; profiling tools by name | §6 + [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md), [03-streams-workers.md](../../03-NodeJS/03-streams-workers.md) | "Single-threaded — how does it serve thousands of concurrent requests?" |
 | **Supporting large/complex apps in production, 3+ yrs** | **P0** | Strong (4/5) | UTEC production ownership; EY Risk.ai prod app; VKonnect migration | Structured incident narration (metrics-first, not guess-first) | §7 playbooks | "API p99 doubled this morning. Walk me through what you do." |
 | **REST API design** | **P0** | Strong (4/5) | UTEC REST APIs, API Gateway, OAuth/JWT/RBAC, VAPT | Idempotency keys, ETag/conditional requests, versioning policy | §8 | "How do you stop a duplicate payment submission?" |

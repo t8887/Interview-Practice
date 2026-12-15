@@ -12,7 +12,7 @@
 1. [CitiusTech Company Overview & Intelligence](#1-citiustech-company-overview--intelligence)
 2. [Interview Process & Round Structure](#2-interview-process--round-structure)
 3. [Interview Day Logistics & Checklist](#3-interview-day-logistics--checklist)
-4. [Self Introduction (Tell Me About Yourself)](#4-self-introduction)
+4. [Self Introduction (Tell Me About Yourself)](#4-self-introduction-tell-me-about-yourself)
 5. [Resume & Project Defense](#5-resume--project-defense)
 6. [Round 1 – Technical Round: JavaScript & TypeScript](#6-round-1--technical-round-javascript--typescript)
 7. [Round 1 – Technical Round: Node.js & Backend](#7-round-1--technical-round-nodejs--backend)
