@@ -457,5 +457,16 @@
   "to": [
    "20-Redis-OpenSearch/02-opensearch/README.md"
   ]
+ },
+ {
+  "kind": "delete",
+  "from": [
+   ".claude/commands/pv-next.md",
+   ".claude/commands/pv-review.md",
+   ".claude/commands/pv-ship.md",
+   ".claude/commands/pv-task.md"
+  ],
+  "to": [],
+  "reason": "web PrepVerse removed"
  }
 ]
