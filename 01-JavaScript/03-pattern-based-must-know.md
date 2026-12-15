@@ -1,3 +1,12 @@
+---
+title: Pattern-Based Must-Know Problems — Interview Cheat Codes
+description: Notes on Pattern-Based Must-Know Problems — Interview Cheat Codes.
+tags: [javascript, pattern, based, must]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Pattern-Based Must-Know Problems — Interview Cheat Codes
 
 > **Restructure note (2026-08-19):** This file was flagged in `_meta/INVENTORY.md` as pure DSA content misfiled under `01-JavaScript/` — it's why `08-DSA/` looked thinner than it actually was. The Binary Search Variants, Prefix Sum, Monotonic Stack, and Backtracking sections have moved to their own canonical `08-DSA/` files (links below); this file keeps Kadane's and Floyd's Cycle Detection (their canonical homes — `08-DSA/01-arrays-strings.md` and `08-DSA/06-linked-list.md` respectively — already cover the same techniques on different problems, so nothing new was gained by moving these two specifically), plus the Pattern Recognition Cheat Sheet and Practice Checklist, which are this file's most reused assets.
@@ -12,7 +21,7 @@
 
 **Pattern: Track current sum, reset when it goes negative**
 
-```javascript
+```js
 // LeetCode 53 — Maximum Subarray
 function maxSubArray(nums) {
     let maxSum = nums[0];
@@ -60,7 +69,7 @@ function maxProduct(nums) {
 
 **Pattern: Slow pointer (1 step) + Fast pointer (2 steps)**
 
-```javascript
+```js
 // LeetCode 141 — Linked List Cycle
 function hasCycle(head) {
     let slow = head;
@@ -191,6 +200,7 @@ Full content, unchanged: [`08-DSA/14-backtracking.md`](../08-DSA/14-backtracking
 | "Stream of data, find median" | **Two Heaps** | `08-DSA/16-heap-priority-queue.md` — ❌ not yet created |
 
 ## Practice Checklist
+
 - [ ] Kadane's — Maximum Subarray (LC 53)
 - [ ] Kadane's — Maximum Product Subarray (LC 152)
 - [ ] Floyd's — Linked List Cycle II (LC 142)
@@ -206,4 +216,12 @@ Full content, unchanged: [`08-DSA/14-backtracking.md`](../08-DSA/14-backtracking
 - [ ] Backtracking — Combination Sum (LC 39)
 - [ ] Backtracking — Word Search (LC 79)
 
-> None of the above are logged as solved yet — `_meta/state.json.problem_log_count` is 0. This checklist is the *recognize-the-pattern* layer; solving each one under time pressure and logging it in `16-DSA-Practice/` is the actual work `_meta/MASTER_ROADMAP.md` Phase 2 is built around.
+> None of the above are logged as solved yet — `_meta/state.json.problem_log_count` is 0. This checklist is the _recognize-the-pattern_ layer; solving each one under time pressure and logging it in `16-DSA-Practice/` is the actual work `_meta/MASTER_ROADMAP.md` Phase 2 is built around.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-advanced-senior-level.md) · [Folder index](./README.md) · [Next →](./04-mnc-frequently-asked.md)
+
+<!-- nav:end -->

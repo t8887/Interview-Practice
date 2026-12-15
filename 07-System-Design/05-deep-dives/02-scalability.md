@@ -1,4 +1,13 @@
-# 📈 Scalability
+---
+title: Scalability
+description: Notes on Scalability.
+tags: [system-design, scalability]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Scalability
 
 > **Chief Architect Note:** Scalability is not about handling more users — it's about doing it without changing your architecture fundamentally. A bad scalable design breaks your monolith into microservices chaos.
 
@@ -11,7 +20,8 @@
 Add more power to a single machine: bigger CPU, more RAM, faster disk.
 
 **Machine Progression:**
-```
+
+```text
 t1.micro (AWS)    → 1 vCPU, 1GB RAM    → 10 req/sec
 t2.medium        → 2 vCPU, 4GB RAM    → 40 req/sec
 c5.2xlarge       → 8 vCPU, 16GB RAM   → 160 req/sec
@@ -19,12 +29,14 @@ c5.9xlarge       → 36 vCPU, 72GB RAM  → 720 req/sec
 ```
 
 **Advantages:**
+
 - Simple — no distributed system complexity
 - Shared state is trivial (everything's in one process memory)
 - No network latency between services
 - Debugging is straightforward
 
 **Disadvantages:**
+
 - **Hard ceiling** — the biggest machine has limits (~1TB RAM, ~96 CPUs today)
 - **Single point of failure** — one machine down = entire service down
 - **Expensive per unit** — diminishing returns ($10K → $50K for 5x power)
@@ -37,7 +49,8 @@ c5.9xlarge       → 36 vCPU, 72GB RAM  → 720 req/sec
 Add more machines and distribute load across them.
 
 **Capacity Growth:**
-```
+
+```text
 10 small servers × 50 req/sec each = 500 req/sec
 100 small servers × 50 req/sec each = 5,000 req/sec
 1000 small servers × 50 req/sec each = 50,000 req/sec
@@ -45,12 +58,14 @@ Add more machines and distribute load across them.
 ```
 
 **Advantages:**
+
 - **No ceiling** — add servers until your budget runs out
 - **Fault isolation** — one server fails, others handle traffic
 - **Cost efficient** — cheap commodity hardware, easy to add/remove
 - **Zero downtime** — deploy new version to new servers, switch traffic, old servers offline
 
 **Disadvantages:**
+
 - **Complexity** — distributed system problems (network latency, eventual consistency, debugging)
 - **Shared state** — can't store session data in process memory; need Redis/cache
 - **Network overhead** — data travels between servers (TCP handshakes, serialization)
@@ -60,7 +75,7 @@ Add more machines and distribute load across them.
 
 **Stateful Service (Session in Memory):**
 
-```javascript
+```js
 // ❌ BAD: Session stored in process memory
 app.get('/login', (req, res) => {
   const user = await authenticateUser(req.body.email, req.body.password);
@@ -79,18 +94,18 @@ app.get('/profile', (req, res) => {
 
 **Stateless Service (Session in Redis):**
 
-```javascript
+```js
 // ✅ GOOD: Session stored in Redis (external)
 app.get('/login', (req, res) => {
   const user = await authenticateUser(req.body.email, req.body.password);
   const sessionId = generateId();
-  
+
   await redisClient.setex(
     `session:${sessionId}`,
     3600,  // 1 hour TTL
     JSON.stringify({ userId: user.id, roles: user.roles })
   );
-  
+
   res.cookie('sessionId', sessionId);
   res.send('Logged in');
 });
@@ -98,7 +113,7 @@ app.get('/login', (req, res) => {
 app.get('/profile', (req, res) => {
   const sessionId = req.cookies.sessionId;
   const session = await redisClient.get(`session:${sessionId}`);
-  
+
   // ← Now works on ANY server; session is in Redis
   const userId = JSON.parse(session).userId;
   // ...
@@ -109,7 +124,7 @@ app.get('/profile', (req, res) => {
 
 ### The Scaling Equation
 
-```
+```text
 System Capacity = (Requests per Server) × (Number of Servers)
 
 If stateless: Linear growth
@@ -124,6 +139,7 @@ If stateful with sticky sessions: Sublinear (requests cluster on a few servers)
 ### Chief Architect Decision: When to Vertically Scale
 
 Use vertical scaling **only in these cases:**
+
 1. **Initial MVP** — simpler, proven to work
 2. **Complex state** — data structure too large to distribute (huge ML model in memory)
 3. **Extreme latency sensitivity** — remove network round-trips
@@ -137,7 +153,7 @@ For 99% of systems, **start with horizontal design from day one**, even if day o
 
 ### What a Load Balancer Does
 
-```
+```text
                          Load Balancer
                               ↓
                     (Round-robin, Least Conn, IP Hash)
@@ -150,6 +166,7 @@ For 99% of systems, **start with horizontal design from day one**, even if day o
 ```
 
 **Core Functions:**
+
 1. **Request routing** — distribute incoming traffic across backend servers
 2. **Health checking** — detect failed servers, stop sending traffic to them
 3. **Session persistence** — optionally route user to same server (sticky sessions)
@@ -160,7 +177,7 @@ For 99% of systems, **start with horizontal design from day one**, even if day o
 
 **Layer 4 (TCP/UDP Level) — LB works at network level:**
 
-```
+```text
 Packet: Source IP:Port → Destination IP:Port
 LB does: destination IP:Port rewriting (NAT — Network Address Translation)
 
@@ -173,7 +190,7 @@ LB is fast: No deserialization, sub-microsecond latency
 
 **Layer 7 (Application Level) — LB understands HTTP:**
 
-```
+```text
 LB can inspect: HTTP method, headers, URL path, request body
 LB can route: GET /api/v1/* → server group A, POST /api/v2/* → server group B
 LB can add/modify: Add authentication, compress response, rewrite URL
@@ -181,6 +198,7 @@ LB is slower: Must deserialize HTTP, 1-10ms latency
 ```
 
 **Decision:**
+
 - **Layer 4:** Ultra-high throughput (millions of req/sec), low latency sensitive, gaming, financial
 - **Layer 7:** Standard web apps, API gateways, microservices, need routing intelligence
 
@@ -197,7 +215,7 @@ LB is slower: Must deserialize HTTP, 1-10ms latency
 
 ### Health Checks & Failover
 
-```javascript
+```js
 // LB checks each backend every 5 seconds
 setInterval(async () => {
   for (const server of backendServers) {
@@ -205,7 +223,7 @@ setInterval(async () => {
       const response = await http.get(`http://${server.ip}:${server.port}/health`, {
         timeout: 2000
       });
-      
+
       if (response.statusCode === 200) {
         server.healthy = true;
         server.consecutiveFailures = 0;
@@ -215,20 +233,21 @@ setInterval(async () => {
     } catch (error) {
       server.consecutiveFailures++;
     }
-    
+
     // Mark unhealthy after 3 consecutive failures
     if (server.consecutiveFailures >= 3) {
       server.healthy = false;
       console.log(`Server ${server.ip} marked UNHEALTHY`);
     }
   }
-  
+
   // Only route traffic to healthy servers
   healthyServers = backendServers.filter(s => s.healthy);
 }, 5000);
 ```
 
 **Health Check Best Practices:**
+
 - Endpoint should be lightweight (no DB queries)
 - Include dependency checks (can reach database? Can reach cache?)
 - Return JSON with status, not just HTTP 200
@@ -236,12 +255,14 @@ setInterval(async () => {
 ### AWS ELB (Elastic Load Balancer) in Detail
 
 **Network Load Balancer (NLB) — Layer 4:**
+
 - Millions of requests per second
 - Ultra-high performance (microseconds)
 - Use for: Gaming, IoT, extreme throughput
 - Pricing: Per LCU (Load Capacity Unit) × hours
 
 **Application Load Balancer (ALB) — Layer 7:**
+
 - Path-based routing: `/api/*` → API servers, `/images/*` → image servers
 - Hostname-based routing: `api.example.com` → API servers, `dashboard.example.com` → dashboard servers
 - Header-based routing: `X-Custom-Header: premium` → premium server pool
@@ -252,7 +273,7 @@ setInterval(async () => {
 
 ### Chief Architect Pattern: Multi-Region Load Balancing
 
-```
+```text
 Global Users
     ↓
 Route 53 (DNS)
@@ -279,7 +300,7 @@ Result: Users served from nearest region, sub-100ms latency
 
 ### How a CDN Works
 
-```
+```text
 Without CDN:
 User in Tokyo → Request → AWS Virginia → Response (150ms latency)
 User in London → Request → AWS Virginia → Response (120ms latency)
@@ -294,12 +315,14 @@ User in London → Request → CDN London Edge → Cache HIT → 5ms latency
 ### Static vs Dynamic Content
 
 **CDN caches STATIC content:**
+
 - Images, CSS, JavaScript, videos
 - HTML pages (if not personalized)
 - Headers: `Cache-Control: public, max-age=31536000` (1 year)
 - Cache key: URL only
 
 **CDN does NOT cache DYNAMIC content:**
+
 - Personalized dashboards, user-specific data
 - Real-time data, stock prices
 - Large HTML pages with headers: `Cache-Control: private, no-cache`
@@ -310,7 +333,8 @@ User in London → Request → CDN London Edge → Cache HIT → 5ms latency
 **Scenario:** You deploy a new version of `app.js` (v2), but CDN is still serving v1.
 
 **Solution 1: Version in URL**
-```
+
+```text
 Cloudfront host files as:
   app-v1.js (Cache-Control: max-age=1 year) — stays forever
   app-v2.js (Cache-Control: max-age=1 year) — new file
@@ -320,7 +344,8 @@ When you deploy: Upload new filename, update HTML
 ```
 
 **Solution 2: Short TTL**
-```
+
+```text
 app.js (Cache-Control: max-age=3600) — 1 hour
 Deploy new version: CDN serves old version for up to 1 hour
 After 1 hour: Users fetch new version
@@ -328,7 +353,8 @@ After 1 hour: Users fetch new version
 ```
 
 **Solution 3: Explicit Invalidation**
-```
+
+```text
 app.js (Cache-Control: max-age=1 year)
 Deploy: Upload new version, call CloudFront invalidation API
 CloudFront immediately purges cache for /app.js
@@ -342,7 +368,7 @@ CloudFront immediately purges cache for /app.js
 
 Modern CDNs do more than cache — they run code at the edge:
 
-```javascript
+```js
 // Cloudflare Workers — runs at every Cloudflare edge location globally
 addEventListener('fetch', event => {
   event.respondWith(handleRequest(event.request));
@@ -354,12 +380,12 @@ async function handleRequest(request) {
   if (['CN', 'RU'].includes(country)) {
     return new Response('Access denied', { status: 403 });
   }
-  
+
   // A/B testing: Route 10% to new version
   if (Math.random() < 0.1) {
     return fetch(request.url.replace('api.example.com', 'api-canary.example.com'));
   }
-  
+
   // Security: Add CORS headers
   const response = await fetch(request);
   response.headers.set('Access-Control-Allow-Origin', '*');
@@ -368,6 +394,7 @@ async function handleRequest(request) {
 ```
 
 **Use Cases:**
+
 - Geo-blocking, rate limiting at edge (stop attack traffic before it reaches origin)
 - Dynamic content transformation (resize images, minify JS)
 - A/B testing, feature flags
@@ -377,7 +404,7 @@ async function handleRequest(request) {
 
 **Deloitte client wants to deliver regulatory documents globally, 50GB total data:**
 
-```
+```text
 Origin (AWS us-east-1):
   └─ S3 bucket with documents
   └─ CloudFront distribution
@@ -418,7 +445,8 @@ User in Tokyo:
 ### Auto Scaling Policies
 
 **Target Tracking Scaling:**
-```
+
+```text
 AWS Auto Scaling targets: Keep CPU at 70%
   ├─ Current CPU: 40% → Scale in (fewer instances needed)
   ├─ Current CPU: 70% → Keep current count
@@ -426,7 +454,8 @@ AWS Auto Scaling targets: Keep CPU at 70%
 ```
 
 **Step Scaling:**
-```
+
+```text
 Rules:
   - If CPU > 80% for 2 minutes: Add 4 instances
   - If CPU > 70% for 5 minutes: Add 2 instances
@@ -437,7 +466,8 @@ More granular, but requires tuning
 ```
 
 **Scheduled Scaling:**
-```
+
+```text
 Weekday 9 AM: Scale to 100 instances (peak business hours)
 Weekday 6 PM: Scale to 20 instances
 Weekend: Scale to 5 instances (minimal traffic)
@@ -447,7 +477,7 @@ Pre-emptive, no lag waiting for CPU to spike
 
 ### Auto Scaling Implementation (Node.js on AWS)
 
-```javascript
+```js
 const autoscaling = new AWS.AutoScaling();
 
 // Create Auto Scaling Group
@@ -494,7 +524,8 @@ autoscaling.putScalingPolicy(policyParams);
 **Scenario:** Traffic spike to 10,000 req/sec, CPU jumps to 90%.
 
 **Without Cooldown:**
-```
+
+```text
 T=0: CPU 90% → Add 5 instances
 T=1: CPU 85% (instances still starting) → Add 5 more
 T=2: CPU 80% (instances still starting) → Add 5 more
@@ -505,7 +536,8 @@ Result: Add 25 instances for a spike that needed 10 → waste & cost 🔴
 ```
 
 **With 60s Cooldown:**
-```
+
+```text
 T=0: CPU 90% → Add 5 instances, start 60s cooldown
 T=30: CPU 85% → Still in cooldown, don't scale
 T=60: Cooldown ends, CPU 75% (new instances helping) → No scale
@@ -518,7 +550,7 @@ Result: Add 5 instances, perfect match 🟢
 
 AWS uses ML to predict scale needs:
 
-```
+```text
 Historical patterns:
   ├─ Every Monday 9 AM, traffic 3x
   ├─ Every Friday 5 PM, traffic 2x
@@ -532,7 +564,7 @@ ML model predicts: Next Monday 9 AM will have 3x traffic
 
 ---
 
-## ✅ Quick Revision Checklist — Scalability
+## Quick Revision Checklist — Scalability
 
 - [ ] Can I explain why horizontal scaling needs stateless design (no session in memory)?
 - [ ] Do I know the difference between Layer 4 and Layer 7 load balancers?
@@ -543,3 +575,10 @@ ML model predicts: Next Monday 9 AM will have 3x traffic
 - [ ] Do I understand the difference between target tracking and step scaling?
 - [ ] Can I explain why vertical scaling hits a ceiling but horizontal doesn't?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-networking-basics.md) · [Folder index](./README.md) · [Next →](./03-databases.md)
+
+<!-- nav:end -->

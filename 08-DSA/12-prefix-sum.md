@@ -1,10 +1,19 @@
+---
+title: Prefix Sum
+description: 'Pattern: Precompute cumulative sums for O(1) range queries.'
+tags: [dsa, prefix, sum]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Prefix Sum
 
 > Migrated from `01-JavaScript/03-pattern-based-must-know.md` §4 during `/prep-restructure` (2026-08-19) — pure DSA content that was misfiled under `01-JavaScript/`, per `_meta/INVENTORY.md`'s Misfiled section. Content unchanged from the source; only the location and surrounding cross-links are new.
 
 **Pattern: Precompute cumulative sums for O(1) range queries.**
 
-```javascript
+```js
 // Build prefix sum
 function buildPrefixSum(nums) {
     const prefix = [0]; // prefix[0] = 0 for convenience
@@ -56,6 +65,7 @@ function productExceptSelf(nums) {
 ```
 
 **When to use prefix sum:**
+
 - "Subarray sum equals K"
 - "Number of subarrays with sum ___"
 - "Range sum query"
@@ -63,9 +73,19 @@ function productExceptSelf(nums) {
 - "Contiguous subarray" problems with sum constraints
 
 ## Related
+
 [`01-arrays-strings.md`](./01-arrays-strings.md) (static range queries) · `19-bit-manipulation.md` (planned) — Fenwick Tree (dynamic prefix sums, per `_meta/KNOWLEDGE_GRAPH.md` §1's still-open Heap/Fenwick gap) is the harder follow-up to this pattern once ranges need updates, not just queries.
 
 ## Exercises
+
 1. Extend `subarraySum` to return the actual subarray indices for one valid answer, not just the count (per `_meta/REPOSITORY_ANALYSIS.md`'s original exercise for this content).
 2. Implement a 2D prefix sum (range-sum query in a matrix) — a natural harder follow-up not covered here.
 3. Explain why `prefixCount` is seeded with `[0, 1]` and construct a test case where omitting that seed produces a wrong answer.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./11-mnc-frequently-asked.md) · [Folder index](./README.md) · [Next →](./13-monotonic-stack.md)
+
+<!-- nav:end -->

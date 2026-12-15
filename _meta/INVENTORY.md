@@ -1,10 +1,17 @@
+---
+title: Repository Inventory
+description: Structural audit only — no content-quality judgments here (that's /prep-analyze).
+tags: [meta, inventory]
+updated: 2026-08-19
+---
+
 # Repository Inventory
 
 Structural audit only — no content-quality judgments here (that's `/prep-analyze`). Generated 2026-08-19.
 
 ## Tree
 
-```
+```text
 Interview-Practice/
 ├── 01-JavaScript/              8 files · 19,890w  Closures, promises, polyfills, patterns, puzzles+answers, MNC Qs
 │   └── Practice/                2 code files       Scratch JS (1.js, debounce-throttle.js)
@@ -99,7 +106,7 @@ Paths and labels only — values themselves are not reproduced here.
 
 Last commit: `02987bf` — 2026-06-08 ("added-redme-file"). Everything below is local-only, ~10.5 weeks of drift:
 
-```
+```text
  M 01-JavaScript/Practice/1.js
 ?? .claude/                                    (new — the 12 /prep-* command files + CLAUDE.md)
 ?? 01-JavaScript/Practice/debounce-throttle.js
@@ -126,7 +133,7 @@ That's **9 of 23** `12-Company` files/folders (EY-HDFC-Ergo-Apigee, HCLTech, IND
 - **Number-prefix collision:** `01-JavaScript/` has two files prefixed `05-` (`05-answers.md`, `05-tricky-output-puzzles.md`). Needs renumbering.
 - **`12-Company/README.md` is stale:** references 15 files/paths but 4 real files aren't listed at all (`HCLTech_MERN_Interview_Prep.md`, `deloitte-cyber-1hour-cram.md`, `metron-security-doselect-prep.md`, `recro-cheq-nodejs-prep.md`), and one listed path is wrong (`teksystems-hsbc-nodejs-backend.md` should be `teksystems-hsbc/teksystems-hsbc-nodejs-backend.md`).
 - **README.md structure diagram is accurate** — all 15 numbered top-level folders it lists exist and match; it does not (and should not) mention `design-patterns/` or the not-yet-created 16–22 scaffolding folders.
-- **`08-DSA/` "75 problems" claim** (README.md, TRACKING.md): no `16-DSA-Practice/LOG.md` exists yet to substantiate this — it describes topics *listed* in notes, not problems *solved*. Flagged for correction once a real solve-log exists.
+- **`08-DSA/` "75 problems" claim** (README.md, TRACKING.md): no `16-DSA-Practice/LOG.md` exists yet to substantiate this — it describes topics _listed_ in notes, not problems _solved_. Flagged for correction once a real solve-log exists.
 - **`TRACKING.md`** (4,034w): per baseline analysis, describes a 30-day sprint that has since expired and references folder names that have since been renumbered. Candidate for the `/prep-restructure` rewrite into a rolling weekly template.
 - **`11-AI-Risk-Assistant-Project/`** is README-only — no code artifact backing the EY Risk.ai story anchor named in `CLAUDE.md`.
 
@@ -135,6 +142,7 @@ That's **9 of 23** `12-Company` files/folders (EY-HDFC-Ergo-Apigee, HCLTech, IND
 **Stats:** 100 markdown content files queued for analysis · 3 code scratch files · 3 company `questions.json` files · 1 tracked PDF · 2 folders are exact duplicates of each other.
 
 **Top 5 structural problems:**
+
 1. `design-patterns/` is a byte-identical duplicate of `14-Design-Patterns/` — pure dead weight.
 2. Resume PDF and the salary-negotiation file are tracked in git with no `.gitignore` protection.
 3. `12-Company/` (205K words, 23 files) is 37%+ of the repo and 9 of those entries only exist locally — GitHub is stale specifically where churn is highest.

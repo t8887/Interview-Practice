@@ -1,9 +1,19 @@
+---
+title: Agentic AI — LangChain, Frameworks & Production Patterns
+description: Notes on Agentic AI — LangChain, Frameworks & Production Patterns.
+tags: [agentic-ai, frameworks, production]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Agentic AI — LangChain, Frameworks & Production Patterns
 
 ## LangChain.js (Core Concepts)
 
 ### Chains
-```javascript
+
+```js
 const { ChatOpenAI } = require('@langchain/openai');
 const { PromptTemplate } = require('@langchain/core/prompts');
 const { RunnableSequence } = require('@langchain/core/runnables');
@@ -22,7 +32,8 @@ const result = await chain.invoke({ report: "The client has..." });
 ```
 
 ### Agents with Tools
-```javascript
+
+```js
 const { createToolCallingAgent, AgentExecutor } = require('langchain/agents');
 const { DynamicTool } = require('@langchain/core/tools');
 const { ChatPromptTemplate } = require('@langchain/core/prompts');
@@ -73,7 +84,8 @@ const result = await executor.invoke({
 ```
 
 ### RAG Chain with LangChain
-```javascript
+
+```js
 const { OpenAIEmbeddings } = require('@langchain/openai');
 const { PineconeStore } = require('@langchain/pinecone');
 const { createRetrievalChain } = require('langchain/chains/retrieval');
@@ -110,7 +122,8 @@ const response = await ragChain.invoke({
 ## Production Agent Patterns
 
 ### Retry with Fallback
-```javascript
+
+```js
 async function callWithRetry(fn, maxRetries = 3) {
     for (let i = 0; i < maxRetries; i++) {
         try {
@@ -143,25 +156,26 @@ async function generateWithFallback(messages) {
 ```
 
 ### Streaming Responses
-```javascript
+
+```js
 // Server (Express + SSE)
 app.post('/api/agent/stream', authenticate, async (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
-    
+
     const stream = await openai.chat.completions.create({
         model: "gpt-4o",
         messages: req.body.messages,
         stream: true
     });
-    
+
     for await (const chunk of stream) {
         const content = chunk.choices[0]?.delta?.content;
         if (content) {
             res.write(`data: ${JSON.stringify({ content })}\n\n`);
         }
     }
-    
+
     res.write('data: [DONE]\n\n');
     res.end();
 });
@@ -173,17 +187,17 @@ async function streamChat(messages, onChunk) {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ messages })
     });
-    
+
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
-    
+
     while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        
+
         const text = decoder.decode(value);
         const lines = text.split('\n').filter(l => l.startsWith('data: '));
-        
+
         for (const line of lines) {
             const data = line.slice(6);
             if (data === '[DONE]') return;
@@ -195,23 +209,24 @@ async function streamChat(messages, onChunk) {
 ```
 
 ### Cost & Token Management
-```javascript
+
+```js
 // Track token usage
 async function trackedCompletion(messages, userId) {
     const response = await openai.chat.completions.create({
         model: "gpt-4o",
         messages
     });
-    
+
     const { prompt_tokens, completion_tokens, total_tokens } = response.usage;
-    
+
     // Log usage
     await db.query(
         'INSERT INTO api_usage (user_id, model, prompt_tokens, completion_tokens, cost) VALUES (?, ?, ?, ?, ?)',
         [userId, 'gpt-4o', prompt_tokens, completion_tokens,
          prompt_tokens * 0.0025 / 1000 + completion_tokens * 0.01 / 1000]
     );
-    
+
     return response;
 }
 
@@ -226,7 +241,8 @@ async function checkBudget(userId) {
 ```
 
 ### Agent Evaluation Framework
-```javascript
+
+```js
 // Test cases for agent quality
 const testCases = [
     {
@@ -249,7 +265,7 @@ async function evaluateAgent(testCases) {
         const start = Date.now();
         const result = await executor.invoke({ input: tc.input });
         const latency = Date.now() - start;
-        
+
         results.push({
             input: tc.input,
             passed: tc.expectedOutputContains.every(
@@ -266,7 +282,8 @@ async function evaluateAgent(testCases) {
 ## AWS Services for AI Agents
 
 ### Architecture: Agent on AWS
-```
+
+```text
 Client → API Gateway → Lambda (agent orchestrator)
                           ├── OpenAI API (LLM)
                           ├── S3 (document storage)
@@ -277,7 +294,8 @@ Client → API Gateway → Lambda (agent orchestrator)
 ```
 
 ### AWS Bedrock (Alternative to OpenAI)
-```javascript
+
+```js
 const { BedrockRuntimeClient, InvokeModelCommand } = require('@aws-sdk/client-bedrock-runtime');
 
 const client = new BedrockRuntimeClient({ region: 'us-east-1' });
@@ -294,14 +312,45 @@ const response = await client.send(new InvokeModelCommand({
 
 ## Interview Questions
 
-**Q: Describe your experience building AI agents at EY.**
-> At EY Risk.ai, I built the prompt infrastructure for AI agents focused on compliance and risk assessment. The system used tool calling to query internal databases, RAG over regulatory documents, and structured output for risk reports. I designed the agent workflow that would intake client data, route to appropriate analysis tools, and generate validated assessment reports.
+### Q1. Describe your experience building AI agents at EY
 
-**Q: How do you handle agent reliability in production?**
-> (1) Retry with exponential backoff for API failures. (2) Model fallback (GPT-4o → GPT-4o-mini). (3) Max iteration limits to prevent infinite loops. (4) Output schema validation (Zod). (5) Human-in-the-loop for high-stakes decisions. (6) Comprehensive logging of tool calls and decisions. (7) Evaluation test suite run before deploys.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you choose between fine-tuning and RAG?**
-> RAG when: knowledge changes frequently, need source attribution, don't have enough training data (<1000 examples), need to combine multiple data sources. Fine-tuning when: teaching a specific style/format, specialized domain language, need lower latency (no retrieval step), task is consistent and well-defined. Often combine both.
+At EY Risk.ai, I built the prompt infrastructure for AI agents focused on compliance and risk assessment. The system used tool calling to query internal databases, RAG over regulatory documents, and structured output for risk reports. I designed the agent workflow that would intake client data, route to appropriate analysis tools, and generate validated assessment reports.
 
-**Q: How do you handle sensitive data with LLMs?**
-> (1) PII redaction before sending to API. (2) Use Azure OpenAI or AWS Bedrock (data stays in your cloud). (3) Don't log prompt/response content with PII. (4) Encryption in transit and at rest. (5) Access controls on who can query the agent. (6) Audit trail of all queries and responses.
+</details>
+
+### Q2. How do you handle agent reliability in production?
+
+<details>
+<summary>Answer</summary>
+
+(1) Retry with exponential backoff for API failures. (2) Model fallback (GPT-4o → GPT-4o-mini). (3) Max iteration limits to prevent infinite loops. (4) Output schema validation (Zod). (5) Human-in-the-loop for high-stakes decisions. (6) Comprehensive logging of tool calls and decisions. (7) Evaluation test suite run before deploys.
+
+</details>
+
+### Q3. How do you choose between fine-tuning and RAG?
+
+<details>
+<summary>Answer</summary>
+
+RAG when: knowledge changes frequently, need source attribution, don't have enough training data (<1000 examples), need to combine multiple data sources. Fine-tuning when: teaching a specific style/format, specialized domain language, need lower latency (no retrieval step), task is consistent and well-defined. Often combine both.
+
+</details>
+
+### Q4. How do you handle sensitive data with LLMs?
+
+<details>
+<summary>Answer</summary>
+
+(1) PII redaction before sending to API. (2) Use Azure OpenAI or AWS Bedrock (data stays in your cloud). (3) Don't log prompt/response content with PII. (4) Encryption in transit and at rest. (5) Access controls on who can query the agent. (6) Audit trail of all queries and responses.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-agents-tools-rag.md) · [Folder index](./README.md) · [Next →](./03-mnc-frequently-asked.md)
+
+<!-- nav:end -->

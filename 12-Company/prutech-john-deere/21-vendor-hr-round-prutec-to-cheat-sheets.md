@@ -1,8 +1,7 @@
 ---
 title: Vendor / HR round (PruTech) to Cheat sheets
 description: 'Part 21 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Vendor / HR round (PruTech); Questions to ask; Mock interviews & dril…'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 21/22
@@ -16,22 +15,22 @@ part: 21/22
 
 | Question | Your answer |
 |---|---|
-| **Notice period / availability** | *"I'm an **immediate joiner** — I can start as soon as paperwork allows."* **Lead with this unprompted.** It's your strongest non-technical asset in a staffing conversation and it genuinely moves you up a shortlist |
-| **Current location / work mode** | *"Pune. I'm set up for remote and comfortable with a hybrid or onsite arrangement if the engagement needs it — what's the expectation?"* `[Adjust to your actual willingness — don't agree to relocation you won't do]` |
-| **US time-zone overlap** | *"I'll take a hard overlap through the start of the US Central day — roughly 6:30 to 9:30 p.m. IST covers their morning. Beyond that I'd rather be genuinely async with written end-of-day updates than pretend to be online."* (§2.5) |
-| **Contract type and duration** | Ask, don't assume: *"Is this a contract engagement, and what's the initial duration and typical extension pattern?"* Then: *"Is there a conversion path?"* — **once**, here, not in the client round |
+| **Notice period / availability** | _"I'm an **immediate joiner** — I can start as soon as paperwork allows."_ **Lead with this unprompted.** It's your strongest non-technical asset in a staffing conversation and it genuinely moves you up a shortlist |
+| **Current location / work mode** | _"Pune. I'm set up for remote and comfortable with a hybrid or onsite arrangement if the engagement needs it — what's the expectation?"_ `[Adjust to your actual willingness — don't agree to relocation you won't do]` |
+| **US time-zone overlap** | _"I'll take a hard overlap through the start of the US Central day — roughly 6:30 to 9:30 p.m. IST covers their morning. Beyond that I'd rather be genuinely async with written end-of-day updates than pretend to be online."_ (§2.5) |
+| **Contract type and duration** | Ask, don't assume: _"Is this a contract engagement, and what's the initial duration and typical extension pattern?"_ Then: _"Is there a conversion path?"_ — **once**, here, not in the client round |
 | **Expected compensation** | `[FILL IN BEFORE THE CALL — see the script below]` |
-| **Why are you looking to move?** | *"I'm looking for deeper AWS ownership on a product at larger scale. My last few years have been Node plus AWS serverless and I want more of the architecture side, not less."* **Forward-looking, never negative about a past employer** |
-| **Have you interviewed elsewhere recently?** | Be honest and non-specific: *"I have a couple of processes running in parallel, nothing at offer stage yet."* This is leverage stated calmly, and it's also a reason for them to move fast |
-| **Background verification / documents** | *"Happy to provide whatever's needed — `[payslips, offer letters, relieving letters, PAN/Aadhaar, education documents]`. Everything's in order."* Have them in one folder before the call |
+| **Why are you looking to move?** | _"I'm looking for deeper AWS ownership on a product at larger scale. My last few years have been Node plus AWS serverless and I want more of the architecture side, not less."_ **Forward-looking, never negative about a past employer** |
+| **Have you interviewed elsewhere recently?** | Be honest and non-specific: _"I have a couple of processes running in parallel, nothing at offer stage yet."_ This is leverage stated calmly, and it's also a reason for them to move fast |
+| **Background verification / documents** | _"Happy to provide whatever's needed — `[payslips, offer letters, relieving letters, PAN/Aadhaar, education documents]`. Everything's in order."_ Have them in one folder before the call |
 | **Why PruTech?** | §3.2 |
 | **Any gaps in employment?** | `[If applicable, one factual sentence, no apology, then move forward.]` |
 
 **The compensation script** — the part people fumble:
 
-> *"My expectation is `[X]` per `[annum / month / hour]`, and I'm flexible depending on the overall structure — the engagement length and the work matter to me as well as the rate. What range has the client budgeted for this role?"*
+> _"My expectation is `[X]` per `[annum / month / hour]`, and I'm flexible depending on the overall structure — the engagement length and the work matter to me as well as the rate. What range has the client budgeted for this role?"_
 
-**Rules:** know your number before the call and say it without hesitating. Give a **number or a narrow range**, not a wide one (a wide range means they hear the bottom). If they push for a number before telling you theirs, it's usually best to name yours rather than deflect twice — deflecting twice reads as uncertainty in a staffing conversation. And if your current compensation is asked, in a contract conversation it's fair to redirect: *"I'd rather anchor on the value of this engagement — my expectation is X."*
+**Rules:** know your number before the call and say it without hesitating. Give a **number or a narrow range**, not a wide one (a wide range means they hear the bottom). If they push for a number before telling you theirs, it's usually best to name yours rather than deflect twice — deflecting twice reads as uncertainty in a staffing conversation. And if your current compensation is asked, in a contract conversation it's fair to redirect: _"I'd rather anchor on the value of this engagement — my expectation is X."_
 
 **Red flags to avoid in this round:**
 
@@ -52,24 +51,24 @@ part: 21/22
 
 ### 14.1 For PruTech (vendor)
 
-1. *"What's the engagement model — am I contracting through PruTech into John Deere's team, and who do I report to day to day?"*
-2. *"What's the initial contract length, and what's the typical extension pattern on this account?"*
-3. *"What does the interview loop look like — how many client rounds, and what does each focus on?"* ← **Ask this early; it's what makes the rest of your prep targeted.**
-4. *"Is there a conversion path to permanent, and has that happened on this account?"*
-5. *"What's the onboarding like — laptop, AWS access, how long before I'm committing code?"*
+1. _"What's the engagement model — am I contracting through PruTech into John Deere's team, and who do I report to day to day?"_
+2. _"What's the initial contract length, and what's the typical extension pattern on this account?"_
+3. _"What does the interview loop look like — how many client rounds, and what does each focus on?"_ ← **Ask this early; it's what makes the rest of your prep targeted.**
+4. _"Is there a conversion path to permanent, and has that happened on this account?"_
+5. _"What's the onboarding like — laptop, AWS access, how long before I'm committing code?"_
 
 ### 14.2 For John Deere (client)
 
-1. *"Which team and product area is this — is it closer to the machine-data ingestion side or the operator-facing applications?"* ← **The single best opener.** It shows you understand there's a difference, and the answer retargets everything else you ask.
-2. *"What does the AWS estate look like for this team — serverless-first, containers, or a mix? And what are you using for infrastructure as code?"* ← Tells you whether to lead with Lambda or with ECS, and whether your CloudFormation depth is an asset or a translation job.
-3. *"What does the deploy process look like, and is the team on call for what it builds?"* ← Ownership culture in one question.
-4. *"What would success look like for this role at 30, 60 and 90 days?"* ← Classic, and it genuinely tells you whether they've thought about the role.
-5. *"What's the biggest technical challenge the team is dealing with right now?"* ← The best question in any interview. You'll learn more from the answer than from the entire job description.
-6. *"How does the team handle code review and testing — what's the bar for merging?"*
-7. *"How does the team work with `[US / other]` colleagues — what's the meeting cadence and how much is async?"* ← Shows you've thought practically about distributed work rather than assuming it's someone else's problem.
-8. *"For someone coming in on a contract basis, how does growth work — is there scope to take on design ownership, or is it more execution-focused?"*
+1. _"Which team and product area is this — is it closer to the machine-data ingestion side or the operator-facing applications?"_ ← **The single best opener.** It shows you understand there's a difference, and the answer retargets everything else you ask.
+2. _"What does the AWS estate look like for this team — serverless-first, containers, or a mix? And what are you using for infrastructure as code?"_ ← Tells you whether to lead with Lambda or with ECS, and whether your CloudFormation depth is an asset or a translation job.
+3. _"What does the deploy process look like, and is the team on call for what it builds?"_ ← Ownership culture in one question.
+4. _"What would success look like for this role at 30, 60 and 90 days?"_ ← Classic, and it genuinely tells you whether they've thought about the role.
+5. _"What's the biggest technical challenge the team is dealing with right now?"_ ← The best question in any interview. You'll learn more from the answer than from the entire job description.
+6. _"How does the team handle code review and testing — what's the bar for merging?"_
+7. _"How does the team work with `[US / other]` colleagues — what's the meeting cadence and how much is async?"_ ← Shows you've thought practically about distributed work rather than assuming it's someone else's problem.
+8. _"For someone coming in on a contract basis, how does growth work — is there scope to take on design ownership, or is it more execution-focused?"_
 
-**Two to avoid:** anything about salary or holidays in a *client* technical round (that's the vendor's conversation), and anything whose answer is on the company's website.
+**Two to avoid:** anything about salary or holidays in a _client_ technical round (that's the vendor's conversation), and anything whose answer is on the company's website.
 
 ---
 
@@ -108,23 +107,24 @@ part: 21/22
 
 | Minutes | Phase | **Interviewer interruptions to simulate** |
 |---|---|---|
-| 0–5 | Clarify | *"Assume 300,000 machines. Why does that number change anything?"* |
-| 5–10 | Estimate | *"Do the arithmetic out loud. How many shards?"* |
-| 10–17 | API + data model | *"Why DynamoDB and not Postgres? Convince me."* |
-| 17–25 | High-level design | *"Walk one reading through the whole system."* |
-| 25–45 | Deep dives | **Curveball 1:** *"A machine has been offline for a week and dumps 10,000 readings."* · **Curveball 2:** *"5% of readings never appear in the dashboard. Debug it."* · **Curveball 3:** *"Drop Kinesis. It's not available to you. Now what?"* |
-| 45–52 | Ops reality | *"What's your biggest cost line? What do you alarm on?"* |
-| 52–60 | Trade-offs + 10× | *"What breaks first at 10×?"* and *"What would you do differently if you started again?"* |
+| 0–5 | Clarify | _"Assume 300,000 machines. Why does that number change anything?"_ |
+| 5–10 | Estimate | _"Do the arithmetic out loud. How many shards?"_ |
+| 10–17 | API + data model | _"Why DynamoDB and not Postgres? Convince me."_ |
+| 17–25 | High-level design | _"Walk one reading through the whole system."_ |
+| 25–45 | Deep dives | **Curveball 1:** _"A machine has been offline for a week and dumps 10,000 readings."_ · **Curveball 2:** _"5% of readings never appear in the dashboard. Debug it."_ · **Curveball 3:** _"Drop Kinesis. It's not available to you. Now what?"_ |
+| 45–52 | Ops reality | _"What's your biggest cost line? What do you alarm on?"_ |
+| 52–60 | Trade-offs + 10× | _"What breaks first at 10×?"_ and _"What would you do differently if you started again?"_ |
 
 **Two more curveballs to have answers for:**
-- *"What if the product needs sub-second freshness instead of seconds?"* — Push more onto the WebSocket path, shorten the OpenSearch refresh interval (at an indexing cost), and be honest that end-to-end sub-second across a cellular link is constrained by the network, not the architecture.
-- *"How would this change if you used IoT Core?"* — §5.2's 10× section. Having this answer ready is a differentiator.
+
+- _"What if the product needs sub-second freshness instead of seconds?"_ — Push more onto the WebSocket path, shorten the OpenSearch refresh interval (at an indexing cost), and be honest that end-to-end sub-second across a cellular link is constrained by the network, not the architecture.
+- _"How would this change if you used IoT Core?"_ — §5.2's 10× section. Having this answer ready is a differentiator.
 
 **Rubric:** structure (did you follow the phases?) · estimates (did you actually do arithmetic?) · depth (two or three genuinely deep dives, not eight shallow ones?) · failure modes (did you get to them before the interviewer asked?) · trade-offs (did you name what you gave up?) · **adaptability (did the curveball derail you, or did you reason through it?)** — that last one is the real test.
 
 ### 15.3 Mock C — 30-minute behavioural panel, two interviewers
 
-**Setup:** two interviewers means you must address both. On video, do it verbally: *"To the second part of that…"*, *"[Name], to your earlier point…"*. Have Gemini play both.
+**Setup:** two interviewers means you must address both. On video, do it verbally: _"To the second part of that…"_, _"[Name], to your earlier point…"_. Have Gemini play both.
 
 | Minutes | Question | From |
 |---|---|---|
@@ -143,37 +143,38 @@ part: 21/22
 
 **Paste this to start the session:**
 
-> *You are a senior software engineer at John Deere interviewing me for a Full Stack Developer role — Node.js and AWS, 5+ years, contract through a staffing vendor. The role is AWS-heavy: Lambda, ECS/EKS, S3, RDS, DynamoDB, API Gateway, IAM and CloudWatch are all named in the requirements, and John Deere publicly builds on AWS using DynamoDB, Kinesis, OpenSearch Service and S3.*
+> _You are a senior software engineer at John Deere interviewing me for a Full Stack Developer role — Node.js and AWS, 5+ years, contract through a staffing vendor. The role is AWS-heavy: Lambda, ECS/EKS, S3, RDS, DynamoDB, API Gateway, IAM and CloudWatch are all named in the requirements, and John Deere publicly builds on AWS using DynamoDB, Kinesis, OpenSearch Service and S3._
 >
-> ***Rules:***
-> *1. Ask me ONE question at a time and WAIT for my spoken answer. Never ask two at once.*
-> *2. After each answer, score me 1–5 on **technical accuracy**, **structure** (did I give a short answer then depth?), and **seniority signal** (did I cover trade-offs, failure modes and what I'd monitor — or did I stop at the definition?).*
-> *3. Then give me a brief model answer — what a strong senior candidate would have said — highlighting only what I MISSED.*
-> *4. Then ask ONE probing follow-up before moving on. Probe hardest when my answer sounds rehearsed.*
-> *5. Weight your questions: 50% AWS, 20% Node.js internals, 15% system design, 15% behavioural.*
-> *6. If I say "I haven't used that in production", do NOT let me off — ask me to reason from what I do know, then tell me whether the reasoning held up.*
-> *7. Be direct. If an answer is weak, say so plainly. I am preparing, not looking for encouragement.*
+> _**Rules:**_
+> _1. Ask me ONE question at a time and WAIT for my spoken answer. Never ask two at once._
+> _2. After each answer, score me 1–5 on **technical accuracy**, **structure** (did I give a short answer then depth?), and **seniority signal** (did I cover trade-offs, failure modes and what I'd monitor — or did I stop at the definition?)._
+> _3. Then give me a brief model answer — what a strong senior candidate would have said — highlighting only what I MISSED._
+> _4. Then ask ONE probing follow-up before moving on. Probe hardest when my answer sounds rehearsed._
+> _5. Weight your questions: 50% AWS, 20% Node.js internals, 15% system design, 15% behavioural._
+> _6. If I say "I haven't used that in production", do NOT let me off — ask me to reason from what I do know, then tell me whether the reasoning held up._
+> _7. Be direct. If an answer is weak, say so plainly. I am preparing, not looking for encouragement._
 >
-> *Start with your first question.*
+> _Start with your first question._
 
 **50 rapid-fire questions — answer each in ≤2 sentences, out loud, no notes.** Aim for 20 minutes for all 50.
 
-*AWS — Lambda & compute (1–10)*
+_AWS — Lambda & compute (1–10)_
+
 1. What causes a Lambda cold start? 2. Reserved vs provisioned concurrency? 3. What happens when a Lambda is throttled synchronously? 4. Lambda sync vs async retry behaviour? 5. How do you make a Lambda idempotent? 6. What survives between invocations? 7. Why does memory affect Lambda cost? 8. When do you put a Lambda in a VPC? 9. Lambda alias — what's it for? 10. When would you pick Fargate over Lambda?
 
-*AWS — messaging & events (11–18)*
+_AWS — messaging & events (11–18)_
 11. SQS standard vs FIFO? 12. How do you size a visibility timeout? 13. What is `ReportBatchItemFailures`? 14. SNS vs EventBridge? 15. What's a Kinesis partition key for? 16. What does rising iterator age mean? 17. Step Functions Standard vs Express? 18. What does at-least-once delivery force you to do?
 
-*AWS — data (19–28)*
+_AWS — data (19–28)_
 19. Query vs Scan? 20. Why doesn't a filter expression save money? 21. What is a hot partition? 22. GSI vs LSI? 23. DynamoDB on-demand vs provisioned? 24. What's a sparse index? 25. How do you paginate DynamoDB? 26. What's the item size limit and what do you do about it? 27. Lambda plus RDS — what breaks? 28. What does RDS Proxy solve?
 
-*AWS — S3, security, network (29–38)*
+_AWS — S3, security, network (29–38)_
 29. S3 consistency model today? 30. How do you upload a 2 GB file? 31. Presigned URL vs presigned POST? 32. Three causes of S3 AccessDenied? 33. IAM evaluation — who wins? 34. Lambda execution role vs ECS task role? 35. Gateway vs interface VPC endpoint? 36. Security group vs NACL? 37. What's OAC for? 38. Secrets Manager vs Parameter Store?
 
-*AWS — ops, IaC, cost (39–44)*
+_AWS — ops, IaC, cost (39–44)_
 39. What would you alarm on for a serverless API? 40. What's `@initDuration`? 41. Why are CloudFormation exports a trap? 42. How does GitHub Actions authenticate to AWS without keys? 43. Name three things that double an AWS bill. 44. What is full jitter and why does it matter?
 
-*Node.js (45–50)*
+_Node.js (45–50)_
 45. Name the event loop phases. 46. `nextTick` vs promise microtask? 47. `setImmediate` vs `setTimeout(0)` — when is it deterministic? 48. What uses the libuv thread pool? 49. How do you handle CPU-bound work in Node? 50. What's wrong with `forEach` and an async callback?
 
 **How to use them:** three passes. Pass 1 — say every answer out loud, note which ones you fumble. Pass 2 — restudy only the fumbles. Pass 3 — all 50 again, timed. **If you can do all 50 cleanly in 20 minutes, you are ready for the technical round.**
@@ -182,15 +183,15 @@ part: 21/22
 
 **Add this file as a source and use this customisation for the audio overview:**
 
-> *Focus on three things and skip everything else.*
+> _Focus on three things and skip everything else._
 >
-> *First, **AWS trade-offs**: for each major service decision in the document — Lambda versus Fargate, SQS versus Kinesis versus EventBridge, DynamoDB versus a relational database, CloudFormation versus CDK versus Terraform — explain what each option buys you, what it costs you, and the specific failure mode that makes you regret the wrong choice. Do not define the services; assume the listener knows what they are. Spend time on the reasoning.*
+> _First, **AWS trade-offs**: for each major service decision in the document — Lambda versus Fargate, SQS versus Kinesis versus EventBridge, DynamoDB versus a relational database, CloudFormation versus CDK versus Terraform — explain what each option buys you, what it costs you, and the specific failure mode that makes you regret the wrong choice. Do not define the services; assume the listener knows what they are. Spend time on the reasoning._
 >
-> *Second, **Node.js event loop internals**: the phases in order, how the `process.nextTick` queue and the promise microtask queue are drained between callbacks, why `setImmediate` beats `setTimeout(0)` inside an I/O callback but is a race in the main module, what uses the libuv thread pool, and what it means that a Lambda execution environment is frozen rather than idle between invocations. Use the output-prediction puzzles as worked examples, reading out the code and then the ordering step by step.*
+> _Second, **Node.js event loop internals**: the phases in order, how the `process.nextTick` queue and the promise microtask queue are drained between callbacks, why `setImmediate` beats `setTimeout(0)` inside an I/O callback but is a race in the main module, what uses the libuv thread pool, and what it means that a Lambda execution environment is frozen rather than idle between invocations. Use the output-prediction puzzles as worked examples, reading out the code and then the ordering step by step._
 >
-> *Third, the **STAR stories**: read each behavioural answer in full, then state its structure explicitly — here is the situation, here is the task, here is the action, here is the result, here is the reflection — so I internalise the shape rather than the words.*
+> _Third, the **STAR stories**: read each behavioural answer in full, then state its structure explicitly — here is the situation, here is the task, here is the action, here is the result, here is the reflection — so I internalise the shape rather than the words._
 >
-> *Tone: two experienced engineers talking, direct and specific. Prefer concrete numbers and named failure modes over general principles. Where the document marks something "📌 Verify", say so out loud — I need to remember those are unverified.*
+> _Tone: two experienced engineers talking, direct and specific. Prefer concrete numbers and named failure modes over general principles. Where the document marks something "📌 Verify", say so out loud — I need to remember those are unverified._
 
 **When to listen:** the AWS trade-offs section on a commute; the event loop section twice, because ordering rules stick better through repetition; the STAR section the day before the behavioural round.
 
@@ -202,20 +203,20 @@ part: 21/22
 
 ### 16.1 AWS numbers and limits
 
-> ⚠️ **Every row is 📌 Verify.** These are from training data, not a live doc fetch on 2026-09-19. AWS changes quotas regularly. **Re-check anything you intend to state as a fact**, and in the interview prefer *"that's a soft limit around N — I'd check the current value"* over a confident wrong number.
+> ⚠️ **Every row is 📌 Verify.** These are from training data, not a live doc fetch on 2026-09-19. AWS changes quotas regularly. **Re-check anything you intend to state as a fact**, and in the interview prefer _"that's a soft limit around N — I'd check the current value"_ over a confident wrong number.
 
 | Service | Limit | Value 📌 | Why it matters |
 |---|---|---|---|
 | **Lambda** | Max timeout | 15 minutes | The boundary that sends you to Fargate or Step Functions |
 | | Memory | 128 MB – 10,240 MB | The only performance dial; CPU scales with it |
 | | >1 vCPU at roughly | ~1.8 GB | Below this, `worker_threads` don't help |
-| | Payload — sync | **6 MB** request *and* response | Why large files go via S3 |
+| | Payload — sync | **6 MB** request _and_ response | Why large files go via S3 |
 | | Payload — async | **256 KB** | Catches people who only remember 6 MB |
 | | Deployment package | 50 MB zipped / **250 MB unzipped**; 10 GB container image | Bundle, don't ship `node_modules` |
 | | `/tmp` | 512 MB, configurable to 10 GB | Scratch space for file processing |
 | | Default concurrency | **1,000 per region**, raisable | The first quota you'll hit |
 | | Scaling rate | **+1,000 concurrency per 10 s, per function** | ⚠️ **Replaced the old burst model — most-often-stale fact** |
-| | Env var size | 4 KB total | Store secret *references*, not values |
+| | Env var size | 4 KB total | Store secret _references_, not values |
 | **SQS** | Message size | **256 KB** | Larger → S3 pointer pattern |
 | | Retention | 4 days default, **14 days max** | Set DLQs to 14 |
 | | Visibility timeout | 30 s default, **12 h max** | Size at ≥6× the Lambda timeout |
@@ -269,7 +270,7 @@ part: 21/22
 
 ### 16.3 Event loop ordering — one-pager
 
-```
+```text
 SYNCHRONOUS CODE
       ↓
 [drain process.nextTick queue COMPLETELY]   ← including ticks queued by ticks
@@ -381,17 +382,25 @@ await new EventBridgeClient({}).send(new PutEventsCommand({
 
 | ✅ Say | ❌ Avoid |
 |---|---|
-| *"The trade-off is X versus Y; I'd take X because…"* | *"X is better."* |
-| *"That's at-least-once, so the consumer has to be idempotent."* | *"We'd make sure it only happens once."* |
-| *"What breaks first at 10× is…"* | *"It scales horizontally."* |
-| *"I'd alarm on backlog **age**, not depth."* | *"We'd monitor it."* |
-| *"I haven't run that in production — here's what I know and where my confidence ends."* | Bluffing, then being found out three questions later |
-| *"That's a soft limit; I'd check the current value."* | A confidently wrong number |
-| *"Before I design, what's the failure we most want to avoid?"* | Drawing boxes immediately |
-| *"I'd expect to be slow for about two weeks on Terraform, specifically around state."* | *"I can pick it up quickly."* |
-| *"I didn't rewrite it — I migrated endpoint by endpoint."* | *"We rewrote the whole thing."* |
-| *"Filter expressions don't reduce what you pay."* | *"I'd add a filter to make it faster."* |
-| *"Let me do the arithmetic out loud."* | *"It'd be a lot of data."* |
-| *"Disagreeing before the decision is my job; undermining it afterwards isn't."* | *"They didn't listen to me."* |
+| _"The trade-off is X versus Y; I'd take X because…"_ | _"X is better."_ |
+| _"That's at-least-once, so the consumer has to be idempotent."_ | _"We'd make sure it only happens once."_ |
+| _"What breaks first at 10× is…"_ | _"It scales horizontally."_ |
+| _"I'd alarm on backlog **age**, not depth."_ | _"We'd monitor it."_ |
+| _"I haven't run that in production — here's what I know and where my confidence ends."_ | Bluffing, then being found out three questions later |
+| _"That's a soft limit; I'd check the current value."_ | A confidently wrong number |
+| _"Before I design, what's the failure we most want to avoid?"_ | Drawing boxes immediately |
+| _"I'd expect to be slow for about two weeks on Terraform, specifically around state."_ | _"I can pick it up quickly."_ |
+| _"I didn't rewrite it — I migrated endpoint by endpoint."_ | _"We rewrote the whole thing."_ |
+| _"Filter expressions don't reduce what you pay."_ | _"I'd add a filter to make it faster."_ |
+| _"Let me do the arithmetic out loud."_ | _"It'd be a lot of data."_ |
+| _"Disagreeing before the decision is my job; undermining it afterwards isn't."_ | _"They didn't listen to me."_ |
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./20-behavioral-star.md) · [Folder index](./README.md) · [Next →](./22-study-plan-to-sources-further-readin.md)
+
+<!-- nav:end -->

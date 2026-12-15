@@ -2,6 +2,7 @@
 title: L2 Interview Breakdown & Strategy to Self Introduction
 description: 'Part 1 of 6 of Capgemini L2 Interview – Complete Preparation Guide: L2 Interview Breakdown & Strategy; TODO Preparation Checklist; Self Introduction'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 part: 1/6
 ---
@@ -10,7 +11,7 @@ part: 1/6
 
 ## 1. L2 Interview Breakdown & Strategy
 
-### What is Capgemini L2?
+### What is Capgemini L2
 
 Based on Glassdoor (551+ SSE interviews, 2025-2026) and candidate experiences:
 
@@ -63,12 +64,14 @@ Based on Glassdoor (551+ SSE interviews, 2025-2026) and candidate experiences:
 ## 2. TODO Preparation Checklist
 
 ### A. L2 Interview Strategy
+
 - [ ] Practice self-introduction (90 seconds, out loud)
 - [ ] Prepare elevator pitch for each project (30 seconds each)
 - [ ] List your top 3 technical decisions and WHY
 - [ ] Prepare 1 debugging/production-issue story
 
 ### B. Resume & Project Defense
+
 - [ ] UTEC (Iprogrammer) — full architecture walkthrough
 - [ ] P&G Olay (LTIMindtree) — BigCommerce→Shopify migration
 - [ ] EY Risk.ai (LTIMindtree) — AI agent upgrade story
@@ -76,12 +79,14 @@ Based on Glassdoor (551+ SSE interviews, 2025-2026) and candidate experiences:
 - [ ] Cross-questioning on each project (trade-offs, alternatives, failures)
 
 ### C. Core Technical Topics
+
 - [ ] Node.js: Event loop, streams, cluster vs workers, memory leaks
 - [ ] React: Hooks, re-render optimization, virtual DOM, custom hooks
 - [ ] JavaScript: Closures, promises, event loop,  output prediction
 - [ ] TypeScript: Generics, utility types, narrowing
 
 ### D. Scenario-Based Problem Solving
+
 - [ ] API latency debugging
 - [ ] Database slow query resolution
 - [ ] Cache inconsistency handling
@@ -89,18 +94,21 @@ Based on Glassdoor (551+ SSE interviews, 2025-2026) and candidate experiences:
 - [ ] Rate limiting implementation
 
 ### E. System Design & Architecture
+
 - [ ] URL shortener design
 - [ ] Real-time notification system
 - [ ] UTEC system architecture (your project)
 - [ ] Scaling from 1K → 1M users
 
 ### F. Coding / DSA
+
 - [ ] Two Sum (HashMap)
 - [ ] Debounce/Throttle polyfill
 - [ ] Flatten array
 - [ ] Promise.all polyfill
 
 ### G. Behavioral / Managerial
+
 - [ ] "Tell me about yourself"
 - [ ] "Why Capgemini?"
 - [ ] "Conflict with team member"
@@ -126,3 +134,11 @@ Before this, at **Iprogrammer Solutions**, I spent nearly 3 years leading backen
 I'm passionate about building systems that scale, and I thrive in roles where I can take architectural ownership and mentor team members. I'm excited about Capgemini's enterprise-scale digital transformation projects and believe my backend-heavy, cloud-native experience would be a strong fit."
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-resume-project-defense-critical-part-1.md)
+
+<!-- nav:end -->

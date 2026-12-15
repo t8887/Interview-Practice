@@ -2,10 +2,11 @@
 title: 'Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide'
 description: 'Index of the 4-part guide: Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide.'
 tags: [company, prep]
+status: active
 updated: 2026-08-19
 ---
 
-# 💳 Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide
+# Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide
 
 > **Candidate:** Onkar Mahesh Sawant — Senior SDE, 5+ yrs (Node.js, TypeScript, Express, AWS Serverless, MERN)
 > **Agency:** Recro Technologies (talent partner — you interview twice: Recro bar + client fit)
@@ -16,31 +17,31 @@ updated: 2026-08-19
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
 | # | Section | Priority |
 |---|---------|----------|
-| ⚡ | [Quick Start — Read This First](#quick-start) | 🔴 First |
-| 1 | [Role Snapshot & Strategy](#sec1) | 🔴 High |
-| 2 | [JD ↔ Skill Matrix](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#2--jd--skill-matrix) | 🔴 High |
-| 3 | [Node.js Deep Dive — 30 Q&A](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#3--nodejs-deep-dive--30-qa) | 🔴 High (confirmed Recro topics) |
-| 4 | [Python + Shell Crash Course — PRIORITY GAP](./02-python-shell-crash-cou-to-fintech-domain-primer.md#4--python--shell-crash-course-for-batchcron--priority-gap) | 🔴 Highest risk |
-| 5 | [Fintech Domain Primer](./02-python-shell-crash-cou-to-fintech-domain-primer.md#5--fintech-domain-primer--speak-cheqs-language) | 🟠 High (client round) |
-| 6 | [Databases — 20 Q&A + 6 SQL Drills](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#6-️-databases--20-qa--6-sql-drills) | 🟠 High |
-| 7 | [React + Build Tools Refresher](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#7-️-react--build-tools-refresher) | 🟡 Medium |
-| 8 | [Cloud & DevOps (GCP↔AWS, Docker, K8s)](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#8-️-cloud--devops--aws-native-gcp-ready) | 🟡 Medium |
-| 9 | [Coding Practice Set — 15 JS + 3 Machine Coding](./04-coding-practice-set-15-to-final-word.md#9--coding-practice-set--15-js-problems--3-machine-coding-tasks) | 🔴 High |
-| 10 | [STAR Bank + Client Round](./04-coding-practice-set-15-to-final-word.md#10--star-bank--client-round) | 🟠 High |
-| 11 | [7-Day Plan](./04-coding-practice-set-15-to-final-word.md#11--7-day-plan-weighted-to-your-gaps) | 🟢 Track daily |
+| ⚡ | [Quick Start — Read This First](#quick-start--read-this-first) | 🔴 First |
+| 1 | [Role Snapshot & Strategy](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#1-role-snapshot--strategy) | 🔴 High |
+| 2 | [JD ↔ Skill Matrix](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#2-jd-skill-matrix) | 🔴 High |
+| 3 | [Node.js Deep Dive — 30 Q&A](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#3-nodejs-deep-dive--30-qa) | 🔴 High (confirmed Recro topics) |
+| 4 | [Python + Shell Crash Course — PRIORITY GAP](./02-python-shell-crash-cou-to-fintech-domain-primer.md#4-python--shell-crash-course-for-batchcron--priority-gap) | 🔴 Highest risk |
+| 5 | [Fintech Domain Primer](./02-python-shell-crash-cou-to-fintech-domain-primer.md#5-fintech-domain-primer--speak-cheqs-language) | 🟠 High (client round) |
+| 6 | [Databases — 20 Q&A + 6 SQL Drills](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#6-databases--20-qa--6-sql-drills) | 🟠 High |
+| 7 | [React + Build Tools Refresher](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#7-react--build-tools-refresher) | 🟡 Medium |
+| 8 | [Cloud & DevOps (GCP↔AWS, Docker, K8s)](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md#8-cloud--devops--aws-native-gcp-ready) | 🟡 Medium |
+| 9 | [Coding Practice Set — 15 JS + 3 Machine Coding](./04-coding-practice-set-15-to-final-word.md#9-coding-practice-set--15-js-problems--3-machine-coding-tasks) | 🔴 High |
+| 10 | [STAR Bank + Client Round](./04-coding-practice-set-15-to-final-word.md#10-star-bank--client-round) | 🟠 High |
+| 11 | [7-Day Plan](./04-coding-practice-set-15-to-final-word.md#11-7-day-plan-weighted-to-your-gaps) | 🟢 Track daily |
 
 **Reuse — don't re-read here:**
+
 - React hooks, VDOM/Fiber, `call/apply/bind`, `reduce` → [HCLTech prep](../hcltech-mern/README.md)
 - Event loop basics, JWT, Redis basics, Docker/K8s basics, SQS/SNS/DLQ → [Encora prep](../encora-l2-backend/README.md)
 
 ---
 
-<a id="quick-start"></a>
-## ⚡ QUICK START — Read This First
+## QUICK START — Read This First
 
 ### The round map
 
@@ -56,11 +57,11 @@ updated: 2026-08-19
 
 ### Top 5 things to nail (in priority order)
 
-- [ ] **Recro's confirmed Node topics** — async/await, streams, worker threads, promises, timers → [§3](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#3--nodejs-deep-dive--30-qa). Expect *output-prediction* questions.
-- [ ] **The Python/Shell question** — the JD says "2+ years Python and Shell". You have ~0. Your framing script + 8 practiced scripts → [§4](./02-python-shell-crash-cou-to-fintech-domain-primer.md#4--python--shell-crash-course-for-batchcron--priority-gap). This is the one question that can kill the offer if fumbled.
-- [ ] **Fintech vocabulary** — idempotency key, reconciliation, settlement, chargeback, state machine, PCI DSS. Drop these naturally in the client round → [§5](./02-python-shell-crash-cou-to-fintech-domain-primer.md#5--fintech-domain-primer--speak-cheqs-language).
-- [ ] **Security story** — the JD explicitly says "strong grasp of modern security principles." Your VAPT/OWASP remediation at UTEC is a literal match. Tell it early → [§10 STAR-1](./04-coding-practice-set-15-to-final-word.md#10--star-bank--client-round).
-- [ ] **Hand-coded JS** — debounce, promise pool, retry, groupBy, flatten — written from memory, not recognized → [§9](./04-coding-practice-set-15-to-final-word.md#9--coding-practice-set--15-js-problems--3-machine-coding-tasks).
+- [ ] **Recro's confirmed Node topics** — async/await, streams, worker threads, promises, timers → [§3](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md#3-nodejs-deep-dive--30-qa). Expect _output-prediction_ questions.
+- [ ] **The Python/Shell question** — the JD says "2+ years Python and Shell". You have ~0. Your framing script + 8 practiced scripts → [§4](./02-python-shell-crash-cou-to-fintech-domain-primer.md#4-python--shell-crash-course-for-batchcron--priority-gap). This is the one question that can kill the offer if fumbled.
+- [ ] **Fintech vocabulary** — idempotency key, reconciliation, settlement, chargeback, state machine, PCI DSS. Drop these naturally in the client round → [§5](./02-python-shell-crash-cou-to-fintech-domain-primer.md#5-fintech-domain-primer--speak-cheqs-language).
+- [ ] **Security story** — the JD explicitly says "strong grasp of modern security principles." Your VAPT/OWASP remediation at UTEC is a literal match. Tell it early → [§10 STAR-1](./04-coding-practice-set-15-to-final-word.md#10-star-bank--client-round).
+- [ ] **Hand-coded JS** — debounce, promise pool, retry, groupBy, flatten — written from memory, not recognized → [§9](./04-coding-practice-set-15-to-final-word.md#9-coding-practice-set--15-js-problems--3-machine-coding-tasks).
 
 ### Biggest risks
 
@@ -73,8 +74,21 @@ updated: 2026-08-19
 
 ---
 
-<a id="sec1"></a>
 ## Parts
 
 <!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [Role Snapshot & Strategy to Node.js Deep Dive — 30 Q&A](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md) | Part 1 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Role Snapshot & Strategy; JD Skill Matrix; Node.js Deep Dive — 30 Q&A | — |
+| 2 | [Python + Shell Crash Course for Batch/Cron — PRIORITY GAP to Fintech Domain Primer — Speak CheQ's Language](./02-python-shell-crash-cou-to-fintech-domain-primer.md) | Part 2 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Python + Shell Crash Course for Batch/Cron — PRIORITY GAP; Fintech Dom… | — |
+| 3 | [Databases — 20 Q&A + 6 SQL Drills to Cloud & DevOps — AWS-Native, GCP-Ready](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md) | Part 3 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Databases — 20 Q&A + 6 SQL Drills; React + Build Tools Refresher; Clou… | — |
+| 4 | [Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks to Final word](./04-coding-practice-set-15-to-final-word.md) | Part 4 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks; STAR Ba… | — |
 <!-- index:end -->
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

@@ -1,16 +1,24 @@
+---
+title: Persistent Systems — AWS Backend Developer (Lambda & Event-Driven Architecture)
+description: Notes on Persistent Systems — AWS Backend Developer (Lambda & Event-Driven Architecture).
+tags: [company, persistent, aws, backend]
+status: active
+updated: 2026-06-08
+---
+
 # Persistent Systems — AWS Backend Developer (Lambda & Event-Driven Architecture)
 
 ## Comprehensive Interview Preparation Document
 
-**Prepared for:** Onkar Sawant  
-**Target Role:** AWS Backend Developer (Lambda & Event-Driven Architecture)  
-**Company:** Persistent Systems  
-**Your Profile:** 5+ years Node.js, 1+ year React, AWS/OpenSearch expertise, strong serverless background  
+**Prepared for:** Onkar Sawant\
+**Target Role:** AWS Backend Developer (Lambda & Event-Driven Architecture)\
+**Company:** Persistent Systems\
+**Your Profile:** 5+ years Node.js, 1+ year React, AWS/OpenSearch expertise, strong serverless background\
 **Last Updated:** May 2026
 
 ---
 
-## TABLE OF CONTENTS
+## Table of contents
 
 1. [Company Overview](#1-company-overview)
 2. [Role Breakdown](#2-role-breakdown)
@@ -27,7 +35,7 @@
 
 ---
 
-## 1. COMPANY OVERVIEW
+## 1. Company overview
 
 ### About Persistent Systems
 
@@ -104,7 +112,7 @@
 
 ---
 
-## 2. ROLE BREAKDOWN
+## 2. Role breakdown
 
 ### AWS Backend Developer — Lambda & Event-Driven Architecture
 
@@ -188,7 +196,7 @@
 
 ---
 
-## 3. INTERVIEW PROCESS RESEARCH
+## 3. Interview process research
 
 ### Interview Format at Persistent Systems
 
@@ -263,13 +271,16 @@ Based on recent candidate experiences (2024-2026):
 
 ---
 
-## 4. DETAILED L1 TECHNICAL QUESTIONS
+## 4. Detailed L1 technical questions
 
 ### 4.1 AWS Lambda Deep Dive
 
 #### Beginner Questions
 
-**Q1: What is AWS Lambda and what are its core advantages?**
+#### Q1. What is AWS Lambda and what are its core advantages?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "AWS Lambda is a serverless compute service that lets you run code without provisioning servers. The key advantages are:
 
@@ -305,9 +316,12 @@ maintain idle capacity."
 - "I'm not sure, but I use Lambda for everything"
 - "I only learned Lambda from tutorials, never used in production"
 
----
+</details>
 
-**Q2: Explain Lambda cold starts. How do you optimize them?**
+#### Q2. Explain Lambda cold starts. How do you optimize them?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "A Lambda cold start is the latency incurred when AWS creates a new execution environment for your function. Every Lambda execution has two phases:
 
@@ -332,7 +346,7 @@ from 2.5s to 800ms. The cost increase was 12% of total infrastructure, but the U
 
 **Real Production Example:**
 
-```
+```text
 Before optimization:
 - Cold start: 1.2s
 - P95 latency: 2.8s
@@ -350,11 +364,14 @@ After optimization:
 - "What's the cost of Provisioned Concurrency?"
 - "How do you measure cold start performance?"
 
----
+</details>
 
 #### Intermediate Questions
 
-**Q3: Explain Lambda concurrency limits and how to handle throttling.**
+#### Q3. Explain Lambda concurrency limits and how to handle throttling
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Lambda has two types of concurrency limits:
 
@@ -382,7 +399,7 @@ After optimization:
 
 3. **Reserve concurrency for critical functions**
 
-    ```
+    ```bash
     // Example: Reserve 100 concurrent executions for payment processing
     aws lambda put-function-concurrency \
       --function-name ProcessPayment \
@@ -403,9 +420,12 @@ and success rate improved from 92% to 99.8%."
 - `Errors` (failed invocations)
 - `ConcurrentExecutions` (current concurrent count)
 
----
+</details>
 
-**Q4: What is the Lambda event source mapping and provide examples?**
+#### Q4. What is the Lambda event source mapping and provide examples?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Lambda event source mapping connects Lambda to event sources. Think of it as a bridge between data source and your Lambda function.
 
@@ -433,7 +453,7 @@ When a user profile is updated in DynamoDB:
 
 We did this in UTEC to maintain search index:
 
-```
+```text
 DynamoDB Table (products)
   ↓ (stream enabled)
 DynamoDB Streams
@@ -445,11 +465,14 @@ OpenSearch Cluster
 
 This ensured search results were always current."
 
----
+</details>
 
 #### Advanced Questions
 
-**Q5: Design a Lambda function for processing large files from S3. What are the challenges?**
+#### Q5. Design a Lambda function for processing large files from S3. What are the challenges?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Challenges with large file processing in Lambda:
 
@@ -460,7 +483,7 @@ This ensured search results were always current."
 
 **Solution approach:**
 
-```
+```text
 Architecture:
 S3 Bucket (1GB file uploaded)
   ↓ (S3:ObjectCreated event)
@@ -476,7 +499,7 @@ Lambda (SmallFunction, 2GB memory, process in chunks)
 
 **Code pattern:**
 
-```javascript
+```js
 const aws = require("aws-sdk");
 const s3 = new aws.S3();
 
@@ -527,13 +550,16 @@ exports.handler = async (event) => {
 - If file > 500MB, use Glue ($0.44/DPU-hour) instead of Lambda
 - Monitor and right-size memory based on processing needs"
 
----
+</details>
 
 ### 4.2 EventBridge & Event-Driven Architecture
 
 #### Beginner Questions
 
-**Q6: What is Amazon EventBridge and how does it differ from SNS/SQS?**
+#### Q6. What is Amazon EventBridge and how does it differ from SNS/SQS?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "EventBridge is an event bus service that routes events between AWS services and custom applications.
 
@@ -563,15 +589,18 @@ EventBridge handles all routing centrally, making it easy to add/remove targets 
 
 One key advantage: EventBridge can transform events. You can change event structure before sending to different targets, enabling flexibility in services with different event shapes."
 
----
+</details>
 
 #### Intermediate Questions
 
-**Q7: Design an event-driven order processing system using EventBridge and Lambda.**
+#### Q7. Design an event-driven order processing system using EventBridge and Lambda
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Architecture:
 
-```
+```text
 OrderService (API Gateway + Lambda)
   ↓ (PutEvents: OrderCreated)
 EventBridge (central event bus)
@@ -589,7 +618,7 @@ PaymentProcessor output:
 
 1. **Idempotency:** If PaymentProcessor Lambda is invoked twice with same order:
 
-    ```javascript
+    ```js
     // Use idempotency key
     const idempotencyKey = `payment-${orderId}`;
     const existingPayment = await dynamodb.get({
@@ -642,15 +671,18 @@ PaymentProcessor output:
 
 In UTEC project, we had similar flow for construction project updates → notifications, analytics, reporting."
 
----
+</details>
 
 #### Advanced Questions
 
-**Q8: How would you design a system handling 100K events/second with EventBridge?**
+#### Q8. How would you design a system handling 100K events/second with EventBridge?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "At this scale, EventBridge alone isn't sufficient. You need a multi-layer approach:
 
-```
+```text
 Tier 1: Ingestion
   ├─ API Gateway (autoscale) → SQS (buffer)
   └─ Batch events (aggregate 10-100 events)
@@ -675,7 +707,7 @@ Tier 4: Persistence
 
 **Implementation:**
 
-```javascript
+```js
 // Producer: Batch and send events
 const kinesis = new AWS.Kinesis();
 
@@ -724,13 +756,16 @@ exports.handler = async (event) => {
 - Reserved capacity if traffic is predictable
 - Archive old events to S3 instead of keeping in Kinesis"
 
----
+</details>
 
 ### 4.3 DynamoDB Deep Dive
 
 #### Beginner Questions
 
-**Q9: What is DynamoDB and when should you use it over SQL databases?**
+#### Q9. What is DynamoDB and when should you use it over SQL databases?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "DynamoDB is a fully managed NoSQL database optimized for:
 
@@ -765,17 +800,20 @@ We used MySQL for:
 - Financial transactions (need ACID)
 - Historical audit logs (complex filtering)"
 
----
+</details>
 
 #### Intermediate Questions
 
-**Q10: Design a DynamoDB schema for an e-commerce product catalogue. What are the challenges?**
+#### Q10. Design a DynamoDB schema for an e-commerce product catalogue. What are the challenges?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Schema design is critical in DynamoDB. Let me walk through an e-commerce catalogue:
 
 **Simple approach (WRONG):**
 
-```
+```text
 Table: Products
 ├─ PK: productId
 ├─ SK: (none)
@@ -791,7 +829,7 @@ Table: Products
 
 **Better approach:**
 
-```
+```text
 Table 1: Products
 ├─ PK: productId (e.g., "PROD#12345")
 ├─ SK: (none)
@@ -817,7 +855,7 @@ Table 4: CategoryIndex (for filtering)
 
 1. **Partition by warehouse for inventory:**
 
-    ```
+    ```text
     // Avoid hot partition: distribute inventory writes
     // Instead of: all writes to "PROD#12345"
     // Use: "PROD#12345#WAREHOUSE#NYC" (distributed)
@@ -825,7 +863,7 @@ Table 4: CategoryIndex (for filtering)
 
 2. **Use GSI (Global Secondary Index) for filtering:**
 
-    ```
+    ```text
     ProductsGSI:
     ├─ PK: category
     ├─ SK: price (allows filtering by price range)
@@ -833,7 +871,8 @@ Table 4: CategoryIndex (for filtering)
     ```
 
 3. **Reviews overflow handling:**
-    ```
+
+    ```text
     // Instead of storing all reviews in product item
     // Use separate table with TTL for old reviews
     ProductReviews:
@@ -845,7 +884,7 @@ Table 4: CategoryIndex (for filtering)
 
 **Query patterns:**
 
-```javascript
+```js
 // List products in category with filters
 const params = {
     IndexName: "CategoryPriceIndex",
@@ -876,11 +915,14 @@ const params = {
 - ❌ Unbounded collections (reviews, comments) — use separate table + TTL
 - ❌ Using DynamoDB for complex joins — use Athena/Redshift instead"
 
----
+</details>
 
 #### Advanced Questions
 
-**Q11: How would you implement distributed transactions across multiple DynamoDB tables?**
+#### Q11. How would you implement distributed transactions across multiple DynamoDB tables?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "DynamoDB transactions are limited to 25 items across tables. For larger distributed transactions, you need application-level patterns.
 
@@ -888,7 +930,7 @@ const params = {
 
 **Wrong approach (not atomic):**
 
-```javascript
+```js
 // If Lambda crashes after debit, credit never happens
 await debit(accountA, amount);
 await credit(accountB, amount);
@@ -896,7 +938,7 @@ await credit(accountB, amount);
 
 **Correct approach 1: DynamoDB Transactions (if < 25 items)**
 
-```javascript
+```js
 const dynamodb = new AWS.DynamoDB();
 
 const params = {
@@ -936,7 +978,7 @@ try {
 
 **Correct approach 2: Saga pattern (for multi-service transactions)**
 
-```
+```text
 Architecture:
 1. OrderService creates order (status: PENDING)
 2. PaymentService processes payment
@@ -958,7 +1000,7 @@ TransactionLog (PK: transactionId)
 
 **Saga flow in Lambda:**
 
-```javascript
+```js
 exports.handler = async (event) => {
     const { orderId, amount } = event;
     const transactionId = uuid();
@@ -990,7 +1032,7 @@ exports.handler = async (event) => {
 
 **Approach 3: Event-based idempotent operations (most resilient)**
 
-```
+```text
 EventLog table:
 ├─ PK: transactionId
 ├─ SK: timestamp
@@ -1010,19 +1052,22 @@ Each service:
 - **Saga pattern:** Works across services, but eventual consistency
 - **Event-based:** Most resilient, handles failures gracefully, but complex"
 
----
+</details>
 
 ### 4.4 API Gateway & REST API Design
 
 #### Beginner Questions
 
-**Q12: What is API Gateway and how does it work with Lambda?**
+#### Q12. What is API Gateway and how does it work with Lambda?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "API Gateway is a managed service that lets you create RESTful APIs that trigger Lambda functions.
 
 **Flow:**
 
-```
+```text
 Client (HTTP request)
   ↓
 API Gateway (receives, validates, routes)
@@ -1060,21 +1105,24 @@ In our projects:
 - AWS service (DynamoDB, SNS, Kinesis)
 - Mock (testing)"
 
----
+</details>
 
 #### Intermediate Questions
 
-**Q13: Design an API for filtering and paginating product results. What are edge cases?**
+#### Q13. Design an API for filtering and paginating product results. What are edge cases?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "API Endpoint:\*\*
 
-```
+```text
 GET /products?category=electronics&minPrice=50&maxPrice=500&page=2&limit=20&sortBy=price
 ```
 
 **DynamoDB query:**
 
-```javascript
+```js
 const params = {
     IndexName: "CategoryPriceIndex",
     KeyConditionExpression: "category = :cat AND #p BETWEEN :min AND :max",
@@ -1098,7 +1146,7 @@ const params = {
 
 2. **Sorting complexity:** DynamoDB sorts only on SK
 
-    ```javascript
+    ```js
     // If user wants to sort by "relevance" (not a DynamoDB key)
     // Fetch all results, sort in application layer
     // Or pre-compute relevance score, store as attribute
@@ -1106,7 +1154,7 @@ const params = {
 
 3. **Case-insensitive filtering:**
 
-    ```javascript
+    ```js
     // Store lowercase version for querying
     const params = {
         FilterExpression: "contains(#name, :search)",
@@ -1117,7 +1165,8 @@ const params = {
     ```
 
 4. **Filtering by multiple attributes:**
-    ```javascript
+
+    ```js
     // DynamoDB can only filter by PK and SK efficiently
     // Other filters must use FilterExpression (less efficient, scans more)
     // Solution: Create GSI for common filter combinations
@@ -1125,7 +1174,7 @@ const params = {
 
 **Complete Lambda handler:**
 
-```javascript
+```js
 exports.handler = async (event) => {
     try {
         const { category, minPrice, maxPrice, page = "1", limit = "20" } = event.queryStringParameters || {};
@@ -1192,11 +1241,14 @@ exports.handler = async (event) => {
 }
 ```
 
----
+</details>
 
 #### Advanced Questions
 
-**Q14: How would you handle 100K concurrent API requests with API Gateway?**
+#### Q14. How would you handle 100K concurrent API requests with API Gateway?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "API Gateway limits:
 
@@ -1205,7 +1257,7 @@ exports.handler = async (event) => {
 
 **Architecture for 100K+ RPS:**
 
-```
+```text
 Layer 1: Edge Caching
 ├─ CloudFront (cache GET requests)
 └─ API Gateway cache (60-sec TTL)
@@ -1230,7 +1282,7 @@ Layer 4: Downstream Services
 
 1. **CloudFront caching for read-heavy APIs:**
 
-    ```
+    ```text
     Cacheable APIs (GET /products, /categories):
     ├─ Cache hit rate: 80%+ (massive traffic reduction)
     ├─ Cache TTL: 5 minutes (balance freshness vs efficiency)
@@ -1239,7 +1291,7 @@ Layer 4: Downstream Services
 
 2. **Request queuing with SQS:**
 
-    ```
+    ```text
     For write-heavy APIs:
     API Gateway → SQS (buffer requests)
     ↓
@@ -1249,7 +1301,7 @@ Layer 4: Downstream Services
 
 3. **Connection pooling:**
 
-    ```javascript
+    ```js
     // Reuse database connections across Lambda invocations
     const mysql = require('mysql2/promise');
 
@@ -1268,7 +1320,8 @@ Layer 4: Downstream Services
     ```
 
 4. **Monitoring & Alerting:**
-    ```
+
+    ```text
     CloudWatch alarms:
     ├─ API Gateway Throttles > 100/min → page on-call
     ├─ Lambda Throttles > 1% → increase concurrency
@@ -1284,19 +1337,22 @@ Layer 4: Downstream Services
 
 **Better alternative:** Use managed solutions like Cognito for auth, ElastiCache for caching, instead of rolling your own."
 
----
+</details>
 
 ### 4.5 Node.js & TypeScript Specific
 
 #### Intermediate Questions
 
-**Q15: Explain async/await flow control and error handling in Node.js Lambda functions.**
+#### Q15. Explain async/await flow control and error handling in Node.js Lambda functions
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Async/await is critical for Lambda performance. Proper error handling prevents cascading failures.
 
 **Good pattern:**
 
-```javascript
+```js
 exports.handler = async (event) => {
     try {
         // Wait for all operations
@@ -1335,7 +1391,7 @@ exports.handler = async (event) => {
 
 **Bad patterns to avoid:**
 
-```javascript
+```js
 // ❌ Not waiting for promises
 exports.handler = async (event) => {
     // These run in parallel but Lambda may exit before they complete
@@ -1359,7 +1415,7 @@ try {
 
 **Implementing retry logic:**
 
-```javascript
+```js
 async function retryWithBackoff(fn, maxRetries = 3) {
     for (let i = 0; i < maxRetries; i++) {
         try {
@@ -1380,15 +1436,18 @@ const result = await retryWithBackoff(
 );
 ```
 
----
+</details>
 
 #### Advanced Questions
 
-**Q16: Design a TypeScript type system for a complex order processing Lambda. What are best practices?**
+#### Q16. Design a TypeScript type system for a complex order processing Lambda. What are best practices?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "TypeScript prevents runtime errors and documents intent. Here's a production-grade setup:
 
-```typescript
+```ts
 // src/types/order.ts
 export interface Order {
     orderId: string;
@@ -1497,11 +1556,14 @@ export const handler: APIGatewayProxyHandler = async (event, context) => {
 - **Documentation** — types serve as documentation
 - **Maintainability** — easy to add fields, see impact across codebase"
 
----
+</details>
 
 ### 4.6 OpenSearch / Elasticsearch
 
-**Q17: You optimized OpenSearch at UTEC, reducing query times by 30%. Walk us through this.**
+#### Q17. You optimized OpenSearch at UTEC, reducing query times by 30%. Walk us through this
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer (STAR format):** "**Situation:** UTEC had millions of construction project records. Product search was taking 800ms for each query, frustrating users.
 
@@ -1535,7 +1597,7 @@ export const handler: APIGatewayProxyHandler = async (event, context) => {
 
 3. **Implementation in Node.js:**
 
-    ```javascript
+    ```js
     async function searchProjects(query) {
         const response = await opensearch.search({
             index: "projects",
@@ -1568,17 +1630,20 @@ export const handler: APIGatewayProxyHandler = async (event, context) => {
 - Cache hit rate: 65%
 - Cost: OpenSearch cluster ~$400/month vs massive UX improvement"
 
----
+</details>
 
 ### 4.7 Microservices & Distributed Systems
 
-**Q18: In a microservices architecture, how do you handle service-to-service communication?**
+#### Q18. In a microservices architecture, how do you handle service-to-service communication?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "Three main patterns, each with tradeoffs:
 
 **1. Synchronous (REST/gRPC)**
 
-```
+```text
 OrderService → PaymentService (wait for response)
 ```
 
@@ -1588,7 +1653,7 @@ Use when: Payment processing (need immediate result)
 
 **2. Asynchronous (Event-Driven)**
 
-```
+```text
 OrderService → EventBridge → PaymentService (fire and forget)
 ```
 
@@ -1600,7 +1665,7 @@ Use when: Notifications, analytics, non-critical paths
 
 **Choreography:** Services react to events independently
 
-```
+```text
 Order Service: publishes OrderCreated
 Payment Service: listens, processes payment
 Inventory Service: listens, reserves stock
@@ -1610,7 +1675,7 @@ Inventory Service: listens, reserves stock
 
 **Orchestration:** Central coordinator (saga)
 
-```
+```text
 Orchestrator (Step Functions):
 1. Create order → Order Service
 2. Wait for payment → Payment Service
@@ -1622,11 +1687,14 @@ Orchestrator (Step Functions):
 
 **My recommendation:** Use orchestration with Step Functions for critical flows."
 
----
+</details>
 
 ### 4.8 Security & IAM
 
-**Q19: Design IAM policies for a Lambda function that needs to read from S3 and write to DynamoDB.**
+#### Q19. Design IAM policies for a Lambda function that needs to read from S3 and write to DynamoDB
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:**
 
@@ -1658,17 +1726,20 @@ Orchestrator (Step Functions):
 - ✅ **VPC:** If accessing RDS, place Lambda in private subnet
 - ✅ **Encryption:** Enable encryption for data at rest and in transit
 
----
+</details>
 
 ### 4.9 CI/CD & DevOps
 
-**Q20: Describe your CI/CD pipeline experience. How do you handle deployments?**
+#### Q20. Describe your CI/CD pipeline experience. How do you handle deployments?
+
+<details>
+<summary>Answer</summary>
 
 **Your Answer:** "In my projects, we used GitLab/GitHub for version control and automated deployment:
 
 **UTEC Pipeline:**
 
-```
+```text
 Developer commits code
   ↓
 GitLab Pipeline triggered
@@ -1681,7 +1752,7 @@ GitLab Pipeline triggered
 
 **Vkonnect Health Pipeline:**
 
-```
+```text
 Push to main branch
   ↓
 GitHub Actions
@@ -1698,9 +1769,9 @@ GitHub Actions
 - Rollback capability (1-click)
 - Monitoring alerts post-deployment"
 
----
+</details>
 
-## 5. CODING ROUND PREPARATION
+## 5. Coding round preparation
 
 **Estimated difficulty:** Medium (LeetCode Medium level)
 
@@ -1708,7 +1779,7 @@ GitHub Actions
 
 **Problem 1: Async Task Scheduling**
 
-```javascript
+```js
 // Problem: Implement a job queue that processes tasks asynchronously
 // with a maximum concurrency of 3
 
@@ -1755,7 +1826,7 @@ const results = await Promise.all([queue.add(() => processOrder(1)), queue.add((
 
 **Problem 2: LRU Cache Implementation**
 
-```javascript
+```js
 class LRUCache {
     constructor(capacity) {
         this.capacity = capacity;
@@ -1796,7 +1867,7 @@ class LRUCache {
 
 **Problem 3: Event Deduplication**
 
-```javascript
+```js
 // Problem: Process events with deduplication (idempotency key)
 
 class EventProcessor {
@@ -1832,7 +1903,7 @@ class EventProcessor {
 
 ---
 
-## 6. SYSTEM DESIGN PREPARATION
+## 6. System design preparation
 
 ### System Design: E-Commerce Order Management with Event-Driven Architecture
 
@@ -1840,7 +1911,7 @@ class EventProcessor {
 
 **High-Level Architecture:**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                    Client (Web/Mobile)                   │
 └──────────────────┬──────────────────────────────────────┘
@@ -1915,7 +1986,7 @@ class EventProcessor {
 
 **Cost Analysis:**
 
-```
+```text
 Monthly Costs (100K orders/day):
 - API Gateway: $3.50 * 100K * 30 = $10,500
 - Lambda: 30-50K per month (3.5M invocations, 500ms avg)
@@ -1931,7 +2002,7 @@ Optimization: Reserved capacity, Lambda@Edge, CloudFront cache
 
 ---
 
-## 7. RESUME-BASED MOCK INTERVIEW
+## 7. Resume-based mock interview
 
 ### Interview Question 1: UTEC Project Deep Dive
 
@@ -2079,11 +2150,14 @@ Result: Issue resolved, search consistency was guaranteed within 500ms"
 
 ---
 
-## 8. BEHAVIORAL & HR ROUND
+## 8. Behavioral & HR round
 
 ### HR Questions & STAR Format Answers
 
-**Q1: "Why are you leaving your current company?"**
+#### Q1. "Why are you leaving your current company?"
+
+<details>
+<summary>Answer</summary>
 
 **Strong answer:** "I've learned a lot at [current company], especially around building scalable systems at UTEC and optimizing for performance with OpenSearch. However, I'm looking for roles with
 more emphasis on architecture and systems design at scale. Persistent is known for world-class AWS implementations and event-driven systems, which aligns perfectly with my growth goals."
@@ -2094,9 +2168,12 @@ more emphasis on architecture and systems design at scale. Persistent is known f
 - ❌ "I'm not learning anything"
 - ❌ "The pay is too low" (discuss in negotiation, not interview)
 
----
+</details>
 
-**Q2: "Tell me about a time you disagreed with your team on a technical decision. How did you handle it?"**
+#### Q2. "Tell me about a time you disagreed with your team on a technical decision. How did you handle it?"
+
+<details>
+<summary>Answer</summary>
 
 **Strong answer:** "At UTEC, the team wanted to cache all search results in Redis for 10 minutes. I was concerned about consistency. Proposed instead: cache only for 30 seconds and monitor hit rates.
 We agreed on a 2-week trial.
@@ -2109,9 +2186,12 @@ After 2 weeks, analytics showed:
 
 Learning: Data-driven decisions build team trust."
 
----
+</details>
 
-**Q3: "How do you handle tight deadlines and technical debt?"**
+#### Q3. "How do you handle tight deadlines and technical debt?"
+
+<details>
+<summary>Answer</summary>
 
 **Strong answer:** "I balance short-term delivery with long-term health:
 
@@ -2123,16 +2203,19 @@ Learning: Data-driven decisions build team trust."
 Example: At Vkonnect Health, we needed to launch in 4 weeks. I built the MVP on AWS Lambda with basic monitoring, then over 3 sprints we added comprehensive logging, multi-region setup, and
 performance optimizations."
 
----
+</details>
 
-**Q4: "Tell me about a project where you showed initiative beyond your role."**
+#### Q4. "Tell me about a project where you showed initiative beyond your role."
+
+<details>
+<summary>Answer</summary>
 
 **Strong answer:** "At UTEC, I volunteered to establish code review practices. Started with peer reviews, then implemented automated linting and testing. Designed a knowledge-sharing session on
 'Lambda best practices' for the team.
 
 Impact: Code quality improved, junior developers leveled up faster, fewer production bugs."
 
----
+</details>
 
 ### Salary Negotiation Preparation
 
@@ -2184,7 +2267,7 @@ Impact: Code quality improved, junior developers leveled up faster, fewer produc
 
 ---
 
-## 9. SALARY & COMPENSATION
+## 9. Salary & compensation
 
 ### Persistent Systems Salary Bands (2024-2026)
 
@@ -2196,7 +2279,7 @@ Based on Glassdoor, AmbitionBox, and LinkedIn data:
 
 **Typical Persistent package breakdown:**
 
-```
+```text
 Gross Salary: [figure kept offline]
 ├─ Base salary: [figure kept offline] (70%)
 ├─ Performance bonus: [figure kept offline] (15%)
@@ -2222,7 +2305,7 @@ Take-home (approx): [figure kept offline] after taxes
 
 ---
 
-## 10. OFFER, JOINING & BACKGROUND VERIFICATION
+## 10. Offer, joining & background verification
 
 ### Typical Timeline
 
@@ -2249,7 +2332,7 @@ transfer **Day 31+:** Join Persistent
 
 ---
 
-## 11. 30-DAY PREPARATION PLAN
+## 11. 30-Day preparation plan
 
 ### Week 1: Foundation
 
@@ -2315,7 +2398,7 @@ transfer **Day 31+:** Join Persistent
 
 ---
 
-## 12. FINAL INTERVIEW CHEAT SHEET
+## 12. Final interview cheat sheet
 
 ### Most Important AWS Concepts
 
@@ -2353,7 +2436,7 @@ transfer **Day 31+:** Join Persistent
 
 ✅ **Async/await flow control**
 
-```javascript
+```js
 // GOOD: Parallel execution
 const [user, orders] = await Promise.all([getUser(id), getOrders(id)]);
 
@@ -2364,7 +2447,7 @@ const orders = await getOrders(id);
 
 ✅ **Error handling with try/catch**
 
-```javascript
+```js
 try {
     await risky();
 } catch (error) {
@@ -2374,7 +2457,7 @@ try {
 
 ✅ **Streaming for large data**
 
-```javascript
+```js
 // Better than loading entire file in memory
 fs.createReadStream("large.json").on("data", (chunk) => {
     /* process chunk */
@@ -2464,7 +2547,7 @@ fs.createReadStream("large.json").on("data", (chunk) => {
 
 ---
 
-## FINAL TIPS
+## Final tips
 
 1. **Show genuine interest** in Persistent's projects and clients
 2. **Ask clarifying questions** before diving into technical problems
@@ -2477,3 +2560,11 @@ fs.createReadStream("large.json").on("data", (chunk) => {
 ---
 
 **Last Updated:** May 2026 **Good luck with your interview! 🚀**
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

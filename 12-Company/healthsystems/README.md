@@ -1,3 +1,11 @@
+---
+title: HealthSystems — Senior Full-Stack Engineer Interview Prep
+description: Notes on HealthSystems — Senior Full-Stack Engineer Interview Prep.
+tags: [company, healthsystems]
+status: active
+updated: 2026-08-19
+---
+
 # HealthSystems — Senior Full-Stack Engineer Interview Prep
 
 > **Candidate:** Onkar Mahesh Sawant | **Target:** Senior Full-Stack / Backend Engineer | **Comp target:** ~[figure kept offline]
@@ -10,13 +18,14 @@
 **HealthSystems** (representative India-based healthtech SaaS — treat as a mid-size ABDM-compliant platform building EHR, telemedicine, and clinical workflow products for Indian hospitals and clinics).
 
 Key engineering signals for companies in this space:
+
 - ABDM (Ayushman Bharat Digital Mission) compliance is now table-stakes — ABHA ID, Health Facility Registry, Unified Health Interface
 - DPDP Act 2023 is the primary Indian data-privacy law governing PHI; HIPAA knowledge is a bonus for any US-facing product
 - Stack typically: Node.js / Python backend, React frontend, AWS (Lambda / RDS / S3), FHIR R4 for interoperability
 - Interview format: 3–4 rounds — Resume/fitment → 1-2 Technical → System Design → Culture/Leadership
 - Domain questions are weighted heavily; expect FHIR resource modelling, consent flows, and ABDM integration design
 
-*Sources: ABDM documentation (abdm.gov.in), DPDP Act 2023 (meity.gov.in), India healthtech sector reports 2025*
+_Sources: ABDM documentation (abdm.gov.in), DPDP Act 2023 (meity.gov.in), India healthtech sector reports 2025_
 
 ---
 
@@ -35,7 +44,7 @@ Key engineering signals for companies in this space:
 
 ## 1. Core JavaScript / TypeScript
 
-### Q1 — Explain the JS event loop and microtask queue. `Medium`
+### Q1. Explain the JS event loop and microtask queue. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -59,9 +68,7 @@ In Node.js there's an additional step: `process.nextTick` runs before Promise mi
 
 </details>
 
----
-
-### Q2 — What is TypeScript structural typing and how does it differ from nominal typing? `Medium`
+### Q2. What is TypeScript structural typing and how does it differ from nominal typing? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -84,9 +91,7 @@ Nominal typing (Java/C#) requires the same declared type name. TypeScript delibe
 
 </details>
 
----
-
-### Q3 — What are the differences between `null`, `undefined`, and optional chaining in TS? `Easy`
+### Q3. What are the differences between `null`, `undefined`, and optional chaining in TS? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -111,9 +116,7 @@ In `strict` mode TS forces you to handle both, which matters when reading PHI fr
 
 </details>
 
----
-
-### Q4 — Explain closures and give a practical use case in a backend Node.js service. `Medium`
+### Q4. Explain closures and give a practical use case in a backend Node.js service. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -142,9 +145,7 @@ Real use cases: middleware factories, memoisation, partial application, creating
 
 </details>
 
----
-
-### Q5 — What is the difference between `==` and `===`? When does type coercion cause bugs? `Easy`
+### Q5. What is the difference between `==` and `===`? When does type coercion cause bugs? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -152,6 +153,7 @@ Real use cases: middleware factories, memoisation, partial application, creating
 `===` checks value AND type. `==` triggers type coercion — JavaScript follows the Abstract Equality Comparison algorithm.
 
 Dangerous coercions:
+
 ```js
 null == undefined  // true  (but null !== undefined)
 0 == false         // true
@@ -166,9 +168,7 @@ In healthcare code if you compare a patient's `age` field from a form (string `"
 
 </details>
 
----
-
-### Q6 — What are TypeScript decorators and where would you use them? `Medium`
+### Q6. What are TypeScript decorators and where would you use them? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -199,9 +199,7 @@ In healthcare: use decorators for audit logging (every PHI write must be logged 
 
 </details>
 
----
-
-### Q7 — Explain `Promise.allSettled` vs `Promise.all` and when you'd choose each. `Medium`
+### Q7. Explain `Promise.allSettled` vs `Promise.all` and when you'd choose each. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -228,9 +226,7 @@ Use `Promise.all` when all sub-tasks are required (transaction-like). Use `allSe
 
 </details>
 
----
-
-### Q8 — How does TypeScript's `unknown` type differ from `any`? Why prefer it for external data? `Medium`
+### Q8. How does TypeScript's `unknown` type differ from `any`? Why prefer it for external data? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -253,11 +249,9 @@ For healthcare: any data from an external FHIR server, ABDM gateway webhook, or 
 
 </details>
 
----
-
 ## 2. Node.js Internals & Backend
 
-### Q9 — How does Node.js handle concurrency with a single thread? `Medium`
+### Q9. How does Node.js handle concurrency with a single thread? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -265,12 +259,13 @@ For healthcare: any data from an external FHIR server, ABDM gateway webhook, or 
 Node uses a single-threaded event loop for JS execution but offloads I/O to `libuv`, which manages a thread pool (default 4 threads) and OS async I/O primitives (epoll/kqueue/IOCP).
 
 Flow:
+
 1. JS code runs on the V8 thread
 2. fs/crypto/DNS calls are handed to libuv thread pool
 3. Network I/O uses OS non-blocking sockets — no thread needed
 4. On completion, callbacks are queued back to the event loop
 
-```
+```text
 JS Thread   →  [Event Loop]  →  libuv thread pool (fs, crypto)
                              →  OS async I/O (network, timers)
 ```
@@ -281,9 +276,7 @@ This means Node is excellent for I/O-bound workloads (REST APIs, DB queries) but
 
 </details>
 
----
-
-### Q10 — What is `process.nextTick` and when should you avoid it? `Hard`
+### Q10. What is `process.nextTick` and when should you avoid it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -305,9 +298,7 @@ In production healthcare APIs: never use recursive nextTick inside a data pipeli
 
 </details>
 
----
-
-### Q11 — How do you design an Express middleware for request tracing and PHI audit logging? `Hard`
+### Q11. How do you design an Express middleware for request tracing and PHI audit logging? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -343,6 +334,7 @@ export function auditPHIAccess(action: string, patientId: string) {
 ```
 
 Key design decisions:
+
 - `AsyncLocalStorage` propagates context across async boundaries without prop-drilling
 - Audit is at the service layer (not just HTTP), so background jobs also get logged
 - Separate audit log stream from application log (different retention: audit = 7 years under DPDP)
@@ -351,9 +343,7 @@ Key design decisions:
 
 </details>
 
----
-
-### Q12 — Explain Node.js streams and when you'd use them for healthcare data. `Medium`
+### Q12. Explain Node.js streams and when you'd use them for healthcare data. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -375,6 +365,7 @@ await pipeline(
 ```
 
 Healthcare use cases:
+
 - Streaming large FHIR Bundle exports (tens of thousands of observations)
 - Processing bulk HL7 v2 messages from lab systems
 - Streaming audit logs to S3 without buffering in Lambda memory
@@ -385,9 +376,7 @@ Without streams, a 500MB lab result file would OOM a Lambda with 512 MB memory.
 
 </details>
 
----
-
-### Q13 — How do you handle database transactions in a Node.js / PostgreSQL service? `Medium`
+### Q13. How do you handle database transactions in a Node.js / PostgreSQL service? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -431,9 +420,7 @@ Always use `try/catch/finally` pattern — `ROLLBACK` on error, `release()` in f
 
 </details>
 
----
-
-### Q14 — What is the difference between horizontal and vertical scaling, and how does Node.js cluster mode fit? `Medium`
+### Q14. What is the difference between horizontal and vertical scaling, and how does Node.js cluster mode fit? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -461,9 +448,7 @@ In production I prefer horizontal scaling via ECS/Lambda over cluster — it's e
 
 </details>
 
----
-
-### Q15 — How do you prevent N+1 query problems in a REST API returning patient lists with appointments? `Medium`
+### Q15. How do you prevent N+1 query problems in a REST API returning patient lists with appointments? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -499,15 +484,13 @@ const withAppts = await Promise.all(
 );
 ```
 
-3. **Eager loading with ORM** — `include` / `with` clauses in Prisma/TypeORM
+1. **Eager loading with ORM** — `include` / `with` clauses in Prisma/TypeORM
 
 **What they're really testing →** Query efficiency at scale — a list endpoint hitting 50 DB queries per request will crater performance with 6M users.
 
 </details>
 
----
-
-### Q16 — How do you implement idempotency in a payment or prescription-creation endpoint? `Hard`
+### Q16. How do you implement idempotency in a payment or prescription-creation endpoint? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -544,16 +527,15 @@ Key decisions: Redis for low-latency key lookup, separate lock key to handle con
 
 </details>
 
----
-
 ## 3. System Design & Architecture
 
-### Q17 — Design a telemedicine appointment booking system for 100K concurrent users. `Hard`
+### Q17. Design a telemedicine appointment booking system for 100K concurrent users. `Hard`
 
 <details>
 <summary>Answer</summary>
 
 **Requirements clarification:**
+
 - Book/cancel/reschedule appointments
 - Doctor availability in real-time
 - Notifications (reminder, confirmation)
@@ -561,7 +543,7 @@ Key decisions: Redis for low-latency key lookup, separate lock key to handle con
 
 **High-level architecture:**
 
-```
+```text
 Client (React/RN) → CloudFront → API Gateway
                                      ↓
                               Lambda (Booking Service)
@@ -587,16 +569,14 @@ Client (React/RN) → CloudFront → API Gateway
 
 </details>
 
----
-
-### Q18 — How would you design a FHIR-compliant API layer for an Indian hospital? `Hard`
+### Q18. How would you design a FHIR-compliant API layer for an Indian hospital? `Hard`
 
 <details>
 <summary>Answer</summary>
 
 **FHIR R4 REST API design:**
 
-```
+```text
 POST   /fhir/Patient              → Create patient (maps to ABHA profile)
 GET    /fhir/Patient/{id}         → Read patient
 GET    /fhir/Patient?identifier=ABHA-XXX  → Search by ABHA ID
@@ -613,7 +593,8 @@ GET    /fhir/Bundle?patient={id}  → Patient summary bundle
 4. **Subscription notifications** — FHIR R4 Subscriptions: when a new Observation is posted, push to subscribed clients via WebSocket or SNS.
 
 **Consent flow (critical for DPDP/ABDM):**
-```
+
+```text
 Patient → grants consent via ABDM CM → CM issues artefact
 Doctor app (HIU) → presents artefact to HIP → HIP validates → returns FHIR Bundle
 ```
@@ -622,9 +603,7 @@ Doctor app (HIU) → presents artefact to HIP → HIP validates → returns FHIR
 
 </details>
 
----
-
-### Q19 — How do you architect a multi-tenant SaaS for multiple hospitals while keeping PHI isolated? `Hard`
+### Q19. How do you architect a multi-tenant SaaS for multiple hospitals while keeping PHI isolated? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -639,7 +618,7 @@ Three multi-tenancy models — I'd use **silo model** for PHI isolation:
 
 For healthcare, **silo model** for PHI + **pool model** for non-PHI (billing, analytics):
 
-```
+```text
 Tenant A: RDS instance A + S3 prefix A + KMS key A
 Tenant B: RDS instance B + S3 prefix B + KMS key B
 Shared:   Billing DB (pool, tenant_id column, RLS policy)
@@ -648,6 +627,7 @@ Shared:   Billing DB (pool, tenant_id column, RLS policy)
 **Routing:** API Gateway → Lambda → reads `X-Tenant-ID` from JWT → resolves DB connection from config service → executes query.
 
 **Key controls:**
+
 - Separate KMS keys per tenant — even if infra is compromised, one tenant's data can't decrypt another's
 - IAM roles scoped to S3 prefix per tenant
 - Audit logs include `tenant_id` in every record
@@ -657,16 +637,14 @@ Shared:   Billing DB (pool, tenant_id column, RLS policy)
 
 </details>
 
----
-
-### Q20 — How would you design real-time vitals monitoring for ICU patients? `Hard`
+### Q20. How would you design real-time vitals monitoring for ICU patients? `Hard`
 
 <details>
 <summary>Answer</summary>
 
 **Constraints:** Sub-second latency for alerts, 100s of devices per ICU, data retention for 7 years (clinical records).
 
-```
+```text
 IoT Device → AWS IoT Core (MQTT) → IoT Rules Engine
                                          ↓              ↓
                                   Kinesis Data       Lambda (Alerting)
@@ -680,15 +658,18 @@ IoT Device → AWS IoT Core (MQTT) → IoT Rules Engine
 ```
 
 **Alerting pipeline:**
+
 - Lambda processes Kinesis stream in micro-batches (100ms window)
 - Threshold rules stored in DynamoDB (configurable per patient/ICU)
 - Alert de-duplication via Redis — don't page nurse 100x for the same high-HR event
 
 **Cold storage:**
+
 - Raw vitals → S3 (Parquet) after 24h via Kinesis Firehose
 - Queryable via Athena for retrospective analysis / ML model training
 
 **FHIR representation:**
+
 - Each vital sign = FHIR Observation resource with LOINC code (e.g., 8867-4 for heart rate)
 - Stored and retrievable via the FHIR API layer
 
@@ -696,9 +677,7 @@ IoT Device → AWS IoT Core (MQTT) → IoT Rules Engine
 
 </details>
 
----
-
-### Q21 — How do you handle eventual consistency in a distributed healthcare system? `Hard`
+### Q21. How do you handle eventual consistency in a distributed healthcare system? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -709,13 +688,15 @@ Eventual consistency means writes propagate asynchronously — a read immediatel
 
 1. **Read-your-writes consistency** — after a patient updates their contact, route their next read to the primary (or use a version token / `ETag`) so they see their own change
 2. **Saga pattern for distributed transactions** — booking an appointment involves updating availability, creating a record, and sending a notification. Each step is idempotent and has a compensating action:
-```
+
+```text
 book_slot → create_appointment → send_confirmation
     ↑              ↑                   ↑
 release_slot  delete_appointment   cancel_notification  (compensations)
 ```
-3. **Event sourcing for audit** — source of truth is the event log, not the current state. Any read model can be rebuilt from events. Critical for DPDP compliance where you must prove what happened and when.
-4. **Conflict-free replicated data types (CRDTs)** for counters (bed occupancy counts) — no coordination needed.
+
+1. **Event sourcing for audit** — source of truth is the event log, not the current state. Any read model can be rebuilt from events. Critical for DPDP compliance where you must prove what happened and when.
+2. **Conflict-free replicated data types (CRDTs)** for counters (bed occupancy counts) — no coordination needed.
 
 At Vkonnect, we handled this for telemedicine session state using SQS + idempotent Lambda consumers — each event processed exactly once.
 
@@ -723,16 +704,14 @@ At Vkonnect, we handled this for telemedicine session state using SQS + idempote
 
 </details>
 
----
-
 ## 4. AWS / Cloud
 
-### Q22 — Walk me through how you'd use AWS Lambda + SQS for a healthcare notification pipeline. `Medium`
+### Q22. Walk me through how you'd use AWS Lambda + SQS for a healthcare notification pipeline. `Medium`
 
 <details>
 <summary>Answer</summary>
 
-```
+```text
 Booking Service Lambda
         ↓
    SQS Queue (notification-queue)
@@ -743,6 +722,7 @@ Notification Lambda
 ```
 
 **Key configurations:**
+
 - **Visibility timeout** = Lambda timeout × 1.5 (so in-flight messages don't re-deliver during processing)
 - **DLQ** (Dead Letter Queue) — after 3 failed attempts, message moves to DLQ + CloudWatch alarm fires
 - **Idempotency** — Notification Lambda checks Redis for `notification:{messageId}` before sending; set after success with TTL=24h
@@ -755,9 +735,7 @@ At UTEC, we had 245+ Lambda functions wired via SQS/SNS/EventBridge. Biggest les
 
 </details>
 
----
-
-### Q23 — How do you secure PHI in AWS? `Hard`
+### Q23. How do you secure PHI in AWS? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -776,9 +754,7 @@ Defense in depth:
 
 </details>
 
----
-
-### Q24 — Explain CloudFormation nested stacks and when you'd use them. `Medium`
+### Q24. Explain CloudFormation nested stacks and when you'd use them. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -804,6 +780,7 @@ Resources:
 ```
 
 **When to use:**
+
 - Stack has >500 resources (CloudFormation limit per stack)
 - You want to reuse a network/IAM/database template across multiple environments
 - Team ownership — different teams own different nested stacks (UTEC: we had separate stacks for API, DB, notifications, frontend CDN)
@@ -814,9 +791,7 @@ Resources:
 
 </details>
 
----
-
-### Q25 — How would you design an event-driven architecture using EventBridge for a hospital workflow? `Hard`
+### Q25. How would you design an event-driven architecture using EventBridge for a hospital workflow? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -825,7 +800,7 @@ EventBridge is a serverless event bus — rules route events to targets based on
 
 **Hospital discharge workflow:**
 
-```
+```text
 PatientService Lambda
     → PutEvents: { source: "hospital.ehr", detail-type: "PatientDischarged", detail: { patientId, ward } }
 
@@ -837,6 +812,7 @@ EventBridge rules:
 ```
 
 **Benefits over direct Lambda→Lambda calls:**
+
 - Producers don't know about consumers — loose coupling
 - Add new consumers (pharmacy billing, insurance) without touching existing code
 - EventBridge Pipes for transformation; Archive + Replay for reprocessing after a bug fix
@@ -848,9 +824,7 @@ EventBridge rules:
 
 </details>
 
----
-
-### Q26 — How do you manage multiple environments (dev/staging/prod) in a serverless AWS project? `Medium`
+### Q26. How do you manage multiple environments (dev/staging/prod) in a serverless AWS project? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -867,11 +841,9 @@ At UTEC we ran 5 environments: local, dev, test, preprod, prod. Strategy:
 
 </details>
 
----
-
 ## 5. React / React Native
 
-### Q27 — How do you optimise re-renders in a React component that displays a large patient list? `Medium`
+### Q27. How do you optimise re-renders in a React component that displays a large patient list? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -908,9 +880,7 @@ Rule of thumb: `memo` + `useCallback` + `useMemo` form a triangle — use all th
 
 </details>
 
----
-
-### Q28 — How do you handle offline-first functionality in a React Native telemedicine app? `Hard`
+### Q28. How do you handle offline-first functionality in a React Native telemedicine app? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -957,9 +927,7 @@ At Vkonnect, we implemented offline symptom capture that synced when the rural p
 
 </details>
 
----
-
-### Q29 — What is React's Concurrent Mode and how do Suspense boundaries improve UX? `Medium`
+### Q29. What is React's Concurrent Mode and how do Suspense boundaries improve UX? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -996,9 +964,7 @@ In a clinical UI this matters — a nurse typing a drug name shouldn't see lag b
 
 </details>
 
----
-
-### Q30 — How do you manage global state in a large React app without Redux? `Medium`
+### Q30. How do you manage global state in a large React app without Redux? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1032,11 +998,9 @@ Redux is appropriate when: you need Redux DevTools time-travel for complex debug
 
 </details>
 
----
-
 ## 6. Healthcare Domain & Compliance
 
-### Q31 — What is ABDM and how would you integrate a hospital app with it? `Hard`
+### Q31. What is ABDM and how would you integrate a hospital app with it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1067,16 +1031,14 @@ Redux is appropriate when: you need Redux DevTools time-travel for complex debug
 
 </details>
 
----
-
-### Q32 — What is FHIR and how does it differ from HL7 v2? `Medium`
+### Q32. What is FHIR and how does it differ from HL7 v2? `Medium`
 
 <details>
 <summary>Answer</summary>
 
 **HL7 v2** — pipe-delimited message format from the 1980s. Used in lab results (ORU), orders (ORM), ADT events (patient admits/discharges). Still dominant in legacy hospital systems.
 
-```
+```text
 MSH|^~\&|LAB|HOSPITAL|EHR|FACILITY|20240101||ORU^R01|12345|P|2.5
 PID|1||PAT001^^^HOSP||Sharma^Ravi||19800101|M
 OBR|1||ORU001|CBC
@@ -1104,9 +1066,7 @@ ABDM mandates FHIR R4. Most Indian hospital HIS systems still emit HL7 v2 — yo
 
 </details>
 
----
-
-### Q33 — How does the DPDP Act 2023 affect how you store and process PHI in India? `Hard`
+### Q33. How does the DPDP Act 2023 affect how you store and process PHI in India? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1129,14 +1089,13 @@ The **Digital Personal Data Protection Act 2023** (DPDP) is India's primary data
 
 </details>
 
----
-
-### Q34 — What is a consent artefact in ABDM and how do you implement the consent flow? `Hard`
+### Q34. What is a consent artefact in ABDM and how do you implement the consent flow? `Hard`
 
 <details>
 <summary>Answer</summary>
 
 A **consent artefact** is a digitally signed, time-bound, purpose-limited authorization that a patient grants through their ABDM Consent Manager (ABHA app or any registered CM). It specifies:
+
 - Which health records (date range, record types)
 - Which Health Information User (doctor/hospital requesting)
 - Purpose (care, research, insurance)
@@ -1145,7 +1104,7 @@ A **consent artefact** is a digitally signed, time-bound, purpose-limited author
 
 **Flow implementation:**
 
-```
+```text
 1. Doctor app (HIU) → POST /consent/request to ABDM CM
    Body: { patientId, purpose, hiTypes, dateRange, expiry }
 
@@ -1174,9 +1133,7 @@ A **consent artefact** is a digitally signed, time-bound, purpose-limited author
 
 </details>
 
----
-
-### Q35 — How would you handle PHI in logs? `Medium`
+### Q35. How would you handle PHI in logs? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1210,6 +1167,7 @@ logger.info({
 ```
 
 **Log levels and PHI:**
+
 - `debug` logs sometimes include raw objects — disable debug in prod or add scrubber middleware to the logger
 - Treat CloudWatch Logs as a PHI system if your logs could contain PHI — apply the same access controls
 
@@ -1217,11 +1175,9 @@ logger.info({
 
 </details>
 
----
-
 ## 7. Company / Product-Specific
 
-### Q36 — Our platform needs to integrate with existing hospital HIS systems that use HL7 v2. How would you approach it? `Hard`
+### Q36. Our platform needs to integrate with existing hospital HIS systems that use HL7 v2. How would you approach it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1253,9 +1209,7 @@ const server = net.createServer(socket => {
 
 </details>
 
----
-
-### Q37 — How would you implement role-based access control for a hospital with doctors, nurses, admins, and patients? `Medium`
+### Q37. How would you implement role-based access control for a hospital with doctors, nurses, admins, and patients? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1284,6 +1238,7 @@ function canAccess(user: User, resource: Patient, action: string): boolean {
 ```
 
 **Enforcement layers:**
+
 1. API Gateway authorizer — JWT validation + role extraction
 2. Express middleware — permission check per route
 3. Row-level security in PostgreSQL — belt + suspenders for PHI
@@ -1294,9 +1249,7 @@ JWT payload: `{ userId, role, facilityId, permissions: [...] }` — sign with RS
 
 </details>
 
----
-
-### Q38 — Our app needs to support teleconsultation with video. How would you integrate it? `Medium`
+### Q38. Our app needs to support teleconsultation with video. How would you integrate it? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1326,6 +1279,7 @@ const [doctorAttendee, patientAttendee] = await Promise.all([
 ```
 
 **Security:**
+
 - Meeting IDs are one-time use per appointment
 - Attendee join tokens expire at meeting end
 - No video recorded by default (DPDP compliance) — explicit consent + separate recording flow if needed
@@ -1335,9 +1289,7 @@ const [doctorAttendee, patientAttendee] = await Promise.all([
 
 </details>
 
----
-
-### Q39 — How would you approach migrating a monolith hospital management system to microservices? `Hard`
+### Q39. How would you approach migrating a monolith hospital management system to microservices? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1347,17 +1299,20 @@ I'd use the **Strangler Fig pattern** — incrementally extract services without
 **Phase 1 — Identify seams:** Map the monolith into bounded contexts: Patient Registration, Appointments, Billing, Lab, Pharmacy, Inpatient. Each becomes a candidate service.
 
 **Phase 2 — Start with low-risk, high-value slices:**
+
 - Extract Notifications first — no DB dependency, just a consumer. Validates the pattern safely.
 - Extract Auth next — every service needs it, centralising it early pays dividends.
 
 **Phase 3 — Anti-corruption layer:** New services call the monolith via an internal API adapter. The monolith doesn't know about the new services yet.
 
 **Phase 4 — Strangle gradually:**
+
 - New feature? Build it as a microservice.
 - High-churn module? Extract it.
 - Stable, rarely-changed code? Leave it in the monolith — not everything needs to be a service.
 
 **Data migration:**
+
 - Each new service owns its DB — no sharing
 - Sync data via CDC (Change Data Capture) with Debezium/DynamoDB Streams during the dual-write transition period
 - Once the service is primary, stop the sync and retire the monolith table
@@ -1366,9 +1321,7 @@ I'd use the **Strangler Fig pattern** — incrementally extract services without
 
 </details>
 
----
-
-### Q40 — How do you ensure uptime for a healthcare app that hospitals depend on 24/7? `Hard`
+### Q40. How do you ensure uptime for a healthcare app that hospitals depend on 24/7? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1380,14 +1333,16 @@ I'd use the **Strangler Fig pattern** — incrementally extract services without
 1. **Multi-AZ deployment** — RDS Multi-AZ, Lambda across AZs automatically, ECS tasks spread across AZs
 2. **Health checks + auto-healing** — ALB health checks; ECS task replacement on failure; Lambda auto-retries on throttle
 3. **Circuit breaker** — if downstream HIS system is down, fail fast rather than queuing requests (use `opossum` for Node.js):
+
 ```ts
 const breaker = new CircuitBreaker(callHISSystem, {
   timeout: 3000, errorThresholdPercentage: 50, resetTimeout: 30000
 });
 ```
-4. **Graceful degradation** — if ABDM gateway is down, appointment booking still works; ABDM sync queues in SQS and retries
-5. **Deployment strategy** — blue/green or canary deployments via CodeDeploy; automated rollback on CloudWatch alarm threshold breach
-6. **Runbooks** — every critical alarm has a runbook linked in the alarm description; on-call engineer follows steps, not guesswork
+
+1. **Graceful degradation** — if ABDM gateway is down, appointment booking still works; ABDM sync queues in SQS and retries
+2. **Deployment strategy** — blue/green or canary deployments via CodeDeploy; automated rollback on CloudWatch alarm threshold breach
+3. **Runbooks** — every critical alarm has a runbook linked in the alarm description; on-call engineer follows steps, not guesswork
 
 At UTEC with 6M users, our on-call rotation and automated rollback saved us from two 3 AM incidents becoming outages.
 
@@ -1395,11 +1350,9 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 
 </details>
 
----
-
 ## 8. Behavioral / STAR
 
-### Q41 — Tell me about a time you built something at scale that you're proud of. `Medium`
+### Q41. Tell me about a time you built something at scale that you're proud of. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1409,6 +1362,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 **Task:** I owned the backend architecture for the notification and event pipeline — responsible for delivering real-time alerts (payment confirmations, delivery updates, approval workflows) across 245+ Lambda functions reliably, at scale.
 
 **Action:**
+
 - Designed an event-driven pipeline: business events published to SNS topics, fanned out to SQS queues, consumed by Lambda functions with DLQ fallback and CloudWatch alarms
 - Implemented idempotency at every Lambda consumer using a Redis deduplication layer — ensured no double-notifications even during retries
 - Built nested CloudFormation stacks to manage the 245+ Lambda functions across 5 environments — kept deployments reproducible and reduced "works in dev, breaks in prod" incidents to near zero
@@ -1420,9 +1374,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 
 </details>
 
----
-
-### Q42 — Describe a situation where you had to make a technical decision with incomplete information. `Medium`
+### Q42. Describe a situation where you had to make a technical decision with incomplete information. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1432,6 +1384,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 **Task:** Decide whether to upgrade mid-sprint, which risked destabilizing a working system two weeks before a client demo.
 
 **Action:**
+
 - Set up a shadow evaluation: ran 50 real risk documents through both the old and new model, measuring output quality (via a scoring rubric) and P95 latency
 - Found the new model was 40% better on complex reasoning tasks but 1.8s slower at P95
 - Made the call to upgrade for the document analysis agent (where quality mattered most) but keep the old model for the real-time chat interface (where speed mattered more)
@@ -1443,9 +1396,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 
 </details>
 
----
-
-### Q43 — Tell me about a production incident you caused or had to fix. `Hard`
+### Q43. Tell me about a production incident you caused or had to fix. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1455,6 +1406,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 **Task:** Diagnose and fix within SLA — this was business-critical; delayed payment notifications caused contractor trust issues.
 
 **Action:**
+
 - Pulled CloudWatch metrics: Lambda errors spiking at one specific function — `payment-confirmation-sender`
 - Found the root cause: a third-party SMS provider had changed their API response format; our parser was throwing on every message, forcing retries
 - Emergency fix: deployed a patched Lambda that handled both old and new response formats (backward-compatible parse)
@@ -1467,9 +1419,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 
 </details>
 
----
-
-### Q44 — How have you handled disagreement with a senior engineer or tech lead about an architectural decision? `Medium`
+### Q44. How have you handled disagreement with a senior engineer or tech lead about an architectural decision? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1479,6 +1429,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 **Task:** Make the case for a more flexible approach without undermining trust in my lead.
 
 **Action:**
+
 - First, understood his reasoning: he was worried about DB latency on the hot notification path
 - Proposed a middle ground: store templates in DynamoDB with a 5-minute TTL cache in Lambda memory — no DB call on hot path, but non-engineers could update templates via a simple admin UI without a deployment
 - Built a proof-of-concept in a day, benchmarked the cache hit path (0.2ms vs 0ms for env var) — negligible difference
@@ -1491,9 +1442,7 @@ At UTEC with 6M users, our on-call rotation and automated rollback saved us from
 
 </details>
 
----
-
-### Q45 — Why do you want to work in healthcare tech specifically? `Easy`
+### Q45. Why do you want to work in healthcare tech specifically? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1506,11 +1455,11 @@ I want to work in healthcare because the engineering is genuinely hard — you h
 
 **What they're really testing →** Cultural fit and long-term motivation — will you stay engaged when the work gets hard?
 
-</details>
-
 ---
 
-*Generated for interview prep — answers reflect ~5 years production experience in Node.js/TypeScript/AWS/React in healthcare and enterprise SaaS contexts.*
+_Generated for interview prep — answers reflect ~5 years production experience in Node.js/TypeScript/AWS/React in healthcare and enterprise SaaS contexts._
+
+</details>
 
 ## More questions (from questions.json)
 
@@ -1655,5 +1604,12 @@ Stand up a Node.js MLLP listener (TCP server): strip MLLP framing (0x0B prefix, 
 <summary>Answer</summary>
 
 Built Vkonnect Health — telemedicine for rural India. Saw patients in tier-3 towns connect with specialists for the first time. A bug in retail is recoverable; a missed medication reminder is not. Healthcare is the right level of stakes for the engineering difficulty. I want to build software where ABDM compliance, offline-first mobile, FHIR interoperability, and DPDP privacy all have to work together — and where getting it right has a direct visible impact on health outcomes.
-
 </details>
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

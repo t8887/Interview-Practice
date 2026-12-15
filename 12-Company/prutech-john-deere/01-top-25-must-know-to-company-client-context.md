@@ -1,8 +1,7 @@
 ---
 title: Top 25 must-know to Company & client context
 description: 'Part 1 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Top 25 must-know; Role decoder; Company & client context'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 1/22
@@ -10,9 +9,9 @@ part: 1/22
 
 # Top 25 must-know to Company & client context
 
-## 0.2 🔥 Top 25 must-know
+## 0.2 Top 25 must-know
 
-If you only get one evening, these are the twenty-five. Every one is 🔴 P0 and every one is a *"do you actually run this in production"* discriminator.
+If you only get one evening, these are the twenty-five. Every one is 🔴 P0 and every one is a _"do you actually run this in production"_ discriminator.
 
 | # | Question | Where |
 |---|---|---|
@@ -52,22 +51,22 @@ If you only get one evening, these are the twenty-five. Every one is 🔴 P0 and
 
 | JD line | What they'll actually test | Your evidence | Fit | Prep action |
 |---|---|---|---|---|
-| "Strong knowledge on **Node JS and AWS**" *(the real requirement)* | Production depth, not syntax: event loop, async failure modes, Lambda/SQS/DynamoDB mechanics, what you monitor | UTEC (6M users), Vkonnect EC2→Lambda, data-sync tooling | ✅ | §4 + §6 — 60% of your time |
+| "Strong knowledge on **Node JS and AWS**" _(the real requirement)_ | Production depth, not syntax: event loop, async failure modes, Lambda/SQS/DynamoDB mechanics, what you monitor | UTEC (6M users), Vkonnect EC2→Lambda, data-sync tooling | ✅ | §4 + §6 — 60% of your time |
 | "High-performance backend services and APIs using Node.js" | REST design, validation, pagination, idempotency, GraphQL basics | UTEC APIs, P&G Shopify **GraphQL** migration | ✅ | §6.7 |
 | "**Asynchronous programming, event-driven architecture**" | Event loop internals + SQS/SNS/EventBridge/Streams patterns | UTEC notification engine, OpenSearch CDC Lambda | ✅ | §6.1 (weak — drill), §4.4 |
-| "Architect, configure and manage cloud infra on AWS" | Can you *own* infra, not just consume it: IaC, IAM, networking, cost | Nested CloudFormation on UTEC — **your differentiator** | ✅ | §4.12 — go deep, it's rare |
+| "Architect, configure and manage cloud infra on AWS" | Can you _own_ infra, not just consume it: IaC, IAM, networking, cost | Nested CloudFormation on UTEC — **your differentiator** | ✅ | §4.12 — go deep, it's rare |
 | "Lambda, **ECS/EKS**, S3, RDS, DynamoDB, API Gateway, IAM, CloudWatch" | Breadth across the named eight. ECS/EKS and RDS are your soft spots | Lambda/S3/DynamoDB/API GW/IAM/CW ✅; ECS/EKS ❌; RDS ⚠️ (MySQL yes, RDS ops no) | ⚠️ | §4.7, §4.8, lab (a) and (c) in §4.17 |
 | "Databases (SQL/NoSQL)" | Indexing, EXPLAIN, isolation, plus DynamoDB modelling | MySQL + MongoDB + DynamoDB + OpenSearch | ✅ | §8 |
 | "**CI/CD pipelines**" | Real pipelines with gates, not "we had Jenkins" | Reapmind (CodeCommit + Amplify), iProgrammer (**post-deploy Postman gate**) | ✅ | §4.13 — the Postman story is a differentiator |
 | "Version control (Git)" | Branching model, PR hygiene, rollback | Daily | ✅ | Mention trunk-based vs GitFlow once |
 | "**Mentor junior developers**, code reviews" | Seniority signal — they're hiring at 5+ for a reason | Mentoring story in [10-Interview-Prep](../../10-Interview-Prep/01-stories-behavioral.md) | ✅ | §12.3 Q9, Q10 |
 | "Optimize for speed, **security**, scalability" | Concrete optimisation + a security posture | OpenSearch 2s→200ms, **VAPT hardening** | ✅ | §4.1 + §6.9 |
-| "Modern frontend technologies" / "React.js" *(desirable)* | Hooks, effects, state choice — one or two questions, not a round | UTEC + Vkonnect React | ✅ | §7 — cap at 2 hours |
-| "Java or C# enterprise backend" *(desirable)* | **Deere panels have reportedly asked core Java** (e.g. `Object` methods) | None | ❌ | §10 — 1 hour, floor only, be honest |
-| "Docker / Kubernetes" *(desirable)* | Dockerfile quality, probes, why EKS | Containers used, not operated | ⚠️ | §9 — Dockerfile + 10 K8s answers |
-| "**Terraform or AWS CDK**" *(desirable)* | State, plan/apply, modules — or CDK constructs | CloudFormation deep, CDK/TF light | ⚠️ | §4.12 — "CFN deep, CDK is CFN with types" |
+| "Modern frontend technologies" / "React.js" _(desirable)_ | Hooks, effects, state choice — one or two questions, not a round | UTEC + Vkonnect React | ✅ | §7 — cap at 2 hours |
+| "Java or C# enterprise backend" _(desirable)_ | **Deere panels have reportedly asked core Java** (e.g. `Object` methods) | None | ❌ | §10 — 1 hour, floor only, be honest |
+| "Docker / Kubernetes" _(desirable)_ | Dockerfile quality, probes, why EKS | Containers used, not operated | ⚠️ | §9 — Dockerfile + 10 K8s answers |
+| "**Terraform or AWS CDK**" _(desirable)_ | State, plan/apply, modules — or CDK constructs | CloudFormation deep, CDK/TF light | ⚠️ | §4.12 — "CFN deep, CDK is CFN with types" |
 
-**Fit summary you can say out loud:** *"Eight of the ten named AWS services I've run in production. The two I haven't — ECS/EKS and RDS as a managed service — I've bridged deliberately, and I'll tell you exactly where the line is."* That sentence buys you enormous credibility. Say it early.
+**Fit summary you can say out loud:** _"Eight of the ten named AWS services I've run in production. The two I haven't — ECS/EKS and RDS as a managed service — I've bridged deliberately, and I'll tell you exactly where the line is."_ That sentence buys you enormous credibility. Say it early.
 
 ### 1.2 What "AWS-focused" means here — depth ranked
 
@@ -76,7 +75,7 @@ Ranked by `P(asked) × depth_expected`, using the named-service list plus the ve
 | Rank | Area | Why it ranks here |
 |---|---|---|
 | 1 | **Lambda + event-driven glue (SQS/SNS/EventBridge)** | The JD's "event-driven architecture" + your own stack. Guaranteed. |
-| 2 | **DynamoDB modelling** | Named in the JD *and* in Deere's public AWS usage. Expect a live modelling exercise. |
+| 2 | **DynamoDB modelling** | Named in the JD _and_ in Deere's public AWS usage. Expect a live modelling exercise. |
 | 3 | **API Gateway** (+ auth, throttling, timeouts) | Named. Pairs with Lambda in every question. |
 | 4 | **IAM** (roles, policy evaluation, least privilege) | Named. The single most common "does he actually operate AWS" filter. |
 | 5 | **CloudWatch / observability** | Named. "What would you look at first" is the senior test. |
@@ -86,10 +85,10 @@ Ranked by `P(asked) × depth_expected`, using the named-service list plus the ve
 | 9 | **ECS/Fargate** | Named. Bridge from Lambda; lab (a). |
 | 10 | **RDS/Aurora + connection management** | Named. The Lambda→RDS connection question is near-certain. |
 | 11 | **IaC** (CFN → CDK/Terraform) | Desirable-listed; your CFN depth is above the bar for this level. |
-| 12 | **VPC/networking** | Rarely asked head-on, always asked *inside* a troubleshooting question. |
+| 12 | **VPC/networking** | Rarely asked head-on, always asked _inside_ a troubleshooting question. |
 | 13 | **EKS/Kubernetes** | Desirable. Floor only. |
 
-**The one-sentence strategy:** *lean on the DynamoDB + S3 + OpenSearch overlap with Deere's published stack, and close Kinesis this week.*
+**The one-sentence strategy:** _lean on the DynamoDB + S3 + OpenSearch overlap with Deere's published stack, and close Kinesis this week._
 
 ### 1.3 Self-rating grid — pre-filled, adjust before you study
 
@@ -132,7 +131,7 @@ Rate 1–5 (1 = read about it, 3 = shipped it once, 5 = I've debugged it at 2 a.
 
 > **Why this matters:** in a vendor→client loop you are interviewed twice, by people who want completely different things. Giving the client answer to the vendor wastes a round; giving the vendor answer to the client loses one. **Est. study time: 45 minutes.**
 >
-> ⚠️ **Accuracy rule for this section:** everything here comes from the verified public sources listed in §18.1. **Nothing** about Deere's internal architecture is stated as fact. The scenarios in §5 are *inspired by* their public product ecosystem — if asked, say so.
+> ⚠️ **Accuracy rule for this section:** everything here comes from the verified public sources listed in §18.1. **Nothing** about Deere's internal architecture is stated as fact. The scenarios in §5 are _inspired by_ their public product ecosystem — if asked, say so.
 
 ### 2.1 PruTech vs John Deere — who cares about what
 
@@ -144,11 +143,11 @@ Rate 1–5 (1 = read about it, 3 = shipped it once, 5 = I've debugged it at 2 a.
 | Failure modes | Sounding uncertain about joining date or rate; overselling skills the client will test | Shallow answers ("we used Lambda") with no trade-off or failure-mode reasoning |
 | Your play | Be crisp, decisive, low-friction. Immediate joiner is a **strong asset** — lead with it | Depth + honesty. Name your gaps before they find them, with a bridge |
 
-**The framing that works in the vendor screen:** *"I'm an immediate joiner in Pune, comfortable overlapping into US Central for the first half of Deere's day, and my last three years have been Node plus AWS serverless in production. Happy to go straight to technical depth whenever the client is ready."*
+**The framing that works in the vendor screen:** _"I'm an immediate joiner in Pune, comfortable overlapping into US Central for the first half of Deere's day, and my last three years have been Node plus AWS serverless in production. Happy to go straight to technical depth whenever the client is ready."_
 
 ### 2.2 John Deere primer
 
-**The company in one paragraph you can speak:** *John Deere has been building agricultural and construction equipment since 1837, but the interesting part for an engineer is that it now runs a large connected-machine software business. Machines in the field stream telemetry over cellular, and that data lands in a cloud platform farmers and dealers use to plan work, watch it happen in near real time, and analyse the results afterwards. That's a high-volume, intermittently-connected, time-series ingestion problem with a serious analytics and search layer on top — which is why their public AWS story names DynamoDB, Kinesis, OpenSearch Service and S3.*
+**The company in one paragraph you can speak:** _John Deere has been building agricultural and construction equipment since 1837, but the interesting part for an engineer is that it now runs a large connected-machine software business. Machines in the field stream telemetry over cellular, and that data lands in a cloud platform farmers and dealers use to plan work, watch it happen in near real time, and analyse the results afterwards. That's a high-volume, intermittently-connected, time-series ingestion problem with a serious analytics and search layer on top — which is why their public AWS story names DynamoDB, Kinesis, OpenSearch Service and S3._
 
 **Digital ecosystem (public facts only):**
 
@@ -186,7 +185,7 @@ Rate 1–5 (1 = read about it, 3 = shipped it once, 5 = I've debugged it at 2 a.
 | **Uptime** | The metric that matters to a customer whose harvest window is two weeks long — drives predictive-maintenance features |
 | **Precision ag** | The umbrella term: using location + data to apply inputs exactly where needed |
 
-**⚠️ Discipline:** never say *"I know Deere's architecture does X."* Say *"given what's public about Operations Center and their AWS usage, I'd expect something shaped like…"* Getting caught asserting an internal design you invented is worse than not knowing.
+**⚠️ Discipline:** never say _"I know Deere's architecture does X."_ Say _"given what's public about Operations Center and their AWS usage, I'd expect something shaped like…"_ Getting caught asserting an internal design you invented is worse than not knowing.
 
 ### 2.3 The five core values → one of your stories each
 
@@ -194,20 +193,24 @@ Per Deere's investor site the values are **integrity, quality, humanity, commitm
 
 | Value | Your story | The one line that lands it |
 |---|---|---|
-| **Integrity** | **UTEC VAPT hardening** | *"I'd rather delay a release than ship an endpoint I know is exploitable — and I've made that call."* |
-| **Quality** | **iProgrammer CI/CD Postman gate** | *"Every deploy ran the full Postman collection and emailed the report to the client. Quality wasn't a promise, it was an artifact."* |
-| **Humanity** | **Mentoring the junior dev through async/event-loop confusion** | *"They weren't bad at JavaScript — nobody had explained the event loop to them. I pair-programmed twice and wrote them a reference."* |
-| **Commitment** | **Vkonnect EC2 → Lambda migration** | *"A phased, endpoint-by-endpoint migration is slower and less glamorous than a rewrite, but it's the one that doesn't break users."* |
-| **Innovation** | **EY Risk.ai agentic platform** | *"We got an agent to ~90% of human-analyst accuracy on risk reports — but the part I'm proud of is the eval harness and audit log that made it trustworthy."* |
+| **Integrity** | **UTEC VAPT hardening** | _"I'd rather delay a release than ship an endpoint I know is exploitable — and I've made that call."_ |
+| **Quality** | **iProgrammer CI/CD Postman gate** | _"Every deploy ran the full Postman collection and emailed the report to the client. Quality wasn't a promise, it was an artifact."_ |
+| **Humanity** | **Mentoring the junior dev through async/event-loop confusion** | _"They weren't bad at JavaScript — nobody had explained the event loop to them. I pair-programmed twice and wrote them a reference."_ |
+| **Commitment** | **Vkonnect EC2 → Lambda migration** | _"A phased, endpoint-by-endpoint migration is slower and less glamorous than a rewrite, but it's the one that doesn't break users."_ |
+| **Innovation** | **EY Risk.ai agentic platform** | _"We got an agent to ~90% of human-analyst accuracy on risk reports — but the part I'm proud of is the eval harness and audit log that made it trustworthy."_ |
 
-**Extra credit — "how you deal with diversity" is a reported Deere question.** Your real answer is strong and doesn't need embellishment: you've delivered for **US, UK and enterprise Indian clients** across time zones, in teams where the reviewer, the PM and the QA were in three countries. Lead with *"the practical skill is writing things down"* — async-first written communication is genuinely the answer, and it's also what a US-client engagement needs.
+**Extra credit — "how you deal with diversity" is a reported Deere question.** Your real answer is strong and doesn't need embellishment: you've delivered for **US, UK and enterprise Indian clients** across time zones, in teams where the reviewer, the PM and the QA were in three countries. Lead with _"the practical skill is writing things down"_ — async-first written communication is genuinely the answer, and it's also what a US-client engagement needs.
 
 ### 2.4 Likely interview loop
 
 ⚠️ **Unconfirmed** — the exact loop wasn't verified. This is the shape reported for Deere software roles (Glassdoor) plus the standard vendor pattern. Prepare for all of it; ask PruTech to confirm (§14).
 
+_Figure: 2.4 Likely interview loop._
+
 ```mermaid
 flowchart LR
+  accTitle: 2.4 Likely interview loop
+  accDescr: Diagram of 2.4 likely interview loop.
   A["PruTech screen<br/>30 min · recruiter"] --> B["PruTech technical<br/>optional · 45 min"]
   B --> C["Deere technical 1<br/>Node + AWS + coding"]
   C --> D["Deere technical 2<br/>system design / project deep dive"]
@@ -218,15 +221,16 @@ flowchart LR
 | Round | Who | What it tests | Your prep |
 |---|---|---|---|
 | **Vendor screen** | PruTech recruiter | Availability, rate, location, communication, resume walk | §13 — 30 min, one pass |
-| **Vendor technical** *(may not happen)* | PruTech senior engineer | Keyword validation, not depth. Don't be lulled — answer at full depth anyway | §16 cheat sheets |
+| **Vendor technical** _(may not happen)_ | PruTech senior engineer | Keyword validation, not depth. Don't be lulled — answer at full depth anyway | §16 cheat sheets |
 | **Client technical 1** | Deere engineer(s) | **Node + AWS hands-on, a coding exercise** (reported: DSA/problem solving + hands-on coding) | §4 P0, §6, §11 |
 | **Client technical 2** | Senior engineer / architect | **Project deep dive** (reported) and/or system design | §3 project scripts, §5 |
 | **Behavioral** | Often **a pair of interviewers**, culture lens (reported) | STAR, values, collaboration, difficult-coworker/diversity questions | §12 |
 | **Manager / close** | Hiring manager + PruTech | Fit, start date, expectations | §13, §14 |
 
 **Reported specifics to take seriously:**
+
 - **STAR format is explicitly used** — they will structure the behavioural round around it. §12 is therefore not optional padding; it's a scored round.
-- **Pairs of interviewers** — address both. Answer to the asker, then sweep eye contact to the other. On video, this means *saying* "to the second part of that…" rather than relying on body language.
+- **Pairs of interviewers** — address both. Answer to the asker, then sweep eye contact to the other. On video, this means _saying_ "to the second part of that…" rather than relying on body language.
 - **Some candidates got core-Java questions** (e.g. the methods of `Object`). §10 exists for exactly this. Fifteen minutes of §10.4 converts a potential stumble into a composed "not my primary language, but —" answer.
 
 ### 2.5 Working with US teams (Moline is US Central)
@@ -237,9 +241,17 @@ Pune is **UTC+5:30**; US Central is **UTC−5 (CDT)** in summer, **UTC−6 (CST)
 
 **What to say (and mean):**
 
-- *"I'll take a hard overlap through the start of their day — that's evening for me and I'm fine with it. Beyond that I'd rather be async than pretend to be online."*
-- *"I write a written end-of-day update: what moved, what's blocked, what I need a decision on. That way their morning starts with answers instead of questions."* ← **This is the single most effective thing you can say about distributed work.** It's concrete, it's a behaviour not a promise, and it's what actually makes an offshore engineer valuable.
-- On PR reviews: *"I try to open PRs before my end of day so they land in their morning — it turns a 24-hour round trip into a same-day one."*
+- _"I'll take a hard overlap through the start of their day — that's evening for me and I'm fine with it. Beyond that I'd rather be async than pretend to be online."_
+- _"I write a written end-of-day update: what moved, what's blocked, what I need a decision on. That way their morning starts with answers instead of questions."_ ← **This is the single most effective thing you can say about distributed work.** It's concrete, it's a behaviour not a promise, and it's what actually makes an offshore engineer valuable.
+- On PR reviews: _"I try to open PRs before my end of day so they land in their morning — it turns a 24-hour round trip into a same-day one."_
 - Honest boundary: don't promise full US-hours availability. Promising it and then degrading is worse than scoping it now.
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-my-positioning.md)
+
+<!-- nav:end -->

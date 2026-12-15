@@ -2,7 +2,6 @@
 title: Worker threads vs cluster vs child process to HTML/CSS — the reported round
 description: 'Part 3 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: Worker threads vs cluster vs child process; React —; HTML/CSS — the…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 3/9
@@ -35,11 +34,12 @@ There is one JavaScript thread. A three-second synchronous hash occupies it for 
 | Use it for | **CPU-bound work in-process** — hashing, image resizing, parsing, compression | **Using all cores for the same HTTP server** | **Running another program** — ffmpeg, a Python script, a shell tool | **Everything I/O** — the default |
 | Do not use for | I/O | CPU-bound work in one request | Anything you can do in-process | CPU-bound work |
 
-**The distinction interviewers actually want:** cluster gives you *more of the same server*; worker threads give you *somewhere to put the expensive thing* so the server stays responsive. They solve different problems and are often used together.
+**The distinction interviewers actually want:** cluster gives you _more of the same server_; worker threads give you _somewhere to put the expensive thing_ so the server stays responsive. They solve different problems and are often used together.
 
 ### 14.4 Scenario questions
 
-<details><summary><b>"Image and video processing is blocking API requests. What do you change?"</b> 🟠</summary>
+<details>
+<summary>**"Image and video processing is blocking API requests. What do you change?"** 🟠</summary>
 
 Answer in two tiers, and say the tiers out loud.
 
@@ -47,21 +47,26 @@ Answer in two tiers, and say the tiers out loud.
 
 **But the better answer for video is usually not to do it in the request at all.** Accept the upload, write it to object storage, enqueue a job, return `202 Accepted` with a status URL, and process it in a separate worker service, notifying via webhook or WebSocket when it is ready. That gives you retries, back-pressure, independent scaling, and an API that cannot be taken down by a large file.
 
-**Then make it concrete from your own work:** *"That is essentially what we did at UTEC. S3 thumbnail generation and watermarking were separate Lambdas triggered by upload events rather than work in the request path, and the notification engine used SNS fan-out into SQS so a slow channel could not block the others. Serverless made the split obvious, but the same reasoning applies to a container: put CPU work behind a queue unless the user genuinely has to wait for it."*
+**Then make it concrete from your own work:** _"That is essentially what we did at UTEC. S3 thumbnail generation and watermarking were separate Lambdas triggered by upload events rather than work in the request path, and the notification engine used SNS fan-out into SQS so a slow channel could not block the others. Serverless made the split obvious, but the same reasoning applies to a container: put CPU work behind a queue unless the user genuinely has to wait for it."_
 
 **Expect the pushback:** "Isn't a queue over-engineering for thumbnails?" Concede honestly — for small images with a fast library, an in-process worker pool is simpler and correct. The queue earns its complexity when jobs are slow, failure-prone, or need retrying. Judgement, not dogma, is what is being scored.
+
 </details>
 
-<details><summary><b>"CSV export of a million rows times out. What do you do?"</b> 🟠</summary>
+<details>
+<summary>**"CSV export of a million rows times out. What do you do?"** 🟠</summary>
 
 Do not build the string in memory. Stream the query, transform to CSV rows in a `Transform` stream, and pipe to the response with `Content-Disposition` set. Memory stays flat regardless of row count.
 
 If it still exceeds a sensible request lifetime, make it a job: enqueue, generate to S3, deliver a presigned URL by email or notification. **You built the presigned-URL service at UTEC**, so this is a story rather than a theory. Note the trade-off honestly: a streamed download is simpler and gives instant feedback, but it cannot be retried and it holds a connection open.
+
 </details>
 
-<details><summary><b>"A regex is pinning CPU at 100%. What is happening?"</b> 🟠</summary>
+<details>
+<summary>**"A regex is pinning CPU at 100%. What is happening?"** 🟠</summary>
 
 Catastrophic backtracking — nested quantifiers over a crafted input, which is a real denial-of-service vector called ReDoS. It presents as one core pinned with event-loop lag through the roof. Fixes: rewrite the pattern to avoid ambiguous nesting, anchor it, bound the input length before matching, or use a linear-time engine. **Relevant to you:** input validation and sanitisation at the edge was part of the UTEC VAPT work, and bounding input length before an expensive operation is the cheap general defence.
+
 </details>
 
 - [ ] Can explain why I/O needs no threads
@@ -71,7 +76,7 @@ Catastrophic backtracking — nested quantifiers over a crafted input, which is 
 
 ---
 
-## 15. React — 🔥🔥🔥🔥
+## 15. React
 
 🟢 **Reported directly**: React featured in the live-coding round for a Software Developer, together with CSS and frontend architecture. 🔵 React is also named first in the JD's framework list.
 
@@ -79,7 +84,7 @@ Catastrophic backtracking — nested quantifiers over a crafted input, which is 
 
 ### 15.1 The five they are most likely to probe
 
-**1. Why did this component re-render?** A component re-renders when its state changes, when its context value changes, or when its parent re-renders — **not** because its props "changed," since a parent re-render re-renders children regardless of prop equality unless you memoise. Fixes in order of preference: move state down so fewer components sit below it; lift the expensive subtree into a prop so it does not re-create; then `React.memo`, `useMemo`, `useCallback`. Reach for memoisation *last*, because it has a real cost and most badly-performing React is badly-shaped state.
+**1. Why did this component re-render?** A component re-renders when its state changes, when its context value changes, or when its parent re-renders — **not** because its props "changed," since a parent re-render re-renders children regardless of prop equality unless you memoise. Fixes in order of preference: move state down so fewer components sit below it; lift the expensive subtree into a prop so it does not re-create; then `React.memo`, `useMemo`, `useCallback`. Reach for memoisation _last_, because it has a real cost and most badly-performing React is badly-shaped state.
 
 **2. The `useEffect` dependency array and the stale closure.** An effect captures the values from the render in which it ran. Give it `[]` and it captures the first render forever.
 
@@ -121,17 +126,18 @@ useEffect(() => {
 }, [q]);
 ```
 
-**4. `useMemo` vs `useCallback` vs `React.memo`.** `useMemo` caches a computed value; `useCallback` caches a function identity; `React.memo` skips a child's re-render when props are shallow-equal. They only work *together* — `React.memo` on a child is useless if the parent passes a fresh inline arrow every render, which is the single most common wasted optimisation in React code, and a great thing to spot in a code review (§26).
+**4. `useMemo` vs `useCallback` vs `React.memo`.** `useMemo` caches a computed value; `useCallback` caches a function identity; `React.memo` skips a child's re-render when props are shallow-equal. They only work _together_ — `React.memo` on a child is useless if the parent passes a fresh inline arrow every render, which is the single most common wasted optimisation in React code, and a great thing to spot in a code review (§26).
 
 **5. Keys and reconciliation.** Keys tell React which element is which across renders. Using the array index as a key breaks the moment the list can reorder, insert or delete — state gets attached to the wrong row, inputs keep the previous row's text. Use a stable id. Deeper: [02-rendering-reconciliation.md](../../04-React/02-rendering-reconciliation.md).
 
 **Also be ready for:** controlled vs uncontrolled inputs, lifting state, Context (and why it re-renders every consumer when the value identity changes), `useReducer` for state with interdependent transitions, error boundaries, `React.lazy` with `Suspense` for route-level code splitting, and custom hooks as the way you share logic rather than duplicating effects.
 
-### 15.2 Ten live React exercises ✍️
+### 15.2 Ten live React exercises
 
 🟢 Live coding is reported. **Type these. Reading them is worth almost nothing.** Each lists the requirement, the trap, and the follow-up you should expect.
 
-<details><summary><b>1. Search with debounce</b> — the most likely React live exercise</summary>
+<details>
+<summary>**1. Search with debounce** — the most likely React live exercise</summary>
 
 **Requirement:** an input that queries an API only after the user stops typing for 300 ms, with loading and error states, and no stale results.
 
@@ -174,71 +180,90 @@ function Search() {
 
 **Edge cases:** empty query should not fire a request; the in-flight request must be aborted; trailing whitespace; the user clearing the box mid-flight.
 **Follow-ups:** "Debounce or throttle here, and why?" Debounce, because you only care about the final value. "Where would you put the debounce if this were a real app?" A custom hook, as above, so it is testable. "What does the abort actually prevent?" The out-of-order response overwriting a newer one, which is a correctness bug, not a performance one.
+
 </details>
 
-<details><summary><b>2. Pagination</b></summary>
+<details>
+<summary>**2. Pagination**</summary>
 
 **Requirement:** page through a list with previous and next, disabled at the boundaries, keeping the page in the URL.
 
 **Trap:** deriving `totalPages` without guarding a zero-item result, giving "Page 1 of 0"; and not resetting to page 1 when a filter changes.
 **Follow-up:** "Offset or cursor pagination on the backend?" This is where a full-stack candidate scores by crossing the boundary — see §21.4. Say that offset breaks under concurrent inserts because rows shift between pages, and gets slow at high offsets because the database still scans everything it skips.
+
 </details>
 
-<details><summary><b>3. Todo list</b></summary>
+<details>
+<summary>**3. Todo list**</summary>
 
 **Requirement:** add, toggle, delete, filter by all/active/done.
 **Trap:** using the array index as a key, which breaks on delete; mutating state with `push` instead of returning a new array.
 **Follow-up:** "When would you switch to `useReducer`?" Once transitions get interdependent — undo, bulk operations, optimistic updates — a reducer keeps the transition logic in one testable place.
+
 </details>
 
-<details><summary><b>4. Modal</b></summary>
+<details>
+<summary>**4. Modal**</summary>
 
 **Requirement:** open and close, close on Escape and on backdrop click, do not close on content click.
 **Trap:** forgetting `stopPropagation` on the content; leaving the Escape listener registered after unmount, which is a small memory leak and exactly §13.
 **Follow-up:** "Accessibility?" `role="dialog"`, `aria-modal`, focus moved into the modal on open, focus restored on close, focus trapped while open. Say this even briefly. 🔵 The JD names responsive, user-friendly interfaces, and accessibility awareness is rare enough to be a differentiator.
+
 </details>
 
-<details><summary><b>5. Tabs</b></summary>
+<details>
+<summary>**5. Tabs**</summary>
 
 **Requirement:** a tab list where only the active panel renders.
 **Trap:** losing panel state on switch when that was not intended, and no keyboard support.
 **Follow-up:** "Controlled or uncontrolled?" Offer both and say why a library exposes both — uncontrolled is simpler, controlled is needed once the parent must drive or persist the selection.
+
 </details>
 
-<details><summary><b>6. Fetch with loading and error states</b></summary>
+<details>
+<summary>**6. Fetch with loading and error states**</summary>
 
 **Requirement:** load data on mount, showing loading, error with retry, empty, and success.
 **Trap:** three separate `useState` calls that can express impossible combinations such as loading and error simultaneously. A single status union — `'idle' | 'loading' | 'error' | 'success'` — cannot.
 **Follow-up:** "Would you use React Query?" Yes for real applications, because server state is not client state — caching, deduplication, refetch and stale-while-revalidate are not things worth rebuilding. **Story hook from your notes:** on Vkonnect, moving fetch state into query caching deleted about a third of the Redux code.
+
 </details>
 
-<details><summary><b>7. Infinite scroll</b></summary>
+<details>
+<summary>**7. Infinite scroll**</summary>
 
 **Requirement:** load the next page when a sentinel element scrolls into view.
 **Trap:** using a scroll listener instead of `IntersectionObserver`; firing multiple loads for the same page because the guard is missing; never disconnecting the observer.
 **Follow-up:** "Infinite scroll or pagination?" Infinite scroll for feeds; pagination when users need to find and return to a specific position. Also note that infinite scroll makes the footer unreachable, which is a real product cost.
+
 </details>
 
-<details><summary><b>8. Form validation</b></summary>
+<details>
+<summary>**8. Form validation**</summary>
 
 **Requirement:** email and password with per-field errors, validating on blur and on submit, with submit disabled while invalid.
 **Trap:** validating on every keystroke from the first render, so the form is red before the user has typed anything. Track "touched."
 **Follow-up:** "At scale?" `react-hook-form` because uncontrolled inputs avoid a re-render per keystroke, plus a Zod schema shared with the backend so validation has one source of truth. **Story hook:** the Vkonnect patient-intake forms, where shared schemas killed the whole class of "frontend allows it, backend rejects it" bugs.
+
 </details>
 
-<details><summary><b>9. Memoized expensive list</b></summary>
+<details>
+<summary>**9. Memoized expensive list**</summary>
 
 **Requirement:** a list of 5,000 rows with a filter that stays responsive.
 **Trap:** `React.memo` on the row while the parent passes `onClick={() => …}` inline, which defeats it completely. Wrap the handler in `useCallback` and the derived list in `useMemo`.
 **Follow-up:** "What if it is 100,000 rows?" Memoisation stops being the answer; you virtualise, rendering only the visible window. Knowing where the technique runs out is the senior signal.
+
 </details>
 
-<details><summary><b>10. The Particle41-style CSS layout exercise</b> 🟢 — see §16.5</summary>
+<details>
+<summary>**10. The Particle41-style CSS layout exercise** 🟢 — see §16.5</summary>
 
 Reconstructed from the reported round. Do it there, with your hands.
+
 </details>
 
-### 15.3 Next.js and Angular — the conceptual answer 🔵
+### 15.3 Next.js and Angular — the conceptual answer
 
 Both are in the JD. Your repo has neither, and pretending otherwise fails on the first follow-up. Prepare **comparison**, not depth.
 
@@ -276,7 +301,7 @@ Both are in the JD. Your repo has neither, and pretending otherwise fails on the
 
 **What is actually being evaluated — and this matters more than the puzzle:**
 
-> Can the candidate read a visual requirement, explain an approach *before* coding, implement it live, style it correctly, and keep talking the whole time?
+> Can the candidate read a visual requirement, explain an approach _before_ coding, implement it live, style it correctly, and keep talking the whole time?
 
 That is a communication test wearing a CSS costume. A candidate who narrates a slightly clumsy Grid solution beats a silent candidate who produces a perfect one.
 
@@ -314,13 +339,14 @@ That is a communication test wearing a CSS costume. A candidate who narrates a s
 }
 ```
 
-**Say while typing:** *"I'm using Grid because the requirement is explicitly two-dimensional — rows and columns — and Grid lets me place each item by coordinate rather than fake it with margins. `grid-area: 1 / 1` is row-start / column-start. `aspect-ratio: 1` keeps it square as it scales, so the diagonal stays a diagonal."*
+**Say while typing:** _"I'm using Grid because the requirement is explicitly two-dimensional — rows and columns — and Grid lets me place each item by coordinate rather than fake it with margins. `grid-area: 1 / 1` is row-start / column-start. `aspect-ratio: 1` keeps it square as it scales, so the diagonal stays a diagonal."_
 
 That short narration demonstrates: correct tool choice, knowledge of the syntax, and awareness of responsive behaviour. Those are the three things being marked.
 
-### 16.3 The four variations — prepare all of them ✍️
+### 16.3 The four variations — prepare all of them
 
 **A. The opposite diagonal (top-right to bottom-left):**
+
 ```css
 .a { grid-area: 1 / 3; }
 .b { grid-area: 2 / 2; }
@@ -369,7 +395,7 @@ function Diagonal({ n = 3, reverse = false }) {
 .slot.filled { background: #4f46e5; border-radius: 8px; }
 ```
 
-**Say:** *"Flexbox is one-dimensional, so I have to build rows and then fill each row with placeholder slots to hold the position. It works, and it is what we did before Grid, but I am now describing the layout in terms of spacers rather than coordinates, which is more code and less intent. If the requirement is a grid, Grid is the honest answer."* Being able to argue the trade-off is worth more than either implementation.
+**Say:** _"Flexbox is one-dimensional, so I have to build rows and then fill each row with placeholder slots to hold the position. It works, and it is what we did before Grid, but I am now describing the layout in terms of spacers rather than coordinates, which is more code and less intent. If the requirement is a grid, Grid is the honest answer."_ Being able to argue the trade-off is worth more than either implementation.
 
 **D. Absolute positioning** — mention only to reject it: it requires a positioned ancestor and hard-coded percentages, and it does not survive a change to n. Naming a solution you rejected, with the reason, is a strong senior habit.
 
@@ -392,12 +418,14 @@ function Diagonal({ n = 3, reverse = false }) {
 | **Accessibility basics** | Alt text, label every input, keyboard reachability, visible focus, sufficient contrast, do not disable outlines without a replacement |
 
 **The one-line responsive grid worth memorising** — it impresses out of proportion to its length:
+
 ```css
 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 ```
+
 No media query, no breakpoints: the grid fits as many 240px-minimum columns as will fit and shares the leftover space.
 
-### 16.5 The drill ✍️
+### 16.5 The drill
 
 Set a timer. **Twenty minutes, one HTML file, no framework, no Google.**
 
@@ -414,7 +442,7 @@ Set a timer. **Twenty minutes, one HTML file, no framework, no Google.**
 - [ ] The `auto-fit` / `minmax` one-liner memorised
 - [ ] Can explain `z-index` failing inside a `transform`ed ancestor
 
-### 16.6 Likely CSS interview questions 🟠
+### 16.6 Likely CSS interview questions
 
 1. Centre a div horizontally and vertically — give three ways.
 2. Difference between `display: none`, `visibility: hidden`, and `opacity: 0`. (Layout removed; space kept but invisible; visible-space and **still interactive**, which is the one people forget.)
@@ -427,10 +455,18 @@ Set a timer. **Twenty minutes, one HTML file, no framework, no Google.**
 9. What is specificity, and how do you fix a specificity war? (Lower it — do not escalate with `!important`.)
 10. CSS Modules, styled-components, or Tailwind — and why? (Scoping strategy, runtime cost, and team consistency.)
 
-### 16.7 Tailwind and Bootstrap 🔵
+### 16.7 Tailwind and Bootstrap
 
 Both are named in the JD; neither is in your repo. One paragraph is enough:
 
 > "Tailwind is utility-first: you compose styles in the markup and the build strips everything unused, so the shipped CSS stays small and there is no naming debate. The cost is verbose markup and a real dependency on the extraction step. Bootstrap is component-first — you get a design system and a grid immediately, which is why it wins for internal tools and admin panels, and why it loses when the design is custom, since you spend your time overriding it. I have worked mostly with CSS Modules and plain CSS. What carries across is that all three are answers to the same question, which is how you scope styles so one team's CSS cannot break another's."
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-javascript-output-quiz-to-node-js-memory-leaks.md) · [Folder index](./README.md) · [Next →](./04-dsa-live-coding-26-pro-to-sql.md)
+
+<!-- nav:end -->

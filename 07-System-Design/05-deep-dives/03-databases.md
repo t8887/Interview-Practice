@@ -1,4 +1,13 @@
-# 🗄️ Databases
+---
+title: Databases
+description: Notes on Databases.
+tags: [system-design, databases]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Databases
 
 > **Chief Architect Note:** The most critical architectural decision you'll make. Get this wrong and you'll either lose data, can't scale, or burn money on infrastructure.
 
@@ -10,7 +19,7 @@
 
 **Structure: Tables with rigid schema**
 
-```
+```text
 Users Table:
 ┌─────┬──────────┬─────────────┬──────┐
 │ id  │ email    │ created_at  │ role │
@@ -43,7 +52,7 @@ Relationship: user_id in Orders MUST exist in Users.id (Referential Integrity)
 
 **Structure: Flexible, schemaless documents**
 
-```
+```text
 MongoDB Document:
 {
   "_id": ObjectId("5e8f9a3c1d7c2e4f5g6h7i8j"),
@@ -71,7 +80,7 @@ Every document can have different structure — no schema enforcement
 
 **Key Tradeoff: Eventual Consistency**
 
-```
+```text
 Write: User updates their profile
   ├─ Write goes to primary node (acknowledges immediately)
   └─ Asynchronously replicates to 2 secondary nodes (eventually)
@@ -97,7 +106,7 @@ Read from secondary (stale): ❌ Might see old data for a few seconds
 
 **Don't pick one database for everything. Pick the right DB for each problem.**
 
-```
+```text
 Deloitte Financial Services Client:
   ├─ User accounts, financial txns → PostgreSQL (ACID)
   ├─ Risk documents, unstructured data → MongoDB (flexible schema)
@@ -118,14 +127,16 @@ Each DB solves a specific problem. Each is the "best" for its job.
 An **index** is a separate data structure (usually a B-Tree) that the database maintains to speed up lookups on specific columns.
 
 **Without Index:**
-```
+
+```text
 Query: SELECT * FROM users WHERE email = 'john@example.com'
 Database: Scan all 10 million rows, check each email
 Time: ~5 seconds (slow scan of entire table)
 ```
 
 **With Index:**
-```
+
+```sql
 CREATE INDEX idx_email ON users(email);
 
 Query: SELECT * FROM users WHERE email = 'john@example.com'
@@ -136,7 +147,7 @@ Time: ~1 millisecond (direct lookup)
 
 ### B-Tree Index Structure
 
-```
+```text
 Root Node
 ├─ 'a' to 'f' → Branch 1
 ├─ 'g' to 'n' → Branch 2
@@ -172,7 +183,7 @@ The leftmost column (city) must be in the WHERE clause for the index to be usefu
 
 ### Index Tradeoff: Write Penalty
 
-```javascript
+```js
 // INSERT query (with 3 indexes)
 INSERT INTO users (email, name, city)
 VALUES ('john@example.com', 'John Doe', 'NYC');
@@ -190,6 +201,7 @@ Result: Indexes slow down writes but speed up reads
 ```
 
 **Chief Architect Rule:**
+
 - Add an index only for columns you **frequently query**.
 - Remove unused indexes (they slow down writes, waste space).
 - Monitor with `EXPLAIN ANALYZE` to see which indexes are actually used.
@@ -242,7 +254,7 @@ CREATE INDEX idx_owner_date ON documents(owner_id, created_date DESC);
 
 Sharding **horizontally partitions** data across multiple databases. Each shard holds a different subset of rows.
 
-```
+```text
 Monolithic Database (1 billion users):
   One MySQL server with all users
   Write QPS: 100,000 (server hits limit)
@@ -254,7 +266,7 @@ Sharded Database (1 billion users, 4 shards):
   ├─ Shard 1: user_id % 4 == 1 (250M users)
   ├─ Shard 2: user_id % 4 == 2 (250M users)
   └─ Shard 3: user_id % 4 == 3 (250M users)
-  
+
   Write QPS: 100,000 ÷ 4 = 25,000 per shard (comfortableFor each)
   Can scale reads with replicas per shard
   One shard failure = 25% of users affected (not 100%)
@@ -262,7 +274,7 @@ Sharded Database (1 billion users, 4 shards):
 
 ### Shard Key Selection (Critical!)
 
-```
+```text
 Good Shard Keys:
   ✅ user_id → Well distributed, always in queries
   ✅ company_id (for multi-tenant) → Keeps one company's data together
@@ -278,7 +290,7 @@ Bad Shard Keys:
 
 **Scenario:** Shard users by country, one country's server gets 10x more traffic.
 
-```
+```text
 Sharding by country:
   Shard US: 330M users, 80% of traffic
   Shard India: 1.4B users, 15% of traffic
@@ -296,7 +308,7 @@ Other shards have idle capacity, can't help
 
 ### Master-Slave Replication
 
-```
+```text
 Master (Primary):
   ├─ Accepts all writes
   ├─ Logs every write to WAL (Write-Ahead Log)
@@ -315,7 +327,7 @@ Slave 2 (Backup):
 
 **Replication Lag Risk:**
 
-```
+```text
 T=0: User writes data to master
      data: user.email = 'new@example.com'
 T=50ms: Slave 1 hasn't replicated yet
@@ -327,7 +339,7 @@ Problem: "Read your own write" inconsistency
 
 **Solution: Read-after-write consistency**
 
-```javascript
+```js
 // Write to master, then read from master (not replica)
 const writeId = await master.insert('users', user);  // T=0
 const result = await master.query('SELECT * FROM users WHERE id = ?', [writeId]); // T=5ms
@@ -345,13 +357,14 @@ const otherUser = await replica.query('SELECT * FROM users WHERE id = ?', [other
 | **Semi-sync** | Yes (waits for ≥1 slave to ACK) | Strong | Medium (50ms) | Minimal |
 
 **Choice:**
+
 - **Financial system:** Synchronous (must never lose money)
 - **Social media:** Asynchronous (temporary inconsistency OK)
 - **Real-time data:** Semi-synchronous (balance performance + safety)
 
 ### Replication for Deloitte Risk.ai
 
-```
+```text
 Primary DB (us-east-1):
   ├─ Accepts all writes (risk documents)
   ├─ Replicates to Replica 1 (us-east-1, read-heavy)
@@ -361,7 +374,7 @@ Primary DB (us-east-1):
 Query Pattern:
   Write: Risk team uploads document → Primary
   Read: Risk analyst queries document → Nearest replica (low latency)
-  
+
 Failover:
   If primary fails → Promote Replica 1 to primary
   All writes now go to new primary
@@ -374,7 +387,7 @@ Failover:
 
 ### ACID: Strong Consistency
 
-```
+```text
 Transaction:
   1. Debit Account A: $100
   2. Credit Account B: $100
@@ -388,21 +401,21 @@ ACID guarantees:
 
 ### BASE: Eventual Consistency
 
-```
+```text
 Distributed System (multiple datacenters):
   User writes to DC-US: "I liked this post"
-  
+
 BASE guarantees:
   ✅ Availability: Write succeeds immediately (don't wait for other DCs)
   ✅ Soft State: Data might temporarily be inconsistent (DC-EU might not have the like yet)
   ⚠️ Eventual Consistency: After a few seconds, all DCs will have the like
-  
+
 Tradeoff: Slightly stale data, but system always available & responsive
 ```
 
 ### CAP Theorem Insight
 
-```
+```text
 CP Databases (Consistency + Partition Tolerance):
   ├─ HBase, Zookeeper, PostgreSQL
   ├─ If network partition, block writes to prevent inconsistency
@@ -423,7 +436,7 @@ CA Databases (Consistency + Availability):
 
 ---
 
-## ✅ Quick Revision Checklist — Databases
+## Quick Revision Checklist — Databases
 
 - [ ] Can I name three scenarios where I'd pick NoSQL over SQL with justification?
 - [ ] Do I know why composite index column order matters?
@@ -434,3 +447,10 @@ CA Databases (Consistency + Availability):
 - [ ] Can I explain why indexes slow down writes?
 - [ ] Do I understand polyglot persistence (using multiple databases)?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-scalability.md) · [Folder index](./README.md) · [Next →](./04-caching.md)
+
+<!-- nav:end -->

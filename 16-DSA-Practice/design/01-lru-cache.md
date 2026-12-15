@@ -152,3 +152,11 @@ module.exports = { LRUCache, LRUCacheClassic };
 // 1. Add TTL-based expiry (evict on capacity AND age).
 // 2. Extend into an LFU Cache (see ./lfu-cache.js in this same folder).
 ```
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-lfu-cache.md)
+
+<!-- nav:end -->

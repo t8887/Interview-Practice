@@ -1,4 +1,13 @@
-# 📨 Message Queues
+---
+title: Message Queues
+description: Notes on Message Queues.
+tags: [system-design, message, queues]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Message Queues
 
 > **Chief Architect Note:** Message queues are the nervous system of distributed systems. They decouple services, handle failures gracefully, and enable asynchronous processing at scale.
 
@@ -10,7 +19,7 @@
 
 **Distributed event streaming platform designed for high-throughput, durability, and replay.**
 
-```
+```text
 Topic: "orders.created"
   ├─ Partition 0: [msg1, msg2, msg3, ...]
   ├─ Partition 1: [msg4, msg5, msg6, ...]
@@ -38,19 +47,19 @@ Consumers read from topic:
 
 **Consumer Group:** Multiple consumers consuming same topic. Each partition assigned to one consumer in the group.
 
-```
+```text
 Topic: "orders.created" has 4 partitions
 
 Consumer Group "inventory-service" has 2 consumers:
   ├─ Consumer A: reads partitions 0, 1
   └─ Consumer B: reads partitions 2, 3
-  
+
 Result: 4 partitions processed in parallel by 2 consumers
 ```
 
 ### Kafka Implementation
 
-```javascript
+```js
 const kafka = new Kafka({
   clientId: 'my-app',
   brokers: ['kafka-1:9092', 'kafka-2:9092', 'kafka-3:9092']  // 3 brokers
@@ -62,9 +71,9 @@ await producer.connect();
 
 app.post('/orders', async (req, res) => {
   const order = { id: generateId(), ...req.body };
-  
+
   await db.insert('orders', order);
-  
+
   // Publish to Kafka
   await producer.send({
     topic: 'orders.created',
@@ -76,7 +85,7 @@ app.post('/orders', async (req, res) => {
       }
     ]
   });
-  
+
   res.json(order);
 });
 
@@ -88,7 +97,7 @@ await consumer.run({
   eachMessage: async ({ topic, partition, message }) => {
     const order = JSON.parse(message.value);
     console.log(`[Partition ${partition}] Processing order ${order.id}`);
-    
+
     // Process: decrease inventory
     for (const item of order.items) {
       await decrementInventory(item.productId, item.quantity);
@@ -119,7 +128,7 @@ await consumer.run({
 
 **Traditional message broker. Each message processed by exactly one consumer, then deleted.**
 
-```
+```text
 Producer sends message to Exchange
 
 Exchange (like a post office):
@@ -140,7 +149,7 @@ Consumer:
 
 ### Message Routing
 
-```
+```text
 Exchange: "orders"
   ├─ Routing rule: "orders.*"
   ├─ Routes to Queue "inventory-queue"
@@ -158,54 +167,54 @@ Each consumer (inventory, payment, notification):
 
 ### RabbitMQ Implementation
 
-```javascript
+```js
 const amqp = require('amqplib');
 
 async function startRabbitMQ() {
   const connection = await amqp.connect('amqp://localhost');
   const channel = await connection.createChannel();
-  
+
   // Declare exchange
   await channel.assertExchange('orders', 'topic', { durable: true });
-  
+
   // Declare queues and bindings
   const inventoryQueue = await channel.assertQueue('inventory-queue', { durable: true });
   const paymentQueue = await channel.assertQueue('payment-queue', { durable: true });
-  
+
   // Route messages
   await channel.bindQueue(inventoryQueue.queue, 'orders', 'orders.created');
   await channel.bindQueue(paymentQueue.queue, 'orders', 'orders.created');
-  
+
   // Producer
   app.post('/orders', (req, res) => {
     const order = { id: generateId(), ...req.body };
-    
+
     channel.publish(
       'orders',
       'orders.created',
       Buffer.from(JSON.stringify(order))
     );
-    
+
     res.json(order);
   });
-  
+
   // Inventory consumer
   channel.consume(inventoryQueue.queue, async (msg) => {
     const order = JSON.parse(msg.content.toString());
     console.log(`Inventory: Processing order ${order.id}`);
-    
+
     for (const item of order.items) {
       await decrementInventory(item.productId, item.quantity);
     }
-    
+
     channel.ack(msg);  // Confirm message processed
   });
-  
+
   // Payment consumer (independent)
   channel.consume(paymentQueue.queue, async (msg) => {
     const order = JSON.parse(msg.content.toString());
     console.log(`Payment: Processing order ${order.id}`);
-    
+
     await processPayment(order.userId, order.total);
     channel.ack(msg);  // Confirm message processed
   });
@@ -232,7 +241,7 @@ async function startRabbitMQ() {
 
 **Simple publish-subscribe, no persistence.**
 
-```javascript
+```js
 const redis = require('redis');
 const publisher = redis.createClient();
 const subscriber = redis.createClient();
@@ -251,6 +260,7 @@ app.post('/chat', (req, res) => {
 ```
 
 **Characteristics:**
+
 - Messages NOT persisted — if subscriber is offline, message is lost
 - Fire-and-forget — publisher doesn't know if anyone subscribed
 - Multiple subscribers all receive same message simultaneously
@@ -261,7 +271,7 @@ app.post('/chat', (req, res) => {
 
 **Managed Pub/Sub with multiple subscriber types.**
 
-```
+```text
 SNS Topic: "orders.created"
   ├─ Subscribe: Lambda function (auto-scale inventory)
   ├─ Subscribe: SQS queue (store event in data warehouse)
@@ -277,16 +287,16 @@ Publisher publishes once:
 
 **Solution: Kafka + Pub/Sub hybrid**
 
-```
+```text
 Kafka Topic: "user.notifications"
   ├─ Partition 0-99 (100 partitions)
   └─ Contains all user notifications
-  
+
 Consumer Group "notification-workers" has 100 consumers:
   ├─ Worker 0: handles partition 0 → pushes to users in partition 0
   ├─ Worker 1: handles partition 1 → pushes to users in partition 1
   └─ ... (100 workers in parallel)
-  
+
 Result: 10M users notified in ~10-30 seconds (parallel processing)
 ```
 
@@ -298,7 +308,7 @@ Result: 10M users notified in ~10-30 seconds (parallel processing)
 
 When a message cannot be processed (poison message, malformed, external service down), it's automatically moved to a Dead Letter Queue for inspection and retry.
 
-```
+```text
 Normal Queue: "payment-processing"
   ├─ Consumer processes message
   ├─ If error after 3 retries: MOVE to DLQ
@@ -312,7 +322,7 @@ DLQ: "payment-processing-dlq"
 
 ### DLQ Implementation
 
-```javascript
+```js
 // RabbitMQ with DLQ
 const channel = await connection.createChannel();
 
@@ -369,6 +379,7 @@ setInterval(async () => {
 ## 6.5 Deloitte Client Example: Document Processing Pipeline
 
 **Scenario:** Risk team uploads documents. System needs to:
+
 1. Store document in S3
 2. Extract text
 3. Classify document
@@ -376,7 +387,7 @@ setInterval(async () => {
 
 Using Kafka + DLQ:
 
-```javascript
+```js
 const kafka = new Kafka({
   clientId: 'document-processor',
   brokers: ['kafka1:9092', 'kafka2:9092', 'kafka3:9092']
@@ -394,13 +405,13 @@ app.post('/documents', async (req, res) => {
     uploadedAt: new Date(),
     url: null  // Will be set after upload
   };
-  
+
   // 1. Upload file to S3
   doc.url = await s3.upload(req.file.buffer, `documents/${doc.id}`);
-  
+
   // 2. Save to database
   await db.insert('documents', doc);
-  
+
   // 3. Publish event
   await producer.send({
     topic: 'documents.uploaded',
@@ -409,7 +420,7 @@ app.post('/documents', async (req, res) => {
       value: JSON.stringify(doc)
     }]
   });
-  
+
   res.json(doc);
 });
 
@@ -419,22 +430,22 @@ await consumer.subscribe({ topic: 'documents.uploaded' });
 await consumer.run({
   eachMessage: async ({ message }) => {
     const doc = JSON.parse(message.value);
-    
+
     try {
       // Extract text from document
       const text = await extractTextFromS3(doc.url);
-      
+
       // Classify document
       const classification = await classifyWithAI(text);
-      
+
       // Update database
       await db.query(
         'UPDATE documents SET classification = ?, extracted_text = ?, status = "processed" WHERE id = ?',
         [classification, text, doc.id]
       );
-      
+
       console.log(`Document ${doc.id} processed: ${classification}`);
-      
+
     } catch (error) {
       console.error(`Failed to process ${doc.id}:`, error);
       // Message will be retried (Kafka semantics)
@@ -452,10 +463,10 @@ await dlqConsumer.run({
   eachMessage: async ({ message }) => {
     const doc = JSON.parse(message.value);
     console.error(`DLQ: Document ${doc.id} failed processing`);
-    
+
     // Alert team
     await sendAlert(`Document ${doc.id} failed: manual review needed`);
-    
+
     // Update document status
     await db.query(
       'UPDATE documents SET status = "failed" WHERE id = ?',
@@ -467,7 +478,7 @@ await dlqConsumer.run({
 
 ---
 
-## ✅ Quick Revision Checklist — Message Queues
+## Quick Revision Checklist — Message Queues
 
 - [ ] Can I explain the difference between Kafka (topic) and RabbitMQ (queue)?
 - [ ] Do I know when to use Kafka vs RabbitMQ?
@@ -478,3 +489,10 @@ await dlqConsumer.run({
 - [ ] Can I explain idempotency and why it matters for retries?
 - [ ] Do I know how to monitor message queue health (lag, DLQ growth)?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./05-system-architecture.md) · [Folder index](./README.md) · [Next →](./07-reliability-and-availability.md)
+
+<!-- nav:end -->

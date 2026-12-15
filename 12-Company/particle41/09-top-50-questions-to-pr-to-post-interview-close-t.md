@@ -2,7 +2,6 @@
 title: Top 50 questions to prepare to Post-interview — close the repo gaps
 description: 'Part 9 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: Top 50 questions to prepare; Top 15 live-coding problems; Rapid revi…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 9/9
@@ -10,7 +9,7 @@ part: 9/9
 
 # Top 50 questions to prepare to Post-interview — close the repo gaps
 
-## 43. 🎯 Top 50 questions to prepare
+## 43. Top 50 questions to prepare
 
 Ranked by probability. 🔥 almost-certain fundamentals · 🟠 high probability · 🟡 worth preparing.
 
@@ -83,15 +82,15 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 - [ ] 2. **Longest substring without repeating characters** — §17 P2
 - [ ] 3. **Valid parentheses** — §17 P3
 - [ ] 4. **Frequency counter / group anagrams** — §17 P5, P10
-- [ ] 5. **Array/object transformation — group and aggregate** — §37 B3 *(the most realistic full-stack task on this list)*
+- [ ] 5. **Array/object transformation — group and aggregate** — §37 B3 _(the most realistic full-stack task on this list)_
 - [ ] 6. **Debounce** — §17 P13
 - [ ] 7. **Throttle** — §17 P14
-- [ ] 8. **Promise concurrency limiter** — §17 P15 *(the strongest senior signal)*
+- [ ] 8. **Promise concurrency limiter** — §17 P15 _(the strongest senior signal)_
 - [ ] 9. **Retry with exponential backoff** — §17 P16
 - [ ] 10. **Flatten a nested array, recursive and iterative** — §17 P11
 - [ ] 11. **React: fetch with loading, error, empty, retry** — §15.2 exercise 6
 - [ ] 12. **React: searchable list with debounce** — §15.2 exercise 1
-- [ ] 13. **CSS: 3×3 grid, three diagonal items, responsive** — §16.2 🟢 *reported*
+- [ ] 13. **CSS: 3×3 grid, three diagonal items, responsive** — §16.2 🟢 _reported_
 - [ ] 14. **SQL: top-N per group, and optimise a slow query** — §18.2 problems 6 and 15
 - [ ] 15. **Express: find and fix the bugs** — §25 B7, B10, B11
 
@@ -101,7 +100,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 
 ## 45. Rapid revision checklists
 
-### 🌙 Night before
+### Night before
 
 - [ ] Re-read §1 (red flags) and §7.1 (your three gaps)
 - [ ] §9 output quiz — the ones you missed last time only
@@ -123,7 +122,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 - [ ] Three questions to ask, written down (§36)
 - [ ] Sleep. A tired brain fails live coding faster than a gap in knowledge does.
 
-### ⏰ Two hours before
+### Two hours before
 
 - [ ] Re-read §1 only — nothing new goes in now
 - [ ] Say the Node architecture answer aloud, once
@@ -137,7 +136,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 - [ ] Eat something. Low blood sugar reads as slow thinking.
 - [ ] Stop revising 30 minutes before. Cramming past this point lowers performance.
 
-### ⚡ Thirty minutes before
+### Thirty minutes before
 
 - [ ] **IDE open**, empty folder ready, an untitled `scratch.mjs` already created
 - [ ] **`node -v` run in a terminal** — Node working, terminal working, in the same window you will share
@@ -163,7 +162,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 | **Built In — Full Stack Javascript Developer** (`builtin.com/job/full-stack-javascript-developer/3959493`) | ✅ **Fetched live.** Longer responsibility list corroborating the above, adding OpenAPI documentation, sprint planning, standups, mentoring juniors. **Listing marked removed 27 Jan 2026.** **No AI-tool mention** | 2026-09-09 | Full Stack JS (adjacent, now closed) | 🔵 High — corroborating, slightly stale |
 | **particle41.com** | ✅ **Fetched live.** AI & software development consulting; managed engineering capacity; services list; founder Ben Johnson, five exits; Frisco TX; senior-only staffing; healthcare, fintech, logistics, SaaS; **"Agentic Software Factory"** — engineers direct AI agents and review outputs; no equity, no lock-in, client owns IP | 2026-09-09 | Company | ✅ **Verified — official** |
 | **Greenhouse job board index** | ✅ **Fetched live.** ~26 openings; India-remote for most software roles; separate .NET, Frontend, Python, QA, AI Engineer, Data Engineer, DevOps postings; a Pune hybrid role appears in the listing | 2026-09-09 | All roles | ✅ Verified |
-| **Glassdoor — Particle41 interviews** | ⚠️ **DIRECT FETCH BLOCKED — HTTP 403 on two attempts** (`.com` and `.co.in`). Evidence below is from **search-result summaries only**, not the raw posts: process shape (HR screen → technical rounds → live coding React/CSS/div positioning/frontend architecture → team lead); one report of HR call → HR head → technical → HR salary, completed in 3 days; ~10–12 reports across **all** titles; 58–60% positive; difficulty 3.0–3.1/5; ~12 days average; QA Analyst and Software Developer rated hardest; one report describing interviewers as arrogant and unprepared | 2026-09-09 | Software Developer, QA, mixed | 🟢 **Reported, but second-hand.** I could not read the original posts. Treat the *shape* as reliable and any specific wording as approximate |
+| **Glassdoor — Particle41 interviews** | ⚠️ **DIRECT FETCH BLOCKED — HTTP 403 on two attempts** (`.com` and `.co.in`). Evidence below is from **search-result summaries only**, not the raw posts: process shape (HR screen → technical rounds → live coding React/CSS/div positioning/frontend architecture → team lead); one report of HR call → HR head → technical → HR salary, completed in 3 days; ~10–12 reports across **all** titles; 58–60% positive; difficulty 3.0–3.1/5; ~12 days average; QA Analyst and Software Developer rated hardest; one report describing interviewers as arrogant and unprepared | 2026-09-09 | Software Developer, QA, mixed | 🟢 **Reported, but second-hand.** I could not read the original posts. Treat the _shape_ as reliable and any specific wording as approximate |
 | **Glassdoor — Particle41 reviews (Pune)** | ⚠️ Same 403 limitation, search summaries only: overall 3.9/5 from 49 reviews; Pune 3.6/5 from 29 reviews; Pune work-life 3/5, D&I 2.9/5, culture 3.2/5, career 3.5/5; 71% of Pune employees would recommend | 2026-09-09 | Company, Pune | 🟡 Medium — aggregate numbers, unverified individually |
 | **AmbitionBox** | ❌ **No independently verifiable role-specific Particle41 interview evidence found or accessed.** Searches surfaced no Particle41 interview pages | 2026-09-09 | — | ❌ **No evidence** |
 | **Fishbowl** | ❌ **No independently verifiable role-specific Particle41 interview evidence found or accessed.** | 2026-09-09 | — | ❌ **No evidence** |
@@ -177,7 +176,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 Stated plainly, so you do not over-trust this document:
 
 1. **The Full Stack JavaScript interview sequence is not publicly confirmed.** The §3.2 model is an inference from a Software Developer report plus QA reports plus the fact that you have an assessment. Treat every stage below `█████` as a plan, not a fact.
-2. **No public report describes a Particle41 *assessment*.** Section 5's format assumptions are mine. **Fill in §5.1 from your invite email.**
+2. **No public report describes a Particle41 _assessment_.** Section 5's format assumptions are mine. **Fill in §5.1 from your invite email.**
 3. **The AI-review angle is company positioning, not role evidence.** Neither JD I fetched mentions AI tools at all. §29 is worth preparing because the company sells the model, not because the role's posting asks for it.
 4. **The evidence base is roughly ten to twelve interview reports across all job titles.** That is thin. Anything in this file marked 🟠 was generated by me.
 5. **Glassdoor was never read directly.** Every 🟢 claim came through search summaries. The process shape recurs across independent summaries, which is why I trust the shape; individual wording may be imprecise.
@@ -205,4 +204,12 @@ Then add a row for Particle41 to [12-Company/INDEX.md](../README.md), log every 
 
 ---
 
-*Built 2026-09-09. Evidence classified per §2. Sources and their limits in §46. Nothing about Onkar's experience is invented — every project fact traces to a file in this repository, and the one internal inconsistency found is flagged in §30.1 rather than smoothed over.*
+_Built 2026-09-09. Evidence classified per §2. Sources and their limits in §46. Nothing about Onkar's experience is invented — every project fact traces to a file in this repository, and the one internal inconsistency found is flagged in §30.1 rather than smoothed over._
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./08-team-lead-manager-roun-to-reported-versus-predic.md) · [Folder index](./README.md) · [Next →](./technical-interview-prep.md)
+
+<!-- nav:end -->

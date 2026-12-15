@@ -28,3 +28,5 @@ _meta/restructure/tmp/
 *.winmd
 *.msi
 _meta/restructure/baseline.json
+_meta/restructure/anchors.json
+_meta/restructure/tmp-normalize.log

@@ -1,3 +1,11 @@
+---
+title: Metron Security — DoSelect Code Test Prep
+description: 'Role: Senior Software Engineer, Pune (Cyber Security Product Engineering) Stack in JD: Node.js, NestJS, Next.js, TypeScript | REST/GraphQL | SQL/NoSQL |…'
+tags: [company, metron, security]
+status: active
+updated: 2026-08-19
+---
+
 # Metron Security — DoSelect Code Test Prep
 
 **Role:** Senior Software Engineer, Pune (Cyber Security Product Engineering)
@@ -222,6 +230,7 @@ Rules of survival: never leave a problem at 0 — partial credit is real. Read o
 **What Metron actually does:** Not a product company in the classic sense — they're the integration/automation specialists of the security world. Since 2014 they've built connectors and automation for 150+ security platforms (Splunk, IBM QRadar, ServiceNow, CrowdStrike, Cybereason, Cortex XSOAR — SIEM/SOAR/XDR ecosystems), serving security vendors and MSSPs on a fixed-cost model. HQ Novato, California; dev offices in Pune (Baner) and Bangalore. The JD you have is for their newer product engineering track — building their own security products, not just client integrations. Good question to ask them: "How is the product team separated from the services/integration business?"
 
 **Your fit map:**
+
 - Strong: Node.js/TypeScript depth, event-driven + high-volume processing (UTEC serverless at 6M users), security exposure (VAPT remediation at iProgrammer), LLM integration in production (EY Risk.ai — their "AI-Driven Products" bonus point, hit it hard), AWS, CI/CD, GitHub profile to share (they explicitly ask!)
 - Gaps to close before the tech interview (NOT needed for this coding test): **NestJS** (modules, providers/DI, decorators, guards vs interceptors vs pipes, exception filters) and **Next.js** (App Router, SSR vs SSG vs ISR, server components, API routes). Both are thin frameworks over what you already know — 2 focused evenings each.
 
@@ -236,3 +245,11 @@ Rules of survival: never leave a problem at 0 — partial credit is real. Read o
 3. What do you do if stuck at minute 25 on problem 2? (Submit brute force for partial credit, then optimize.)
 4. `[1,2].sort()` vs `[10,9].sort()` — why is only one of them wrong? (String comparison: "10" < "9".)
 5. In `asyncPool`, what does `Promise.race(executing)` accomplish? (Blocks the loop until any in-flight task settles, freeing a concurrency slot.)
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

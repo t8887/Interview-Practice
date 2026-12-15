@@ -1,3 +1,11 @@
+---
+title: 17-CS-Fundamentals/os
+description: Confirmed absolute-zero coverage during /prep-analyze and /prep-gaps — no file anywhere in the repo touches processes, threads, scheduling, or memory paging…
+tags: [cs-fundamentals, os]
+status: draft
+updated: 2026-08-19
+---
+
 # 17-CS-Fundamentals/os
 
 Confirmed absolute-zero coverage during `/prep-analyze` and `/prep-gaps` — no file anywhere in the repo touches processes, threads, scheduling, or memory paging (`_meta/PRODUCT_COMPANY_READINESS.md`: 0.5/5, "no file, no folder, zero references"). P0 per `_meta/SKILL_GAP_ANALYSIS.md`.
@@ -10,3 +18,11 @@ Confirmed absolute-zero coverage during `/prep-analyze` and `/prep-gaps` — no 
 - `04-deadlocks-filesystems.md` — cross-link to the MySQL deadlock reproduction planned in `17-CS-Fundamentals/database-internals/` (same underlying concept, different layer).
 
 **Completion criteria (from the roadmap, not "read the chapter"):** explain process vs. thread vs. Node worker in 2 minutes aloud, recorded.
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

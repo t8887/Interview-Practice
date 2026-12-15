@@ -1,12 +1,23 @@
+---
+title: TypeScript Narrowing & Type Guards — Deep Dive
+description: Notes on TypeScript Narrowing & Type Guards — Deep Dive.
+tags: [typescript, narrowing]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # TypeScript Narrowing & Type Guards — Deep Dive
 
 ## What is Narrowing?
+
 Narrowing is when TypeScript refines a type to a more specific type within a code block.
 
 ## Built-in Narrowing
 
 ### typeof Guard
-```typescript
+
+```ts
 function padLeft(value: string | number, padding: string | number): string {
     if (typeof padding === "number") {
         // padding is narrowed to `number`
@@ -18,7 +29,8 @@ function padLeft(value: string | number, padding: string | number): string {
 ```
 
 ### Truthiness Narrowing
-```typescript
+
+```ts
 function printName(name: string | null | undefined) {
     if (name) {
         // name is narrowed to `string` (excludes null, undefined, "")
@@ -33,7 +45,8 @@ function getLength(arr: string[] | null): number {
 ```
 
 ### Equality Narrowing
-```typescript
+
+```ts
 function compare(x: string | number, y: string | boolean) {
     if (x === y) {
         // Both are narrowed to `string` (only common type)
@@ -44,7 +57,8 @@ function compare(x: string | number, y: string | boolean) {
 ```
 
 ### instanceof Guard
-```typescript
+
+```ts
 function logError(err: Error | string) {
     if (err instanceof Error) {
         console.log(err.message); // Error type
@@ -56,7 +70,8 @@ function logError(err: Error | string) {
 ```
 
 ### in Operator
-```typescript
+
+```ts
 interface Fish { swim(): void; }
 interface Bird { fly(): void; }
 
@@ -72,7 +87,8 @@ function move(animal: Fish | Bird) {
 ## Custom Type Guards
 
 ### Type Predicate (is)
-```typescript
+
+```ts
 interface User { type: 'user'; name: string; email: string; }
 interface Admin { type: 'admin'; name: string; permissions: string[]; }
 
@@ -91,7 +107,8 @@ function greet(person: User | Admin) {
 ```
 
 ### Assertion Function
-```typescript
+
+```ts
 function assertDefined<T>(value: T | null | undefined, name: string): asserts value is T {
     if (value === null || value === undefined) {
         throw new Error(`${name} is not defined`);
@@ -106,9 +123,10 @@ function processUser(user: User | null) {
 ```
 
 ## Discriminated Unions (Most Important Pattern)
-```typescript
+
+```ts
 // The shared property (kind/type/status) is the discriminant
-type Shape = 
+type Shape =
     | { kind: 'circle'; radius: number }
     | { kind: 'rectangle'; width: number; height: number }
     | { kind: 'triangle'; base: number; height: number };
@@ -140,7 +158,8 @@ function areaExhaustive(shape: Shape): number {
 ```
 
 ### Real-World: API Response
-```typescript
+
+```ts
 type ApiResult<T> =
     | { status: 'loading' }
     | { status: 'success'; data: T }
@@ -159,7 +178,8 @@ function renderResult<T>(result: ApiResult<T>) {
 ```
 
 ### Real-World: Redux Actions
-```typescript
+
+```ts
 type Action =
     | { type: 'FETCH_START' }
     | { type: 'FETCH_SUCCESS'; payload: User[] }
@@ -181,14 +201,15 @@ function reducer(state: State, action: Action): State {
 ```
 
 ## Control Flow Analysis
-```typescript
+
+```ts
 function example(x: string | number | boolean) {
     if (typeof x === "string") {
         // x is string here
         return x.toUpperCase();
     }
     // x is number | boolean here (string eliminated)
-    
+
     if (typeof x === "number") {
         // x is number here
         return x.toFixed(2);
@@ -200,11 +221,36 @@ function example(x: string | number | boolean) {
 
 ## Interview Questions
 
-**Q: What is a discriminated union?**
-> A union of types that share a common literal type property (the discriminant). TypeScript uses switch/if on that property to narrow to the specific variant. It's the primary pattern for modeling state machines, API responses, and Redux actions in TypeScript.
+### Q1. What is a discriminated union?
 
-**Q: What's the difference between `as` (type assertion) and type guards?**
-> `as` forces TypeScript to treat a value as a type — no runtime check, can be wrong. Type guards (`typeof`, `instanceof`, `in`, custom `is` predicates) narrow types based on runtime checks — they're safe because the runtime behavior matches the type system.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you ensure exhaustive handling of a union?**
-> Use a never check in the default case. If a new variant is added to the union but not handled, TypeScript will error because the value can't be assigned to `never`.
+A union of types that share a common literal type property (the discriminant). TypeScript uses switch/if on that property to narrow to the specific variant. It's the primary pattern for modeling state machines, API responses, and Redux actions in TypeScript.
+
+</details>
+
+### Q2. What's the difference between `as` (type assertion) and type guards?
+
+<details>
+<summary>Answer</summary>
+
+`as` forces TypeScript to treat a value as a type — no runtime check, can be wrong. Type guards (`typeof`, `instanceof`, `in`, custom `is` predicates) narrow types based on runtime checks — they're safe because the runtime behavior matches the type system.
+
+</details>
+
+### Q3. How do you ensure exhaustive handling of a union?
+
+<details>
+<summary>Answer</summary>
+
+Use a never check in the default case. If a new variant is added to the union but not handled, TypeScript will error because the value can't be assigned to `never`.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-utility-types.md) · [Folder index](./README.md) · [Next →](./04-interfaces-vs-types.md)
+
+<!-- nav:end -->

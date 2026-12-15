@@ -1,7 +1,10 @@
 ---
-topic: sqlplay — MySQL Interview Playground
+title: sqlplay — How to Use the MySQL Playground
+description: A real, seeded MySQL 8.4 database for practising the SQL in this folder against actual data — because reading 01-joins-indexing.md is exposure, and running…
+tags: [sql-mysql-mongodb, playground]
 level: reference
 status: solid
+updated: 2026-12-15
 last_reviewed: 2026-09-07
 next_review: 2026-09-21
 ---
@@ -33,7 +36,7 @@ So: **use the WSL route now** (§2). Install Docker later if you want the contai
 
 ## 2. Quickstart — the WSL route (works on this machine)
 
-### 2.1 Is it already loaded?
+### 2.1 Is it already loaded
 
 The build in [../COMPATIBILITY.md §5](../06-mysql-8-4-lts-compatibility.md) was verified on this WSL MySQL, so the `sqlplay` database may already exist. Check:
 
@@ -121,13 +124,13 @@ SHOW TABLES;
 ./q.sh -f mine.sql --check solutions/02-departments-with-no-employees.sql
 ```
 
-```
+```text
 MATCH — same result set (1 rows). row order ignored — pass --ordered if the question says ORDER BY
 ```
 
 or, when you got it wrong:
 
-```
+```text
 DIFFER — yours 0 rows, reference 1 rows.
   < yours          > reference
   ------------------------------------------------
@@ -140,7 +143,7 @@ Six reference answers ship in `solutions/`, each aimed at a fixture the seed del
 
 | File | Question | The mistake it catches |
 |---|---|---|
-| `01-second-highest-salary.sql` | 2nd highest **distinct** salary | `LIMIT 1,1` returns the second *row*, not the second *value* — breaks on ties |
+| `01-second-highest-salary.sql` | 2nd highest **distinct** salary | `LIMIT 1,1` returns the second _row_, not the second _value_ — breaks on ties |
 | `02-departments-with-no-employees.sql` | Departments with nobody in them | `INNER JOIN` can never return absence. Expect exactly 1 row (dept 9, Legal) |
 | `03-customers-with-no-orders.sql` | Customers who never ordered | `NOT IN` against a NULLable column silently returns nothing |
 | `04-products-never-ordered.sql` | Products in no order line | Expect exactly 10 rows (ids 121–130) |
@@ -165,7 +168,7 @@ Every snippet already written in those four note files runs here unchanged — t
 | | What it does | When |
 |---|---|---|
 | **soft reset** — `reset.sql` then `seed.sql` | Truncates and reloads data. **Keeps schema objects and any index you added.** | 95% of the time. After a lab that mutated rows |
-| **hard reset** — drop and reload everything | Back to the shipped state, *including* removing indexes you added | When you want the deliberately-missing index gone again (§6) |
+| **hard reset** — drop and reload everything | Back to the shipped state, _including_ removing indexes you added | When you want the deliberately-missing index gone again (§6) |
 
 ```bash
 # soft
@@ -180,7 +183,7 @@ The seed contains **no `RAND()` and no `NOW()`** — every value is a fixed lite
 
 ### 3.5 Two-session locking labs
 
-[02-transactions-isolation.md](../02-transactions-isolation.md) needs two *separate connections* — that is the entire point, since each has its own transaction. Open two terminals:
+[02-transactions-isolation.md](../02-transactions-isolation.md) needs two _separate connections_ — that is the entire point, since each has its own transaction. Open two terminals:
 
 ```bash
 # terminal 1
@@ -253,7 +256,7 @@ A solution that silently starts returning zero rows after a schema change still 
 | Table | Rows | Why it is shaped that way |
 |---|---:|---|
 | `departments` | 9 | Dept 9 (Legal) has **zero employees** — the `LEFT JOIN … IS NULL` case |
-| `employees` | 62 | Self-referencing `manager_id`, **≥5 levels deep** for recursive CTEs; some staff out-earn their manager; odd *and* even department sizes so median works both ways |
+| `employees` | 62 | Self-referencing `manager_id`, **≥5 levels deep** for recursive CTEs; some staff out-earn their manager; odd _and_ even department sizes so median works both ways |
 | `customers` | 130 | Some have **zero orders**; `phone` is deliberately NULLable |
 | `categories` | 16 | |
 | `suppliers` | 32 | 8 countries |
@@ -281,7 +284,7 @@ Plus a `users` view (→ `customers`, `ALGORITHM=MERGE`) and a trigger keeping `
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `ERROR 1045 Access denied` | The root password is whatever you set when installing MySQL in WSL — it is **not** `sqlplay`. `.env.example` describes the *Docker* container's credentials | Use your own password, or §2.3's `~/.my.cnf` |
+| `ERROR 1045 Access denied` | The root password is whatever you set when installing MySQL in WSL — it is **not** `sqlplay`. `.env.example` describes the _Docker_ container's credentials | Use your own password, or §2.3's `~/.my.cnf` |
 | `ERROR 1064 … near 'rank'` | `RANK`, `ROW_NUMBER`, `LAG`, `OVER`, `RECURSIVE` and friends became **reserved words in 8.0.2** | `` AS `rank` `` or rename to `rnk`. [../COMPATIBILITY.md §3](../06-mysql-8-4-lts-compatibility.md) — four statements in this folder still trip it |
 | Client cannot authenticate at all | `mysql_native_password` is **gone in 8.4** | Upgrade the client/driver; do not re-enable the plugin. [../COMPATIBILITY.md §1](../06-mysql-8-4-lts-compatibility.md) |
 | `bad interpreter: /bin/bash^M` | CRLF line endings on a `.sh` | Fixed repo-wide by the new `.gitattributes`; for an already-broken file: `dos2unix verify.sh` |
@@ -316,9 +319,9 @@ The container also gets the slow-query log at `long_query_time=0.2` and `innodb-
 
 You already have **SQLTools** and **Remote-WSL** installed. This gives you a proper editor, a results grid, schema autocomplete and query history — much better than the CLI for writing and eyeballing queries.
 
-**The one thing that matters: run VS Code *inside* WSL.** Measured on this machine — MySQL listens on `*:3306` inside WSL, but from Windows neither `127.0.0.1:3306` nor the WSL IP (`172.21.x.x:3306`) is reachable, because WSL2 is on default NAT networking with no `.wslconfig`. A Windows-side SQLTools window will simply fail to connect.
+**The one thing that matters: run VS Code _inside_ WSL.** Measured on this machine — MySQL listens on `*:3306` inside WSL, but from Windows neither `127.0.0.1:3306` nor the WSL IP (`172.21.x.x:3306`) is reachable, because WSL2 is on default NAT networking with no `.wslconfig`. A Windows-side SQLTools window will simply fail to connect.
 
-```
+```text
 Ctrl+Shift+P  ->  "WSL: Reopen Folder in WSL"
 ```
 
@@ -359,3 +362,19 @@ Then `wsl --shutdown` and reopen. Mirrored mode makes WSL services genuinely rea
 - [migration-notes.md](migration-notes.md) — how the four legacy note files map onto this schema
 - [../04-explain-performance-tuning.md](../04-explain-performance-tuning.md) — the file the missing index exists for
 - [../../17-CS-Fundamentals/database-internals/README.md](../../17-CS-Fundamentals/03-database-internals/README.md) — B-trees, MVCC, deadlocks underneath all of this
+
+## Notes
+
+<!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [SQL Playground — Migration Notes](./migration-notes.md) | How the five notes that already lived in 06-SQL-MySQL-MongoDB/ map onto the runnable database in playground/, and every decision that mapping forced. | intermediate |
+<!-- index:end -->
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

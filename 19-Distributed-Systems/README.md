@@ -1,3 +1,11 @@
+---
+title: 19-Distributed-Systems
+description: This is a consolidation-and-fix pass, not a from-scratch build.
+tags: [distributed-systems, distributed, systems]
+status: draft
+updated: 2026-08-19
+---
+
 # 19-Distributed-Systems
 
 **This is a consolidation-and-fix pass, not a from-scratch build.** `_meta/SKILL_GAP_ANALYSIS.md`'s biggest correction to the baseline: real, implementation-grade distributed-systems content already exists, correctly, scattered across `12-Company/` files — it just isn't organized as "the distributed systems chapter," and the two System-Design reference implementations that should anchor this domain have confirmed bugs.
@@ -24,3 +32,11 @@
 7. `07-clocks-ordering.md` — fully absent anywhere in the repo; write from scratch (logical clocks, vector clocks, NTP drift).
 
 **Completion criteria:** narrate the outbox pattern using your own Lambda architecture as the example, without notes.
+
+<!-- nav:start -->
+
+---
+
+[↑ Repository index](../README.md)
+
+<!-- nav:end -->

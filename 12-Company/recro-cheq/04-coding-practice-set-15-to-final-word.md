@@ -2,13 +2,14 @@
 title: Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks to Final word
 description: 'Part 4 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks; STAR Ba…'
 tags: [company, prep]
+status: active
 updated: 2026-08-19
 part: 4/4
 ---
 
 # Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks to Final word
 
-## 9. 💻 Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks
+## 9. Coding Practice Set — 15 JS Problems + 3 Machine-Coding Tasks
 
 > Rules of engagement: solve on paper/blank editor **before** opening the solution; say complexity out loud; narrate as you code (Recro interviewers grade communication). The promise pool is already solved at §3-Q10 — that one's a freebie.
 
@@ -284,7 +285,7 @@ class LRUCache {
 }
 ```
 
-JS `Map` preserves insertion order, so it replaces the classic hashmap+doubly-linked-list — but *say* you know the classic design (that's what makes it O(1) in other languages). Bridge: "this is Redis `allkeys-lru` in miniature (§6-Q17)."
+JS `Map` preserves insertion order, so it replaces the classic hashmap+doubly-linked-list — but _say_ you know the classic design (that's what makes it O(1) in other languages). Bridge: "this is Redis `allkeys-lru` in miniature (§6-Q17)."
 
 </details>
 
@@ -397,10 +398,11 @@ Ties to §3-Q24 (leaks = listeners never `off`'d) and Node's own `events` module
 </details>
 
 ---
+
 ### 9-MC. Machine-coding tasks (60–90 min format — build, then defend)
 
 **MC1. Rate limiter middleware — sliding window, per-user, Redis-backed with in-memory fallback.**
-*Spec: 100 requests/min per API key; 429 + Retry-After; must work across multiple replicas.*
+_Spec: 100 requests/min per API key; 429 + Retry-After; must work across multiple replicas._
 
 <details>
 <summary>✍️ Full solution</summary>
@@ -477,12 +479,12 @@ if (require.main === module) {
 }
 ```
 
-**Defense points:** sliding window vs fixed (edge bursts); sorted set = timestamps in window; `MULTI` for atomicity (upgrade path: single Lua script — fully race-free); memory Map fallback + the honest note that it under-limits with N replicas; fail-open/fail-closed as a *stated decision*; headers per draft RFC.
+**Defense points:** sliding window vs fixed (edge bursts); sorted set = timestamps in window; `MULTI` for atomicity (upgrade path: single Lua script — fully race-free); memory Map fallback + the honest note that it under-limits with N replicas; fail-open/fail-closed as a _stated decision_; headers per draft RFC.
 
 </details>
 
 **MC2. Card-due-date reminder service.**
-*Spec: daily 9 AM IST job; remind users with bills due in 3 days; no duplicate reminders; survives restarts; testable without waiting for 9 AM.*
+_Spec: daily 9 AM IST job; remind users with bills due in 3 days; no duplicate reminders; survives restarts; testable without waiting for 9 AM._
 
 <details>
 <summary>✍️ Full solution</summary>
@@ -543,7 +545,7 @@ if (process.argv.includes('--now')) {
 </details>
 
 **MC3. Paginated `GET /transactions` with Redis caching.**
-*Spec: filter by status, cursor pagination, cache page-1 responses 60s, invalidate on new transaction.*
+_Spec: filter by status, cursor pagination, cache page-1 responses 60s, invalidate on new transaction._
 
 <details>
 <summary>✍️ Full solution</summary>
@@ -616,13 +618,13 @@ app.use((err, req, res, next) => {                     // central error handler 
 app.listen(3000, () => console.log('on :3000'));
 ```
 
-**Defense points:** keyset pagination over OFFSET (§6-Q7) with the `(created_at, id)` tie-break; fetch-limit-plus-one for `hasMore`; opaque base64 cursor (clients can't fabricate offsets); cache page-1 only + jittered TTL + delete-on-write; limit cap (someone *will* send `?limit=100000`); and where you'd add the rate limiter from MC1 and validation.
+**Defense points:** keyset pagination over OFFSET (§6-Q7) with the `(created_at, id)` tie-break; fetch-limit-plus-one for `hasMore`; opaque base64 cursor (clients can't fabricate offsets); cache page-1 only + jittered TTL + delete-on-write; limit cap (someone _will_ send `?limit=100000`); and where you'd add the rate limiter from MC1 and validation.
 
 </details>
 
 ---
-<a id="sec10"></a>
-## 10. ⭐ STAR Bank + Client Round
+
+## 10. STAR Bank + Client Round
 
 ### 10.1 Eight STAR stories mapped to JD bullets
 
@@ -663,7 +665,7 @@ app.listen(3000, () => console.log('on :3000'));
 - **S:** MERN telemedicine platform on always-on EC2 — paying for idle at night, scaling manually for consult-hour peaks.
 - **T:** Re-architect for elasticity and lower ops burden with a small team.
 - **A:** Decomposed the Express monolith into Lambda handlers behind API Gateway; stateless-ified sessions (JWT + Redis); moved uploads to S3 presigned URLs; mitigated cold starts on hot paths (memory sizing, keep-warm pings); IaC'd the lot for repeatable deploys.
-- **R:** Infra cost dropped meaningfully (idle eliminated), peak handling became automatic, deploys simplified. **Honest caveat to volunteer:** "I'd also tell you where serverless *isn't* right — long-lived connections and steady high-throughput services — which is why K8s on GKE makes sense for a CheQ-style always-on payments core."
+- **R:** Infra cost dropped meaningfully (idle eliminated), peak handling became automatic, deploys simplified. **Honest caveat to volunteer:** "I'd also tell you where serverless _isn't_ right — long-lived connections and steady high-throughput services — which is why K8s on GKE makes sense for a CheQ-style always-on payments core."
 
 </details>
 
@@ -699,7 +701,7 @@ Use §8.4 verbatim: 245+ Lambdas, 5 environments, nested CloudFormation, change-
 
 - **S:** UTEC product owner requested "real-time" partner-inventory sync; engineering estimate ballooned (websockets, event infra, weeks of work).
 - **T:** Clarify what the business actually needed before the sprint committed.
-- **A:** Sat with the PO and traced the request to its source — a partner complaint about *day-old* data. Asked "what staleness is acceptable?" Answer: minutes. Proposed a 5-minute scheduled sync + on-demand refresh button; wrote the trade-off note (cost/complexity/latency) the PO could carry upward.
+- **A:** Sat with the PO and traced the request to its source — a partner complaint about _day-old_ data. Asked "what staleness is acceptable?" Answer: minutes. Proposed a 5-minute scheduled sync + on-demand refresh button; wrote the trade-off note (cost/complexity/latency) the PO could carry upward.
 - **R:** Shipped in days instead of weeks; the pattern ("interrogate the requirement, offer the cheapest thing that meets the real need") became how I engage POs. Maps to the JD's first bullet almost word-for-word.
 
 </details>
@@ -719,59 +721,65 @@ Use §8.4 verbatim: 245+ Lambdas, 5 environments, nested CloudFormation, change-
 - [ ] **1. "Walk me through the architecture of something you built end-to-end."** → S2 skeleton: React front → API Gateway → Node services → MySQL/Mongo split (§6-Q9 logic) → SQS async spine → Redis cache → CloudFormation CI/CD. Draw it; name the failure modes unprompted (queue backlog, cache stampede, replica lag). End: "and every mutation idempotent — I assume retries everywhere."
 - [ ] **2. "Why fintech? Why CheQ?"** → §1.4 model answer (problem 2% of CC transactions → engineering bar → profitable = disciplined).
 - [ ] **3. "How would you handle money amounts in our stack?"** → §5.9 in 60 seconds: integer paise end-to-end, `BIGINT`/`DECIMAL`, format at the edge, `0.1+0.2` demo if whiteboard available.
-- [ ] **4. "Payment succeeded at the bank but your DB write failed. Now what?"** → The gold-star answer: this is *why* state machines + recon exist. Webhook retries (PSP re-delivers) catch most; the status-poll sweeper (§5.1) catches stragglers; daily recon (§5.6) is the safety net; and the write itself should be transactional with the state transition so "partially recorded" can't exist. Never: "that can't happen."
-- [ ] **5. "Design a bill-reminder system for 5M users."** → MC2 scaled up: nightly query builds the day's reminder set (indexed `(due_date, status)` scan) → SQS/Pub-Sub → worker pool with per-provider rate limits → idempotency via `(bill_id, date)` unique key → DLQ + retry with backoff → metrics on sent/failed/latency. Mention timezone batching (send at 9 AM *user's* local hour) for bonus.
+- [ ] **4. "Payment succeeded at the bank but your DB write failed. Now what?"** → The gold-star answer: this is _why_ state machines + recon exist. Webhook retries (PSP re-delivers) catch most; the status-poll sweeper (§5.1) catches stragglers; daily recon (§5.6) is the safety net; and the write itself should be transactional with the state transition so "partially recorded" can't exist. Never: "that can't happen."
+- [ ] **5. "Design a bill-reminder system for 5M users."** → MC2 scaled up: nightly query builds the day's reminder set (indexed `(due_date, status)` scan) → SQS/Pub-Sub → worker pool with per-provider rate limits → idempotency via `(bill_id, date)` unique key → DLQ + retry with backoff → metrics on sent/failed/latency. Mention timezone batching (send at 9 AM _user's_ local hour) for bonus.
 - [ ] **6. "How do you make an API safe to retry?"** → §5.2 end-to-end: client UUID key → atomic server claim (DB unique constraint for money) → stored response replay → same key passed to PSP. Distinguish GET (naturally idempotent) / PUT (idempotent by semantics) / POST (needs the key).
-- [ ] **7. "Month-end: bill-due traffic 10×. What breaks first and what do you do?"** → Layer-by-layer: DB connection pool saturates (pool sizing, keyset pagination, read replicas for dashboards) → cache stampedes on hot billers (§6-Q18: jitter + mutex) → downstream PSP rate limits (client-side limiter + queue buffering + graceful degradation: accept-and-queue instead of reject) → autoscaling with pre-warm before known spikes ("month-end is *scheduled* load — scale on the calendar, not just on CPU").
+- [ ] **7. "Month-end: bill-due traffic 10×. What breaks first and what do you do?"** → Layer-by-layer: DB connection pool saturates (pool sizing, keyset pagination, read replicas for dashboards) → cache stampedes on hot billers (§6-Q18: jitter + mutex) → downstream PSP rate limits (client-side limiter + queue buffering + graceful degradation: accept-and-queue instead of reject) → autoscaling with pre-warm before known spikes ("month-end is _scheduled_ load — scale on the calendar, not just on CPU").
 - [ ] **8. "What do you know about UPI / BBPS?"** → Two sentences each, honestly bounded: "UPI: NPCI's real-time account-to-account rails — VPA addressing, PSP apps, collect vs pay flows, and India's default payment UX. BBPS (Bharat Connect): NPCI's interoperable bill-payment system — standardized biller onboarding, fetch-bill and pay-bill operations, which is what makes any-bank credit-card bill payment possible for apps like CheQ. I haven't integrated either directly — my gateway experience is e-commerce PSPs — but the integration disciplines (webhooks, recon, idempotency) are the same."
 - [ ] **9. "Why through Recro, and what's your commitment horizon?"** → "The role and client matter more to me than the paper the offer prints on — Recro got me to CheQ's problem space, that's the value. I'm looking for a multi-year run in fintech; if a conversion path exists I'd welcome it, but I'm signing up for the work either way." (Calm, zero defensiveness.)
 - [ ] **10. "You're 5+ years — this band is 2–5. Comfortable with the scope?"** → §1.2 script, compressed: "Yes — I optimized for domain and problem quality, not title. You get someone who's already made the mistakes on someone else's platform: idempotency, queue hygiene, security audits. I'm productive in week one and I mentor by default without needing it on my card."
 
 ### 10.3 Five sharp questions to ask them
 
-- [ ] 1. **(Recro round)** "What's the payroll and benefits entity for this deployment — Recro or CheQ — and how do appraisals work while deployed?" *(You need this answer anyway; asking it crisply signals experience with the model.)*
+- [ ] 1. **(Recro round)** "What's the payroll and benefits entity for this deployment — Recro or CheQ — and how do appraisals work while deployed?" _(You need this answer anyway; asking it crisply signals experience with the model.)_
 - [ ] 2. **(Recro round)** "What's the track record of Recro deployments at CheQ converting to full-time — is there a defined policy or timeline?"
 - [ ] 3. **(CheQ round)** "How is engineering structured — pods by product area (bills, rewards, lending, Wisor)? Which pod is this seat in, and who reviews my code?"
-- [ ] 4. **(CheQ round)** "How is the batch/reconciliation estate split between Node and Python today, and where do you want it to go?" *(Directly probes the JD's Python line — and tells you how much §4 will matter on the job.)*
-- [ ] 5. **(CheQ round)** "What does on-call look like for payment-critical services — rotation size, incident volume, and what's the last incident the team did a post-mortem on?" *(Their answer tells you about engineering maturity more than any pitch.)*
+- [ ] 4. **(CheQ round)** "How is the batch/reconciliation estate split between Node and Python today, and where do you want it to go?" _(Directly probes the JD's Python line — and tells you how much §4 will matter on the job.)_
+- [ ] 5. **(CheQ round)** "What does on-call look like for payment-critical services — rotation size, incident volume, and what's the last incident the team did a post-mortem on?" _(Their answer tells you about engineering maturity more than any pitch.)_
 
 ---
-<a id="sec11"></a>
-## 11. 📅 7-Day Plan (weighted to your gaps)
+
+## 11. 7-Day Plan (weighted to your gaps)
 
 > Rhythm: ~3 focused hours/day (split 2 + 1). Every day ends with 15 minutes of §10.2 answers **spoken out loud** — fluency is a muscle.
 
-### Day 1 — Python/Shell I + fintech vocabulary 🔴
+### Day 1 — Python/Shell I + fintech vocabulary
+
 - [ ] §4.1 framing script: write it in your own words, record yourself once
 - [ ] §4.2 primer + §4.3 cheat sheet — type every line into a real `python3` session
 - [ ] §4.5 Scripts 1–4 written by hand and run
 - [ ] §5.1–5.4 read; redraw the bill-payment flow + state machine from memory
 
-### Day 2 — Python/Shell II + fintech deep half 🔴
+### Day 2 — Python/Shell II + fintech deep half
+
 - [ ] §4.5 Scripts 5–8 written and run
 - [ ] §4.4 cron: write the 5 example expressions from memory; say the node-cron-vs-scheduler answer aloud
 - [ ] §5.5–5.9 read; rehearse the recon answer (Q: "PSP says ₹1Cr, you say ₹98L")
 - [ ] Re-run Script 2 (reconciliation) — this one may literally be asked
 
-### Day 3 — Node internals (Recro's confirmed topics) 🔴
-- [ ] §3 Q1–Q12: predict every output snippet *before* running it — run all
+### Day 3 — Node internals (Recro's confirmed topics)
+
+- [ ] §3 Q1–Q12: predict every output snippet _before_ running it — run all
 - [ ] §3 Q13–Q21: run the Transform-stream and worker-thread examples
 - [ ] §3 Q22–Q30 read; rehearse the VAPT-flavored answers (Q26, Q28) aloud
 - [ ] Encora prep skim: event loop + SQS/DLQ sections (don't re-study, just reactivate)
 
-### Day 4 — Databases 🟠
+### Day 4 — Databases
+
 - [ ] §6A MySQL Q1–Q8; §6B Mongo Q9–Q14; §6C Redis Q15–Q20
 - [ ] All 6 SQL drills **hand-written before opening solutions** (D1–D6)
 - [ ] Rerun D2 and D3 from a blank page (the two with classic traps)
 - [ ] Speak the isolation-levels + lost-update answer aloud twice
 
-### Day 5 — Coding drills 🔴
+### Day 5 — Coding drills
+
 - [ ] §9 P1–P8 from a blank editor (target: ≤10 min each)
 - [ ] §9 P9–P15 from a blank editor
 - [ ] MC1 (rate limiter) built end-to-end in 45 min, timed
 - [ ] Re-do whichever two problems felt shaky
 
-### Day 6 — React/cloud + mock day 🟡
+### Day 6 — React/cloud + mock day
+
 - [ ] HCLTech prep re-read (hooks, VDOM/Fiber, call/apply/bind, reduce)
 - [ ] §7.2 Webpack: sketch the config skeleton from memory; say the 5 nouns
 - [ ] §8.1 GCP↔AWS table: cover the GCP column, recall from the AWS side
@@ -779,7 +787,8 @@ Use §8.4 verbatim: 245+ Lambdas, 5 environments, nested CloudFormation, change-
 - [ ] **Mock:** 60-min self-run Recro round — 10 random §3 questions + P-problem + MC2, out loud, timed
 - [ ] **Mock:** 30-min client round — §10.2 questions 1, 4, 5, 7 answered standing up
 
-### Day 7 — STAR + weak-spot sweep 🟢
+### Day 7 — STAR + weak-spot sweep
+
 - [ ] All 8 STAR stories told aloud, ≤2 min each (time them)
 - [ ] §10.3 questions memorized (asking crisp questions is a prepared move, not improv)
 - [ ] Re-hit your 3 weakest checkboxes from the week
@@ -787,6 +796,7 @@ Use §8.4 verbatim: 245+ Lambdas, 5 environments, nested CloudFormation, change-
 - [ ] Logistics: interview link/venue, resume copies, quiet room, water, notebook
 
 ### Day-before checklist
+
 - [ ] Re-read ⚡ Quick Start only (no new material after lunch — consolidation beats cramming)
 - [ ] 20-second pitch ×3 aloud
 - [ ] Python framing script ×2 aloud
@@ -794,6 +804,14 @@ Use §8.4 verbatim: 245+ Lambdas, 5 environments, nested CloudFormation, change-
 
 ---
 
-## 🏁 Final word
+## Final word
 
 The JD wants a Node engineer who can also babysit batch jobs, speak security, and not be scared of a React file. **You are that engineer on 11 of 13 bullets** — the prep above exists to make the other two (Python/Shell, GCP/K8s) cost you a shrug instead of an offer. Walk in leading with VAPT + 6M users + profitable-fintech alignment, be cheerfully honest about the gaps, and prove them closable in the same breath. Go get it. 🚀
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

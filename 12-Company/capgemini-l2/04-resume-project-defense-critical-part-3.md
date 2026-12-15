@@ -2,6 +2,7 @@
 title: Resume & Project Defense (CRITICAL) (continued 3)
 description: 'Part 4 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Resume & Project Defense (CRITICAL) (PROJECT 4: Vkonnect Health (Reapmind Innovations, Fe…'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 part: 4/6
 ---
@@ -12,12 +13,16 @@ part: 4/6
 
 > Healthcare platform providing an admin panel for managing doctors, users, notifications, and communication systems.
 
-### Q: Walk me through the Vkonnect Health architecture — before and after your changes.
+### Q1. Walk me through the Vkonnect Health architecture — before and after your changes
 
-**A:** "When I joined, Vkonnect was a monolith — both frontend (React) and backend (Node.js/Express) were deployed on the **same EC2 instance**. This caused coupling issues: a backend deployment would take the frontend down too, and scaling one meant scaling both.
+<details>
+<summary>Answer</summary>
+
+"When I joined, Vkonnect was a monolith — both frontend (React) and backend (Node.js/Express) were deployed on the **same EC2 instance**. This caused coupling issues: a backend deployment would take the frontend down too, and scaling one meant scaling both.
 
 **Before:**
-```
+
+```text
 Single EC2 Instance
 ├── React (Class Components, legacy code)
 ├── Express Backend (Monolithic)
@@ -26,7 +31,8 @@ Single EC2 Instance
 ```
 
 **After my restructuring:**
-```
+
+```text
 Frontend (React)                    Backend (Node.js)
     │                                   │
 AWS Amplify                        API Gateway + Lambda
@@ -46,18 +52,22 @@ CloudFront CDN                  Layer: Layer: Layer:
 
 The separation meant frontend and backend had **independent CI/CD, independent scaling, and independent failure domains**."
 
----
+</details>
 
-### Q: What did you do on the React/Frontend side?
+### Q2. What did you do on the React/Frontend side?
 
-**A:** "Four major changes:
+<details>
+<summary>Answer</summary>
+
+"Four major changes:
 
 **1. Class Components → Functional Components:**
 The entire codebase was written in React class components with lifecycle methods (`componentDidMount`, `componentWillReceiveProps`, etc.). I migrated all components to functional components with hooks — `useState`, `useEffect`, `useContext`, `useMemo`. This wasn't just a syntax change — it simplified state management, reduced boilerplate by ~40%, and made the code easier to test and maintain.
 
 **2. Destructured into Tree-Based Components:**
 The old code had massive monolithic components — one file doing everything. I broke them down into a proper component tree:
-```
+
+```text
 AdminPanel/
 ├── Layout/
 │   ├── Sidebar.jsx
@@ -73,13 +83,15 @@ AdminPanel/
     ├── NotificationScheduler.jsx
     └── DesignationSelector.jsx
 ```
+
 Each component had a single responsibility. Parent components handled data fetching, children handled display.
 
 **3. Performance Optimization:**
+
 - **`useMemo`** — Used for expensive computations like filtering/sorting large user lists on the admin panel. Without it, every re-render would re-sort the entire user list unnecessarily.
 - **`useContext`** — Created global contexts for auth, roles, and app config so we didn't have to prop-drill through 8 levels of components.
 
-```javascript
+```js
 // Auth context example
 const AuthContext = React.createContext();
 
@@ -108,19 +120,23 @@ function UserList() {
 **4. Deployed Frontend on AWS Amplify:**
 Previously both FE and BE were on the same EC2, so deploying backend would take the frontend down too. I moved the React app to **AWS Amplify** — it's self-managed, auto-builds on git push, serves via CloudFront CDN, and the admin team could manage it independently without touching the backend infrastructure."
 
----
+</details>
 
-### Q: What did you do on the Node.js/Backend side?
+### Q3. What did you do on the Node.js/Backend side?
 
-**A:** "This was the biggest transformation — a full **EC2 Express → AWS Lambda (Serverless Framework)** migration.
+<details>
+<summary>Answer</summary>
+
+"This was the biggest transformation — a full **EC2 Express → AWS Lambda (Serverless Framework)** migration.
 
 **1. Database Performance Improvements:**
 Before migrating, I first fixed the foundation:
+
 - **Optimized schema structure** — Restructured tables, removed redundant data, added proper foreign keys and reduced redundant queries
 - **Added indexing** — Composite indexes on frequently queried columns (e.g., `user_type, status, created_at`)
 - **Connection reuse strategy** — The old code was opening a new DB connection per request and closing it. I implemented a **connection reuse pattern** — keep connections alive and reuse them across multiple requests. This is especially critical for Lambda where cold starts make connection creation expensive. Instead of paying the connection setup cost on every invocation, warm Lambda instances reused existing connections.
 
-```javascript
+```js
 // ❌ Before: New connection every request
 app.get('/users', async (req, res) => {
   const conn = await mysql.createConnection(config);
@@ -144,6 +160,7 @@ exports.handler = async (event) => {
 
 **2. EC2 Express → Serverless Framework (AWS Lambda):**
 I chose the **Serverless Framework** specifically because:
+
 - **Lightweight** — Easy to run locally with `serverless offline` for testing
 - **Simple deployment** — One command `sls deploy` handles everything
 - **CloudFormation native** — Each deploy generates a CloudFormation stack
@@ -154,7 +171,7 @@ During migration, I didn't just copy-paste Express routes into Lambda handlers. 
 **3. Lambda Layers Architecture:**
 Instead of bundling everything into each Lambda function, I created **shared Lambda layers** to keep functions lightweight:
 
-```
+```text
 Lambda Function (handler code only, ~50KB each)
     │
     ├── Layer 1: Database Layer
@@ -171,17 +188,21 @@ This meant each Lambda function's deployment package was tiny. When CloudFormati
 
 **4. CI/CD with Git + AWS CodeBuild/CodeDeploy:**
 Introduced Git-based CI/CD for both frontend and backend:
+
 - Push code to `dev` or `stage` branch → triggers AWS CodeBuild/CodeDeploy pipeline
 - Backend: Code gets packed into a **dist zip**, and CloudFormation performs **partial updates** — only the changed resources get redeployed, not the entire stack. So if I changed one Lambda function, only that function and its related resources were updated.
 - Frontend (Amplify): Auto-detected git push, built React app, deployed to CDN
 
 This was a huge improvement — before, deployments were manual SSH-into-EC2-and-pull-code affairs. Now it was fully automated with minimal downtime."
 
----
+</details>
 
-### Q: What was the biggest challenge during the migration?
+### Q4. What was the biggest challenge during the migration?
 
-**A:** "**CloudFormation's 200-resource limit.** This was a real blocker.
+<details>
+<summary>Answer</summary>
+
+"**CloudFormation's 200-resource limit.** This was a real blocker.
 
 As we migrated more Express routes to Lambda functions, each function + its API Gateway endpoint + IAM role + log group counted as separate CloudFormation resources. We hit the **200-resource hard limit per stack** — CloudFormation simply refused to deploy.
 
@@ -191,11 +212,14 @@ Then **Serverless Framework released a new feature: nested stacks support.** It 
 
 **Lesson learned:** Always plan for CloudFormation resource limits when going serverless. Today I'd structure nested stacks from day one."
 
----
+</details>
 
-### Q: Tell me about the CSV Download feature — what was the challenge?
+### Q5. Tell me about the CSV Download feature — what was the challenge?
 
-**A:** "This was a classic **EC2 → Lambda migration gotcha.**
+<details>
+<summary>Answer</summary>
+
+"This was a classic **EC2 → Lambda migration gotcha.**
 
 **On EC2:** We had an API that fetched the entire user list from the database, processed it into a CSV, and streamed it back to the browser. This worked fine because EC2 has **no execution time limit** — even if it took 30-60 seconds to process 50K users, it just kept running.
 
@@ -203,7 +227,7 @@ Then **Serverless Framework released a new feature: nested stacks support.** It 
 
 **My solution — Async processing with S3:**
 
-```
+```text
 Admin clicks "Download CSV"
     │
     ▼
@@ -212,7 +236,7 @@ Lambda checks S3 for pre-generated CSV file
     ├── File exists & fresh → Return S3 presigned download URL instantly
     │
     └── File stale/missing → Return "Generating..." + trigger background refresh
-    
+
 Background process (CloudWatch cron job, runs once daily):
     │
     ▼
@@ -222,22 +246,26 @@ Check: Were 10+ new users added since last generation?
 ```
 
 Instead of generating the CSV on-demand (which timed out), I **pre-generated it**:
+
 - A **daily cron job** (CloudWatch Events → Lambda) checked if 10+ new users had been added to the database
 - If yes, it generated a fresh CSV, uploaded it to **S3**, and updated the download link
 - When the admin clicked 'Download', they instantly got a **presigned S3 URL** — no waiting, no timeout
 
 **Trade-off:** Data could be up to 24 hours stale. For an admin panel user list, this was perfectly acceptable. We also added a manual 'Refresh Now' button for urgent cases."
 
----
+</details>
 
-### Q: Tell me about the Notification Panel.
+### Q6. Tell me about the Notification Panel
 
-**A:** "**Before:** Notifications (push + email) were sent manually — someone would open **Postman**, hit the notification API with a JSON payload, specify the recipients, and send. This was error-prone, not scalable, and only developers could do it.
+<details>
+<summary>Answer</summary>
+
+"**Before:** Notifications (push + email) were sent manually — someone would open **Postman**, hit the notification API with a JSON payload, specify the recipients, and send. This was error-prone, not scalable, and only developers could do it.
 
 **After — Configurable Notification Panel:**
 I built a full admin UI where non-technical admins could configure and send notifications themselves:
 
-```
+```text
 Notification Panel (Admin UI)
 ├── Create Notification
 │   ├── Title & Message (rich text editor)
@@ -261,10 +289,11 @@ Notification Panel (Admin UI)
 ```
 
 **Key design decisions:**
+
 1. **Audience targeting by designation** — Admins could select doctor types like orthopedics, pharma doctors, physiotherapists. The system queried users by `designation` field and fanned out notifications.
 2. **Scheduled notifications with AWS EventBridge** — Admins could schedule notifications for a future date/time. When they scheduled one, we created an **EventBridge rule** with a cron expression targeting a Lambda function. The rule triggered the Lambda at the scheduled time, which fetched the notification details from DB and sent it. Admins could also **list, edit, or delete** scheduled notifications — editing updated the EventBridge rule, deleting removed it.
 
-```
+```text
 Admin schedules notification for "April 20, 9:00 AM"
     │
     ▼
@@ -279,16 +308,20 @@ Lambda reads notification from DB → sends push (FCM) + email (SES)
            → updates status to 'sent' → records delivery stats
 ```
 
-3. **Full CRUD for notifications** — All notifications were stored in the database with status tracking (`draft`, `scheduled`, `sent`, `failed`). Admins had full control to edit content/audience or cancel scheduled ones before they fired.
-4. **Delivery via backend** — The React panel called our Lambda API, which handled the actual push (via Firebase Cloud Messaging) and email (via AWS SES) delivery.
+1. **Full CRUD for notifications** — All notifications were stored in the database with status tracking (`draft`, `scheduled`, `sent`, `failed`). Admins had full control to edit content/audience or cancel scheduled ones before they fired.
+2. **Delivery via backend** — The React panel called our Lambda API, which handled the actual push (via Firebase Cloud Messaging) and email (via AWS SES) delivery.
 
 **Impact:** Reduced notification sending from a 5-minute developer task to a 30-second admin task. Zero dependency on the development team for operational notifications. Scheduling feature meant admins could plan campaigns in advance."
 
----
+</details>
 
-### Q: What was the overall impact of your work at Vkonnect?
+### Q7. What was the overall impact of your work at Vkonnect?
 
-**A:** "
+<details>
+<summary>Answer</summary>
+
+"
+
 | Metric | Impact |
 |--------|--------|
 | **Server uptime** | Achieved **99.99%** (up from ~97% on EC2 with manual scaling) |
@@ -298,6 +331,14 @@ Lambda reads notification from DB → sends push (FCM) + email (SES)
 | **Operational efficiency** | Notification sending: 5-min dev task → 30-sec admin task |
 | **Infrastructure cost** | Reduced by moving to pay-per-execution Lambda + Amplify (no idle EC2) |
 | **Development speed** | `serverless offline` for local testing, independent FE/BE deployments |
+
 "
+</details>
+
+<!-- nav:start -->
 
 ---
+
+[← Previous](./03-resume-project-defense-critical-part-2.md) · [Folder index](./README.md) · [Next →](./05-project-deep-dive-cros-to-last-2-days-revision-p.md)
+
+<!-- nav:end -->

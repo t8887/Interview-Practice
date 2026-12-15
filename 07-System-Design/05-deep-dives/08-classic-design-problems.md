@@ -1,4 +1,13 @@
-# 🏆 Classic Design Problems
+---
+title: Classic Design Problems
+description: Notes on Classic Design Problems.
+tags: [system-design, classic, design, problems]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Classic Design Problems
 
 > **Chief Architect Note:** These are not toy problems. Every one maps to real systems at scale. Your ability to reason through them under pressure is what separates senior engineers from the rest.
 
@@ -16,7 +25,8 @@
 ### Key Design Decisions
 
 **Short Code Generation:**
-```javascript
+
+```js
 // Option 1: Base62 encoding of auto-incremented ID
 // ID: 1 → 'a'
 // ID: 62 → '10' (1*62 + 0)
@@ -42,6 +52,7 @@ const hash = md5(originalUrl).substring(0, 7);
 ```
 
 **Database Schema:**
+
 ```sql
 CREATE TABLE shortened_urls (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -67,53 +78,54 @@ CREATE TABLE url_clicks (
 ```
 
 **Implementation:**
-```javascript
+
+```js
 // Shorten URL
 app.post('/shorten', async (req, res) => {
   const { originalUrl } = req.body;
-  
+
   // Check if already shortened
   let row = await db.query(
     'SELECT short_code FROM shortened_urls WHERE original_url = ? AND user_id = ?',
     [originalUrl, req.user.id]
   );
   if (row) return res.json({ shortCode: row.short_code });
-  
+
   // Generate short code from auto-incremented ID
   const result = await db.query(
     'INSERT INTO shortened_urls (original_url, user_id) VALUES (?, ?)',
     [originalUrl, req.user.id]
   );
   const shortCode = idToShortCode(result.insertId);
-  
+
   // Update with short code
   await db.query('UPDATE shortened_urls SET short_code = ? WHERE id = ?', [shortCode, result.insertId]);
-  
+
   res.json({ shortCode });
 });
 
 // Redirect
 app.get('/:shortCode', async (req, res) => {
   const { shortCode } = req.params;
-  
+
   // Check cache first
   let url = await redis.get(`url:${shortCode}`);
   if (!url) {
     // Cache miss: fetch from DB
     const row = await db.query('SELECT original_url, expires_at FROM shortened_urls WHERE short_code = ?', [shortCode]);
-    
+
     if (!row || (row.expires_at && new Date() > row.expires_at)) {
       return res.status(404).json({ error: 'URL not found or expired' });
     }
-    
+
     url = row.original_url;
     // Cache for 24 hours
     await redis.setex(`url:${shortCode}`, 86400, url);
   }
-  
+
   // Increment click count asynchronously (write-back caching)
   redis.incr(`clicks:${shortCode}`);
-  
+
   // 301 Permanent redirect (browser caches it)
   res.redirect(301, url);
 });
@@ -131,6 +143,7 @@ setInterval(async () => {
 ```
 
 **Scalability:**
+
 - ID generation: Distributed ID service (Snowflake) to avoid single DB bottleneck
 - Click counting: Redis write-back (eventual consistency acceptable for analytics)
 - Redirect: 99% reads → HTTP 301 (browser caches, no future requests to server)
@@ -150,7 +163,7 @@ setInterval(async () => {
 
 ### Architecture Decision: Fan-Out on Write
 
-```
+```text
 When user posts tweet:
   ├─ Store tweet in central database
   └─ Publish "tweet created" event
@@ -171,7 +184,7 @@ Best for: Most users have moderate followers (<10M)
 
 **Celebrity Problem: User with 100M followers**
 
-```
+```text
 When @elonmusk tweets:
   ├─ Fan-out: write to 100M follower feeds
   ├─ Takes ~10 minutes to fan-out to Redis
@@ -187,6 +200,7 @@ Solution: Hybrid fan-out
 ```
 
 **Database Schema:**
+
 ```sql
 CREATE TABLE tweets (
   id BIGINT PRIMARY KEY,
@@ -215,12 +229,14 @@ CREATE TABLE feed (
 ```
 
 **Redis Structure:**
-```
+
+```text
 feed:user:123 = [tweet_999, tweet_998, tweet_997, ...]  (Sorted Set, sorted by timestamp)
 ```
 
 **Implementation:**
-```javascript
+
+```js
 // Post tweet
 app.post('/tweets', async (req, res) => {
   const tweet = {
@@ -229,15 +245,15 @@ app.post('/tweets', async (req, res) => {
     content: req.body.content,
     createdAt: new Date()
   };
-  
+
   await db.insert('tweets', tweet);
-  
+
   // Fan-out: publish event
   await kafka.producer().send({
     topic: 'tweets.created',
     messages: [{ key: tweet.userId, value: JSON.stringify(tweet) }]
   });
-  
+
   res.json(tweet);
 });
 
@@ -245,22 +261,22 @@ app.post('/tweets', async (req, res) => {
 async function fanOutTweet() {
   const consumer = kafka.consumer({ groupId: 'feed-fanout' });
   await consumer.subscribe({ topic: 'tweets.created' });
-  
+
   await consumer.run({
     eachMessage: async ({ message }) => {
       const tweet = JSON.parse(message.value);
-      
+
       // Get all followers of this user
       const followers = await db.query(
         'SELECT follower_id FROM followers WHERE user_id = ?',
         [tweet.userId]
       );
-      
+
       // Add tweet to each follower's feed (in parallel)
       const promises = followers.map(({ followerId }) =>
         redis.zadd(`feed:${followerId}`, tweet.createdAt.getTime(), tweet.id)
       );
-      
+
       await Promise.all(promises);
     }
   });
@@ -269,10 +285,10 @@ async function fanOutTweet() {
 // Get feed
 app.get('/feed', async (req, res) => {
   const userId = req.user.id;
-  
+
   // Get tweet IDs from Redis feed (ordered by most recent)
   const tweetIds = await redis.zrevrange(`feed:${userId}`, 0, 19);  // 20 tweets
-  
+
   // Fetch tweet details from cache or DB
   const tweets = await Promise.all(
     tweetIds.map(tweetId =>
@@ -281,7 +297,7 @@ app.get('/feed', async (req, res) => {
         .then(cached => cached || db.query('SELECT * FROM tweets WHERE id = ?', [tweetId]))
     )
   );
-  
+
   res.json(tweets);
 });
 ```
@@ -300,7 +316,7 @@ app.get('/feed', async (req, res) => {
 
 ### Key Insight: WebSocket for Real-Time + Queue for Offline
 
-```
+```text
 Online scenario:
   User A (connected via WebSocket) → Sends message
     ├─ Message delivered to User B via WebSocket (instant)
@@ -314,6 +330,7 @@ Offline scenario:
 ```
 
 **Database Schema:**
+
 ```sql
 CREATE TABLE messages (
   id BIGINT PRIMARY KEY,
@@ -344,7 +361,8 @@ CREATE TABLE presence (
 ```
 
 **Cassandra for Messages (append-heavy):**
-```
+
+```text
 Partition key: conversation_id
 Clustering key: created_at DESC
 
@@ -352,32 +370,33 @@ Result: All messages for a conversation stored together, ordered by time
 ```
 
 **Implementation:**
-```javascript
+
+```js
 // WebSocket connection
 const wss = new WebSocket.Server({ noServer: true });
 const connectedUsers = new Map();  // userId → [socket1, socket2, ...]
 
 app.get('/ws', (req, res) => {
   const userId = req.user.id;
-  
+
   server.handleUpgrade(req, req.socket, Buffer.alloc(0), (ws) => {
     // Track this connection
     if (!connectedUsers.has(userId)) {
       connectedUsers.set(userId, []);
     }
     connectedUsers.get(userId).push(ws);
-    
+
     // Update presence
     redis.set(`presence:${userId}`, JSON.stringify({
       status: 'online',
       lastSeen: new Date(),
       devices: connectedUsers.get(userId).length
     }));
-    
+
     // Handle incoming message
     ws.on('message', async (raw) => {
       const { type, recipientId, content } = JSON.parse(raw);
-      
+
       if (type === 'message') {
         const message = {
           id: generateId(),
@@ -386,10 +405,10 @@ app.get('/ws', (req, res) => {
           content: content,
           createdAt: new Date()
         };
-        
+
         // Save to database
         await db.insert('messages', message);
-        
+
         // Try to deliver online
         const recipientSockets = connectedUsers.get(recipientId) || [];
         if (recipientSockets.length > 0) {
@@ -401,7 +420,7 @@ app.get('/ws', (req, res) => {
               deliveredAt: new Date()
             }))
           );
-          
+
           // Mark delivered
           await db.query('UPDATE messages SET delivered_at = NOW() WHERE id = ?', [message.id]);
         } else {
@@ -419,15 +438,15 @@ app.get('/ws', (req, res) => {
 // Fetch pending messages when user comes online
 app.post('/messages/pending', async (req, res) => {
   const userId = req.user.id;
-  
+
   // Get messages from queue
   const messages = await sqs.receiveMessage({
     QueueUrl: `https://sqs.us-east-1.amazonaws.com/123/user-${userId}`,
     MaxNumberOfMessages: 10
   });
-  
+
   const pendingMessages = messages.Messages.map(msg => JSON.parse(msg.Body));
-  
+
   res.json(pendingMessages);
 });
 ```
@@ -446,7 +465,7 @@ app.post('/messages/pending', async (req, res) => {
 
 ### Key Decision: Encode Multiple Resolutions
 
-```
+```text
 User uploads 4K video (50GB raw)
   ├─ Encode to 4K (HEVC) → 5GB
   ├─ Encode to 1080p (H.264) → 2GB
@@ -458,7 +477,7 @@ User watches from phone:
   ├─ Phone detects network: 4G LTE (5 Mbps)
   ├─ Requests 360p video (500 kbps)
   ├─ Video plays smoothly
-  
+
 User watches from desktop:
   ├─ Desktop detects network: Fiber (100 Mbps)
   ├─ Requests 1080p video (5 Mbps)
@@ -468,7 +487,8 @@ Adaptive bitrate: Client switches resolution based on network quality
 ```
 
 **Architecture:**
-```
+
+```text
 Upload → S3 Raw Bucket
   ↓ (trigger Lambda)
 Encoding Service (auto-scaled by queue depth)
@@ -485,7 +505,8 @@ Player (dynamically selects resolution)
 ```
 
 **HLS (HTTP Live Streaming):**
-```
+
+```text
 master.m3u8 (playlist file):
   #EXTM3U
   #EXT-X-STREAM-INF:BANDWIDTH=500000
@@ -526,7 +547,7 @@ Player logic:
 
 ### Key Decision: Redis GeoHash for Location
 
-```
+```text
 Redis GeoHash stores driver locations as (latitude, longitude) on a sorted set:
 
 GEOADD drivers 13.361389 38.115556 "driver:123"  (Sicily)
@@ -547,7 +568,8 @@ Rider track driver:
 ```
 
 **Architecture:**
-```
+
+```text
 Rider App → API Gateway → Matching Service
                             ├─ Query Redis GeoHash for nearby drivers
                             ├─ Calculate ETA (using map API)
@@ -566,40 +588,40 @@ Real-time Updates → WebSocket → Rider App (tracks driver)
 
 ## 8.6 & 8.7 & 8.8: Other Classic Problems
 
-*Due to space, I'm providing the architecture snippets:*
+_Due to space, I'm providing the architecture snippets:_
 
 ### 8.6 Design Distributed Rate Limiter
 
-```javascript
+```js
 // Token Bucket in Redis (handles distributed scenarios)
 async function isAllowed(clientId, limit, windowSeconds) {
   const key = `rate:${clientId}`;
   const now = Math.floor(Date.now() / 1000);
   const window = Math.floor(now / windowSeconds);
-  
+
   // Use Lua script for atomic operation
   const script = `
     local key = KEYS[1]
     local limit = tonumber(ARGV[1])
     local window = tonumber(ARGV[2])
-    
+
     local current = redis.call('HGET', key, 'count')
     local lastWindow = redis.call('HGET', key, 'window')
-    
+
     if lastWindow ~= window then
       redis.call('HSET', key, 'count', 1)
       redis.call('HSET', key, 'window', window)
       redis.call('EXPIRE', key, window + 1)
       return 1
     end
-    
+
     if tonumber(current) < limit then
       redis.call('HINCRBY', key, 'count', 1)
       return 1
     end
     return 0
   `;
-  
+
   const allowed = await redis.eval(script, 1, key, limit, window);
   return allowed === 1;
 }
@@ -607,7 +629,7 @@ async function isAllowed(clientId, limit, windowSeconds) {
 
 ### 8.7 Design Notification System
 
-```
+```text
 Notification Service (API) → Message Queue (Kafka)
   ├─ Email Worker → SendGrid API
   ├─ SMS Worker → Twilio API
@@ -622,7 +644,7 @@ Deduplication: Idempotency Key in Redis
 
 ### 8.8 Design Search Autocomplete
 
-```
+```text
 Offline trie building:
   ├─ Analyze query logs (daily)
   ├─ Build trie with top-10 completions per prefix
@@ -637,7 +659,7 @@ Online query:
 
 ---
 
-## ✅ Quick Revision Checklist — Classic Design Problems
+## Quick Revision Checklist — Classic Design Problems
 
 - [ ] Can I design a URL shortener with ID generation, caching, and analytics?
 - [ ] Can I describe fan-out architecture and the celebrity problem for Twitter feed?
@@ -648,3 +670,10 @@ Online query:
 - [ ] Can I design a notification system with channel workers and deduplication?
 - [ ] Can I describe Trie + Redis cache for autocomplete at scale?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./07-reliability-and-availability.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

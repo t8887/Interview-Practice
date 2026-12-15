@@ -1,4 +1,13 @@
-# ⚡ Caching
+---
+title: Caching
+description: Notes on Caching.
+tags: [system-design, caching]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Caching
 
 > **Chief Architect Note:** Caching is the highest-leverage optimization. A well-designed cache can reduce DB load by 100x.
 
@@ -10,7 +19,7 @@
 
 **In-memory key-value store with rich data structures.**
 
-```javascript
+```js
 // Redis data types
 redis.set('user:123:name', 'John');                    // String
 redis.lpush('queue:jobs', job1, job2, job3);          // List (queue)
@@ -21,11 +30,13 @@ redis.xadd('events', '*', 'type', 'login');           // Stream (event log)
 ```
 
 **Persistence Options:**
+
 - **AOF (Append-Only File):** Every write logged to disk (safer, slower)
 - **RDB (Snapshot):** Periodic snapshots to disk (faster, risk of loss between snapshots)
 - **Hybrid:** AOF + RDB
 
 **Use Cases:**
+
 - Session storage
 - Rate limiting counters
 - Caching (cache-aside pattern)
@@ -38,7 +49,7 @@ redis.xadd('events', '*', 'type', 'login');           // Stream (event log)
 
 **Simple in-memory key-value store.**
 
-```javascript
+```js
 // Memcached only supports strings
 memcached.set('user:123', JSON.stringify(user), 3600);  // Must serialize
 memcached.get('user:123');                              // Must deserialize
@@ -46,11 +57,13 @@ memcached.get('user:123');                              // Must deserialize
 ```
 
 **No Persistence (RAM only):**
+
 - Crash → all data gone
 - Good for cache (can rebuild from DB)
 - Bad for primary storage
 
 **Use Cases:**
+
 - HTTP session cache
 - Database result caching
 - Object caching (serialized)
@@ -81,7 +94,7 @@ A cache has finite memory. When full and a new item arrives, which old item gets
 
 **Evict the item not accessed for the longest time.**
 
-```
+```text
 Cache size: 3 items
 
 History:
@@ -94,33 +107,34 @@ History:
 ```
 
 **Implementation:**
-```javascript
+
+```js
 class LRUCache {
   constructor(capacity) {
     this.capacity = capacity;
     this.map = new Map();  // O(1) lookup
     this.order = [];       // Track access order
   }
-  
+
   get(key) {
     if (!this.map.has(key)) return null;
     const value = this.map.get(key);
-    
+
     // Move to end (most recent)
     this.order.splice(this.order.indexOf(key), 1);
     this.order.push(key);
-    
+
     return value;
   }
-  
+
   set(key, value) {
     if (this.map.has(key)) {
       this.order.splice(this.order.indexOf(key), 1);
     }
-    
+
     this.map.set(key, value);
     this.order.push(key);
-    
+
     if (this.order.length > this.capacity) {
       const lruKey = this.order.shift();  // Remove oldest
       this.map.delete(lruKey);
@@ -130,7 +144,8 @@ class LRUCache {
 ```
 
 **Redis: LRU is default eviction policy**
-```
+
+```text
 redis.config_set('maxmemory-policy', 'allkeys-lru');
 ```
 
@@ -138,7 +153,7 @@ redis.config_set('maxmemory-policy', 'allkeys-lru');
 
 **Evict the item accessed the fewest times.**
 
-```
+```text
 Cache size: 3 items
 
 Access frequency:
@@ -156,6 +171,7 @@ Scenario where LFU > LRU:
 ```
 
 **Decision:**
+
 - **LRU:** General-purpose, works for most applications
 - **LFU:** Skewed access patterns (some items wildly popular)
 
@@ -167,31 +183,33 @@ Scenario where LFU > LRU:
 
 **Application checks cache first; on miss, fetches from DB and populates cache.**
 
-```javascript
+```js
 app.get('/user/:id', async (req, res) => {
   const userId = req.params.id;
   const cacheKey = `user:${userId}`;
-  
+
   // Step 1: Check cache
   let user = await redis.get(cacheKey);
   if (user) return res.json(JSON.parse(user));  // Cache hit
-  
+
   // Step 2: Cache miss, fetch from DB
   user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
-  
+
   // Step 3: Store in cache for next time
   await redis.setex(cacheKey, 3600, JSON.stringify(user));
-  
+
   res.json(user);
 });
 ```
 
 **Pros:**
+
 - Only cache what's actually used
 - Simple to implement
 - No cache invalidation needed (TTL handles it)
 
 **Cons:**
+
 - First request gets cache miss (slow)
 - Cache stampede if key expires (many requests hit DB simultaneously)
 
@@ -199,27 +217,29 @@ app.get('/user/:id', async (req, res) => {
 
 **Every write goes to cache AND database simultaneously.**
 
-```javascript
+```js
 app.put('/user/:id', async (req, res) => {
   const userId = req.params.id;
   const updates = req.body;
-  
+
   // Write to database
   await db.query('UPDATE users SET ? WHERE id = ?', [updates, userId]);
-  
+
   // Write to cache simultaneously
   const user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
   await redis.setex(`user:${userId}`, 3600, JSON.stringify(user));
-  
+
   res.json(user);
 });
 ```
 
 **Pros:**
+
 - Cache and DB always in sync
 - No data loss on cache crash (still in DB)
 
 **Cons:**
+
 - Slightly slower writes (must wait for both)
 - Extra network round-trip
 
@@ -227,15 +247,15 @@ app.put('/user/:id', async (req, res) => {
 
 **Writes go to cache first, asynchronously flushed to database later.**
 
-```javascript
+```js
 app.put('/user/:id', async (req, res) => {
   const userId = req.params.id;
   const updates = req.body;
-  
+
   // Step 1: Update cache immediately
   const newUser = { ...oldUser, ...updates };
   await redis.setex(`user:${userId}`, 3600, JSON.stringify(newUser));
-  
+
   // Step 2: Queue database update for later
   await queue.enqueue({
     type: 'db-update',
@@ -243,7 +263,7 @@ app.put('/user/:id', async (req, res) => {
     id: userId,
     changes: updates
   });
-  
+
   // Step 3: Return to client immediately (fast!)
   res.json(newUser);
 });
@@ -253,7 +273,7 @@ async function flushToDB() {
   while (true) {
     const job = await queue.dequeue();
     if (!job) break;
-    
+
     await db.query('UPDATE users SET ? WHERE id = ?', [job.changes, job.id]);
     console.log(`Flushed ${job.id} to DB`);
   }
@@ -261,22 +281,25 @@ async function flushToDB() {
 ```
 
 **Pros:**
+
 - Fastest writes (return immediately)
 - Good for analytics, counters, non-critical data
 
 **Cons:**
+
 - Data loss if cache crashes before flush (unacceptable for financial data)
 - Increased complexity (background workers, retry logic)
 
 **Use Case:**
-```javascript
+
+```js
 // Increment view counter (eventual consistency is fine)
 app.get('/post/:id', async (req, res) => {
   const postId = req.params.id;
-  
+
   // Write-back: increment cache immediately, flush to DB later
   await redis.incr(`post:${postId}:views`);  // Returns immediately
-  
+
   // Don't wait for DB write — user sees post right away
   const post = await redis.get(`post:${postId}`);
   res.json(post);
@@ -301,12 +324,12 @@ setInterval(async () => {
 
 When a popular cache key expires and **hundreds or thousands of requests simultaneously miss the cache and hit the database**, potentially overwhelming it.
 
-```
+```text
 Scenario:
   Key: "user_count" (total active users)
   TTL: 60 seconds
   Current: 1 million requests/second
-  
+
 T=59s: Cache still valid
   ├─ Cache: "user_count" → 45,231,000
   └─ All 1M req/sec return immediately (cache hit)
@@ -321,18 +344,18 @@ T=60s: Cache expires
 
 **Only one request regenerates cache; others wait.**
 
-```javascript
+```js
 async function getUserCount() {
   const cacheKey = 'user_count';
   const lockKey = `${cacheKey}:lock`;
-  
+
   // Step 1: Try to get from cache
   let count = await redis.get(cacheKey);
   if (count) return count;
-  
+
   // Step 2: Try to acquire lock
   const lockAcquired = await redis.set(lockKey, '1', 'EX', 10, 'NX');
-  
+
   if (lockAcquired) {
     // I got the lock! Regenerate cache
     count = await db.query('SELECT COUNT(*) FROM users');
@@ -349,19 +372,19 @@ async function getUserCount() {
 
 ### Solution 2: Probabilistic Early Expiry
 
-**Randomly refresh cache *before* it expires, so stampede never forms.**
+**Randomly refresh cache _before_ it expires, so stampede never forms.**
 
-```javascript
+```js
 async function getUserCount() {
   const cacheKey = 'user_count';
   const data = await redis.get(cacheKey);
   const ttl = await redis.ttl(cacheKey);
-  
+
   if (data && ttl > 0) {
     // Cache still valid
     return JSON.parse(data);
   }
-  
+
   // Refresh with small probability (10% when TTL < 10% of max)
   if (ttl > 0 && ttl < 6 && Math.random() < 0.1) {
     // 10% chance to refresh early (reduces stampede to 10% of traffic)
@@ -369,7 +392,7 @@ async function getUserCount() {
     await redis.setex(cacheKey, 60, count);
     return count;
   }
-  
+
   // Cache expired or need full refresh
   const count = await db.query('SELECT COUNT(*) FROM users');
   await redis.setex(cacheKey, 60, count);
@@ -381,11 +404,11 @@ async function getUserCount() {
 
 **Serve stale data immediately, refresh in background.**
 
-```javascript
+```js
 async function getUserCount() {
   const cacheKey = 'user_count';
   const data = await redis.get(cacheKey);
-  
+
   if (data) {
     // Serve stale data immediately
     setImmediate(async () => {
@@ -393,10 +416,10 @@ async function getUserCount() {
       const count = await db.query('SELECT COUNT(*) FROM users');
       await redis.setex(cacheKey, 60, count);
     });
-    
+
     return JSON.parse(data);  // Return immediately
   }
-  
+
   // No cached data, fetch synchronously
   const count = await db.query('SELECT COUNT(*) FROM users');
   await redis.setex(cacheKey, 60, count);
@@ -412,22 +435,22 @@ async function getUserCount() {
 
 **Scenario:** Risk team accesses the same 100 documents repeatedly (documents rarely change).
 
-```javascript
+```js
 // Cache-aside with write-through
 app.get('/documents/:docId', async (req, res) => {
   const docId = req.params.docId;
   const cacheKey = `doc:${docId}`;
-  
+
   // Check cache
   let doc = await redis.get(cacheKey);
   if (doc) {
     res.header('X-Cache', 'HIT');
     return res.json(JSON.parse(doc));
   }
-  
+
   // Cache miss: fetch from DB
   doc = await db.query('SELECT * FROM documents WHERE id = ?', [docId]);
-  
+
   // Store in cache with 1-hour TTL
   await redis.setex(cacheKey, 3600, JSON.stringify(doc));
   res.header('X-Cache', 'MISS');
@@ -438,17 +461,17 @@ app.get('/documents/:docId', async (req, res) => {
 app.put('/documents/:docId', async (req, res) => {
   const docId = req.params.docId;
   const updates = req.body;
-  
+
   // Update database
   await db.query('UPDATE documents SET ? WHERE id = ?', [updates, docId]);
-  
+
   // Invalidate cache
   await redis.del(`doc:${docId}`);
-  
+
   // Optionally: write-through to cache
   const doc = await db.query('SELECT * FROM documents WHERE id = ?', [docId]);
   await redis.setex(`doc:${docId}`, 3600, JSON.stringify(doc));
-  
+
   res.json(doc);
 });
 
@@ -464,7 +487,7 @@ setInterval(async () => {
 
 ---
 
-## ✅ Quick Revision Checklist — Caching
+## Quick Revision Checklist — Caching
 
 - [ ] Can I explain the difference between Redis and Memcached?
 - [ ] Do I know three cache eviction policies and when to use each?
@@ -475,3 +498,10 @@ setInterval(async () => {
 - [ ] Can I explain "stale-while-revalidate" and why it reduces stampede?
 - [ ] Do I know how to track cache hit ratio and optimize it?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./03-databases.md) · [Folder index](./README.md) · [Next →](./05-system-architecture.md)
+
+<!-- nav:end -->

@@ -1,7 +1,17 @@
+---
+title: Agentic AI — Agent Workflows, Tool Calling & Architecture
+description: Notes on Agentic AI — Agent Workflows, Tool Calling & Architecture.
+tags: [agentic-ai, agents, tools, rag]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Agentic AI — Agent Workflows, Tool Calling & Architecture
 
 ## What is an AI Agent?
-```
+
+```text
 Traditional LLM:   Input → LLM → Output (single pass)
 AI Agent:          Input → LLM → Think → Act → Observe → Think → Act → ... → Final Answer
 
@@ -11,7 +21,8 @@ Key difference: Agents LOOP — they reason, take actions, observe results, and 
 ## Agent Architecture Patterns
 
 ### ReAct (Reasoning + Acting)
-```
+
+```text
 User: "What's the weather in Mumbai and should I carry an umbrella?"
 
 Agent:
@@ -24,7 +35,8 @@ Action: respond_to_user(answer="It's 32°C and partly cloudy in Mumbai with 70% 
 ```
 
 ### Planning Pattern
-```
+
+```text
 User: "Create a risk assessment report for client XYZ"
 
 Agent Plan:
@@ -39,7 +51,8 @@ Agent executes each step, passing outputs to next step.
 ```
 
 ### Multi-Agent Collaboration
-```
+
+```text
 Orchestrator Agent ──► Research Agent (fetches data)
                    ──► Analysis Agent (processes data)
                    ──► Writer Agent (generates report)
@@ -51,7 +64,8 @@ Each agent has specialized tools and instructions.
 ## Tool Calling (Function Calling)
 
 ### OpenAI Function Calling
-```javascript
+
+```js
 const { OpenAI } = require('openai');
 const openai = new OpenAI();
 
@@ -108,7 +122,7 @@ async function runAgent(userMessage) {
         { role: "system", content: "You are a risk assessment AI agent. Use tools to gather data and analyze risks." },
         { role: "user", content: userMessage }
     ];
-    
+
     while (true) {
         const response = await openai.chat.completions.create({
             model: "gpt-4o",
@@ -116,20 +130,20 @@ async function runAgent(userMessage) {
             tools,
             tool_choice: "auto"
         });
-        
+
         const msg = response.choices[0].message;
         messages.push(msg);
-        
+
         // If no tool calls, agent is done
         if (!msg.tool_calls || msg.tool_calls.length === 0) {
             return msg.content;
         }
-        
+
         // Execute each tool call
         for (const toolCall of msg.tool_calls) {
             const args = JSON.parse(toolCall.function.arguments);
             let result;
-            
+
             switch (toolCall.function.name) {
                 case 'search_database':
                     result = await searchDatabase(args.query, args.filters);
@@ -140,7 +154,7 @@ async function runAgent(userMessage) {
                 default:
                     result = { error: 'Unknown function' };
             }
-            
+
             messages.push({
                 role: "tool",
                 tool_call_id: toolCall.id,
@@ -152,7 +166,8 @@ async function runAgent(userMessage) {
 ```
 
 ### Tool Implementation Best Practices
-```javascript
+
+```js
 // 1. Validate tool inputs (don't trust LLM-generated args)
 function searchDatabase(query, filters = {}) {
     if (typeof query !== 'string' || query.length > 500) {
@@ -183,7 +198,8 @@ try {
 ## Memory & Retrieval (RAG)
 
 ### RAG Architecture
-```
+
+```text
 Document Ingestion:
 PDF/Docs → Chunk (500-1000 tokens) → Embed (OpenAI/Cohere) → Vector DB (Pinecone/pgvector)
 
@@ -199,7 +215,8 @@ User Query → Embed → Vector Search (top-k similar chunks) → Inject into LL
 ```
 
 ### Implementation (Node.js)
-```javascript
+
+```js
 const { OpenAI } = require('openai');
 const { PineconeClient } = require('@pinecone-database/pinecone');
 
@@ -210,13 +227,13 @@ const pinecone = new PineconeClient();
 async function indexDocument(doc) {
     // Split into chunks
     const chunks = splitIntoChunks(doc.content, 500);
-    
+
     // Generate embeddings
     const embeddings = await openai.embeddings.create({
         model: "text-embedding-3-small",
         input: chunks.map(c => c.text)
     });
-    
+
     // Store in vector DB
     const index = pinecone.Index('documents');
     const vectors = chunks.map((chunk, i) => ({
@@ -228,7 +245,7 @@ async function indexDocument(doc) {
             page: chunk.page
         }
     }));
-    
+
     await index.upsert(vectors);
 }
 
@@ -239,7 +256,7 @@ async function queryWithRAG(question) {
         model: "text-embedding-3-small",
         input: question
     });
-    
+
     // Search vector DB
     const index = pinecone.Index('documents');
     const results = await index.query({
@@ -247,12 +264,12 @@ async function queryWithRAG(question) {
         topK: 5,
         includeMetadata: true
     });
-    
+
     // Build context from results
     const context = results.matches
         .map(m => `[Source: ${m.metadata.source}]\n${m.metadata.text}`)
         .join('\n\n');
-    
+
     // Generate answer
     const response = await openai.chat.completions.create({
         model: "gpt-4o",
@@ -261,7 +278,7 @@ async function queryWithRAG(question) {
             { role: "user", content: question }
         ]
     });
-    
+
     return {
         answer: response.choices[0].message.content,
         sources: results.matches.map(m => m.metadata.source)
@@ -273,7 +290,7 @@ function splitIntoChunks(text, maxTokens = 500, overlap = 50) {
     const sentences = text.split(/[.!?]+/);
     const chunks = [];
     let currentChunk = '';
-    
+
     for (const sentence of sentences) {
         if ((currentChunk + sentence).length > maxTokens * 4) { // ~4 chars per token
             chunks.push({ text: currentChunk.trim() });
@@ -290,7 +307,8 @@ function splitIntoChunks(text, maxTokens = 500, overlap = 50) {
 ```
 
 ### Conversation Memory
-```javascript
+
+```js
 // Short-term: Message history (in-context)
 const messages = [
     { role: "system", content: systemPrompt },
@@ -303,13 +321,13 @@ const messages = [
 async function getConversationContext(userId, currentQuery) {
     // 1. Get recent messages (last 10)
     const recent = await db.getRecentMessages(userId, 10);
-    
+
     // 2. Search past conversations for relevant context
     const relevant = await vectorSearch(currentQuery, { userId, topK: 3 });
-    
+
     // 3. Get user profile/preferences
     const profile = await db.getUserProfile(userId);
-    
+
     return { recent, relevant, profile };
 }
 ```
@@ -317,7 +335,8 @@ async function getConversationContext(userId, currentQuery) {
 ## Guardrails & Evaluation
 
 ### Input Guardrails
-```javascript
+
+```js
 // 1. Content moderation
 async function moderateInput(text) {
     const moderation = await openai.moderations.create({ input: text });
@@ -346,7 +365,8 @@ function validateInput(text) {
 ```
 
 ### Output Guardrails
-```javascript
+
+```js
 // 1. Structured output validation
 const { z } = require('zod');
 
@@ -368,7 +388,7 @@ async function generateRiskAssessment(clientId) {
         messages: [...],
         response_format: { type: "json_object" }
     });
-    
+
     const parsed = JSON.parse(response.choices[0].message.content);
     return RiskAssessmentSchema.parse(parsed); // Validate structure
 }
@@ -381,7 +401,8 @@ function verifyAgainstSources(answer, sources) {
 ```
 
 ### Evaluation Metrics
-```
+
+```text
 1. Relevance:  Does the answer address the question? (LLM-as-judge)
 2. Faithfulness: Is the answer supported by retrieved context? (no hallucination)
 3. Completeness: Does it cover all aspects of the question?
@@ -392,14 +413,45 @@ function verifyAgainstSources(answer, sources) {
 
 ## Interview Questions
 
-**Q: How would you design an AI agent for compliance risk assessment?**
-> Agent receives a client review request. Tools: search compliance DB, fetch client history, check regulatory rules, calculate risk scores. RAG over policy documents for regulatory interpretation. Agent iterates: gather data → analyze → identify gaps → generate report. Output validated with Zod schema. Human-in-the-loop for high-severity findings.
+### Q1. How would you design an AI agent for compliance risk assessment?
 
-**Q: How do you prevent hallucination in production AI systems?**
-> (1) RAG — ground responses in retrieved documents. (2) Structured output with schema validation. (3) Citation requirement — agent must cite source chunks. (4) Confidence scoring — low confidence triggers human review. (5) Factual consistency checks against the source data.
+<details>
+<summary>Answer</summary>
 
-**Q: Explain your approach to prompt engineering for agents.**
-> Clear system prompt with role, constraints, and available tools. Chain-of-thought prompting for complex reasoning. Few-shot examples for expected tool usage patterns. Output format specification (JSON schema). Guardrails in system prompt (what NOT to do). Iterate based on evaluation metrics.
+Agent receives a client review request. Tools: search compliance DB, fetch client history, check regulatory rules, calculate risk scores. RAG over policy documents for regulatory interpretation. Agent iterates: gather data → analyze → identify gaps → generate report. Output validated with Zod schema. Human-in-the-loop for high-severity findings.
 
-**Q: How do you handle context window limitations?**
-> (1) Chunking + RAG for large documents (retrieve only relevant chunks). (2) Conversation summarization for long chats. (3) Selective memory — store key facts, discard filler. (4) Map-reduce for processing many documents (summarize each, then synthesize). (5) Use models with larger context windows for complex tasks.
+</details>
+
+### Q2. How do you prevent hallucination in production AI systems?
+
+<details>
+<summary>Answer</summary>
+
+(1) RAG — ground responses in retrieved documents. (2) Structured output with schema validation. (3) Citation requirement — agent must cite source chunks. (4) Confidence scoring — low confidence triggers human review. (5) Factual consistency checks against the source data.
+
+</details>
+
+### Q3. Explain your approach to prompt engineering for agents
+
+<details>
+<summary>Answer</summary>
+
+Clear system prompt with role, constraints, and available tools. Chain-of-thought prompting for complex reasoning. Few-shot examples for expected tool usage patterns. Output format specification (JSON schema). Guardrails in system prompt (what NOT to do). Iterate based on evaluation metrics.
+
+</details>
+
+### Q4. How do you handle context window limitations?
+
+<details>
+<summary>Answer</summary>
+
+(1) Chunking + RAG for large documents (retrieve only relevant chunks). (2) Conversation summarization for long chats. (3) Selective memory — store key facts, discard filler. (4) Map-reduce for processing many documents (summarize each, then synthesize). (5) Use models with larger context windows for complex tasks.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-frameworks-production.md)
+
+<!-- nav:end -->

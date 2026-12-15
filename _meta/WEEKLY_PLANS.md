@@ -1,3 +1,10 @@
+---
+title: Weekly Execution Plans
+description: Notes on Weekly Execution Plans.
+tags: [meta, weekly, plans]
+updated: 2026-08-19
+---
+
 # Weekly Execution Plans
 
 > Refines `_meta/imported/04_WEEKLY_PLANS.md` against `_meta/MASTER_ROADMAP.md`'s revised phases. Both plans assume **Track A (live interview pipeline) continues in parallel — it gets the first hour of every day, no exceptions.**
@@ -57,7 +64,7 @@ Same dependency order, halved daily load, deeper coverage, more mocks. One rail 
 
 ## Daily Template (put in `TRACKING.md`; `/prep-daily` fills it)
 
-```
+```text
 ## 2026-08-19 · Phase 0 · Energy: __/5
 □ [Track A, if interview this week] 45 min targeted revision: ____
 □ Phase 0 item: ____ (bug # or hygiene task) → fixed, diff committed
@@ -68,20 +75,21 @@ Struggled with: ____ → added to redo queue
 ```
 
 Once Phase 2 starts (Week 1's second half onward), replace the "Phase 0 item" line with:
-```
+
+```text
 □ DSA #1: ____ (timer 25:00, talk aloud) → logged
 □ DSA #2: ____ → logged
 ```
 
 ## Spaced-Repetition Rules (mechanical, no willpower needed — unchanged from baseline)
 
-- Every solved problem / finished note gets `next_review: +1d`. Clean recall → +3d → +7d → +21d → *mastered*. Any failure → back to +1d.
+- Every solved problem / finished note gets `next_review: +1d`. Clean recall → +3d → +7d → +21d → _mastered_. Any failure → back to +1d.
 - Friday clears the whole due queue before new material.
 - Weekly exit review asks exactly four questions: problems done vs. planned? unaided-medium streak? due-queue cleared? single biggest struggle → what changes next week?
 
 ## Two Warnings (from your own history — unchanged, still true)
 
-1. **Don't over-systematize.** The tracker exists to record work, not to *be* the work. If maintaining it takes >10 min/day, simplify it, don't perfect it.
+1. **Don't over-systematize.** The tracker exists to record work, not to _be_ the work. If maintaining it takes >10 min/day, simplify it, don't perfect it.
 2. **Notes are your comfort zone; solving is the goal.** When tired, the temptation will be to "just improve a note." The rule: no note-writing until the day's 2 problems are logged (once Phase 2 is running).
 
 ## What changed vs. the baseline plan, and why

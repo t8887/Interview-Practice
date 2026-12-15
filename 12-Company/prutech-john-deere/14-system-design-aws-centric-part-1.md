@@ -1,8 +1,7 @@
 ---
-title: System design — AWS-centric
+title: 5. System design — AWS-centric
 description: 'Part 14 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): System design — AWS-centric (The framework…)'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 14/22
@@ -10,16 +9,20 @@ part: 14/22
 
 # 5. System design — AWS-centric
 
-> **Why this matters:** you named system design as a weak area, and a Deere loop reportedly includes a project deep dive and senior technical rounds where this is how depth gets measured. It is also the round where a 6-year engineer can *look* like an 8-year engineer or a 3-year one, depending entirely on structure. **Est. study time: 6 hours. Do design 1 twice.**
+> **Why this matters:** you named system design as a weak area, and a Deere loop reportedly includes a project deep dive and senior technical rounds where this is how depth gets measured. It is also the round where a 6-year engineer can _look_ like an 8-year engineer or a 3-year one, depending entirely on structure. **Est. study time: 6 hours. Do design 1 twice.**
 >
-> ⚠️ **Framing discipline:** these scenarios are *inspired by John Deere's publicly described product ecosystem* — Operations Center, JDLink, connected machines, and their public AWS testimonial naming DynamoDB, Kinesis, OpenSearch and S3. **They are not Deere's internal architecture and you must not present them as such.** If you use one in the interview, say: *"I've thought about this shape of problem using what's public about your products — tell me where the real constraints differ."* That sentence is a strength, not a hedge.
+> ⚠️ **Framing discipline:** these scenarios are _inspired by John Deere's publicly described product ecosystem_ — Operations Center, JDLink, connected machines, and their public AWS testimonial naming DynamoDB, Kinesis, OpenSearch and S3. **They are not Deere's internal architecture and you must not present them as such.** If you use one in the interview, say: _"I've thought about this shape of problem using what's public about your products — tell me where the real constraints differ."_ That sentence is a strength, not a hedge.
 
 ## 5.1 The framework
 
 **Seven phases, 45 minutes. Say the phase names out loud — it tells the interviewer you have a method.**
 
+_Figure: 5.1 The framework._
+
 ```mermaid
 flowchart TD
+  accTitle: 5.1 The framework
+  accDescr: Diagram of 5.1 the framework.
   A["1. Clarify<br/>functional + non-functional<br/>~5 min"] --> B["2. Estimate<br/>back-of-envelope<br/>~5 min"]
   B --> C["3. API + data model<br/>access patterns first<br/>~7 min"]
   C --> D["4. High-level design<br/>draw the boxes<br/>~8 min"]
@@ -29,11 +32,12 @@ flowchart TD
 ```
 
 **Phase 1 — Clarify (5 min).** Never start drawing. Ask:
-- *Functional:* who are the users (operator? dealer? machine?), what are the top 3 things they do, what's explicitly out of scope?
-- *Non-functional:* how many machines/users, what read:write ratio, what latency matters and for which path, how fresh must data be, what's the retention requirement, what's the availability target?
-- *The one question most candidates skip:* **"what's the failure we're most trying to avoid?"** Losing data? Being slow? Being wrong? The answer reorders the whole design.
 
-**Phase 2 — Estimate (5 min).** Do the arithmetic out loud and round aggressively. `100,000 machines × 1 reading/min = 1.67M/min ≈ 28k/sec`. At 1 KB that's 28 MB/s, ~2.4 TB/day. These numbers *choose your components* — 28k writes/sec rules out a single relational writer immediately, and saying that connection out loud is the point of the exercise.
+- _Functional:_ who are the users (operator? dealer? machine?), what are the top 3 things they do, what's explicitly out of scope?
+- _Non-functional:_ how many machines/users, what read:write ratio, what latency matters and for which path, how fresh must data be, what's the retention requirement, what's the availability target?
+- _The one question most candidates skip:_ **"what's the failure we're most trying to avoid?"** Losing data? Being slow? Being wrong? The answer reorders the whole design.
+
+**Phase 2 — Estimate (5 min).** Do the arithmetic out loud and round aggressively. `100,000 machines × 1 reading/min = 1.67M/min ≈ 28k/sec`. At 1 KB that's 28 MB/s, ~2.4 TB/day. These numbers _choose your components_ — 28k writes/sec rules out a single relational writer immediately, and saying that connection out loud is the point of the exercise.
 
 **Phase 3 — API and data model (7 min).** List the access patterns before choosing a store (§4.5). Sketch 3–5 endpoints. Name the entities and their keys.
 
@@ -49,13 +53,13 @@ flowchart TD
 
 | Say this | Instead of |
 |---|---|
-| *"Before I design, what's the failure we most want to avoid?"* | Starting to draw |
-| *"I'll assume X — tell me if that's wrong, it changes the design."* | Silently assuming |
-| *"The trade-off here is A versus B; I'd take A because…"* | "We'll use Kafka" |
-| *"That's at-least-once, so the consumer has to be idempotent."* | Ignoring delivery semantics |
-| *"What breaks first at 10× is the …"* | "It scales horizontally" |
-| *"I'd alarm on backlog **age**, not depth."* | "We'd monitor it" |
-| *"I haven't run X in production — here's what I know and where my confidence ends."* | Bluffing |
+| _"Before I design, what's the failure we most want to avoid?"_ | Starting to draw |
+| _"I'll assume X — tell me if that's wrong, it changes the design."_ | Silently assuming |
+| _"The trade-off here is A versus B; I'd take A because…"_ | "We'll use Kafka" |
+| _"That's at-least-once, so the consumer has to be idempotent."_ | Ignoring delivery semantics |
+| _"What breaks first at 10× is the …"_ | "It scales horizontally" |
+| _"I'd alarm on backlog **age**, not depth."_ | "We'd monitor it" |
+| _"I haven't run X in production — here's what I know and where my confidence ends."_ | Bluffing |
 
 **Phrases to avoid:** "it just scales", "we'd use microservices", "Kafka" (without saying why not Kinesis), "we can cache that" (without saying what invalidates it), "that's a solved problem".
 
@@ -70,6 +74,7 @@ flowchart TD
 **Functional:** machines stream telemetry (location, engine hours, fuel, fault codes) over cellular. Operators see a live fleet dashboard with each machine's current status and recent history, can filter and search across the fleet, and get alerted on faults. Historical data is available for analysis.
 
 **Non-functional (my stated assumptions — state yours explicitly):**
+
 - `[300,000]` machines, each reporting roughly once per minute while active; assume `[30%]` active at any time.
 - Connectivity is **intermittent** — machines buffer offline and dump a backlog on reconnect. Events arrive **late, out of order and duplicated**.
 - Dashboard freshness: **seconds**, not milliseconds. "Near real time" is the published product language and it's the right target.
@@ -89,11 +94,11 @@ flowchart TD
 | Daily archive volume | 1.5 MB/s × 86,400 | **~130 GB/day raw** |
 | Yearly archive | ×365, compressed ~5:1 | **~10 TB/year in Parquet** |
 
-**What the numbers decide:** the reconnect burst is the design driver, not the steady rate. A system sized for 1,500/sec falls over on a Monday morning when a thousand machines come back online at once. That observation — *"the burst is the requirement"* — is the best thing you can say in this design.
+**What the numbers decide:** the reconnect burst is the design driver, not the steady rate. A system sized for 1,500/sec falls over on a Monday morning when a thousand machines come back online at once. That observation — _"the burst is the requirement"_ — is the best thing you can say in this design.
 
 ### API
 
-```
+```text
 POST /v1/telemetry            # batch of readings from a machine (authenticated device)
   body: { machineId, readings: [{ eventId, occurredAt, lat, lon, engineHours, fuelPct, faultCodes[] }] }
   → 202 Accepted { accepted: n }
@@ -115,8 +120,12 @@ WSS  /v1/fleet/{orgId}                       # live updates pushed to the dashbo
 
 ### High-level design
 
+_Figure: High-level design._
+
 ```mermaid
 flowchart LR
+  accTitle: High-level design
+  accDescr: Diagram of high-level design.
   M["Machines<br/>cellular, buffered offline"] --> AG["API Gateway<br/>+ device auth<br/>request validation"]
   AG -->|"direct integration<br/>storage-first"| K["Kinesis Data Stream<br/>partitionKey = machineId<br/>~25 shards"]
   K --> L1["Lambda: hot writer<br/>batch → DynamoDB"]
@@ -138,7 +147,7 @@ flowchart LR
   S3 --> ATH["Athena / Glue<br/>historical analysis"]
 ```
 
-**Walk one reading through it:** a machine reconnects and posts a batch of 400 buffered readings. API Gateway authenticates the device, validates the schema, and writes straight to Kinesis via a **direct service integration** — no Lambda in the ingest path, so a code bug or a concurrency limit can't lose data. Kinesis partitions by `machineId`, so all of this machine's readings land on one shard, in order. Three consumers read that shard independently: the hot writer batches them into DynamoDB (keeping `META` as the latest *by `occurredAt`*, not by arrival), Firehose buffers and writes Parquet to S3, and the fault detector inspects fault codes and publishes a domain event if it sees something. A DynamoDB Stream carries the `META` update to the indexer, which bulk-updates the machine's OpenSearch document. The dashboard either polls the REST API or receives a push over the WebSocket.
+**Walk one reading through it:** a machine reconnects and posts a batch of 400 buffered readings. API Gateway authenticates the device, validates the schema, and writes straight to Kinesis via a **direct service integration** — no Lambda in the ingest path, so a code bug or a concurrency limit can't lose data. Kinesis partitions by `machineId`, so all of this machine's readings land on one shard, in order. Three consumers read that shard independently: the hot writer batches them into DynamoDB (keeping `META` as the latest _by `occurredAt`_, not by arrival), Firehose buffers and writes Parquet to S3, and the fault detector inspects fault codes and publishes a domain event if it sees something. A DynamoDB Stream carries the `META` update to the indexer, which bulk-updates the machine's OpenSearch document. The dashboard either polls the REST API or receives a push over the WebSocket.
 
 ### Deep dive 1 — late, out-of-order and duplicate events
 
@@ -146,10 +155,12 @@ This is the heart of the problem and the thing the interviewer most wants to pro
 
 - **Two timestamps, always.** `occurredAt` is set by the machine; `receivedAt` is set at ingest. Conflating them is the mistake that makes everything downstream wrong: a 6-hour-old reading arriving now is not "the machine's current state".
 - **Latest state must be conditional on time, not on arrival:**
-  ```
+
+  ```text
   UpdateExpression: 'SET lastReading = :r, occurredAt = :t'
   ConditionExpression: 'attribute_not_exists(occurredAt) OR occurredAt < :t'
   ```
+
   A `ConditionalCheckFailedException` here means "an older reading arrived late" — which is a **success**, not an error. Log it at debug, count it as a metric, move on.
 - **Duplicates:** `eventId` generated by the machine, and the reading item's sort key derived from `occurredAt` — so a re-sent reading overwrites itself idempotently. Combined with a conditional write on the reading item, duplicates are free.
 - **Clock skew:** machine clocks drift and can be wrong by a lot. Reject readings more than `[N]` hours in the future outright; flag and still store readings implausibly far in the past, because they're usually a real backlog, not corruption.
@@ -160,8 +171,8 @@ This is the heart of the problem and the thing the interviewer most wants to pro
 - **The shock absorber is the stream itself.** Because API Gateway writes directly to Kinesis, a burst becomes shard backpressure rather than dropped data — and if writes exceed shard capacity, the caller gets a throttle and retries with backoff (the device SDK must do this with jitter, §4.14).
 - **Consumer keeps up via `ParallelizationFactor`** (up to 10 concurrent invocations per shard, preserving per-key order) and larger batch sizes. The bounded resource downstream is DynamoDB write capacity — on-demand handles it, or provisioned with auto scaling plus headroom.
 - **On-demand vs provisioned shards:** on-demand removes the burst planning problem and costs more at steady state. Given the burst is 10× and unpredictable, I'd start on-demand and move to provisioned once the daily shape is known. 📌 Verify current on-demand scaling limits.
-- **Watch `IteratorAge`.** It is *the* health metric. An alarm at, say, 60 seconds is the early warning that the dashboard is about to show stale data.
-- **The backpressure boundary that matters:** if OpenSearch indexing falls behind, search is stale but the *source of truth* is fine, because DynamoDB is upstream of it. Designing so the degraded mode is "search is a minute behind" rather than "we lost readings" is the whole point of the ordering of these components.
+- **Watch `IteratorAge`.** It is _the_ health metric. An alarm at, say, 60 seconds is the early warning that the dashboard is about to show stale data.
+- **The backpressure boundary that matters:** if OpenSearch indexing falls behind, search is stale but the _source of truth_ is fine, because DynamoDB is upstream of it. Designing so the degraded mode is "search is a minute behind" rather than "we lost readings" is the whole point of the ordering of these components.
 
 ### Deep dive 3 — the live dashboard push
 
@@ -175,7 +186,7 @@ Two options, and I'd state the trade-off:
 | Effort | More code | Less code, but you're adopting GraphQL |
 | Cost | Connection-minutes + messages | Request + subscription-minutes |
 
-I'd choose **WebSocket + DynamoDB connection registry** here unless the team already uses GraphQL, because the fan-out logic is simple (org → connections) and I'd rather not adopt GraphQL for push alone. Mechanics: on `$connect`, the authorizer validates the JWT and the handler stores `{connectionId, orgId, ttl}`; on a fault event, the push Lambda queries by `orgId` on a GSI and calls `PostToConnection` for each; a `GoneException` means the client disconnected, so delete the record. **Don't push every reading** — at 1,500/sec you'd melt the browser; push state *changes* and faults, and let the dashboard poll a summary endpoint every `[15]` seconds for the rest. That restraint is a good thing to volunteer.
+I'd choose **WebSocket + DynamoDB connection registry** here unless the team already uses GraphQL, because the fan-out logic is simple (org → connections) and I'd rather not adopt GraphQL for push alone. Mechanics: on `$connect`, the authorizer validates the JWT and the handler stores `{connectionId, orgId, ttl}`; on a fault event, the push Lambda queries by `orgId` on a GSI and calls `PostToConnection` for each; a `GoneException` means the client disconnected, so delete the record. **Don't push every reading** — at 1,500/sec you'd melt the browser; push state _changes_ and faults, and let the dashboard poll a summary endpoint every `[15]` seconds for the rest. That restraint is a good thing to volunteer.
 
 ### Failure modes
 
@@ -213,47 +224,54 @@ Ranked: **DynamoDB writes** → **S3 storage growth** → **Kinesis shard-hours*
 2. **Shard the DynamoDB time-series key by day** (`MACHINE#123#2026-09-19`) so item collections stay bounded.
 3. **Enhanced fan-out** on Kinesis, once four or five consumers are sharing 2 MB/s per shard.
 4. **Time-based OpenSearch indices** with ISM rollover, and probably a separate cluster for the search workload.
-5. **Consider IoT Core** at the front instead of API Gateway: it's built for device fleets — MQTT with per-device certificates, a device registry, a rules engine that routes to Kinesis/DynamoDB directly, and a shadow for last-known state. At 3M devices the per-device identity management alone justifies it. *(Raising IoT Core as the "what I'd reconsider" is a strong close — it shows you know the serverless-web toolkit isn't the only toolkit.)*
+5. **Consider IoT Core** at the front instead of API Gateway: it's built for device fleets — MQTT with per-device certificates, a device registry, a rules engine that routes to Kinesis/DynamoDB directly, and a shadow for last-known state. At 3M devices the per-device identity management alone justifies it. _(Raising IoT Core as the "what I'd reconsider" is a strong close — it shows you know the serverless-web toolkit isn't the only toolkit.)_
 
 ### Interviewer follow-ups
 
-<details><summary><strong>"Why Kinesis and not SQS?"</strong></summary>
+<details>
+<summary>**"Why Kinesis and not SQS?"**</summary>
 
 Three reasons, in order: **replay** — if the hot writer has a bug for two hours, the data is still in the stream and I can reprocess it, whereas SQS messages are gone once consumed; **multiple independent consumers** — the hot store, the archive and the fault detector each read the same records at their own pace with their own checkpoints, which with SQS would need SNS fan-out into three queues; and **per-machine ordering**, which the partition key gives me for free. The cost is shard capacity planning and the fact that a poison record blocks a shard rather than one message.
 
 </details>
 
-<details><summary><strong>"Why not write straight to DynamoDB from API Gateway?"</strong></summary>
+<details>
+<summary>**"Why not write straight to DynamoDB from API Gateway?"**</summary>
 
 I could, and for a much simpler system I would — API Gateway has a direct DynamoDB integration. I don't here because I'd lose the archive and the fault detector: either the API writes to three places (coupling the device's request to all three being healthy) or I add a stream anyway. The stream is what lets me add a fourth consumer next year without touching ingest.
 
 </details>
 
-<details><summary><strong>"A machine has been offline for a week and dumps 10,000 readings. What happens?"</strong></summary>
+<details>
+<summary>**"A machine has been offline for a week and dumps 10,000 readings. What happens?"**</summary>
 
 They arrive as a batch, all with old `occurredAt` values and a current `receivedAt`. The reading items are written normally (sort key is `occurredAt`, so they slot into history correctly). The `META` update is conditional on `occurredAt` being newer, so 9,999 of them fail that condition harmlessly and only the most recent one updates current state. On the burst side, one machine's 10,000 readings all hash to one shard — so a thousand machines doing this simultaneously is the peak I sized for. If it's worse than that, the device SDK should spread the backlog upload over minutes rather than dumping it, which is a client-side fix for a server-side problem and often the right one.
 
 </details>
 
-<details><summary><strong>"The dashboard needs to show 'machines idle for more than 2 hours'. How?"</strong></summary>
+<details>
+<summary>**"The dashboard needs to show 'machines idle for more than 2 hours'. How?"**</summary>
 
 That's a fleet-wide query on a derived attribute, so it's an OpenSearch query, not a DynamoDB one — filter on `lastOccurredAt < now - 2h` with the org filter, in **filter context** so it's cacheable. The alternative — a DynamoDB GSI keyed on org with a sort key of last-seen time — also works and is cheaper, but it only answers this one question; OpenSearch answers this and the next twenty the product team asks for. That's the actual trade-off: a GSI per question versus one search index.
 
 </details>
 
-<details><summary><strong>"How do you backfill OpenSearch after a mapping change?"</strong></summary>
+<details>
+<summary>**"How do you backfill OpenSearch after a mapping change?"**</summary>
 
 Alias-based reindex (§4.9 Q77): create `machines_v2` with the new mapping, reindex from v1, keep the CDC indexer writing to both during the catch-up, then swap the alias atomically. If the change is bad enough that v1 is unusable, I can rebuild entirely from DynamoDB with a parallel scan, because DynamoDB is the source of truth — that's exactly why OpenSearch is a derived store and never authoritative.
 
 </details>
 
-<details><summary><strong>"What if we need the dashboard in Europe and the US?"</strong></summary>
+<details>
+<summary>**"What if we need the dashboard in Europe and the US?"**</summary>
 
 Read-local, write-regional first: serve the dashboard from a CDN and put read replicas of the derived stores close to users, while ingest stays in the region nearest the machines. I'd resist multi-region active-active writes unless there's a stated RTO requiring it, because DynamoDB global tables resolve conflicts last-writer-wins and that changes the data model (§4.5 Q51). There's also a data-residency question — EU machine location data may not be allowed to leave the EU — and that's a legal constraint that would drive the architecture more than latency would.
 
 </details>
 
-<details><summary><strong>"We're seeing 5% of readings never appear in the dashboard. Debug it."</strong></summary>
+<details>
+<summary>**"We're seeing 5% of readings never appear in the dashboard. Debug it."**</summary>
 
 Narrow by layer using counts at each stage: readings accepted at the API (API Gateway metrics), records into Kinesis (`IncomingRecords`), records out (consumer invocations × batch size), DynamoDB writes, indexer writes. The stage where the count drops is the answer. My prior order of suspicion: (1) the **bulk API partial failures** at the OpenSearch end — a 200 with per-item errors that nobody checks, which would produce exactly a silent percentage loss; (2) conditional-write failures being counted as errors when they're expected, or vice versa; (3) records failing schema validation at ingest and being rejected with a 4xx the device ignores; (4) a poison record in one shard. The fix regardless of cause is the same instrumentation: a counter at every stage, and reconciliation against S3 Inventory or a periodic count comparison.
 
@@ -271,7 +289,7 @@ Narrow by layer using counts at each stage: readings accepted at the API (API Ga
 
 ### API
 
-```
+```text
 POST /v1/uploads                       # start
   body: { filename, sizeBytes, contentType, fieldId }
   → 201 { uploadId, jobId, parts: [{ partNumber, url }] }   # presigned part URLs
@@ -281,8 +299,12 @@ GET  /v1/jobs/{jobId}                  # { status, progress, resultUrl?, error? 
 
 ### High-level design
 
+_Figure: High-level design._
+
 ```mermaid
 flowchart LR
+  accTitle: High-level design
+  accDescr: Diagram of high-level design.
   C["Client / machine"] -->|"1. request upload"| API["API Gateway + Lambda<br/>creates multipart upload<br/>writes job PENDING"]
   API --> J[("DynamoDB<br/>jobs table")]
   C -->|"2. PUT parts directly<br/>(presigned, parallel, resumable)"| RAW[("S3 quarantine bucket<br/>versioned, KMS")]
@@ -327,40 +349,54 @@ Batch small files (many tiny uploads → a **Distributed Map** over an S3 prefix
 
 ### Interviewer follow-ups
 
-<details><summary><strong>"Why not upload through your API?"</strong></summary>
+<details>
+<summary>**"Why not upload through your API?"**</summary>
 
 API Gateway caps payloads around 10 MB and Lambda at 6 MB synchronous, so a 2 GB file physically can't go that way. Even if it could, I'd be paying for and adding latency to bytes that S3 can receive directly, and I'd lose resumability.
 
 </details>
 
-<details><summary><strong>"How does the client know the upload is progressing?"</strong></summary>
+<details>
+<summary>**"How does the client know the upload is progressing?"**</summary>
 
 The client knows its own part progress locally. Server-side progress starts at `complete`, and the job resource (`GET /v1/jobs/{id}`) reports the pipeline stage. If the UX needs live push, the same WebSocket mechanism as design 1 — but polling a job status every few seconds is genuinely fine here and much less machinery.
 
 </details>
 
-<details><summary><strong>"A file processes successfully but the data is wrong. How would you find out?"</strong></summary>
+<details>
+<summary>**"A file processes successfully but the data is wrong. How would you find out?"**</summary>
 
-Validation has to include *semantic* checks, not just format: record counts within expected bounds, coordinates inside the field boundary, timestamps in a plausible range. Those become metrics, and an anomaly in them alarms. And because the raw file is retained in S3 with versioning, any file can be reprocessed after a parser fix — which is the real answer: **keep the raw input immutable so every downstream mistake is recoverable.**
+Validation has to include _semantic_ checks, not just format: record counts within expected bounds, coordinates inside the field boundary, timestamps in a plausible range. Those become metrics, and an anomaly in them alarms. And because the raw file is retained in S3 with versioning, any file can be reprocessed after a parser fix — which is the real answer: **keep the raw input immutable so every downstream mistake is recoverable.**
 
 </details>
 
-<details><summary><strong>"Two users upload the same file simultaneously."</strong></summary>
+<details>
+<summary>**"Two users upload the same file simultaneously."**</summary>
 
 Content-hash the file as part of the key or as a job attribute; a duplicate hash for the same field either short-circuits to the existing job's result or is stored as a distinct version, depending on whether the product treats re-upload as "replace" or "add". That's a product question I'd ask rather than assume — and saying so is better than picking one.
 
 </details>
 
-<details><summary><strong>"How do you handle a parser upgrade that changes results?"</strong></summary>
+<details>
+<summary>**"How do you handle a parser upgrade that changes results?"**</summary>
 
 Version the parser and stamp every output with the parser version. Then reprocessing is a Distributed Map over the raw archive filtered by parser version — which is only possible because the raw files were kept. Without that, a parser bug is permanent data corruption.
 
 </details>
 
-<details><summary><strong>"What if the scan takes 20 minutes on a big file?"</strong></summary>
+<details>
+<summary>**"What if the scan takes 20 minutes on a big file?"**</summary>
 
-Fine — it's a Fargate task inside a Standard workflow, so there's no timeout pressure, and the user sees `SCANNING` in the job status. What I would *not* do is put a scan in the synchronous upload path.
+Fine — it's a Fargate task inside a Standard workflow, so there's no timeout pressure, and the user sees `SCANNING` in the job status. What I would _not_ do is put a scan in the synchronous upload path.
 
 </details>
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./13-aws-deep-dive-the-core-part-11.md) · [Folder index](./README.md) · [Next →](./15-system-design-aws-centric-part-2.md)
+
+<!-- nav:end -->

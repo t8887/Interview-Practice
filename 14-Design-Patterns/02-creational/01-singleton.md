@@ -1,73 +1,102 @@
+---
+title: 01-singleton
+description: Singleton Pattern
+tags: [design-patterns, singleton]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# 01-singleton
 
 Singleton Pattern
 
 1. Definition
+
 - The Singleton ensures a class has only one instance and provides a global access point to it.
 
-2. Problem it solves
+1. Problem it solves
+
 - Controls shared state/resources (configuration, connection pools, logging) and ensures single initialization.
 
-3. Real-world analogy
+1. Real-world analogy
+
 - A single system-wide configuration safe-deposit box accessed by different modules.
 
-4. Architecture use cases
+1. Architecture use cases
+
 - Shared caches, metrics/logging instances, process-wide config, connection pools (but prefer DI for testability).
 
-5. Backend examples
+1. Backend examples
+
 - Application-wide logger, DB connection manager in small apps, feature-flag manager.
 
-6. Frontend examples
+1. Frontend examples
+
 - Single event bus, global theme manager (but prefer context/providers in React over classic singletons).
 
-7. Node.js examples
+1. Node.js examples
+
 - Module-level singleton via `module.exports` caching (common pattern); care for hot-reload and test isolation.
 
-8. AWS/cloud examples
+1. AWS/cloud examples
+
 - Single instance in a serverless environment is unsafe — avoid relying on singletons across Lambda invocations; use managed services (RDS Proxy, ElastiCache) instead.
 
-9. Advantages
+1. Advantages
+
 - Simple to implement and use; guarantees single instance; useful for cross-cutting concerns.
 
-10. Disadvantages
+ 1. Disadvantages
+
 - Global state introduces hidden coupling and testability issues; can become a god object.
 
-11. Performance considerations
+ 1. Performance considerations
+
 - Instantiation cost minimal; watch for contention if singleton guards shared resources (mutex, locks).
 
-12. Common mistakes
+ 1. Common mistakes
+
 - Overusing singleton for mutable state, hiding dependencies, assuming single-process deployment (not valid in multi-node apps).
 
-13. Interview explanation
+ 1. Interview explanation
+
 - State when it's OK (process-local, stateless single instance like logger), when to prefer DI (testability), how to handle multi-instance environments.
 
-14. Interview trick questions
+ 1. Interview trick questions
+
 - Q: Is Singleton safe in Lambda? A: No — Lambda may run multiple cold starts with separate processes; prefer external singletons (managed services) or per-invocation initialization.
 
-15. Real production use cases
+ 1. Real production use cases
+
 - Centralized metrics/logging agent (but often backed by local aggregator), process-level caches for expensive computations (with eviction strategies).
 
-16. Related patterns
+ 1. Related patterns
+
 - Dependency Injection, Registry, Module Pattern, Factory (for controlled creation).
 
-17. Anti-pattern comparison
+ 1. Anti-pattern comparison
+
 - Singleton vs Global mutable variables — Singleton wraps state with controlled access; still a global. Prefer explicit injection.
 
-18. Folder-level diagram (markdown)
+ 1. Folder-level diagram (markdown)
 
-```
+```text
 study/design-patterns/
 └── creational/
 		└── singleton/
 				└── README.md  (this file)
 ```
 
-19. Sequence flow explanation
+ 1. Sequence flow explanation
+
 - On first request, create the instance; subsequent requests return cached instance. In Node.js this often leverages module caching.
 
-20. Code examples
+ 1. Code examples
 
 JavaScript (browser / generic JS) — simple class singleton
-```javascript
+
+```js
 // Logger.js
 class Logger {
 	constructor() {
@@ -89,7 +118,8 @@ console.log(l1 === l2); // true
 ```
 
 TypeScript — typed singleton with lazy init
-```typescript
+
+```ts
 // src/singleton/Config.ts
 export class Config {
 	private static instance: Config | null = null;
@@ -105,7 +135,8 @@ const cfg = Config.getInstance();
 ```
 
 Node.js (module-cache pattern) — preferred for small services; easier to mock by requiring a factory in tests
-```javascript
+
+```js
 // src/logger.js
 class Logger {
 	constructor() { this.level = process.env.LOG_LEVEL || 'info' }
@@ -120,11 +151,21 @@ logger.info('started');
 ```
 
 Notes on Node.js testing
+
 - Prefer exporting a factory or class in libraries and create singletons at the application entry point to allow test isolation.
 
 When NOT to use this pattern
+
 - Cross-process shared state, or when you need per-request isolation (use DI or request-scoped services).
 
 Scaling concerns
+
 - Singletons do not naturally scale across multiple processes or nodes; design for statelessness or use external services for shared state.
 
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-factory.md)
+
+<!-- nav:end -->

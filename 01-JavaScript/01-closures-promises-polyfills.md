@@ -1,7 +1,10 @@
 ---
-topic: Closures, Promises & Polyfills
+title: JS-Specific Puzzles — Gold for Frontend + Fullstack Interviews
+description: Notes on JS-Specific Puzzles — Gold for Frontend + Fullstack Interviews.
+tags: [javascript, closures, promises, polyfills]
 level: advanced
 status: solid
+updated: 2026-08-19
 last_reviewed: 2026-08-19
 next_review: 2026-08-20
 ---
@@ -13,10 +16,11 @@ next_review: 2026-08-20
 
 ---
 
-## CLOSURES & SCOPE
+## Closures & scope
 
 ### 1. Counter Using Closure
-```javascript
+
+```js
 function createCounter(initial = 0) {
     let count = initial;
     return {
@@ -49,7 +53,8 @@ for (var i = 0; i < 3; i++) {
 ```
 
 ### 2. Once Function (Runs Only Once)
-```javascript
+
+```js
 function once(fn) {
     let called = false;
     let result;
@@ -73,7 +78,8 @@ initDB(); // → { connected: true }
 ```
 
 ### 3. Memoize Function
-```javascript
+
+```js
 function memoize(fn) {
     const cache = new Map();
     return function (...args) {
@@ -107,7 +113,8 @@ function memoizeWeak(fn) {
 ```
 
 ### 4. Function Currying
-```javascript
+
+```js
 // Basic curry
 function curry(fn) {
     return function curried(...args) {
@@ -147,7 +154,8 @@ console.log(sum2(1)(2)(3) + 0); // 6
 ```
 
 ### 5. Pipe & Compose Functions
-```javascript
+
+```js
 // pipe: left-to-right execution
 function pipe(...fns) {
     return function (value) {
@@ -189,22 +197,23 @@ await process(5); // "20"
 
 ---
 
-## PROMISES & ASYNC
+## Promises & async
 
 ### 6. Implement Promise.all
-```javascript
+
+```js
 function promiseAll(promises) {
     return new Promise((resolve, reject) => {
         if (!Array.isArray(promises)) {
             return reject(new TypeError('Argument must be an array'));
         }
-        
+
         const results = [];
         let completed = 0;
         const total = promises.length;
-        
+
         if (total === 0) return resolve([]);
-        
+
         promises.forEach((promise, index) => {
             Promise.resolve(promise)
                 .then((value) => {
@@ -227,13 +236,14 @@ promiseAll([p1, Promise.reject('err'), p3]).catch(console.log); // "err"
 ```
 
 ### 7. Implement Promise.race
-```javascript
+
+```js
 function promiseRace(promises) {
     return new Promise((resolve, reject) => {
         if (!Array.isArray(promises)) {
             return reject(new TypeError('Argument must be an array'));
         }
-        
+
         promises.forEach((promise) => {
             Promise.resolve(promise).then(resolve, reject);
         });
@@ -247,15 +257,16 @@ promiseRace([slow, fast]).then(console.log); // "fast"
 ```
 
 ### 8. Implement Promise.allSettled
-```javascript
+
+```js
 function promiseAllSettled(promises) {
     return new Promise((resolve) => {
         const results = [];
         let completed = 0;
         const total = promises.length;
-        
+
         if (total === 0) return resolve([]);
-        
+
         promises.forEach((promise, index) => {
             Promise.resolve(promise)
                 .then((value) => {
@@ -274,7 +285,8 @@ function promiseAllSettled(promises) {
 ```
 
 ### 9. Retry API Call with Delay
-```javascript
+
+```js
 async function retry(fn, retries = 3, delay = 1000, backoff = 2) {
     for (let attempt = 0; attempt <= retries; attempt++) {
         try {
@@ -300,7 +312,8 @@ const data = await retry(
 ```
 
 ### 10. Debounce Function
-```javascript
+
+```js
 function debounce(fn, delay = 300) {
     let timer;
     return function (...args) {
@@ -332,7 +345,8 @@ input.addEventListener('input', (e) => handleSearch(e.target.value));
 ```
 
 ### 11. Throttle Function
-```javascript
+
+```js
 function throttle(fn, limit = 300) {
     let inThrottle = false;
     return function (...args) {
@@ -374,10 +388,11 @@ window.addEventListener('scroll', handleScroll);
 ```
 
 ### Debounce vs Throttle
-```
+
+```text
 Debounce: Waits until user STOPS doing something for X ms, then fires
           Use for: search input, resize, form validation
-          
+
 Throttle: Fires at most once every X ms, regardless of how often triggered
           Use for: scroll events, mouse move, API rate limiting
 
@@ -389,26 +404,27 @@ Throttle: O _ _ O _ _ O _ _ O _ O _ _   (regular intervals)
 
 ---
 
-## OBJECTS & POLYFILLS
+## Objects & polyfills
 
 ### 12. Deep Clone Object
-```javascript
+
+```js
 // Method 1: Recursive (handles nested objects, arrays, dates, regex)
 function deepClone(obj, seen = new WeakMap()) {
     if (obj === null || typeof obj !== 'object') return obj;
     if (obj instanceof Date) return new Date(obj.getTime());
     if (obj instanceof RegExp) return new RegExp(obj.source, obj.flags);
-    
+
     // Handle circular references
     if (seen.has(obj)) return seen.get(obj);
-    
+
     const clone = Array.isArray(obj) ? [] : {};
     seen.set(obj, clone);
-    
+
     for (const key of Object.keys(obj)) {
         clone[key] = deepClone(obj[key], seen);
     }
-    
+
     return clone;
 }
 
@@ -426,7 +442,8 @@ console.log(obj.b.c); // 2 (original unchanged)
 ```
 
 ### 13. Flatten Object
-```javascript
+
+```js
 function flattenObject(obj, prefix = '', result = {}) {
     for (const key of Object.keys(obj)) {
         const newKey = prefix ? `${prefix}.${key}` : key;
@@ -465,7 +482,8 @@ function unflattenObject(obj) {
 ```
 
 ### 14. Flatten Array
-```javascript
+
+```js
 // Method 1: Recursive
 function flatten(arr, depth = Infinity) {
     const result = [];
@@ -503,7 +521,8 @@ console.log(flatten([1, [2, [3, [4]]]], 1));         // [1, 2, [3, [4]]]
 ```
 
 ### 15. Implement Function.prototype.bind
-```javascript
+
+```js
 Function.prototype.myBind = function (context, ...boundArgs) {
     const fn = this;
     return function (...callArgs) {
@@ -523,7 +542,8 @@ console.log(boundGreet('.')); // "Hello, Tyson."
 ```
 
 ### 16. Implement Function.prototype.call / apply
-```javascript
+
+```js
 Function.prototype.myCall = function (context = globalThis, ...args) {
     const sym = Symbol('temp');
     context[sym] = this;
@@ -549,37 +569,38 @@ console.log(greet.myApply({ name: 'Tyson' }, ['Hey'])); // "Hey, Tyson"
 ```
 
 ### 17. Event Emitter Class
-```javascript
+
+```js
 class EventEmitter {
     constructor() {
         this.events = new Map();
     }
-    
+
     on(event, listener) {
         if (!this.events.has(event)) this.events.set(event, []);
         this.events.get(event).push({ listener, once: false });
         return this; // chainable
     }
-    
+
     once(event, listener) {
         if (!this.events.has(event)) this.events.set(event, []);
         this.events.get(event).push({ listener, once: true });
         return this;
     }
-    
+
     emit(event, ...args) {
         if (!this.events.has(event)) return false;
         const listeners = this.events.get(event);
-        
+
         // Filter out 'once' listeners after calling them
         this.events.set(event, listeners.filter(({ listener, once }) => {
             listener.apply(this, args);
             return !once;
         }));
-        
+
         return true;
     }
-    
+
     off(event, listenerToRemove) {
         if (!this.events.has(event)) return this;
         this.events.set(event,
@@ -587,7 +608,7 @@ class EventEmitter {
         );
         return this;
     }
-    
+
     removeAllListeners(event) {
         if (event) {
             this.events.delete(event);
@@ -596,7 +617,7 @@ class EventEmitter {
         }
         return this;
     }
-    
+
     listenerCount(event) {
         return this.events.has(event) ? this.events.get(event).length : 0;
     }
@@ -628,6 +649,7 @@ emitter.emit('message', 'test'); // nothing (removed)
 | **Startups (YC, Series A)** | All of the above in a timed coding round |
 
 ## Practice Checklist
+
 - [ ] Counter with closure
 - [ ] Once function
 - [ ] Memoize function
@@ -646,28 +668,42 @@ emitter.emit('message', 'test'); // nothing (removed)
 - [ ] Event emitter class
 
 ## Prerequisites
+
 None — this is the canonical, foundational JS file for this whole cluster (`_meta/REPOSITORY_ANALYSIS.md`: "designate as the canonical version of this whole cluster — other files should link here instead of re-pasting").
 
 ## Related
+
 [`01-JavaScript/02-advanced-senior-level.md`](./02-advanced-senior-level.md) (LRU/LFU/Trie moved out to `16-DSA-Practice/design/`, but Twitter/URL-Shortener/Rate-Limiter here build on this file's Promise/closure fundamentals). [`04-mnc-frequently-asked.md`](./04-mnc-frequently-asked.md) (Q17/Q23-25/Q35-37 duplicate this file's polyfills — should link here rather than re-implement, per `/prep-analyze`'s finding). [`06-answers.md`](./05-output-puzzles.md) Problem 86 (a **regressed**, weaker `deepClone` missing the circular-ref guard this file's version has — fixed during `/prep-restructure` Phase 0; if you ever see the two disagree again, this file is the one to trust).
 
 ## Interview Questions (hardest first)
+
 1. Implement `Promise.all`, `Promise.race`, and `Promise.allSettled` from scratch, then explain the one-line difference in how each handles the first rejection.
 2. Implement `bind` from scratch — then show it's wrong: construct `new BoundFn()` and explain why a naive polyfill ignores the bound `this` when invoked as a constructor.
 3. Implement `deepClone` with circular-reference support using `WeakMap` — explain why a `Set` alone isn't enough (hint: you need to map old references to new ones, not just detect repeats).
 4. Implement `curry` supporting infinite arity via `valueOf` — explain the JS coercion mechanism that makes this work.
 5. Implement `debounce` and `throttle` from memory, then add `.cancel()`/`.flush()` to debounce live.
-6. Why does `Promise.any` behave differently from `Promise.race` when *all* promises reject? (Trick: this repo has never implemented `Promise.any` anywhere — a live gap you'd need to fill on the spot.)
+6. Why does `Promise.any` behave differently from `Promise.race` when _all_ promises reject? (Trick: this repo has never implemented `Promise.any` anywhere — a live gap you'd need to fill on the spot.)
 
 ## Exercises
+
 1. Add `new`-operator safety to `myBind`: verify `new BoundFoo(5).x === 5` and `instanceof Foo` both hold, then fix the current implementation which gets this wrong.
 2. Extend `debounce` with `.cancel()` and `.flush()` methods.
 3. Implement `Promise.any` (resolves on first fulfillment, rejects with `AggregateError` if all reject) — named in `04-mnc-frequently-asked.md`'s combinator table but implemented nowhere in the repo.
 
 ## My Real-World Usage
+
 The retry-with-exponential-backoff polyfill here is the direct ancestor of every domain-specific retry pattern in this repo — the SQS/Lambda retry logic in the UTEC story, the LLM-API 429 handling in `09-Agentic-AI/02-frameworks-production.md`, and the payment-retry logic across the `12-Company/` fintech-adjacent files (`recro-cheq-nodejs-prep.md`, `setu-health/`) all specialize this same base pattern.
 
 ## Common Mistakes
+
 - Writing `bind` without constructor-call safety — a confirmed, real gap in this file's own `myBind` (flagged during `/prep-analyze`, not yet fixed as of this restructure).
 - Writing `deepClone` without a circular-reference guard — this file gets it right (`WeakMap`, tested against a self-referencing object); the answer-key copy in `06-answers.md` didn't, until Phase 0 fixed it.
 - Implementing `debounce`/`throttle` without the leading/trailing distinction, then being unable to answer "what if I need the leading call too?" live.
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-advanced-senior-level.md)
+
+<!-- nav:end -->

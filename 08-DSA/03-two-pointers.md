@@ -1,14 +1,25 @@
+---
+title: Two Pointers — Deep Dive
+description: Notes on Two Pointers — Deep Dive.
+tags: [dsa, two, pointers]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Two Pointers — Deep Dive
 
 ## Core Concepts
 
 ### When to Use Two Pointers
+
 - **Sorted arrays** — search for pairs, triplets
 - **Palindrome checks** — left and right converging
 - **Partitioning** — slow/fast pointer (Dutch National Flag)
 - **Linked lists** — cycle detection, finding middle
 
 ### Types
+
 1. **Opposite direction** — left at start, right at end, converge
 2. **Same direction** — slow and fast, or read/write pointers
 3. **Two arrays** — one pointer per array (merge pattern)
@@ -16,7 +27,8 @@
 ## Key Patterns
 
 ### 1. Opposite Direction: Two Sum (Sorted)
-```javascript
+
+```js
 function twoSumSorted(numbers, target) {
     let left = 0, right = numbers.length - 1;
     while (left < right) {
@@ -32,14 +44,15 @@ function twoSumSorted(numbers, target) {
 ```
 
 ### 2. Three Sum
-```javascript
+
+```js
 function threeSum(nums) {
     nums.sort((a, b) => a - b);
     const result = [];
-    
+
     for (let i = 0; i < nums.length - 2; i++) {
         if (i > 0 && nums[i] === nums[i - 1]) continue; // skip duplicates
-        
+
         let left = i + 1, right = nums.length - 1;
         while (left < right) {
             const sum = nums[i] + nums[left] + nums[right];
@@ -63,15 +76,16 @@ function threeSum(nums) {
 ```
 
 ### 3. Container With Most Water
-```javascript
+
+```js
 function maxArea(height) {
     let left = 0, right = height.length - 1;
     let maxWater = 0;
-    
+
     while (left < right) {
         const water = Math.min(height[left], height[right]) * (right - left);
         maxWater = Math.max(maxWater, water);
-        
+
         // Move the shorter wall — it's the bottleneck
         if (height[left] < height[right]) left++;
         else right--;
@@ -83,12 +97,13 @@ function maxArea(height) {
 ```
 
 ### 4. Trapping Rain Water
-```javascript
+
+```js
 function trap(height) {
     let left = 0, right = height.length - 1;
     let leftMax = 0, rightMax = 0;
     let water = 0;
-    
+
     while (left < right) {
         if (height[left] < height[right]) {
             leftMax = Math.max(leftMax, height[left]);
@@ -108,15 +123,16 @@ function trap(height) {
 ```
 
 ### 5. Valid Palindrome
-```javascript
+
+```js
 function isPalindrome(s) {
     let left = 0, right = s.length - 1;
-    
+
     while (left < right) {
         // Skip non-alphanumeric
         while (left < right && !isAlphanumeric(s[left])) left++;
         while (left < right && !isAlphanumeric(s[right])) right--;
-        
+
         if (s[left].toLowerCase() !== s[right].toLowerCase()) return false;
         left++;
         right--;
@@ -130,7 +146,8 @@ function isAlphanumeric(c) {
 ```
 
 ### 6. Same Direction: Remove Duplicates
-```javascript
+
+```js
 function removeDuplicates(nums) {
     if (nums.length === 0) return 0;
     let slow = 0;
@@ -146,7 +163,8 @@ function removeDuplicates(nums) {
 ```
 
 ### 7. Move Zeroes
-```javascript
+
+```js
 function moveZeroes(nums) {
     let slow = 0;
     for (let fast = 0; fast < nums.length; fast++) {
@@ -173,7 +191,8 @@ function moveZeroes(nums) {
 | 8 | Sort Colors (Dutch National Flag) | Three pointers | #75 |
 
 ## Decision Framework
-```
+
+```text
 Is array sorted?
 ├── Yes → Two pointers (opposite direction)
 ├── No → Can I sort it first?
@@ -183,7 +202,16 @@ Is array sorted?
 ```
 
 ## Interview Talking Points
+
 - "Two pointers works here because the array is sorted — we can make decisions about which pointer to move"
 - "The key insight for water container: we always move the shorter wall because it's the bottleneck for capacity"
 - "For 3Sum, I reduce it to 2Sum by fixing one element and using two pointers on the rest"
 - "The slow pointer marks the boundary of our result, fast pointer explores ahead"
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-hash-maps.md) · [Folder index](./README.md) · [Next →](./04-stack-queue.md)
+
+<!-- nav:end -->

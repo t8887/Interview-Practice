@@ -1,8 +1,7 @@
 ---
 title: AWS deep dive — the core (continued 10)
 description: 'Part 12 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Well-Architected, resilience & cost…)'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 12/22
@@ -23,20 +22,22 @@ part: 12/22
 ---
 
 **Q105 🔴 Explain retries with exponential backoff and jitter. Why jitter?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Exponential backoff means each retry waits longer than the last — 100 ms, 200 ms, 400 ms — so a struggling downstream gets breathing room instead of the same load again immediately. **Jitter** randomises that delay. Without it, every client that failed at the same instant retries at the same instant, so you get synchronised waves that hit the recovering service harder than the original spike. With **full jitter** — sleep a random duration between zero and the backoff ceiling — the retries spread out and the service actually recovers.
 - **Deep dive:** The full-jitter formula from the AWS Builders' Library: `sleep = random(0, min(cap, base * 2^attempt))`. Just as important as the algorithm: (1) **only retry idempotent or idempotency-keyed operations**, because retrying a non-idempotent write is how you create duplicates; (2) **only retry retryable errors** — a 500, a throttle, a timeout — never a 400, which will fail identically every time; (3) **cap total attempts and total elapsed time**, so a retry loop can't outlive the caller's own timeout; and (4) **don't stack retries at every layer** — if the SDK retries 3 times, your code retries 3 times, and the queue redelivers 5 times, one logical request becomes 45 attempts. AWS SDK v3 has configurable retry modes (`standard`, `adaptive`) with built-in backoff, and `adaptive` adds client-side rate limiting that backs off the whole client when it sees throttling. I'd set `maxAttempts` explicitly rather than inherit the default.
 - **Likely follow-ups:**
-  - *"What's a retry budget?"* — Cap retries as a percentage of total requests, so retries can never become a majority of your traffic. Prevents the retry storm structurally rather than per-call.
-  - *"Circuit breaker?"* — After N consecutive failures, stop calling entirely for a cooling period and fail fast, then let a trial request through to test recovery. It protects *you* from a slow dependency consuming all your concurrency, which is the failure that cascades.
+  - _"What's a retry budget?"_ — Cap retries as a percentage of total requests, so retries can never become a majority of your traffic. Prevents the retry storm structurally rather than per-call.
+  - _"Circuit breaker?"_ — After N consecutive failures, stop calling entirely for a cooling period and fail fast, then let a trial request through to test recovery. It protects _you_ from a slow dependency consuming all your concurrency, which is the failure that cascades.
 - **Trap / red flag:** "I retry three times with a 1-second delay." No jitter, no exponential growth, and usually no check on whether the error is retryable.
-- **My hook:** Bridge: *"The Lambda + SQS pattern gives you a lot of this for free — the queue's redelivery is the retry, with the visibility timeout as the backoff — which is one reason I default to it over in-process retry loops."*
+- **My hook:** Bridge: _"The Lambda + SQS pattern gives you a lot of this for free — the queue's redelivery is the retry, with the visibility timeout as the backoff — which is one reason I default to it over in-process retry loops."_
 
 </details>
 
 **Q106 🔴 Our AWS bill doubled last month. Walk me through it.**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** First **find it, don't guess it**: Cost Explorer grouped by service, comparing month over month, then drill into the service that grew — by usage type, by linked account, by tag. Then separate the two possible causes: **more usage** (traffic grew, or a loop is generating work) versus **same usage, worse configuration** (someone turned on a feature, changed a storage class, added a NAT gateway). Cost Anomaly Detection should have flagged it already, and if it isn't enabled, enabling it is the first remediation.
 - **Deep dive:** The suspects I'd check in order, because they're the usual culprits in a serverless estate:
@@ -52,16 +53,18 @@ part: 12/22
 | **Idle resources** | A forgotten dev cluster, an unattached EBS volume, an idle NAT or ALB | Trusted Advisor, Compute Optimizer |
 
   Then the levers: **Graviton/arm64** for Lambda and Fargate; **Savings Plans** for steady compute; **right-sizing** via Compute Optimizer and Lambda Power Tuning; **S3 lifecycle** and Intelligent-Tiering; **log retention** set explicitly on every log group (the default of never-expire is a compounding cost); **VPC endpoints** to kill NAT charges; and **DynamoDB capacity mode** matched to the traffic shape. Structurally: **tagging and account separation** so the next time this happens the answer takes ten minutes instead of a day.
+
 - **Likely follow-ups:**
-  - *"What's the first thing you'd do differently?"* — Budgets with alerts and Cost Anomaly Detection, so you find out in days rather than on the invoice.
-  - *"How do you make cost a team habit?"* — Put cost per environment on the same dashboard as latency. Invisible costs grow.
+  - _"What's the first thing you'd do differently?"_ — Budgets with alerts and Cost Anomaly Detection, so you find out in days rather than on the invoice.
+  - _"How do you make cost a team habit?"_ — Put cost per environment on the same dashboard as latency. Invisible costs grow.
 - **Trap / red flag:** Jumping to Reserved Instances. Discounts on waste are still waste — fix the architecture first, then buy commitments for what's left.
 - **My hook:** ✅ Vkonnect — **35% infrastructure cost reduction** from EC2 → Lambda, i.e. pay-per-use instead of always-on. That's a real cost story with a real number. `[Confirm the 35% figure before quoting it — it's from your own notes.]`
 
 </details>
 
 **Q107 🔴 What are the DR strategies and how do you choose?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Four, in increasing cost and decreasing recovery time. **Backup and restore** — backups in another region, restore when needed; RPO/RTO in hours, cheapest. **Pilot light** — data replicated continuously and a minimal core running, scale up on failover; RTO in tens of minutes. **Warm standby** — a scaled-down but fully functional copy running; RTO in minutes. **Multi-site active/active** — full capacity in both regions serving traffic; RTO near zero and the highest cost and complexity. The choice comes from the **business's RPO and RTO**, not from engineering ambition.
 
@@ -72,30 +75,32 @@ part: 12/22
 | Warm standby | Seconds–min | Minutes | $$$ | Medium-high |
 | Active/active | ~0 | ~0 | $$$$ | High |
 
-- **Deep dive:** The questions I'd ask before picking: *how much data can we lose* (RPO) and *how long can we be down* (RTO), **in money**. For a fleet-management platform the answer probably differs by component: losing 15 minutes of telemetry might be survivable because machines buffer and resend, while losing the work-order system for four hours during harvest season might not. That per-component reasoning is the senior answer — a single DR tier for the whole system is usually over-spending on some parts and under-spending on others. Then the mechanics: cross-region backups for DynamoDB and RDS, S3 cross-region replication, IaC in every region so infrastructure can be recreated, and — the part everyone skips — **actually testing the failover**, because an untested DR plan is a document, not a capability.
+- **Deep dive:** The questions I'd ask before picking: _how much data can we lose_ (RPO) and _how long can we be down_ (RTO), **in money**. For a fleet-management platform the answer probably differs by component: losing 15 minutes of telemetry might be survivable because machines buffer and resend, while losing the work-order system for four hours during harvest season might not. That per-component reasoning is the senior answer — a single DR tier for the whole system is usually over-spending on some parts and under-spending on others. Then the mechanics: cross-region backups for DynamoDB and RDS, S3 cross-region replication, IaC in every region so infrastructure can be recreated, and — the part everyone skips — **actually testing the failover**, because an untested DR plan is a document, not a capability.
 - **Likely follow-ups:**
-  - *"Active/active with DynamoDB global tables?"* — Possible, but last-writer-wins conflict resolution changes your data model (Q51). Don't propose it casually.
-  - *"What's often forgotten?"* — DNS and TTLs, quota limits in the secondary region (your account limits aren't automatically the same), and the secrets/keys the secondary region needs.
+  - _"Active/active with DynamoDB global tables?"_ — Possible, but last-writer-wins conflict resolution changes your data model (Q51). Don't propose it casually.
+  - _"What's often forgotten?"_ — DNS and TTLs, quota limits in the secondary region (your account limits aren't automatically the same), and the secrets/keys the secondary region needs.
 - **Trap / red flag:** Proposing multi-region active/active without being asked for an RTO. It's expensive, and it makes every correctness problem harder.
 - **My hook:** No multi-region story → bridge honestly and reason from the requirement.
 
 </details>
 
 **Q108 🟠 Timeouts, circuit breakers and bulkheads — why all three?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** They solve three different failure modes. **Timeouts** stop a slow dependency from consuming your capacity indefinitely — every outbound call gets one, and it should be tighter than your own caller's timeout so you can return a useful error rather than being cut off. **Circuit breakers** stop you from hammering a dependency that's already failing, and let you fail fast instead of queueing. **Bulkheads** partition your resources so one dependency's failure can't consume all of them — separate connection pools, separate concurrency limits, separate queues per tenant or per workload.
-- **Deep dive:** The failure this prevents is the classic cascade: a downstream service slows from 50 ms to 5 s; your requests pile up; every worker is blocked waiting; your service stops responding to *everything*, including the endpoints that don't touch that dependency. Timeouts bound the damage, circuit breakers stop adding to it, and bulkheads confine it to the affected feature. In a serverless world the bulkhead is often **reserved concurrency per function** — the function that calls the flaky partner API can't consume all the account's concurrency and starve the ingest path. **Load shedding** is the fourth: when you're over capacity, reject early with a 429 rather than accepting work you'll fail at anyway, and prioritise — shed the analytics query before the safety alert.
+- **Deep dive:** The failure this prevents is the classic cascade: a downstream service slows from 50 ms to 5 s; your requests pile up; every worker is blocked waiting; your service stops responding to _everything_, including the endpoints that don't touch that dependency. Timeouts bound the damage, circuit breakers stop adding to it, and bulkheads confine it to the affected feature. In a serverless world the bulkhead is often **reserved concurrency per function** — the function that calls the flaky partner API can't consume all the account's concurrency and starve the ingest path. **Load shedding** is the fourth: when you're over capacity, reject early with a 429 rather than accepting work you'll fail at anyway, and prioritise — shed the analytics query before the safety alert.
 - **Likely follow-ups:**
-  - *"Timeout values?"* — Derived from the dependency's p99 plus headroom, not a round number someone liked. And the SDK's default timeouts are often far longer than you want.
-  - *"Where would you set a circuit breaker in Lambda?"* — In-process state doesn't survive across environments, so the state has to be shared — a flag in DynamoDB or ElastiCache — or you accept per-environment breakers, which still helps.
+  - _"Timeout values?"_ — Derived from the dependency's p99 plus headroom, not a round number someone liked. And the SDK's default timeouts are often far longer than you want.
+  - _"Where would you set a circuit breaker in Lambda?"_ — In-process state doesn't survive across environments, so the state has to be shared — a flag in DynamoDB or ElastiCache — or you accept per-environment breakers, which still helps.
 - **Trap / red flag:** No timeout on outbound HTTP calls. Node's default for many clients is effectively none, which is how one slow partner API takes down a service.
 - **My hook:** UTEC — reserved concurrency as a bulkhead protecting OpenSearch. That's the pattern, and you've used it.
 
 </details>
 
 **Q109 🟠 One probing question per Well-Architected pillar.**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Rather than reciting the pillars, here's the question I'd expect from each and the answer I'd give.
 
@@ -115,23 +120,25 @@ part: 12/22
 </details>
 
 **Q110 🟢 What's your idempotency and consistency story across a whole system?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** I'd describe it as three layers. At the **edge**, client-supplied idempotency keys on mutating requests (Q40). In the **pipeline**, idempotent consumers using conditional writes or deterministic document IDs (Q13, Q76). At the **data layer**, an explicit decision about which reads are allowed to be stale and for how long — GSIs are eventually consistent, replicas lag, search indexes lag, caches lag, and pretending otherwise is where bugs live.
 - **Deep dive:** The part worth saying out loud: **consistency is a product decision as much as a technical one.** "Your machine's fuel level may be up to 30 seconds old" is fine; "your work order may or may not have been created" is not. So I'd map each read path to a freshness requirement and then choose the store, rather than choosing the store and discovering the freshness afterwards. Where strong consistency is genuinely required — a transactional write across two items — DynamoDB transactions or a relational database, and accept the cost.
-- **Likely follow-ups:** *"How do you communicate staleness to users?"* — Show the timestamp. "Last updated 14:32" turns a bug report into an understood behaviour.
+- **Likely follow-ups:** _"How do you communicate staleness to users?"_ — Show the timestamp. "Last updated 14:32" turns a bug report into an understood behaviour.
 - **Trap / red flag:** Claiming a distributed system is "consistent" without qualifying which reads and which paths.
 - **My hook:** UTEC — search results lag the database by seconds, and that was a stated, accepted property, with the re-index tooling as the repair path.
 
 </details>
 
 **Q111 🟢 What's the cost shape of the §5.2 telemetry design, roughly?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
-- **30-sec answer:** I'd rather show the method than quote prices. Take `N` machines × `R` readings/minute × `B` bytes. That gives records/second (Kinesis shard count), write units (DynamoDB), GB/day (S3 and data transfer) and log volume. Then the four lines that dominate: **DynamoDB write capacity**, **S3 storage growth**, **CloudWatch Logs ingestion**, and **Kinesis shard-hours or on-demand throughput**. Lambda invocation cost is usually *not* the biggest line, which surprises people.
+- **30-sec answer:** I'd rather show the method than quote prices. Take `N` machines × `R` readings/minute × `B` bytes. That gives records/second (Kinesis shard count), write units (DynamoDB), GB/day (S3 and data transfer) and log volume. Then the four lines that dominate: **DynamoDB write capacity**, **S3 storage growth**, **CloudWatch Logs ingestion**, and **Kinesis shard-hours or on-demand throughput**. Lambda invocation cost is usually _not_ the biggest line, which surprises people.
 - **Deep dive:** Worked shape for 100,000 machines reporting once a minute: ~1.67M readings/minute ≈ **28,000 records/second**. At 1 KB each that's ~28 MB/s, so roughly **28+ Kinesis shards** at 1 MB/s each (plus headroom, so more like 40). DynamoDB at 1 KB/write = **28,000 WCU sustained**, and a GSI on the same items doubles it. S3 at 28 MB/s ≈ **2.4 TB/day raw**, which is the number that forces compaction to Parquet and lifecycle tiering immediately. 📌 All of this is arithmetic, not quoted pricing — do the multiplication live in the interview and say "I'd check the current per-unit prices."
   The **levers** that follow from those numbers: batch and aggregate at the edge or in the first consumer (one 60-reading payload per machine per hour instead of 60 separate writes changes the WCU line by an order of magnitude), compress and columnarise the archive, TTL the hot store aggressively, and set log retention to days not forever.
-- **Likely follow-ups:** *"Which line would you attack first?"* — DynamoDB writes, via aggregation. It's the biggest and the most reducible by design rather than by discount.
+- **Likely follow-ups:** _"Which line would you attack first?"_ — DynamoDB writes, via aggregation. It's the biggest and the most reducible by design rather than by discount.
 - **Trap / red flag:** Quoting dollar figures from memory. Do the arithmetic, flag the prices.
 - **My hook:** Vkonnect cost reduction shows you think this way already.
 
@@ -205,9 +212,9 @@ part: 12/22
 | | |
 |---|---|
 | **Symptoms** | `Throttles` metric spikes; API returns 500/502; some events processed late or not at all |
-| **First three checks** | 1. `Throttles` + `ConcurrentExecutions` for this function vs the **account** concurrency quota. 2. Is another function hogging unreserved concurrency? 3. Is the invocation sync, async or an event source mapping — because the *consequence* differs |
+| **First three checks** | 1. `Throttles` + `ConcurrentExecutions` for this function vs the **account** concurrency quota. 2. Is another function hogging unreserved concurrency? 3. Is the invocation sync, async or an event source mapping — because the _consequence_ differs |
 | **Likely root causes** | Account quota reached; another function consuming shared concurrency; this function's own reserved concurrency set too low; duration grew (so concurrency = rate × duration grew) without traffic growing |
-| **Fix** | Short term: raise the account quota (it's a support request, so not instant — do it *before* you need it), or set reserved concurrency to protect this function. Medium: reduce duration (the fastest way to reduce concurrency), add SQS in front so spikes queue instead of fail |
+| **Fix** | Short term: raise the account quota (it's a support request, so not instant — do it _before_ you need it), or set reserved concurrency to protect this function. Medium: reduce duration (the fastest way to reduce concurrency), add SQS in front so spikes queue instead of fail |
 | **Prevention** | Reserved concurrency on every important function; alarm on `Throttles > 0` and on concurrency approaching the quota; load-test to find the number before production does |
 | **Senior note** | Point out that **concurrency = requests/sec × duration**, so a p99 regression looks exactly like a traffic spike. Checking whether `Duration` moved is the check most people skip |
 
@@ -222,7 +229,7 @@ part: 12/22
 | **Likely root causes** | Visibility timeout too short; whole-batch retry after a partial failure; the producer retried after a timeout on a request that actually succeeded; genuinely at-least-once redelivery |
 | **Fix** | Raise visibility timeout to ≥6× function timeout; implement `ReportBatchItemFailures` correctly (return, never throw); make the consumer idempotent with a conditional write or a deterministic ID |
 | **Prevention** | Idempotency as a design default, not a patch. Powertools idempotency utility |
-| **Senior note** | Say plainly: *"SQS standard is at-least-once. The goal isn't zero duplicates, it's a consumer where duplicates don't matter."* |
+| **Senior note** | Say plainly: _"SQS standard is at-least-once. The goal isn't zero duplicates, it's a consumer where duplicates don't matter."_ |
 
 ---
 
@@ -248,8 +255,8 @@ part: 12/22
 | **502 = malformed integration response** | The Lambda threw an unhandled error, returned a shape API Gateway couldn't parse (wrong `statusCode`/`body` structure for proxy integration), returned a non-string body, or the function ran out of memory and died. **This is your bug.** |
 | **504 = integration timed out** | The backend exceeded the integration timeout (~29 s 📌). Either the work is genuinely too slow, or a downstream call has no timeout and hung |
 | **Fix** | 502: fix the response shape / the unhandled error; ensure every path returns `{statusCode, body: JSON.stringify(...)}`. 504: set aggressive timeouts on downstream calls so you return a controlled error, and move slow work to the async pattern (§4.3 Q24) |
-| **Prevention** | A response-shaping middleware so no handler can return a malformed response; a Lambda timeout comfortably below the API Gateway timeout so *you* fail first with a useful message |
-| **Senior note** | *"I want my Lambda timeout lower than the gateway's, so the error is mine and it's diagnosable."* |
+| **Prevention** | A response-shaping middleware so no handler can return a malformed response; a Lambda timeout comfortably below the API Gateway timeout so _you_ fail first with a useful message |
+| **Senior note** | _"I want my Lambda timeout lower than the gateway's, so the error is mine and it's diagnosable."_ |
 
 ---
 
@@ -288,7 +295,7 @@ part: 12/22
 | **Likely root causes** | No NAT; NAT in a different AZ or in a private subnet (so it has no path out itself); missing route; egress restricted; NACL blocking ephemeral return ports; or the target is an AWS service that needs a **VPC endpoint** |
 | **Fix** | Add NAT per AZ with correct routes, or — better for AWS services — add VPC endpoints (gateway for S3/DynamoDB, interface for the rest) |
 | **Prevention** | Only VPC-attach a function that actually needs private resources; use **Reachability Analyzer** to prove the path before blaming the code |
-| **Senior note** | *"Timeout means dropped, refused means answered."* That single heuristic tells you it's a network policy problem rather than an application one |
+| **Senior note** | _"Timeout means dropped, refused means answered."_ That single heuristic tells you it's a network policy problem rather than an application one |
 
 ---
 
@@ -322,7 +329,7 @@ part: 12/22
 | | |
 |---|---|
 | **Symptoms** | `GetRecords.IteratorAgeMilliseconds` rising steadily; downstream data increasingly stale; possibly one shard only |
-| **First three checks** | 1. Is it **all shards or one**? One shard → hot partition key. All → the consumer can't keep up. 2. Consumer Lambda `Duration` and `Errors` — a failing record retried forever blocks the shard. 3. Is the consumer being throttled by *its* downstream (DynamoDB, OpenSearch)? |
+| **First three checks** | 1. Is it **all shards or one**? One shard → hot partition key. All → the consumer can't keep up. 2. Consumer Lambda `Duration` and `Errors` — a failing record retried forever blocks the shard. 3. Is the consumer being throttled by _its_ downstream (DynamoDB, OpenSearch)? |
 | **Likely root causes** | Poison record retried indefinitely; consumer too slow (one invocation per shard by default); hot shard; downstream throttling; not enough shards for the ingest rate |
 | **Fix** | Poison record → `BisectBatchOnFunctionError` + `MaximumRetryAttempts` + `MaximumRecordAgeInSeconds` + an on-failure destination. Slow consumer → raise `ParallelizationFactor` (up to 10 per shard, preserving per-key order), increase memory, batch the downstream writes. Hot shard → re-key or shard-split |
 | **Prevention** | Alarm on `IteratorAge` from day one — it's the health metric for any stream pipeline; load test with realistic key skew |
@@ -339,7 +346,7 @@ part: 12/22
 | **Likely root causes** | A message that always fails (malformed payload, a referenced entity deleted, a bug on one code path) — and FIFO **must** preserve order, so it can't skip it |
 | **Fix** | `maxReceiveCount` + DLQ so it eventually moves aside and the group unblocks; then fix and redrive. Immediate manual unblock: receive and delete the offending message deliberately, having recorded it |
 | **Prevention** | Always pair a FIFO queue with a DLQ; alarm on **per-group staleness**, not just total depth, since total depth hides a single stuck group; validate messages at the producer so malformed payloads never enter |
-| **Senior note** | *"Ordering guarantees and poison messages are the same coin. If you want ordering, you're accepting head-of-line blocking, so the DLQ isn't optional."* |
+| **Senior note** | _"Ordering guarantees and poison messages are the same coin. If you want ordering, you're accepting head-of-line blocking, so the DLQ isn't optional."_ |
 
 ---
 
@@ -352,6 +359,14 @@ part: 12/22
 | **Likely root causes** | Bundle grew (a new dependency imported at module scope); an N+1 introduced in a loop; a synchronous call added that used to be async; a new GSI query that's less selective; provisioned concurrency not applied to the new version |
 | **Fix** | Roll back first (alias pointer — seconds), diagnose second. Then: lazy-import the heavy dependency, batch the N+1, restore provisioned concurrency on the new version |
 | **Prevention** | Bundle-size check in CI with a budget; canary with a **latency** alarm, not just an error alarm; p99 on the dashboard next to p50, because p50-only monitoring is blind to exactly this |
-| **Senior note** | *"p99 moving while p50 doesn't means a subset of requests — cold starts, one tenant, one key, or a retry path. That's a different investigation from 'everything got slower'."* |
+| **Senior note** | _"p99 moving while p50 doesn't means a subset of requests — cold starts, one tenant, one key, or a retry path. That's a different investigation from 'everything got slower'."_ |
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./11-aws-deep-dive-the-core-part-9.md) · [Folder index](./README.md) · [Next →](./13-aws-deep-dive-the-core-part-11.md)
+
+<!-- nav:end -->

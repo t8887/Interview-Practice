@@ -1,3 +1,11 @@
+---
+title: Coforge — Technical Lead (Node.js + React) — Interview Prep
+description: Notes on Coforge — Technical Lead (Node.js + React) — Interview Prep.
+tags: [company, coforge, tech, lead]
+status: active
+updated: 2026-08-19
+---
+
 # Coforge — Technical Lead (Node.js + React) — Interview Prep
 
 > **Candidate:** Onkar Sawant · ~6 yrs · Pune · Immediate joiner · Target: **[figure kept offline]**
@@ -35,7 +43,7 @@
 ### 3 talking points proving you've lived this model (iProgrammer = services DNA)
 
 1. **"I've been the client's daily technical contact before."** At iProgrammer, UTEC (UltraTech) was a client account — I ran sprint demos, defended estimates, and handled VAPT audit findings directly with the client's security team. I know a Tech Lead's real job is **making the client confident**, not just making code work.
-2. **"I estimate like it's contractual."** I break epics into a WBS, size with the team (not for them), add explicit spike tickets for unknowns, and flag scope-vs-date tradeoffs *early* in writing — because in services, a silent slip becomes an escalation.
+2. **"I estimate like it's contractual."** I break epics into a WBS, size with the team (not for them), add explicit spike tickets for unknowns, and flag scope-vs-date tradeoffs _early_ in writing — because in services, a silent slip becomes an escalation.
 3. **"I build teams that survive rotation."** Services teams churn. My answer: enforced conventions (NestJS module structure, lint/CI gates), ADRs for every architecture decision, and onboarding docs — at EY a new joiner ships in week one because the repo explains itself.
 
 ---
@@ -63,7 +71,7 @@
 
 > "Not with a formal Lead title — and I'll be straightforward about that. But functionally, yes: at EY I own a module's architecture, break down and estimate its work, review every PR that touches it, and mentor two juniors who now ship independently. At iProgrammer I was the technical point of contact the client called first. What I haven't done is formal appraisals and staffing — and that's precisely the growth I'm signing up for here. Everything else on a Tech Lead's plate, I've already carried."
 
-**Why this works:** honest → credible; "functionally yes" + specifics → capable; names the actual gap (people admin) → self-aware, and it's the *smallest* gap to close.
+**Why this works:** honest → credible; "functionally yes" + specifics → capable; names the actual gap (people admin) → self-aware, and it's the _smallest_ gap to close.
 
 ### "Why should we hire you as a Lead when you were a Senior Engineer?"
 
@@ -93,17 +101,18 @@
 |---|---|---|---|
 | Node internals (event loop, streams, cluster), React perf/state, 1–2 DSA easy-medium live, REST/microservices basics | §4 rapid-fire daily; §5; §9 problems 1–10 in JS with running code | Over-architecting a simple coding question; talking while stuck instead of thinking structurally | Narrate approach → code → test with an edge case, out loud. Every internals answer ends with a **story hook** — that's what separates lead from senior. If unsure: "I haven't hit that in prod; here's how I'd reason about it…" |
 
-### Round 2 — Technical with **CLIENT panel** (system design + project deep-dive) [HIGHEST STAKES]
+### Round 2 — Technical with CLIENT panel (system design + project deep-dive) [HIGHEST STAKES]
 
 | What's tested | Prep focus | Risk areas | Exact talking points |
 |---|---|---|---|
-| Can this person be put in front of *our* stakeholders? System design (likely their domain: insurance/travel/banking), deep-dive on YOUR architecture, communication clarity | §6 all three walkthroughs narrated aloud on a timer; UTEC retell polished; one page of *business vocabulary* for insurance & travel (§6a/6b intros) | Diving into tech before framing business value; jargon-dumping; not asking clarifying questions; badmouthing any past client | See "client-round dynamic" below. Open every answer with the business outcome, offer depth: "Happy to go deeper into the queueing model if useful." |
+| Can this person be put in front of _our_ stakeholders? System design (likely their domain: insurance/travel/banking), deep-dive on YOUR architecture, communication clarity | §6 all three walkthroughs narrated aloud on a timer; UTEC retell polished; one page of _business vocabulary_ for insurance & travel (§6a/6b intros) | Diving into tech before framing business value; jargon-dumping; not asking clarifying questions; badmouthing any past client | See "client-round dynamic" below. Open every answer with the business outcome, offer depth: "Happy to go deeper into the queueing model if useful." |
 
 **The client-round dynamic — pyramid communication:**
+
 1. **Business first (30 sec):** "UTEC is UltraTech's contractor engagement platform — ~6M users. The business needed reliability during campaign spikes at predictable cost, so I designed it serverless."
-2. **Architecture next (2 min):** components + *why* for each, in plain terms ("a queue between intake and processing so a downstream slowdown never loses a request").
+2. **Architecture next (2 min):** components + _why_ for each, in plain terms ("a queue between intake and processing so a downstream slowdown never loses a request").
 3. **Tech depth on demand:** only when pulled — then go genuinely deep (that's where you win).
-4. **Clarify before designing:** "Before I design — is claims intake digital-first or also call-center? What's the straight-through-processing goal?" Asking 2–3 sharp domain questions *is* the lead signal.
+4. **Clarify before designing:** "Before I design — is claims intake digital-first or also call-center? What's the straight-through-processing goal?" Asking 2–3 sharp domain questions _is_ the lead signal.
 5. Never: acronym soup, criticizing their current stack, "it depends" without following through with the actual decision factors.
 
 ### Round 3 — Managerial (delivery, prioritization, team handling)
@@ -124,7 +133,7 @@
 
 ### 4.1 Depth notes (skim before R1)
 
-**Event loop — the answer that signals lead:** phases are `timers → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close`. The lead-level detail: **microtask queues (`process.nextTick` first, then Promise jobs) drain after *every* callback**, not merely between phases — so a recursive `nextTick` or a promise chain that never yields starves I/O entirely.
+**Event loop — the answer that signals lead:** phases are `timers → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close`. The lead-level detail: **microtask queues (`process.nextTick` first, then Promise jobs) drain after _every_ callback**, not merely between phases — so a recursive `nextTick` or a promise chain that never yields starves I/O entirely.
 
 **libuv threadpool:** default **4 threads** (`UV_THREADPOOL_SIZE`, max 1024). Used by `fs.*`, `crypto.pbkdf2/scrypt/randomBytes`, `zlib` (async), `dns.lookup`. **Network sockets do NOT use it** — they use epoll/kqueue/IOCP. So "Node is single-threaded" is wrong twice: threadpool + your JS being the only single thread.
 
@@ -132,7 +141,7 @@
 
 | | `cluster` | `worker_threads` | PM2 |
 |---|---|---|---|
-| Model | Multi-**process**, shared port | Threads, shared memory (SharedArrayBuffer) | Process manager *around* cluster |
+| Model | Multi-**process**, shared port | Threads, shared memory (SharedArrayBuffer) | Process manager _around_ cluster |
 | Use for | I/O-bound HTTP on multi-core VM/ECS | CPU-bound work (crypto, parsing, image) | Ops: restarts, zero-downtime reload, logs |
 | Don't use when | On Lambda (concurrency = more instances) | For I/O (adds cost, no benefit) | On K8s/ECS (orchestrator does its job) |
 
@@ -196,7 +205,7 @@ process.on("SIGTERM", async () => {
 
 **Feature-slice structure (what I'd enforce):**
 
-```
+```text
 src/
   features/claims/        # everything colocated
     api/  components/  hooks/  types.ts  index.ts   # index.ts = ONLY public API
@@ -204,6 +213,7 @@ src/
   shared/lib/             # cross-cutting utils
   app/                    # routing, providers, layout
 ```
+
 Rule: features import from other features **only via their `index.ts`** — ESLint-enforced. That's what keeps 6 devs from creating a dependency hairball.
 
 **State management decision table (recite this, it's a guaranteed question):**
@@ -215,7 +225,7 @@ Rule: features import from other features **only via their `index.ts`** — ESLi
 | Zustand | Modest client state, minimal ceremony | Team needs strict conventions/devtools discipline |
 | Redux Toolkit | Complex client-side domain logic, time-travel debugging, large teams needing one enforced pattern | CRUD apps where React Query already removed 80% of the need |
 
-Lead line: *"Most Redux in the wild is mis-homed server state. Separate the two first; the remaining client state is usually small enough for Zustand or Context."*
+Lead line: _"Most Redux in the wild is mis-homed server state. Separate the two first; the remaining client state is usually small enough for Zustand or Context."_
 
 **Rendering performance:** measure with React DevTools Profiler **before** memoizing. Strategy: `memo` at expensive subtree boundaries with stable props; `useMemo`/`useCallback` only to preserve referential equality for those boundaries; virtualize any list >~200 rows (`react-window`); kill inline object/array props on hot paths. Blanket-memoizing everything adds comparison cost and noise.
 
@@ -228,7 +238,7 @@ Lead line: *"Most Redux in the wild is mis-homed server state. Separate the two 
 | Multiple **independent teams** with separate deploy cadences share one shell | One team of 4–8 (that's a Coforge account team!) — the complexity tax (shared deps, versioning, contract testing) buys nothing |
 | Gradual strangler migration of a legacy monolith UI | "It sounds modern" |
 
-Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a single account team I'd pick a well-modularized monorepo SPA every time."*
+Lead line: _"Micro-frontends solve an org problem, not a tech problem. For a single account team I'd pick a well-modularized monorepo SPA every time."_
 
 **Testing strategy (Cigniti-owner Coforge will care):** trophy shape — most value in **RTL integration tests** (user-visible behavior, MSW-mocked APIs), a thin Playwright E2E layer for critical journeys (login → book → pay), plain unit tests for pure logic. Snapshot tests: only for design-system primitives, if at all.
 
@@ -238,18 +248,18 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 
 | # | Question | Lead answer |
 |---|---|---|
-| 1 | How do you structure a 40-screen React app for a team? | Feature-slice, colocation, public-API-only imports enforced by ESLint. Structure is a *team-scaling* tool, not aesthetics. **→ Story hook:** UTEC's dashboard modules were split this way so parallel workstreams never collided. |
+| 1 | How do you structure a 40-screen React app for a team? | Feature-slice, colocation, public-API-only imports enforced by ESLint. Structure is a _team-scaling_ tool, not aesthetics. **→ Story hook:** UTEC's dashboard modules were split this way so parallel workstreams never collided. |
 | 2 | Context vs Redux vs Zustand vs React Query? | First split server vs client state — React Query owns server state; then Context for low-frequency globals, Zustand for light client state, RTK only for genuinely complex client domains. **→ Story hook:** on Vkonnect, moving fetch state into query caching deleted a third of our Redux code. |
 | 3 | When does `memo` make things worse? | Unstable props (inline objects/functions) = compare cost + re-render anyway; trivial components = overhead > savings. Profile first, memoize boundaries. **→ Story hook:** profiling UTEC's dealer list showed 2 memo boundaries beat the 40 we almost added. |
 | 4 | 10k-row table is janky — fix? | Virtualize (react-window), stable keys, extract row to memoized component with primitive props, debounce filter input, paginate server-side if data transfer is the real cost. **→ Story hook:** UTEC contractor ledger — virtualization took it from unusable to 60fps. |
 | 5 | Code-splitting strategy? | Route-level lazy+Suspense first, heavy widgets second, bundle-analyzer budget in CI so it can't regress. **→ Story hook:** Olay storefront — splitting the review/media widgets off the PDP protected first paint during the Shopify migration. |
-| 6 | Micro-frontends — would you use them here? | Only for multiple independent teams on one shell or strangler UI migrations. For a 4–8 account team: modular SPA monorepo. Org problem, not tech problem. **→ Story hook:** evaluated and *rejected* MFEs at EY for exactly this reason — one team, one cadence. |
+| 6 | Micro-frontends — would you use them here? | Only for multiple independent teams on one shell or strangler UI migrations. For a 4–8 account team: modular SPA monorepo. Org problem, not tech problem. **→ Story hook:** evaluated and _rejected_ MFEs at EY for exactly this reason — one team, one cadence. |
 | 7 | How do you run a design system for an account? | Tokens (color/space/type) → headless primitives → documented in Storybook → versioned package; Storybook doubles as the client demo surface. **→ Story hook:** shared UI kit at UTEC kept 3 parallel modules visually identical without meetings. |
 | 8 | Your React testing pyramid? | Mostly RTL integration (user behavior + MSW), thin Playwright E2E on money paths, unit for pure logic. Test behavior, not implementation — refactors shouldn't break tests. **→ Story hook:** this let us re-platform Olay's checkout wiring with tests green throughout. |
 | 9 | SSR/Next — when is it the wrong call? | Authenticated dashboards: no SEO need, adds a render tier to run and scale. Right call: commerce/marketing where first paint & SEO are revenue. **→ Story hook:** Olay (commerce) = SSR storefront; UTEC (logged-in SaaS) = SPA + CloudFront. Same stack, opposite decisions — that's the tradeoff. |
 | 10 | Forms at scale — approach? | react-hook-form (uncontrolled = no per-keystroke re-render) + zod schema shared with the backend for one source of validation truth. **→ Story hook:** Vkonnect patient-intake forms — shared zod schemas killed the "frontend allows, backend rejects" class of bugs. |
 | 11 | Error handling in the React tier? | Error boundaries per route/feature with meaningful fallbacks, React Query retry/error states for fetches, frontend errors shipped to monitoring with release tags — the UI is part of observability. **→ Story hook:** EY Risk.ai chat UI — boundary isolation kept one failing panel from killing the session. |
-| 12 | How do you keep quality consistent across 6 React devs? | CI gates (strict TS, ESLint incl. import rules, test threshold), PR checklist, Storybook as component contract, ADRs for pattern changes — review the *pattern* once, not every PR forever. **→ Story hook:** my EY review checklist cut repeat comments; juniors self-correct before PR. |
+| 12 | How do you keep quality consistent across 6 React devs? | CI gates (strict TS, ESLint incl. import rules, test threshold), PR checklist, Storybook as component contract, ADRs for pattern changes — review the _pattern_ once, not every PR forever. **→ Story hook:** my EY review checklist cut repeat comments; juniors self-correct before PR. |
 
 ---
 
@@ -262,10 +272,10 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 | **API Gateway** | Single entry: authN, throttling, routing, WAF | Business logic creeps into it → distributed monolith at the front door |
 | **BFF** | Web vs mobile need different shapes/auth | One client type — needless hop |
 | **Saga — choreography** | 2–3 services, simple happy path (events only) | Flow becomes invisible; debugging = archaeology |
-| **Saga — orchestration** | 4+ steps, compensations, SLAs, visibility needed (Step Functions) | Orchestrator = coupling point; keep it *flow-only*, no business rules |
+| **Saga — orchestration** | 4+ steps, compensations, SLAs, visibility needed (Step Functions) | Orchestrator = coupling point; keep it _flow-only_, no business rules |
 | **Circuit breaker** | Protect callers from a flaky downstream; fail fast + fallback | Internal reliable calls — added complexity for nothing |
 | **CQRS** | Read/write shapes & scale genuinely diverge (write Dynamo → read OpenSearch) | Symmetric CRUD — two models to maintain for zero gain |
-| **Event sourcing** | Audit-critical domains where the event *is* the record (claims history, payments ledger) | **Usually NOT**: replay complexity, versioning pain, team unfamiliarity. Default: CRUD + outbox events + audit table |
+| **Event sourcing** | Audit-critical domains where the event _is_ the record (claims history, payments ledger) | **Usually NOT**: replay complexity, versioning pain, team unfamiliarity. Default: CRUD + outbox events + audit table |
 | **Outbox pattern** | Need "DB write + event publish" atomically — write event to outbox table in same txn, relay publishes | You accepted dual-write risk consciously (rarely OK) |
 | **Idempotency** | Always, at every retryable boundary: client-supplied key, store result, replay returns stored response | Never skip — retries + at-least-once delivery are facts of life |
 | **DB-per-service** | True autonomy: schema changes and scaling don't ripple | Shared reporting need → solve with events into a warehouse, NOT a shared DB |
@@ -284,7 +294,7 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 | Best for | Decouple + buffer work, DLQs | Fanout one event to N | Cross-service/SaaS routing, low ops | Streams, high throughput, multiple independent readers, event sourcing |
 | Ops | Zero | Zero | Zero | Heavy (or MSK/Confluent $$) |
 
-**Interview line:** *"I default to SQS+SNS/EventBridge on AWS — zero-ops and fits serverless. I'd reach for Kafka when I need replayable history, strict ordering at scale, or many independent consumers reading the same stream at their own pace — a claims audit stream or clickstream analytics. The concepts map directly: consumer groups ≈ queue subscriptions, partitions ≈ ordered shards, offsets ≈ checkpoints."*
+**Interview line:** _"I default to SQS+SNS/EventBridge on AWS — zero-ops and fits serverless. I'd reach for Kafka when I need replayable history, strict ordering at scale, or many independent consumers reading the same stream at their own pace — a claims audit stream or clickstream analytics. The concepts map directly: consumer groups ≈ queue subscriptions, partitions ≈ ordered shards, offsets ≈ checkpoints."_
 
 ### 6.3 Design walkthrough (a) — Insurance claims processing [Coforge vertical — most likely ask]
 
@@ -296,7 +306,7 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 
 **Architecture (draw this):**
 
-```
+```text
  App/Portal/CallCenter/Broker
         │
    API Gateway (authN, throttle, idempotency-key)
@@ -318,8 +328,9 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 ```
 
 **Deep-dive picks (pull 2):**
+
 - **Idempotency:** FNOL submissions retry from flaky mobile networks — client idempotency key at API GW + conditional write; duplicate returns original claim ID. Payment step doubly idempotent (never pay twice).
-- **Why orchestration not choreography:** claims = long-running (days), compensations (reverse a payout hold), SLA timers, and the business *demands* "where is claim X stuck?" — Step Functions gives an inspectable state machine.
+- **Why orchestration not choreography:** claims = long-running (days), compensations (reverse a payout hold), SLA timers, and the business _demands_ "where is claim X stuck?" — Step Functions gives an inspectable state machine.
 - **Failure modes:** legacy policy system down → circuit breaker + queue claims in "pending-verification", degrade gracefully, never lose FNOL. Fraud model down → fall back to rules-only, flag for retro-scan.
 - **Audit:** append-only event log per claim satisfies regulators without full event-sourcing complexity — CQRS-lite: writes normalized, reads projected to OpenSearch.
 
@@ -331,7 +342,7 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 
 **Clarify (1 min):** Direct inventory or GDS/NDC aggregation (Sabre!)? Hold duration? Overbooking policy (business decision, not tech)? Peak: fare-sale spikes 20x.
 
-```
+```text
   Search path (read-heavy, eventually consistent):
     Client → API GW → Search Service → Redis/Dynamo cache (short TTL) → GDS/NDC adapters (rate-limited, circuit-broken)
 
@@ -345,6 +356,7 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 ```
 
 **Deep-dive picks:**
+
 - **Hold with TTL** beats locking: DynamoDB conditional update `available>0` decrements + hold record with TTL; expiry event releases. No distributed locks, no leaked seats.
 - **Payment truth:** the PSP webhook is the source of truth, arrives at-least-once and out of order → idempotent handler keyed on payment-intent ID + state machine tolerates "capture confirm before auth confirm".
 - **Saga compensation demo:** ticket issuance fails after capture → automated refund + hold release + alert; customer sees "payment reversed", not silence.
@@ -352,7 +364,7 @@ Lead line: *"Micro-frontends solve an org problem, not a tech problem. For a sin
 
 ### 6.5 Design walkthrough (c) — UTEC retold as a design-interview answer [your signature story]
 
-Tell it as if you were *given* the problem, then reveal it shipped:
+Tell it as if you were _given_ the problem, then reveal it shipped:
 
 **Business frame:** "UltraTech needed a contractor/dealer engagement platform — target ~6M users, campaign-driven traffic (10–50x spikes on launch days), enterprise security review (VAPT), and a small team — so ops overhead had to be near zero."
 
@@ -368,9 +380,9 @@ Tell it as if you were *given* the problem, then reveal it shipped:
 | Enterprise security | VAPT-driven hardening: WAF, rate limits, JWT rotation, secrets in SSM, least-priv IAM | Closed findings directly with client's security team |
 | Repeatability | **CloudFormation IaC** for every environment | Dev/UAT/prod identical; env spin-up in hours |
 
-**Results line:** "~6M users, campaign spikes absorbed without capacity planning meetings, infra cost scaled with usage, VAPT cleared. The retrospective lesson I carry: model DynamoDB access patterns *before* committing — we paid one painful mid-flight remodel on a module that outgrew its keys."
+**Results line:** "~6M users, campaign spikes absorbed without capacity planning meetings, infra cost scaled with usage, VAPT cleared. The retrospective lesson I carry: model DynamoDB access patterns _before_ committing — we paid one painful mid-flight remodel on a module that outgrew its keys."
 
-*(Ending on a self-critical lesson = lead maturity signal. Always include it.)*
+_(Ending on a self-critical lesson = lead maturity signal. Always include it.)_
 
 ---
 
@@ -394,11 +406,11 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 | Topic | Lead position |
 |---|---|
-| Versioning | URI (`/v2/`) for external clients — cache/gateway-friendly and explicit; additive-only changes within a version; deprecation = comms plan + sunset headers, because clients are *contracts* in services work. |
+| Versioning | URI (`/v2/`) for external clients — cache/gateway-friendly and explicit; additive-only changes within a version; deprecation = comms plan + sunset headers, because clients are _contracts_ in services work. |
 | Pagination | **Cursor-based** (opaque token from sort key) for anything that grows — offset skews under insertion and O(n)-scans deep pages. Offset acceptable for small admin tables. |
 | Idempotency keys | Client sends `Idempotency-Key` on POSTs; server stores key→result (TTL'd); replay returns stored result with a replay header. Non-negotiable for payments/claims/bookings. |
-| Webhook design | Sign payloads (HMAC + timestamp to kill replays), deliver at-least-once with backoff, expect consumer idempotency, provide redelivery UI. As a *consumer*: verify sig, enqueue fast-ACK, process async. **→ Story hook:** Shopify webhooks on Olay — dedupe by event ID after learning they re-deliver. |
-| GraphQL vs REST | GraphQL when clients are many/varied and over/under-fetching is real (storefronts, aggregation BFFs); costs: caching complexity, query-depth limiting, N+1 discipline. REST for service-to-service and simple resources. **→ Story hook:** Olay was *the* GraphQL case — one storefront API shaped per surface, replacing chatty BigCommerce REST calls; product page went from ~6 round-trips to 1. |
+| Webhook design | Sign payloads (HMAC + timestamp to kill replays), deliver at-least-once with backoff, expect consumer idempotency, provide redelivery UI. As a _consumer_: verify sig, enqueue fast-ACK, process async. **→ Story hook:** Shopify webhooks on Olay — dedupe by event ID after learning they re-deliver. |
+| GraphQL vs REST | GraphQL when clients are many/varied and over/under-fetching is real (storefronts, aggregation BFFs); costs: caching complexity, query-depth limiting, N+1 discipline. REST for service-to-service and simple resources. **→ Story hook:** Olay was _the_ GraphQL case — one storefront API shaped per surface, replacing chatty BigCommerce REST calls; product page went from ~6 round-trips to 1. |
 
 ---
 
@@ -407,18 +419,18 @@ Embed when data is read together and bounded (order + line items); reference whe
 | Topic | Lead answer |
 |---|---|
 | Cold starts | Init phase (runtime + deps + handler init) hits first/scaled requests. Mitigate: small bundles (esbuild, no fat SDK imports), init outside handler, **provisioned concurrency only on latency-critical hot paths** (it costs — targeted, not blanket). **→ Story hook:** UTEC — PC on 3 user-facing functions, batch paths eat the cold start. |
-| ECS vs Lambda framework | Lambda: spiky/event-driven, <15 min, per-request billing wins at low-mid volume, zero ops. ECS/Fargate: long-lived (websockets, Kafka consumers), steady high traffic (cheaper at sustained load), >15 min jobs, custom runtimes. Say it as a *cost-and-team* decision, not fashion. |
+| ECS vs Lambda framework | Lambda: spiky/event-driven, <15 min, per-request billing wins at low-mid volume, zero ops. ECS/Fargate: long-lived (websockets, Kafka consumers), steady high traffic (cheaper at sustained load), >15 min jobs, custom runtimes. Say it as a _cost-and-team_ decision, not fashion. |
 | CloudFormation (mine) vs Terraform | CFN: native, drift detection, rollback-on-fail stacks; SAM/CDK sugar. Terraform: multi-cloud, plan preview, module ecosystem, state file to manage. Concepts are 1:1 (stack≈state, template≈config, changeset≈plan) — "I'm fluent in IaC thinking; the dialect is a week's switch." |
 | CI/CD design | Trunk-based + short branches → PR gates (lint, types, unit/integration, `npm audit`, SAST) → build once, promote same artifact dev→UAT→prod → IaC deploys the env → smoke tests → auto-rollback on alarm. For clients: UAT gate + change-record automation (services reality). |
 | Observability | Three pillars wired to correlation IDs from the edge: structured JSON logs (CloudWatch Insights-queryable), metrics + alarms on **symptoms** (p99, error rate, DLQ depth, Lambda throttles), X-Ray traces across API GW→Lambda→Dynamo/SQS. Dashboards per service; alarm = runbook link. |
-| Cost stories | (1) UTEC: serverless meant cost tracked usage — campaign spikes didn't require pre-provisioning; (2) right-sized Lambda memory via power-tuning (memory↑ can *lower* cost via duration↓); (3) Vkonnect EC2→Lambda migration killed idle-server spend for a bursty telemedicine workload; (4) S3 lifecycle → IA/Glacier for media archives. |
+| Cost stories | (1) UTEC: serverless meant cost tracked usage — campaign spikes didn't require pre-provisioning; (2) right-sized Lambda memory via power-tuning (memory↑ can _lower_ cost via duration↓); (3) Vkonnect EC2→Lambda migration killed idle-server spend for a bursty telemedicine workload; (4) S3 lifecycle → IA/Glacier for media archives. |
 | Blue-green vs canary | Blue-green: two environments, instant cutover + instant rollback — fits big-bang releases and DB-compatible schema changes. Canary: shift 5→50→100% watching alarms (CodeDeploy does this natively for **Lambda aliases**) — catches real-traffic bugs cheaply. Default: canary for services, blue-green for the rare risky platform cut. |
 
 ---
 
 ## 9. DSA Warm-Up [MED — services companies ask easy-medium; keep light]
 
-*All in JavaScript. Name → pattern → 3-line approach. Re-solve 1–10 by hand before R1.*
+_All in JavaScript. Name → pattern → 3-line approach. Re-solve 1–10 by hand before R1._
 
 | # | Problem | Pattern | Approach |
 |---|---|---|---|
@@ -447,22 +459,22 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 ## 10. Leadership & Delivery Scenarios [HIGH — the managerial round IS this section]
 
-*STAR drafts on your real stories. **Before the interview: replace bracketed metrics with your true numbers** — never quote a number you can't defend.*
+_STAR drafts on your real stories. **Before the interview: replace bracketed metrics with your true numbers** — never quote a number you can't defend._
 
 | Scenario | STAR draft (compress to ~90 sec spoken) |
 |---|---|
-| **Missed deadline** | **S:** UTEC campaign-linked release; a dependent module (payments/integration) slipped and my module's date was at risk. **T:** Protect the client's campaign date. **A:** Flagged risk in writing the day I saw it (not the day it hit), re-cut scope with the client into must-have vs fast-follow, re-sequenced so unblocked work continued, added a daily 15-min sync until green. **R:** Campaign launched on date with core scope; fast-follow shipped [X days] later. **Learning:** dates slip silently — my rule is *escalate at risk-detection, not at failure*. |
+| **Missed deadline** | **S:** UTEC campaign-linked release; a dependent module (payments/integration) slipped and my module's date was at risk. **T:** Protect the client's campaign date. **A:** Flagged risk in writing the day I saw it (not the day it hit), re-cut scope with the client into must-have vs fast-follow, re-sequenced so unblocked work continued, added a daily 15-min sync until green. **R:** Campaign launched on date with core scope; fast-follow shipped [X days] later. **Learning:** dates slip silently — my rule is _escalate at risk-detection, not at failure_. |
 | **Underperforming teammate** | **S:** Junior at EY repeatedly missing sprint commitments, PRs needing heavy rework. **T:** Fix throughput without breaking the person. **A:** Private 1:1 → root cause was task-breakdown skill, not effort; started co-writing subtasks at sprint planning, daily 10-min checkpoint for two sprints, paired on one gnarly PR, publicly credited their next win. **R:** Within [2] sprints, on-time and PRs approved in ≤2 passes; they now mentor the next junior. **Learning:** diagnose before prescribing — most "attitude" problems are skill or clarity problems. |
-| **Disagreeing with architect/client** | **S:** EY Risk.ai re-architecture — senior stakeholder favored extending the monolithic prompt pipeline; I believed an agentic decomposition (LangGraph) was needed for GPT-5.1. **T:** Change the decision without a turf war. **A:** Built a 2-week spike with eval numbers on real cases, presented both options with *their* criteria (quality, cost, migration risk), conceded a real con of my approach (orchestration complexity), let data decide. **R:** Agentic design adopted; [~20%] response-quality improvement post-migration. **Learning:** disagree with prototypes and numbers, not adjectives — and give the other side an honest ledger. |
-| **Production incident ownership** | **S:** Vkonnect telemedicine — consultation booking failures spiked during evening peak [after a deploy]. **T:** Restore service, then make it not recur. **A:** Declared the incident, communicated status to stakeholders in plain language on a cadence, rolled back first (mitigate > diagnose), traced root cause [connection pool exhaustion under peak], wrote the blameless postmortem, shipped fixes: alerting on the leading metric + load test in the pipeline. **R:** Restored in [~40 min]; zero recurrence. **Learning:** in incidents the lead's #1 output is *calm and communication* — engineers debug better when someone else owns the noise. |
-| **Estimation gone wrong** | **S:** Olay BigCommerce→Shopify migration — I under-estimated data/catalog migration edge cases [multi-variant products, redirects]. **T:** Recover the plan and client trust. **A:** Owned it explicitly to the client with a revised, evidence-based re-estimate (spike-first), split remaining work into fixed-scope drops so the client saw weekly value, added buffer policy for integration unknowns. **R:** Migration completed [with revised plan met]; client relationship intact — because the *revised* estimate held. **Learning:** the first estimate is a hypothesis; my rule now — unknown integrations get a time-boxed spike before a committed number. |
-| **Mentoring a junior to independence** | **S:** EY junior strong on code, weak on design confidence. **T:** Grow them to independent module ownership. **A:** Progressive ownership ladder: pair-design → they design/I review → they own with ADR sign-off; made them present their design at the team review; deliberate "productive struggle" windows before I'd answer. **R:** They now own [a module] end-to-end and run its client demo. **Learning:** mentoring is transferring *judgment*, not answers — the ADR review is where judgment gets taught. |
-| **Pushing back on scope creep** | **S:** Client kept adding "small" asks mid-sprint on UTEC [new dashboard widgets during a committed release]. **T:** Protect the committed date without saying a raw "no". **A:** Made cost visible: maintained a change-log with size estimates, offered the trade every time ("we can take widget A if report B moves out"), routed >1-day asks to the change-request process, kept PM aligned so we spoke with one voice. **R:** Sprint commitments held [3/3 releases on date]; client *adopted* the trade-off ritual themselves. **Learning:** never argue scope — price it and offer trades. Clients respect a menu more than a no. |
-| **Client escalation** | **S:** UTEC VAPT report landed with findings flagged to client leadership as release-blocking. **T:** Turn a red flag into confidence. **A:** Responded within a day with a severity-triaged remediation plan (fix-now vs scheduled vs risk-accepted-with-signoff), gave twice-weekly written status, walked the client's security team through fixes live, closed with a re-test report. **R:** All blocking findings closed [on plan]; the security review became a *reference point* the client cited in the next phase. **Learning:** escalations are won with structure and cadence — panic is contagious, so is calm. |
+| **Disagreeing with architect/client** | **S:** EY Risk.ai re-architecture — senior stakeholder favored extending the monolithic prompt pipeline; I believed an agentic decomposition (LangGraph) was needed for GPT-5.1. **T:** Change the decision without a turf war. **A:** Built a 2-week spike with eval numbers on real cases, presented both options with _their_ criteria (quality, cost, migration risk), conceded a real con of my approach (orchestration complexity), let data decide. **R:** Agentic design adopted; [~20%] response-quality improvement post-migration. **Learning:** disagree with prototypes and numbers, not adjectives — and give the other side an honest ledger. |
+| **Production incident ownership** | **S:** Vkonnect telemedicine — consultation booking failures spiked during evening peak [after a deploy]. **T:** Restore service, then make it not recur. **A:** Declared the incident, communicated status to stakeholders in plain language on a cadence, rolled back first (mitigate > diagnose), traced root cause [connection pool exhaustion under peak], wrote the blameless postmortem, shipped fixes: alerting on the leading metric + load test in the pipeline. **R:** Restored in [~40 min]; zero recurrence. **Learning:** in incidents the lead's #1 output is _calm and communication_ — engineers debug better when someone else owns the noise. |
+| **Estimation gone wrong** | **S:** Olay BigCommerce→Shopify migration — I under-estimated data/catalog migration edge cases [multi-variant products, redirects]. **T:** Recover the plan and client trust. **A:** Owned it explicitly to the client with a revised, evidence-based re-estimate (spike-first), split remaining work into fixed-scope drops so the client saw weekly value, added buffer policy for integration unknowns. **R:** Migration completed [with revised plan met]; client relationship intact — because the _revised_ estimate held. **Learning:** the first estimate is a hypothesis; my rule now — unknown integrations get a time-boxed spike before a committed number. |
+| **Mentoring a junior to independence** | **S:** EY junior strong on code, weak on design confidence. **T:** Grow them to independent module ownership. **A:** Progressive ownership ladder: pair-design → they design/I review → they own with ADR sign-off; made them present their design at the team review; deliberate "productive struggle" windows before I'd answer. **R:** They now own [a module] end-to-end and run its client demo. **Learning:** mentoring is transferring _judgment_, not answers — the ADR review is where judgment gets taught. |
+| **Pushing back on scope creep** | **S:** Client kept adding "small" asks mid-sprint on UTEC [new dashboard widgets during a committed release]. **T:** Protect the committed date without saying a raw "no". **A:** Made cost visible: maintained a change-log with size estimates, offered the trade every time ("we can take widget A if report B moves out"), routed >1-day asks to the change-request process, kept PM aligned so we spoke with one voice. **R:** Sprint commitments held [3/3 releases on date]; client _adopted_ the trade-off ritual themselves. **Learning:** never argue scope — price it and offer trades. Clients respect a menu more than a no. |
+| **Client escalation** | **S:** UTEC VAPT report landed with findings flagged to client leadership as release-blocking. **T:** Turn a red flag into confidence. **A:** Responded within a day with a severity-triaged remediation plan (fix-now vs scheduled vs risk-accepted-with-signoff), gave twice-weekly written status, walked the client's security team through fixes live, closed with a re-test report. **R:** All blocking findings closed [on plan]; the security review became a _reference point_ the client cited in the next phase. **Learning:** escalations are won with structure and cadence — panic is contagious, so is calm. |
 
 ### Code review philosophy (say in ~45 sec)
 
-> "Reviews are a quality gate *and* a teaching channel, so I keep them fast and layered: automation (lint, types, tests, security scan) handles style so humans never argue about commas. I review in order: correctness & edge cases → design fit & blast radius → readability. Comments are labeled blocking vs suggestion; more than N rounds of back-and-forth means we jump on a 10-min call. And the goal is that my checklist migrates into the team's heads — I measure success by my comments getting rarer."
+> "Reviews are a quality gate _and_ a teaching channel, so I keep them fast and layered: automation (lint, types, tests, security scan) handles style so humans never argue about commas. I review in order: correctness & edge cases → design fit & blast radius → readability. Comments are labeled blocking vs suggestion; more than N rounds of back-and-forth means we jump on a 10-min call. And the goal is that my checklist migrates into the team's heads — I measure success by my comments getting rarer."
 
 ### Sprint estimation approach (say in ~45 sec)
 
@@ -481,17 +493,17 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 ## 11. The AI Differentiator [HIGH — this is what makes you memorable]
 
-**Context to name-drop:** Coforge is selling AI hard — the Sabre deal is AI-flavored, and **Quasar** is their in-house AI platform. A Tech Lead who has *shipped* agentic AI is a billable asset beyond one project.
+**Context to name-drop:** Coforge is selling AI hard — the Sabre deal is AI-flavored, and **Quasar** is their in-house AI platform. A Tech Lead who has _shipped_ agentic AI is a billable asset beyond one project.
 
 ### 3 weaponized talking points
 
 1. **"I've done the migration your clients are scared of."** At EY I re-architected Risk.ai from a GPT-4 pipeline to a GPT-5.1 **agentic architecture** — LangGraph orchestration, RAG grounding, MCP tool integration — in a risk domain where wrong answers have consequences. That's exactly the "we have a POC, make it production" gap most enterprises are stuck in, and where Coforge bills.
 2. **"I can stand in a pre-sales room, not just a sprint room."** I can demo agentic patterns, scope a RAG build honestly (including where it will disappoint), and translate eval metrics into business language — useful to Coforge in BFSI/insurance pitches where clients ask "can you actually build this?" and a delivery person with prod-AI scars is the credible answer. Claims automation, underwriting assistance, policy-document RAG — I can whiteboard each today.
-3. **"I know where AI breaks, which is what clients pay for."** Hallucination containment via grounding + eval suites, cost control (model routing, caching, context budgets), data-boundary and compliance concerns for regulated clients. Selling AI is easy; *delivering it with an SLA* is the differentiator I bring.
+3. **"I know where AI breaks, which is what clients pay for."** Hallucination containment via grounding + eval suites, cost control (model routing, caching, context budgets), data-boundary and compliance concerns for regulated clients. Selling AI is easy; _delivering it with an SLA_ is the differentiator I bring.
 
 ### "How would you introduce AI-assisted development to your team responsibly?" (say in ~60 sec)
 
-> "Three moves. First, **policy before tools**: agree what code AI may touch — fine for boilerplate, tests, migrations; human-owned for auth, payments, security-sensitive paths — and confirm the client's data policy, because pasting client code into unapproved tools is a contractual breach in our world. Second, **the review bar doesn't move**: AI-generated code enters through the same PR gates, and the author owns it exactly as if they typed it — 'the AI wrote it' is not a review response. Third, **measure, don't vibe**: pilot with 2 engineers for a sprint, look at cycle time and defect escape rate, then roll out with team norms. I've lived this at EY — the honest observation is juniors need *more* review coaching with AI, not less, because it produces plausible code faster than they can evaluate it."
+> "Three moves. First, **policy before tools**: agree what code AI may touch — fine for boilerplate, tests, migrations; human-owned for auth, payments, security-sensitive paths — and confirm the client's data policy, because pasting client code into unapproved tools is a contractual breach in our world. Second, **the review bar doesn't move**: AI-generated code enters through the same PR gates, and the author owns it exactly as if they typed it — 'the AI wrote it' is not a review response. Third, **measure, don't vibe**: pilot with 2 engineers for a sprint, look at cycle time and defect escape rate, then roll out with team norms. I've lived this at EY — the honest observation is juniors need _more_ review coaching with AI, not less, because it produces plausible code faster than they can evaluate it."
 
 ---
 
@@ -499,28 +511,28 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 ### Why leaving EY (~30 sec, exact words)
 
-> "EY has been excellent — I've built production agentic AI there. Two reasons: first, the Lead role — at EY the work I do is lead-scope but the band structure means the title and team ownership are years out; Coforge is hiring for exactly the role I'm already performing. Second, I want my AI and serverless experience applied across client deliveries rather than one internal platform — that's a services strength. I'm moving *toward* a role, not away from a problem."
+> "EY has been excellent — I've built production agentic AI there. Two reasons: first, the Lead role — at EY the work I do is lead-scope but the band structure means the title and team ownership are years out; Coforge is hiring for exactly the role I'm already performing. Second, I want my AI and serverless experience applied across client deliveries rather than one internal platform — that's a services strength. I'm moving _toward_ a role, not away from a problem."
 
 ### Synechron 3-month tenure (Dec 2024–Mar 2025) — exact words, deliver calmly, then STOP talking
 
 > "Short and honest: the role's actual work turned out to be quite different from what was scoped when I joined — [mismatch: e.g. legacy maintenance vs the modernization work discussed]. I judged that quickly, made a clean professional exit rather than coasting, and moved to EY where I've delivered exactly what I'm known for. One data point next to 5+ years of solid tenures — and it taught me to diligence a role's day-to-day, which is why my questions for you today are specific."
 
-*Rules: never badmouth Synechron, never over-explain, don't raise it unprompted, bridge immediately to EY delivery. (Adjust the bracketed mismatch to your true reason — keep it about role-fit, not people.)*
+_Rules: never badmouth Synechron, never over-explain, don't raise it unprompted, bridge immediately to EY delivery. (Adjust the bracketed mismatch to your true reason — keep it about role-fit, not people.)_
 
-### Why a services company (after product-ish roles)?
+### Why a services company (after product-ish roles)
 
-> "My best work has *been* services-shaped — iProgrammer was client delivery, EY is client-facing consulting. I genuinely like the rhythm: real clients, hard dates, visible outcomes, new domains every couple of years. And the Tech Lead role at a services firm is bigger than at a product firm at my stage — you own architecture *and* client trust *and* a team. Coforge's BFSI-insurance-travel mix is exactly where my claims/booking/serverless prep and AI experience compound."
+> "My best work has _been_ services-shaped — iProgrammer was client delivery, EY is client-facing consulting. I genuinely like the rhythm: real clients, hard dates, visible outcomes, new domains every couple of years. And the Tech Lead role at a services firm is bigger than at a product firm at my stage — you own architecture _and_ client trust _and_ a team. Coforge's BFSI-insurance-travel mix is exactly where my claims/booking/serverless prep and AI experience compound."
 
 ### Salary script — anchoring [figure kept offline]
 
 | They say | You say |
 |---|---|
-| "Current CTC?" | "I'd rather anchor on the role's value — my expectation is **[figure kept offline]**, which is aligned with active offers in my pipeline. Happy to share current comp during documentation." *(If forced: state it honestly — BGV + payslips verify; never inflate. Then immediately re-anchor: "…and my expectation reflects the lead scope and market, not a % on current.")* |
+| "Current CTC?" | "I'd rather anchor on the role's value — my expectation is **[figure kept offline]**, which is aligned with active offers in my pipeline. Happy to share current comp during documentation." _(If forced: state it honestly — BGV + payslips verify; never inflate. Then immediately re-anchor: "…and my expectation reflects the lead scope and market, not a % on current.")_ |
 | "That's above band." | "I understand bands. For context, I've **cleared Encora's technical round** and have other active processes — 25 is where my market is converging, not an aspiration. If the band truly caps below that, let's talk total structure — joining bonus, earlier review cycle — I'm flexible on shape, less on value." |
 | "Is it negotiable?" | "I'm flexible for the right role — and this looks like the right role. My expectation is anchored at 25 based on live alternatives; I have modest room for a strong overall offer, and I bring an immediate join, which saves you 60–90 days of notice-period risk." |
-| "Do you have an offer letter?" | Truth only: "Encora L1 is cleared and the process is progressing; others are active. I won't wave a letter I don't have — but the pipeline is real, and timing matters to me." *(Never bluff a written offer you don't hold — it's checkable and it torches trust.)* |
+| "Do you have an offer letter?" | Truth only: "Encora L1 is cleared and the process is progressing; others are active. I won't wave a letter I don't have — but the pipeline is real, and timing matters to me." _(Never bluff a written offer you don't hold — it's checkable and it torches trust.)_ |
 
-**Leverage stack (in order):** immediate joiner (rare, saves them notice-period risk) → live pipeline (Encora L1 cleared — true and verifiable) → scarce skill combo (Node/React lead + prod agentic AI) → calm flexibility on *structure*, firmness on *value*.
+**Leverage stack (in order):** immediate joiner (rare, saves them notice-period risk) → live pipeline (Encora L1 cleared — true and verifiable) → scarce skill combo (Node/React lead + prod agentic AI) → calm flexibility on _structure_, firmness on _value_.
 
 ---
 
@@ -529,9 +541,9 @@ Embed when data is read together and bounded (order + line items); reference whe
 | Round | Ask |
 |---|---|
 | **Technical (R1)** | 1. "What does the current architecture look like for the account this role supports — and what's the biggest technical debt the team is carrying?" 2. "How much freedom does a Tech Lead here have on stack and design decisions versus client-mandated standards?" |
-| **Client round (R2)** | 1. "What does success look like for this platform in the next 12 months from *your* side — and where does engineering most often fall short of that?" 2. "How involved is your team day-to-day — do you prefer working demos every sprint, or milestone-level checkpoints?" *(Domain-curious, partnership-signaling — exactly what a client wants in a lead.)* |
+| **Client round (R2)** | 1. "What does success look like for this platform in the next 12 months from _your_ side — and where does engineering most often fall short of that?" 2. "How involved is your team day-to-day — do you prefer working demos every sprint, or milestone-level checkpoints?" _(Domain-curious, partnership-signaling — exactly what a client wants in a lead.)_ |
 | **Managerial** | 1. "How is the team structured — seniority mix, and does the Tech Lead have input into staffing and appraisals?" 2. "How do delivery escalations flow here — what's the Tech Lead's authority to re-scope or re-sequence before it goes up the chain? And what's the on-call/prod-support model?" |
-| **HR** | 1. "I'm an immediate joiner — if we move forward, what's the fastest realistic start date given BGV timelines?" 2. "What's the expected timeline for remaining rounds? I have other processes in late stages and want to prioritize Coforge properly." *(Politely starts the clock — pairs with §14 follow-up cadence.)* |
+| **HR** | 1. "I'm an immediate joiner — if we move forward, what's the fastest realistic start date given BGV timelines?" 2. "What's the expected timeline for remaining rounds? I have other processes in late stages and want to prioritize Coforge properly." _(Politely starts the clock — pairs with §14 follow-up cadence.)_ |
 
 ---
 
@@ -540,12 +552,13 @@ Embed when data is read together and bounded (order + line items); reference whe
 | Day | Focus (priority order) | Do |
 |---|---|---|
 | **1** | System design + microservices [HIGH] | §6 pattern table until WHEN-to-use is reflexive; narrate claims design (§6.3) aloud on a 15-min timer twice; SQS/SNS/EventBridge/Kafka table cold. |
-| **2** | Node lead-depth [HIGH] | §4 depth notes + all 15 rapid-fire aloud *with story hooks*; write graceful-shutdown and pipeline snippets from memory; rehearse memory-leak diagnosis as a spoken runbook. |
+| **2** | Node lead-depth [HIGH] | §4 depth notes + all 15 rapid-fire aloud _with story hooks_; write graceful-shutdown and pipeline snippets from memory; rehearse memory-leak diagnosis as a spoken runbook. |
 | **3** | Leadership + title-bridge [HIGH] | §2 scripts memorized (60-sec pitch ×3 aloud); all 8 STARs at ≤90 sec each; code review + estimation + 30-day answers; §12 sensitive framings word-for-word. |
 | **4** | React + DSA [HIGH/MED] | §5 twelve rapid-fire + state-management table; solve DSA #1–10 in JS by hand, read #11–20 approaches; debounce/throttle from memory. |
 | **5** | Full mock day | Morning: self-mock R1 (5 random Node + 3 React + 1 DSA, out loud). Evening: mock R2 — narrate travel booking (§6.4) + UTEC retell (§6.5) on timers; then §15 question bank, flag misses, patch. |
 
 **Every day ends with these 10 active-recall questions (same 10 — repetition is the point):**
+
 1. Event loop phases in order + where microtasks drain?
 2. Choreography vs orchestration saga — when each?
 3. My 60-second pitch — deliver it now, aloud.
@@ -570,6 +583,7 @@ Embed when data is read together and bounded (order + line items); reference whe
 ## 15. Active Recall Question Bank — 50 rapid-fire (answers live above; ordered by likelihood)
 
 **Node.js (1–15)**
+
 1. Walk through the event-loop phases and where microtasks run.
 2. `process.nextTick` vs `setImmediate` — and which can starve I/O?
 3. What operations use the libuv threadpool, and what's the default size?
@@ -584,7 +598,7 @@ Embed when data is read together and bounded (order + line items); reference whe
 12. How do you profile a slow endpoint end-to-end?
 13. Why streams over buffers for large files?
 14. What does AsyncLocalStorage solve in a microservices fleet?
-15. NestJS vs Express for a 6-person account team — the *lead* reason?
+15. NestJS vs Express for a 6-person account team — the _lead_ reason?
 
 **System design / microservices (16–27)**
 16. Choreography vs orchestration saga — when each, with an example?
@@ -631,4 +645,12 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 ---
 
-*Last updated: 2026-08-13 · Sources to re-check before the client round: Coforge latest quarterly results + any new AI/vertical announcements (2-min skim of their newsroom).*
+_Last updated: 2026-08-13 · Sources to re-check before the client round: Coforge latest quarterly results + any new AI/vertical announcements (2-min skim of their newsroom)._
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

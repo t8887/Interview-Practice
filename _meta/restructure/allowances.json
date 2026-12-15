@@ -99,5 +99,29 @@
   "tokens": 5,
   "codeBlocks": 0,
   "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "10-Interview-Prep/02-managerial-technical-round-prep.md",
+  "tokens": 120,
+  "codeBlocks": 0,
+  "reason": "label rename: \"Follow-up traps to expect\" -> \"Likely follow-ups\" (53 x up/traps/expect/to) per STYLE-GUIDE section 5"
+ },
+ {
+  "path": "12-Company/particle41/P41.md",
+  "tokens": 80,
+  "codeBlocks": 0,
+  "reason": "Problem N headings became canonical C<n> questions (word \"Problem\" removed)"
+ },
+ {
+  "path": "_meta/MASTER_ROADMAP.md",
+  "tokens": 40,
+  "codeBlocks": 0,
+  "reason": "path references updated by the move step (in-depth/ -> 05-deep-dives/)"
+ },
+ {
+  "path": "_meta/PRODUCT_COMPANY_READINESS.md",
+  "tokens": 40,
+  "codeBlocks": 0,
+  "reason": "path references updated by the move step (in-depth/ -> 05-deep-dives/)"
  }
 ]

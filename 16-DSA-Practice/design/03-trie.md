@@ -142,3 +142,11 @@ module.exports = { Trie, TrieNode };
 // Related: 08-DSA/07-trees.md (canonical notes/theory home for Trie —
 // insert/search/startsWith/autocomplete, no delete()).
 ```
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-lfu-cache.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

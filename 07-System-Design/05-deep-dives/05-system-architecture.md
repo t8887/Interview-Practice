@@ -1,4 +1,13 @@
-# 🏛️ System Architecture
+---
+title: System Architecture
+description: Notes on System Architecture.
+tags: [system-design, system, architecture]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# System Architecture
 
 > **Chief Architect Note:** Architecture is the decisions that are hardest to change. Get this right, everything else flows. Get it wrong, you'll rewrite the entire system in 2 years.
 
@@ -10,7 +19,7 @@
 
 **Single deployable unit; all features in one codebase.**
 
-```
+```text
 Monolithic Order Management System:
 ├─ User Service (auth, profiles)
 ├─ Product Service (catalog, search)
@@ -27,6 +36,7 @@ Downtime: ~5 minutes (everyone affected)
 ```
 
 **Advantages:**
+
 - Simple to build and deploy (one `git push` → everything deployed)
 - Shared libraries and utilities trivial
 - Debugging: single process, full context
@@ -34,6 +44,7 @@ Downtime: ~5 minutes (everyone affected)
 - Single transaction: one order could atomically debit account AND credit inventory
 
 **Disadvantages:**
+
 - **Scaling:** Can't scale individual services (must scale entire monolith)
 - **Technology lock-in:** All services use same language/framework
 - **Blast radius:** One bug brings down entire system
@@ -44,7 +55,7 @@ Downtime: ~5 minutes (everyone affected)
 
 **Each feature is an independently deployable service with its own database.**
 
-```
+```text
 Microservices Order Management System:
 
 User Service (port 3001)
@@ -71,6 +82,7 @@ API Gateway (port 80, 443)
 ```
 
 **Advantages:**
+
 - **Scaling:** Scale each service independently (5 order-service replicas, 2 user-service replicas)
 - **Technology freedom:** User service can be Node.js, Product service can be Java
 - **Fault isolation:** Product service crashes, doesn't affect orders
@@ -78,6 +90,7 @@ API Gateway (port 80, 443)
 - **Loose coupling:** Services communicate via APIs, independent evolution
 
 **Disadvantages:**
+
 - **Distributed system complexity:** Network failures, timeouts, retries
 - **Data consistency:** Can't do ACID transactions across services
 - **Operational overhead:** Monitor 10 services instead of 1
@@ -86,7 +99,7 @@ API Gateway (port 80, 443)
 
 ### Decision: When to Choose Each
 
-```
+```text
 Start with Monolith if:
   ✅ < 5 person team
   ✅ Product still evolving (features change weekly)
@@ -111,7 +124,7 @@ Migrate to Microservices when:
 
 API Gateway is a single entry point for all client requests. It sits between clients and backend services, handling cross-cutting concerns.
 
-```
+```text
 Client
   ↓ (HTTPS Request)
 API Gateway (port 443)
@@ -134,15 +147,15 @@ Databases (completely private)
 
 ### Authentication at API Gateway
 
-```javascript
+```js
 // API Gateway middleware
 async function authMiddleware(req, res, next) {
   const token = req.headers.authorization?.replace('Bearer ', '');
-  
+
   if (!token) {
     return res.status(401).json({ error: 'No token' });
   }
-  
+
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;  // Attach user to request
@@ -163,7 +176,7 @@ app.get('/api/users/me', authMiddleware, (req, res) => {
 
 ### Rate Limiting at API Gateway
 
-```javascript
+```js
 const RedisStore = require('rate-limit-redis');
 const redis = require('redis');
 const rateLimit = require('express-rate-limit');
@@ -191,7 +204,7 @@ app.use('/api/', limiter);
 
 ### Request Routing at API Gateway
 
-```javascript
+```js
 const express = require('express');
 const httpProxy = require('express-http-proxy');
 
@@ -219,7 +232,7 @@ app.listen(80);
 
 ### API Gateway at Scale
 
-```
+```text
 Clients (millions)
   ↓
 Load Balancer (ALB)
@@ -232,6 +245,7 @@ Backend Services
 ```
 
 **Each gateway instance:**
+
 - No application state (stateless)
 - Handles ~10K concurrent connections
 - N instances handle N × 10K = total capacity
@@ -244,27 +258,27 @@ Backend Services
 
 **Services publish events; other services subscribe and react independently.**
 
-```
+```text
 Order Service publishes event:
   ├─ Event: "OrderCreated"
   ├─ Data: { orderId: 123, userId: 456, items: [...], total: 999.99 }
   └─ Timestamp: 2026-05-08T10:30:00Z
 
 Redis Pub/Sub Channel: "orders:created"
-  
+
 Subscribers react independently:
   ├─ Inventory Service: Decrease stock by item quantities
   ├─ Payment Service: Process payment
   ├─ Notification Service: Send "order confirmed" email
   ├─ Analytics Service: Log event for reporting
   └─ Logistics Service: Create shipment
-  
+
 No synchronous coupling — if Notification Service crashes, order still gets created
 ```
 
 ### Event-Driven with Kafka
 
-```javascript
+```js
 // Order Service (producer)
 const kafka = require('kafkajs').Kafka;
 const producer = kafka.producer();
@@ -277,10 +291,10 @@ app.post('/orders', async (req, res) => {
     total: calculateTotal(req.body.items),
     createdAt: new Date()
   };
-  
+
   // 1. Save order to database
   await db.insert('orders', order);
-  
+
   // 2. Publish event to Kafka
   await producer.send({
     topic: 'orders.created',
@@ -292,7 +306,7 @@ app.post('/orders', async (req, res) => {
       }
     ]
   });
-  
+
   // 3. Return immediately to client
   res.json(order);
 });
@@ -302,11 +316,11 @@ const consumer = kafka.consumer({ groupId: 'inventory-service' });
 
 async function startInventoryWorker() {
   await consumer.subscribe({ topic: 'orders.created' });
-  
+
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
       const order = JSON.parse(message.value);
-      
+
       // Process items: decrease stock
       for (const item of order.items) {
         await db.query(
@@ -314,7 +328,7 @@ async function startInventoryWorker() {
           [item.quantity, item.productId]
         );
       }
-      
+
       console.log(`Inventory updated for order ${order.id}`);
     }
   });
@@ -325,18 +339,18 @@ startInventoryWorker();
 // Payment Service (another consumer)
 async function startPaymentWorker() {
   await consumer.subscribe({ topic: 'orders.created' });
-  
+
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
       const order = JSON.parse(message.value);
-      
+
       // Process payment
       const payment = await stripe.charges.create({
         amount: order.total,
         currency: 'usd',
         customer: order.userId
       });
-      
+
       console.log(`Payment processed for order ${order.id}: ${payment.id}`);
     }
   });
@@ -349,7 +363,7 @@ startPaymentWorker();
 
 ### Eventual Consistency
 
-```
+```text
 T=0: User places order, Order Service saves and publishes "OrderCreated"
 T=1: Inventory Service decreases stock
 T=2: Payment Service processes payment
@@ -370,7 +384,7 @@ This is eventual consistency: all systems eventually converge to same state
 
 ### Traditional Approach
 
-```
+```text
 Single database for everything:
   Write: INSERT, UPDATE, DELETE
   Read: SELECT with complex JOINs, GROUP BYs
@@ -383,7 +397,7 @@ Problem:
 
 ### CQRS Approach
 
-```
+```text
 Split read and write models:
 
 Write Model (Command):
@@ -395,7 +409,7 @@ Write Model (Command):
                     Event Stream
                    (Kafka topic)
                          ↓
-                 
+
 Read Model (Query):
   ├─ Denormalized Elasticsearch
   ├─ Pre-aggregated summaries
@@ -405,7 +419,7 @@ Read Model (Query):
 
 ### CQRS Example: E-Commerce Analytics
 
-```javascript
+```js
 // WRITE MODEL: Normalized
 app.post('/orders', async (req, res) => {
   const order = {
@@ -416,16 +430,16 @@ app.post('/orders', async (req, res) => {
     status: 'pending',
     createdAt: new Date()
   };
-  
+
   // Write to normalized database
   await db.insert('orders', order);
-  
+
   // Publish event
   await kafka.producer().send({
     topic: 'orders.created',
     messages: [{ value: JSON.stringify(order) }]
   });
-  
+
   res.json(order);
 });
 
@@ -433,13 +447,13 @@ app.post('/orders', async (req, res) => {
 // Consumer updates read model from event stream
 async function buildReadModel() {
   const consumer = kafka.consumer({ groupId: 'analytics-builder' });
-  
+
   await consumer.subscribe({ topic: 'orders.created' });
-  
+
   await consumer.run({
     eachMessage: async ({ message }) => {
       const order = JSON.parse(message.value);
-      
+
       // Write to Elasticsearch (denormalized for reporting)
       await elasticsearch.index({
         index: 'orders-analytics',
@@ -476,19 +490,20 @@ app.get('/analytics/orders/by-date', async (req, res) => {
       }
     }
   });
-  
+
   res.json(results);
 });
 ```
 
 **Result:**
+
 - Write: Fast INSERT to normalized MySQL
 - Read: Instant aggregated query from Elasticsearch (no CPU-intensive JOIN)
 - Analytics run at sub-second latency even with billions of orders
 
 ---
 
-## ✅ Quick Revision Checklist — System Architecture
+## Quick Revision Checklist — System Architecture
 
 - [ ] Can I explain three reasons to choose microservices over a monolith?
 - [ ] Do I know what "distributed monolith" means and why it's bad?
@@ -499,3 +514,10 @@ app.get('/analytics/orders/by-date', async (req, res) => {
 - [ ] Can I draw the event flow for a multi-service order system?
 - [ ] Do I know how to handle authentication in a microservices setup?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-caching.md) · [Folder index](./README.md) · [Next →](./06-message-queues.md)
+
+<!-- nav:end -->

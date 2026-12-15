@@ -2,6 +2,7 @@
 title: Resume & Project Defense (CRITICAL) (continued 2)
 description: 'Part 3 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Resume & Project Defense (CRITICAL) (PROJECT 2: P&G Olay – BigCommerce → Shopify Migratio…'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 part: 3/6
 ---
@@ -14,11 +15,14 @@ part: 3/6
 
 ---
 
-### Q: Walk me through the P&G Olay migration architecture.
+### Q1. Walk me through the P&G Olay migration architecture
 
-**A:** "The migration was a classic ETL pipeline divided into **3 clear steps**, each running as separate Azure Functions:
+<details>
+<summary>Answer</summary>
 
-```
+"The migration was a classic ETL pipeline divided into **3 clear steps**, each running as separate Azure Functions:
+
+```text
 STEP 1: EXTRACTION                STEP 2: TRANSFORMATION           STEP 3: INSERTION
 ─────────────────────             ────────────────────────          ──────────────────
 BigCommerce v2/v3 APIs            Data Mapping & Schema             Shopify GraphQL API
@@ -44,22 +48,24 @@ Azure Function                    Azure Function                    Azure Functi
 ```
 
 **Why 3 separate steps instead of one pipeline?**
+
 - Each step can **fail independently** and be **retried independently** — if Shopify API goes down during insertion, extraction and transformation data is safe
 - Each step has different **rate limit characteristics** — BigCommerce has its own limits, Shopify has its own
 - Easier to **debug and monitor** — if data looks wrong in Shopify, I can check: was it extracted correctly? Transformed correctly? Or insertion issue?
 - Can **re-run any single step** without repeating the others"
 
----
+</details>
 
-### Q: How did each step work in detail?
+### Q2. How did each step work in detail?
 
-**A:**
+<details>
+<summary>Answer</summary>
 
 **STEP 1 — Extraction from BigCommerce:**
 
 "BigCommerce v2/v3 REST APIs had rate limits, so I couldn't just blast requests.
 
-```javascript
+```js
 // Batch extraction with rate limit handling
 async function extractProducts(page, limit = 250) {
   try {
@@ -80,11 +86,12 @@ async function extractProducts(page, limit = 250) {
 ```
 
 **Key patterns:**
+
 - **Paginated batch fetching** — `?limit=250` per page (BigCommerce v3 max), fetch page-by-page
 - **Rate limit debouncing** — When BigCommerce returns `429 Too Many Requests`, read the `x-rate-limit-time-reset-ms` header, wait that duration, then retry the same request. No data lost, no duplicate fetches.
 - **Worker Threads for parallelism** — Spawned multiple worker threads, each handling different page ranges simultaneously:
 
-```javascript
+```js
 const { Worker } = require('worker_threads');
 
 function extractBatch(startPage, endPage) {
@@ -109,7 +116,8 @@ const results = await Promise.allSettled([
 ```
 
 - **Batch tracking** — After each batch is extracted, update the tracking DB with batch status:
-```javascript
+
+```js
 await trackingDb.updateBatch({
   batchId: `extract-page-${page}`,
   status: 'extracted',
@@ -139,7 +147,8 @@ await trackingDb.updateBatch({
 | `availability` | `status` | 'available' → 'ACTIVE', 'disabled' → 'DRAFT' |
 
 **Key transformation logic:**
-```javascript
+
+```js
 function transformProduct(bcProduct) {
   return {
     input: {
@@ -196,7 +205,7 @@ function transformProduct(bcProduct) {
 
 "Shopify's GraphQL Admin API for bulk mutations:
 
-```javascript
+```js
 async function insertToShopify(transformedProduct) {
   // DUPLICATE CHECK — query Shopify by BigCommerce ID stored in metafield
   const existing = await shopifyClient.query(`{
@@ -227,11 +236,12 @@ async function insertToShopify(transformedProduct) {
 ```
 
 **Key patterns:**
+
 - **Metadata-based duplicate detection** — Before inserting, query Shopify for products with matching `migration.bigcommerce_id` metafield. If found → update. If not → create. This makes the entire pipeline **idempotent** — running it twice doesn't create duplicates.
 - **Worker Threads** — Parallel insertion across multiple threads, each handling different batches
 - **Batch-wise tracking** — Each batch's insertion status tracked. On failure, only the **failed batch retries** — not the entire dataset:
 
-```javascript
+```js
 // After insertion attempt
 await trackingDb.updateBatch({
   batchId: `insert-batch-${batchIndex}`,
@@ -241,13 +251,16 @@ await trackingDb.updateBatch({
   shopifyErrors: errors.map(e => ({ productId: e.id, error: e.userErrors })),
   timestamp: new Date()
 });
-```"
+```
 
----
+</details>
 
-#### Q: How did you achieve 50% faster processing?
+### Q3. How did you achieve 50% faster processing?
 
-**A:** "Four optimizations combined:
+<details>
+<summary>Answer</summary>
+
+"Four optimizations combined:
 
 1. **Worker Thread parallelism** — Instead of sequential processing, I spawned worker threads for each step. Extraction used 4 parallel workers fetching different page ranges. Transformation ran CPU-heavy schema mapping across threads. Insertion used parallel threads for different batches.
 
@@ -263,13 +276,16 @@ await trackingDb.updateBatch({
 **Before my optimizations:** Sequential processing — extract one → transform one → insert one. With 5000+ products, this took hours.
 **After:** Parallel extraction + parallel transformation + parallel insertion with batch tracking. Same dataset processed in half the time."
 
----
+</details>
 
-#### Q: How did the resume and retry mechanism work?
+### Q4. How did the resume and retry mechanism work?
 
-**A:** "Every batch had a lifecycle tracked in the database:
+<details>
+<summary>Answer</summary>
 
-```
+"Every batch had a lifecycle tracked in the database:
+
+```text
 Batch Lifecycle:
   pending → extracting → extracted → transforming → transformed → inserting → inserted
                                                                       ↓
@@ -279,13 +295,14 @@ Batch Lifecycle:
 ```
 
 **On Azure Function restart / crash / timeout:**
+
 1. Query tracking DB: 'Give me all batches NOT in `inserted` status'
 2. For `pending` / `extracting` → re-extract from BigCommerce (idempotent — same page returns same data)
 3. For `extracted` → pick up transformation from where it stopped
 4. For `transformed` → pick up insertion from where it stopped
 5. For `partial_failure` → retry ONLY the `failedProductIds`, not the entire batch
 
-```javascript
+```js
 async function resumeMigration() {
   // Find incomplete batches
   const incompleteBatches = await trackingDb.find({
@@ -314,23 +331,28 @@ async function resumeMigration() {
 
 **Why this matters:** In one run, 3 batches out of 200 failed due to Shopify rate limiting. Without this system, we'd re-process all 200 batches. With it, we retried just those 3 — saving hours of processing time."
 
----
+</details>
 
-### Q: How did you handle rate limits from both APIs?
+### Q5. How did you handle rate limits from both APIs?
 
-**A:** "BigCommerce and Shopify have **different rate limiting strategies**, so I handled each differently:
+<details>
+<summary>Answer</summary>
+
+"BigCommerce and Shopify have **different rate limiting strategies**, so I handled each differently:
 
 **BigCommerce (v3):**
+
 - Rate limit: ~150 requests per 30-second window
 - Response headers: `X-Rate-Limit-Requests-Left`, `X-Rate-Limit-Time-Reset-Ms`
 - My approach: **Debounce on 429** — read the `time-reset-ms` header, wait that exact duration, retry. No guessing.
 
 **Shopify (GraphQL):**
+
 - Rate limit: Cost-based — each query has a 'cost', bucket of 1000 points, refills at 50 points/second
 - Response: Returns `throttleStatus { currentlyAvailable, restoreRate }` in every response
 - My approach: **Proactive throttling** — after each mutation, check `currentlyAvailable`. If below 200 points, wait before next request. Prevents 429s entirely.
 
-```javascript
+```js
 async function shopifyMutateWithThrottle(mutation, variables) {
   const result = await shopifyClient.mutate(mutation, { variables });
 
@@ -347,11 +369,14 @@ async function shopifyMutateWithThrottle(mutation, variables) {
 
 **Combined result:** Zero failed requests due to rate limiting. Both APIs used efficiently without hitting hard limits."
 
----
+</details>
 
-### Q: Why Azure Functions? Why not AWS Lambda?
+### Q6. Why Azure Functions? Why not AWS Lambda?
 
-**A:** "P&G Olay was already on **Microsoft Azure ecosystem** — their infrastructure, Azure AD for auth, Azure DevOps for CI/CD. Using Azure Functions was the natural fit:
+<details>
+<summary>Answer</summary>
+
+"P&G Olay was already on **Microsoft Azure ecosystem** — their infrastructure, Azure AD for auth, Azure DevOps for CI/CD. Using Azure Functions was the natural fit:
 
 - **Azure DevOps integration** — CI/CD pipeline already set up for Azure
 - **Timer triggers** — Azure Functions support cron-based triggers (useful for scheduled migration runs)
@@ -361,11 +386,14 @@ async function shopifyMutateWithThrottle(mutation, variables) {
 
 **Key difference from AWS Lambda:** Azure Functions can run longer (up to 10 minutes on Consumption plan, unlimited on Premium). This was important for batch processing — some batches took 3-5 minutes to process."
 
----
+</details>
 
-### Q: How did you ensure 100% data consistency?
+### Q7. How did you ensure 100% data consistency?
 
-**A:** "Multiple layers of verification:
+<details>
+<summary>Answer</summary>
+
+"Multiple layers of verification:
 
 1. **Metadata in Shopify for reference** — Every migrated product had a `migration.bigcommerce_id` metafield. This served two purposes:
    - **Duplicate prevention** — Before inserting, check if a product with that BigCommerce ID already exists in Shopify
@@ -374,7 +402,8 @@ async function shopifyMutateWithThrottle(mutation, variables) {
 2. **Batch-wise tracking DB** — Complete audit trail of every batch: what was extracted, transformed, inserted, failed, retried
 
 3. **Reconciliation report** — After migration completed:
-```
+
+```text
 Reconciliation Check:
 ├── BigCommerce total products: 5,247
 ├── Shopify total products:     5,247  ✓
@@ -385,15 +414,18 @@ Reconciliation Check:
 └── Image count match:          ✓
 ```
 
-4. **Sampled field-level comparison** — Randomly sampled 10% of products and compared every field (title, price, variants, images, metafields) between BigCommerce source and Shopify destination
+1. **Sampled field-level comparison** — Randomly sampled 10% of products and compared every field (title, price, variants, images, metafields) between BigCommerce source and Shopify destination
 
-5. **Idempotent pipeline** — Running the entire migration again produces zero changes. Metadata check on Shopify prevents duplicates. Tracking DB prevents re-processing."
+2. **Idempotent pipeline** — Running the entire migration again produces zero changes. Metadata check on Shopify prevents duplicates. Tracking DB prevents re-processing."
 
----
+</details>
 
-### Q: What was the most challenging part of this project?
+### Q8. What was the most challenging part of this project?
 
-**A:** "**Schema incompatibility between BigCommerce and Shopify.**
+<details>
+<summary>Answer</summary>
+
+"**Schema incompatibility between BigCommerce and Shopify.**
 
 They look similar but have deep structural differences:
 
@@ -405,11 +437,13 @@ They look similar but have deep structural differences:
 
 **Each of these edge cases was discovered during transformation testing, not documented anywhere. Building the transformation layer was 60% of the total effort.**"
 
----
+</details>
 
-### Q: What was the overall impact?
+### Q9. What was the overall impact?
 
-**A:**
+<details>
+<summary>Answer</summary>
+
 | Metric | Impact |
 |--------|--------|
 | **Processing speed** | **50% faster** with worker thread parallelism + batch processing |
@@ -421,12 +455,13 @@ They look similar but have deep structural differences:
 | **Traceability** | Every Shopify product traceable to BigCommerce source via metafields |
 
 **Cross-questioning prep:**
-- *Why worker threads and not just Promise.all?* — Worker threads give true parallelism (multi-core CPU). `Promise.all` is concurrent but single-threaded — good for I/O-wait but schema transformation is CPU-bound work. Worker threads use separate V8 isolates for actual parallel execution.
-- *What if a product exists in Shopify but was updated in BigCommerce?* — The metafield check detects existing products. On match, we run `productUpdate` instead of `productCreate`, syncing the latest BigCommerce data to Shopify.
-- *How did you handle rollback?* — Each batch tracked independently. If we needed to undo a batch, we had the Shopify product IDs in tracking DB and could bulk-delete via GraphQL. But we never needed it — the idempotent design handled re-runs cleanly.
-- *What about network failures mid-batch?* — Azure Functions have built-in retry on failure. Combined with our batch tracking, a crashed function restarts and resumes from the last incomplete batch. No data corruption because writes are idempotent."
 
----
+- _Why worker threads and not just Promise.all?_ — Worker threads give true parallelism (multi-core CPU). `Promise.all` is concurrent but single-threaded — good for I/O-wait but schema transformation is CPU-bound work. Worker threads use separate V8 isolates for actual parallel execution.
+- _What if a product exists in Shopify but was updated in BigCommerce?_ — The metafield check detects existing products. On match, we run `productUpdate` instead of `productCreate`, syncing the latest BigCommerce data to Shopify.
+- _How did you handle rollback?_ — Each batch tracked independently. If we needed to undo a batch, we had the Shopify product IDs in tracking DB and could bulk-delete via GraphQL. But we never needed it — the idempotent design handled re-runs cleanly.
+- _What about network failures mid-batch?_ — Azure Functions have built-in retry on failure. Combined with our batch tracking, a crashed function restarts and resumes from the last incomplete batch. No data corruption because writes are idempotent."
+
+</details>
 
 ## PROJECT 3: EY Risk.ai – Internal Audit AI Agent Upgrade (LTIMindtree, March 2026 – Present)
 
@@ -434,16 +469,20 @@ They look similar but have deep structural differences:
 
 ---
 
-### Q: What does EY Risk.ai do, and what's your role?
+### Q10. What does EY Risk.ai do, and what's your role?
 
-**A:** "EY Risk.ai is an **internal audit tool** used by EY auditors. It uses multiple AI agents — each agent handles a specific audit domain (risk assessment, control testing, compliance checks, document analysis, etc.).
+<details>
+<summary>Answer</summary>
+
+"EY Risk.ai is an **internal audit tool** used by EY auditors. It uses multiple AI agents — each agent handles a specific audit domain (risk assessment, control testing, compliance checks, document analysis, etc.).
 
 My role covers **three tracks:**
+
 1. **AI Agent Upgrade** — Migrating each agent from GPT-4 to GPT-5.1, rewriting prompts, testing output quality
 2. **Frontend (React)** — UI changes, making components reusable, clean component design
 3. **Backend (Node.js)** — Production bug fixes, database query improvements, user story implementations
 
-```
+```text
 EY Risk.ai Architecture:
 ┌────────────────────┐
 │   React Frontend   │
@@ -471,19 +510,22 @@ EY Risk.ai Architecture:
 │  (Files, Inputs,   │
 │   Audit Reports)   │
 └────────────────────┘
-```"
+```
 
----
+</details>
 
-#### Q: What did upgrading from GPT-4 to GPT-5.1 involve?
+### Q11. What did upgrading from GPT-4 to GPT-5.1 involve?
 
-**A:** "It was **not just swapping the model string**. Each agent had to be upgraded individually because they had different prompt structures and behaviors.
+<details>
+<summary>Answer</summary>
+
+"It was **not just swapping the model string**. Each agent had to be upgraded individually because they had different prompt structures and behaviors.
 
 **The core problem:** Some agents had been built with **minimal instruction prompts** — they worked on GPT-4 because they only needed to process files and input prompts with basic instructions. But when switched to GPT-5.1, the same minimal prompts produced inconsistent or hallucinated results because GPT-5.1 follows instructions differently.
 
 **My approach — agent-by-agent upgrade:**
 
-```
+```text
 Agent Upgrade Pipeline (per agent):
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
 │ 1. AUDIT     │ ──► │ 2. REWRITE   │ ──► │ 3. TEST      │ ──► │ 4. COMPARE   │
@@ -500,7 +542,8 @@ Agent Upgrade Pipeline (per agent):
 
 **Step 1 — Audit existing prompts:**
 Some agents had prompts like:
-```
+
+```text
 // BEFORE (GPT-4 — minimal instruction, worked okay)
 {
   role: 'user',
@@ -508,10 +551,12 @@ Some agents had prompts like:
 }
 // No system prompt. No role definition. No output format specification.
 ```
+
 This worked on GPT-4 because it was forgiving with vague instructions. GPT-5.1 would either hallucinate risk categories or give overly generic responses.
 
 **Step 2 — Rewrite with proper system prompts:**
-```javascript
+
+```js
 // AFTER (GPT-5.1 — structured system prompt)
 const messages = [
   {
@@ -550,21 +595,26 @@ OUTPUT FORMAT:
 ```
 
 **Key changes per agent:**
+
 - **Added `system` role prompts** — Defined the agent's persona, rules, and output format explicitly
 - **Feature-specific instructions** — Each agent got instructions tailored to its audit domain. The risk agent got risk taxonomy rules. The compliance agent got regulatory framework references. The document agent got extraction format specs.
 - **Output format enforcement** — Specified exact JSON/structured output format in system prompt. GPT-5.1 follows structured output instructions much better than GPT-4.
 - **Guard rails** — Added explicit "do NOT" instructions to prevent hallucination (e.g., 'Do NOT invent risks not found in the document')
 
 **Step 3 & 4 — Testing and comparison:**
+
 - Ran both GPT-4 and GPT-5.1 on the **same set of audit documents and inputs**
 - Compared response quality: accuracy, relevance, format compliance, hallucination rate
 - **Result: 20% improvement in agent response quality** — measured by auditor feedback scores and accuracy against known-good audit results"
 
----
+</details>
 
-### Q: How did you measure that 20% improvement?
+### Q12. How did you measure that 20% improvement?
 
-**A:** "We had a **baseline comparison framework:**
+<details>
+<summary>Answer</summary>
+
+"We had a **baseline comparison framework:**
 
 1. **Test dataset** — A set of audit documents with **known expected outputs** (previously reviewed by senior auditors)
 2. **Scoring criteria:**
@@ -580,18 +630,21 @@ OUTPUT FORMAT:
 
 Additionally, auditor feedback on production responses showed a **noticeable improvement in response usefulness** — fewer corrections needed, fewer follow-up queries."
 
----
+</details>
 
-### Q: What did you do on the React/Frontend side?
+### Q13. What did you do on the React/Frontend side?
 
-**A:** "Two main tracks: **clean UI changes** and **making components reusable.**
+<details>
+<summary>Answer</summary>
+
+"Two main tracks: **clean UI changes** and **making components reusable.**
 
 **1. Reusable Component Architecture (Destructuring):**
 The existing codebase had a lot of **duplicated UI patterns** — the same card layout, the same filter dropdowns, the same data tables were copy-pasted across different pages with slight variations.
 
 I **destructured** these into reusable components:
 
-```
+```text
 BEFORE (duplicated):                    AFTER (reusable):
 ─────────────────                       ─────────────────
 RiskAssessment/                         shared/
@@ -616,6 +669,7 @@ ControlTesting/                            ├── FilterBar.jsx
 ```
 
 **Example — Generic DataTable component:**
+
 ```jsx
 function DataTable({ columns, data, onRowClick, sortable, filterable, exportable }) {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -665,22 +719,28 @@ function DataTable({ columns, data, onRowClick, sortable, filterable, exportable
 **Result:** Reduced total component code by ~40%. Any table UI change (like adding a new column or filter) was now a **one-place change** instead of updating 5+ files.
 
 **2. Clean UI Changes:**
+
 - Implemented user story-driven UI changes — new dashboard layouts, improved form flows, better error states
 - Ensured consistent styling across all audit pages using the shared component library
 - Added proper loading states, empty states, and error boundaries"
 
----
+</details>
 
-### Q: What backend work did you do?
+### Q14. What backend work did you do?
 
-**A:** "Three areas: **production bug fixes, database query improvements, and user story implementations.**
+<details>
+<summary>Answer</summary>
+
+"Three areas: **production bug fixes, database query improvements, and user story implementations.**
 
 **1. Production Bug Fixes:**
+
 - Fixed race conditions where multiple agents could write to the same audit session simultaneously — added proper locking
 - Fixed pagination bugs where large audit result sets returned incorrect page counts
 - Fixed timeout issues with agent responses — some agents took 30+ seconds on large documents, added proper timeout handling with partial result caching
 
 **2. Database Query Improvements:**
+
 ```sql
 -- BEFORE: Slow query fetching audit results with agent responses (full table scan)
 SELECT a.*, ar.response, ar.agent_type
@@ -702,24 +762,30 @@ LIMIT 50 OFFSET 0;
 ```
 
 **Key DB improvements:**
+
 - Added **composite indexes** on frequently queried columns (status + date, agent_type + audit_id)
 - Replaced `SELECT *` with **selective column queries** — the `response` column contained large JSON blobs (full agent output), loading it on list pages was wasteful. Used `response_summary` for list views, full `response` only on detail pages.
 - Applied **pagination** with LIMIT/OFFSET instead of fetching all records and paginating in application code
 - Query response time dropped from **2-3 seconds to under 200ms** on the audit dashboard
 
 **3. User Story Implementations:**
+
 - Built endpoints for new audit workflow features as per user stories
 - Integrated new agent outputs into existing API response structures
 - Added validation and error handling for new input formats required by GPT-5.1 agents"
 
----
+</details>
 
-### Q: What challenges did you face during the GPT-4 to GPT-5.1 migration?
+### Q15. What challenges did you face during the GPT-4 to GPT-5.1 migration?
 
-**A:** "Three main challenges:
+<details>
+<summary>Answer</summary>
+
+"Three main challenges:
 
 **1. Prompt behavior differences:**
 GPT-4 and GPT-5.1 interpret prompts differently. A prompt that reliably produced structured JSON on GPT-4 would sometimes return markdown or free-text on GPT-5.1. I had to:
+
 - Add explicit `Respond ONLY in JSON format` instructions
 - Use GPT-5.1's structured output mode where available
 - Add output validation in the backend — parse the response, and if it's not valid JSON, retry with a stricter prompt
@@ -729,7 +795,8 @@ Each agent had unique quirks. The document analysis agent worked with uploaded P
 
 **3. Testing at scale:**
 We had **multiple agents**, each needing testing across different audit scenarios. There was no automated prompt testing framework — I had to build one:
-```javascript
+
+```js
 async function testAgent(agentType, testCases) {
   const results = [];
   for (const testCase of testCases) {
@@ -746,13 +813,16 @@ async function testAgent(agentType, testCases) {
   return generateComparisonReport(results);
 }
 ```
+
 This framework let us **systematically validate** each agent before switching to production."
 
----
+</details>
 
-### Q: What was the overall impact?
+### Q16. What was the overall impact?
 
-**A:**
+<details>
+<summary>Answer</summary>
+
 | Area | Impact |
 |------|--------|
 | **Agent response quality** | **20% improvement** — reduced hallucination, better format compliance |
@@ -763,9 +833,18 @@ This framework let us **systematically validate** each agent before switching to
 | **Developer experience** | Prompt testing framework for future model upgrades |
 
 **Cross-questioning prep:**
-- *Why not upgrade all agents at once?* — Each agent had different prompt structures and behaviors. A blanket model swap caused regressions in some agents. Agent-by-agent upgrade with individual testing was safer — we could roll back a single agent without affecting others.
-- *What if GPT-5.1 is worse for a specific agent?* — In 2 cases, GPT-5.1 performed worse on specific edge cases. For those, I kept GPT-4 as fallback and tuned the GPT-5.1 prompts until they matched or exceeded GPT-4 quality. Only then did we switch production.
-- *How did you handle the cost difference?* — GPT-5.1 has different pricing. The optimized system prompts were actually **more token-efficient** than the old verbose user prompts, so despite the higher per-token cost, total API spend stayed roughly flat.
-- *Wasn't destructuring components risky in production?* — I refactored incrementally — one component type at a time (tables first, then cards, then filters). Each refactor had its own PR, tested in staging before merge. No big-bang rewrite."
+
+- _Why not upgrade all agents at once?_ — Each agent had different prompt structures and behaviors. A blanket model swap caused regressions in some agents. Agent-by-agent upgrade with individual testing was safer — we could roll back a single agent without affecting others.
+- _What if GPT-5.1 is worse for a specific agent?_ — In 2 cases, GPT-5.1 performed worse on specific edge cases. For those, I kept GPT-4 as fallback and tuned the GPT-5.1 prompts until they matched or exceeded GPT-4 quality. Only then did we switch production.
+- _How did you handle the cost difference?_ — GPT-5.1 has different pricing. The optimized system prompts were actually **more token-efficient** than the old verbose user prompts, so despite the higher per-token cost, total API spend stayed roughly flat.
+- _Wasn't destructuring components risky in production?_ — I refactored incrementally — one component type at a time (tables first, then cards, then filters). Each refactor had its own PR, tested in staging before merge. No big-bang rewrite."
+
+</details>
+
+<!-- nav:start -->
 
 ---
+
+[← Previous](./02-resume-project-defense-critical-part-1.md) · [Folder index](./README.md) · [Next →](./04-resume-project-defense-critical-part-3.md)
+
+<!-- nav:end -->

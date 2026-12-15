@@ -1,22 +1,21 @@
 ---
-title: Database performance — the 20-million-row scenario to Authentication & security —
+title: Database performance — the 20-million-row scenario to Authentication & security
 description: 'Part 5 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: Database performance — the 20-million-row scenario; MongoDB —; REST…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 5/9
 ---
 
-# Database performance — the 20-million-row scenario to Authentication & security —
+# Database performance — the 20-million-row scenario to Authentication & security
 
 ## 19. Database performance — the 20-million-row scenario
 
-🟡 High probability. 🔵 The JD names performance bottlenecks explicitly, and *Database* is in the job title.
+🟡 High probability. 🔵 The JD names performance bottlenecks explicitly, and _Database_ is in the job title.
 
 > **"An endpoint returned in 150 ms. The table grew from 100k to 20 million rows and it now takes 2 seconds. Walk me through it."**
 
-**The failure mode to avoid:** answering "add an index" in the first ten seconds. It is often the right fix and it is always the wrong *answer*, because the question is testing method.
+**The failure mode to avoid:** answering "add an index" in the first ten seconds. It is often the right fix and it is always the wrong _answer_, because the question is testing method.
 
 ### 19.1 The eleven-step walkthrough
 
@@ -38,7 +37,7 @@ part: 5/9
 
 **9. Ask whether the query needs to be live at all.** Is this a dashboard recomputing an aggregate over the whole table on every load? Then the fix is a cached or materialised result with a defined staleness budget, not a faster scan. Redis with a short TTL, or a summary table maintained on write, is often a hundred times better than any index.
 
-**10. Read replicas — for the right problem.** Replicas fix *read capacity*, not *query slowness*. A slow query is slow on a replica too. They also introduce replication lag, so a read straight after a write can return stale data — which is a correctness bug, not a performance one, and you must say that.
+**10. Read replicas — for the right problem.** Replicas fix _read capacity_, not _query slowness_. A slow query is slow on a replica too. They also introduce replication lag, so a read straight after a write can return stale data — which is a correctness bug, not a performance one, and you must say that.
 
 **11. Partitioning, last and reluctantly.** When a table is genuinely enormous and queries have a natural boundary, usually time, partitioning lets the planner prune whole partitions and makes dropping old data instant. The cost is real: every query that does not include the partition key now touches every partition, unique constraints get complicated, and operations get harder. **It is the right answer far less often than people reach for it.**
 
@@ -52,7 +51,7 @@ That last paragraph is the senior answer.
 
 ### 19.3 Your real story
 
-You have a genuine one from UTEC, and it is better than a hypothetical: the admin service-request listing ran MySQL queries with 60+ fields, multiple joins and `LIKE` conditions, and the fix was not an index — it was **moving the workload to OpenSearch** with keyword fields and pre-indexed data, which made filtering instant. Tell it as: the query shape was wrong for a relational engine, not merely un-indexed. That is a *choose the right store* story, which is a level above an *add an index* story. Details in [capgemini §Feature 2](../capgemini-l2/README.md) and [20-Redis-OpenSearch/opensearch](../../20-Redis-OpenSearch/02-opensearch/README.md).
+You have a genuine one from UTEC, and it is better than a hypothetical: the admin service-request listing ran MySQL queries with 60+ fields, multiple joins and `LIKE` conditions, and the fix was not an index — it was **moving the workload to OpenSearch** with keyword fields and pre-indexed data, which made filtering instant. Tell it as: the query shape was wrong for a relational engine, not merely un-indexed. That is a _choose the right store_ story, which is a level above an _add an index_ story. Details in [capgemini §Feature 2](../capgemini-l2/README.md) and [20-Redis-OpenSearch/opensearch](../../20-Redis-OpenSearch/02-opensearch/README.md).
 
 - [ ] Can walk all eleven steps without notes
 - [ ] Can state the cost of each fix, not only the benefit
@@ -60,9 +59,9 @@ You have a genuine one from UTEC, and it is better than a hypothetical: the admi
 
 ---
 
-## 20. MongoDB — 🔥🔥🔥
+## 20. MongoDB
 
-🔵 NoSQL is named in the JD alongside SQL, and 🔵 the job title says *Database Developer*. Expect the comparison question.
+🔵 NoSQL is named in the JD alongside SQL, and 🔵 the job title says _Database Developer_. Expect the comparison question.
 
 **Revision:** [03-mongodb-schema-aggregation.md](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md)
 
@@ -79,7 +78,7 @@ You have a genuine one from UTEC, and it is better than a hypothetical: the admi
 
 **The guardrail to name:** the 16 MB document limit. If an embed decision can approach it, the decision was wrong. And the unbounded-array anti-pattern is worse than the size limit suggests, because MongoDB has to rewrite and move the document as it grows.
 
-**Say this, because it is the actual principle:** *"You design a Mongo schema from the access patterns, not from the entities. In SQL you normalise first and then optimise reads; in Mongo you decide what a single read has to return and shape the document around that. Which means the schema question is really 'what does the screen need in one query.'"*
+**Say this, because it is the actual principle:** _"You design a Mongo schema from the access patterns, not from the entities. In SQL you normalise first and then optimise reads; in Mongo you decide what a single read has to return and shape the document around that. Which means the schema question is really 'what does the screen need in one query.'"_
 
 **Your real examples, from [coforge-prep](../coforge-tech-lead/README.md):** Vkonnect consult records embedded prescription snapshots deliberately — immutability by copy, so a later change to the drug catalogue cannot rewrite history. Vitals used the bucket pattern, one document per patient-day rather than one per reading, because per-reading documents would have produced millions of tiny documents with terrible index locality. Both are real design decisions with reasons, which is exactly what makes them good answers.
 
@@ -115,7 +114,7 @@ db.orders.aggregate([
 
 **Pagination:** the same keyset argument as SQL — sort by `_id` or by a compound key and use `$gt` against the last seen value. `skip()` degrades exactly like `OFFSET`.
 
-**Transactions:** multi-document ACID transactions exist since 4.0 on replica sets. But the honest senior framing is: *"if you find yourself needing multi-document transactions frequently, that is usually a signal the schema is modelled relationally in a document database. The single-document atomic update is the native tool, and it covers most cases."*
+**Transactions:** multi-document ACID transactions exist since 4.0 on replica sets. But the honest senior framing is: _"if you find yourself needing multi-document transactions frequently, that is usually a signal the schema is modelled relationally in a document database. The single-document atomic update is the native tool, and it covers most cases."_
 
 **Replication:** a replica set is a primary plus secondaries with automatic failover via election. Reads can go to secondaries with a read preference, at the cost of eventual consistency. Write concern (`w: 'majority'`) trades latency for durability; read concern controls what you are allowed to see.
 
@@ -140,7 +139,7 @@ That answer is strong precisely because it is true and specific to your work.
 
 ---
 
-## 21. REST APIs — 🔥🔥🔥🔥
+## 21. REST APIs
 
 🔵 "Create RESTful, GraphQL APIs to enable communication between backend and front-end applications" is a JD responsibility, verbatim.
 
@@ -154,7 +153,7 @@ That answer is strong precisely because it is true and specific to your work.
 | POST | create, or a non-idempotent action | ❌ | ❌ |
 | PUT | full replace | ❌ | ✅ |
 | PATCH | partial update | ❌ | ⚠️ depends — `{"status":"paid"}` is; `{"$inc":{"views":1}}` is not |
-| DELETE | remove | ❌ | ✅ (a second delete returns 404 or 204; the *state* is unchanged) |
+| DELETE | remove | ❌ | ✅ (a second delete returns 404 or 204; the _state_ is unchanged) |
 
 **Safe** means no state change. **Idempotent** means N identical requests leave the same state as one. The PATCH row is the interesting one and the one worth volunteering, because it shows you understand the property rather than having memorised a table.
 
@@ -165,7 +164,7 @@ That answer is strong precisely because it is true and specific to your work.
 | 200 / 201 / 204 | OK · Created (with a `Location` header) · No Content |
 | 202 | **Accepted** — queued for async processing. The right answer for the video-upload question in §14 |
 | 400 vs 422 | Malformed request versus well-formed but semantically invalid. Pick one convention and be consistent |
-| **401 vs 403** | 401 means *I do not know who you are* — authentication failed or is missing. 403 means *I know who you are and you may not* — authorisation failed. **Confusing these is a classic screening question** |
+| **401 vs 403** | 401 means _I do not know who you are_ — authentication failed or is missing. 403 means _I know who you are and you may not_ — authorisation failed. **Confusing these is a classic screening question** |
 | 404 vs 403 | Sometimes you deliberately return 404 for a forbidden resource, so you do not leak that it exists |
 | 409 | Conflict — a duplicate, or a failed optimistic-concurrency check |
 | 429 | Rate limited — always send `Retry-After` |
@@ -173,13 +172,14 @@ That answer is strong precisely because it is true and specific to your work.
 
 ### 21.3 REST principles, briefly
 
-Resources as nouns and hierarchies (`/customers/42/orders`), verbs carried by the HTTP method, statelessness so any instance can serve any request, and a uniform interface. Be pragmatic out loud: *"HATEOAS is the part of REST almost nobody implements, and I would not add it without a reason. What I hold to strictly is resource naming, correct verbs, correct status codes, and a consistent error envelope, because those are what make an API predictable to a consumer."*
+Resources as nouns and hierarchies (`/customers/42/orders`), verbs carried by the HTTP method, statelessness so any instance can serve any request, and a uniform interface. Be pragmatic out loud: _"HATEOAS is the part of REST almost nobody implements, and I would not add it without a reason. What I hold to strictly is resource naming, correct verbs, correct status codes, and a consistent error envelope, because those are what make an API predictable to a consumer."_
 
 ### 21.4 Pagination, filtering, sorting
 
-```
+```text
 GET /orders?status=paid&sort=-created_at&limit=20&cursor=eyJ...
 ```
+
 Offset for small stable admin lists; **cursor for anything large or live**, for the two reasons in §18.2 problem 13. Whitelist sortable fields — never interpolate a sort field into SQL, which is an injection vector people forget because they are watching the `WHERE` clause.
 
 ### 21.5 The error envelope
@@ -194,13 +194,14 @@ Offset for small stable admin lists; **cursor for anything large or live**, for 
   }
 }
 ```
+
 **Three properties that matter:** a stable machine-readable `code` so clients can branch without string-matching prose; a human `message`; and a `requestId` that also appears in your logs, so a support ticket becomes a log query. Never leak stack traces or SQL.
 
-### 21.6 Design a production user/order API 🟠
+### 21.6 Design a production user/order API
 
 **Resources**
 
-```
+```text
 POST   /v1/auth/register
 POST   /v1/auth/login            → access + refresh tokens
 POST   /v1/auth/refresh
@@ -219,7 +220,7 @@ GET    /v1/orders/:id/items
 
 **Folder structure — layered, and defensible in a code review**
 
-```
+```text
 src/
   app.js                 # express wiring only
   server.js              # listen + graceful shutdown
@@ -237,12 +238,16 @@ tests/
   unit/  integration/  fixtures/
 ```
 
-**The rule that justifies the structure, and say it exactly like this:** *"Dependencies point inward. A controller may call a service; a service must never import `req` or `res`. That one rule is what makes the business logic testable without HTTP, and it is what stops the codebase turning into 800-line route handlers."*
+**The rule that justifies the structure, and say it exactly like this:** _"Dependencies point inward. A controller may call a service; a service must never import `req` or `res`. That one rule is what makes the business logic testable without HTTP, and it is what stops the codebase turning into 800-line route handlers."_
 
 **Request flow**
 
+_Figure: 21.6 Design a production user/order API._
+
 ```mermaid
 flowchart LR
+  accTitle: 21.6 Design a production user/order API
+  accDescr: Diagram of 21.6 design a production user/order api.
   C[Client] --> RL[rateLimit] --> ID[requestId + logger] --> A[authenticate]
   A --> Z[authorize RBAC] --> V[validate schema] --> CT[controller]
   CT --> S[service] --> R[repository] --> DB[(database)]
@@ -255,7 +260,7 @@ flowchart LR
 
 **Order-creation specifics worth volunteering:** validate the payload, check stock and price **server-side** rather than trusting the client's numbers, wrap order and items in a transaction, use the idempotency key so a retry cannot double-charge, and emit an event so notification and analytics are asynchronous rather than inline. That last point is your UTEC notification-engine architecture, so you can say it from experience.
 
-### 21.7 OpenAPI 🔵 — thin in your repo, worth two minutes
+### 21.7 OpenAPI — thin in your repo, worth two minutes
 
 The JD names API documentation and OpenAPI. You do not need depth:
 
@@ -271,7 +276,7 @@ The JD names API documentation and OpenAPI. You do not need depth:
 
 ## 22. GraphQL — JD-required repo gap
 
-> **Repo status: ❌ three mentions in the entire repository.** 🔵 The JD names GraphQL in a responsibility line. This section is written to make you competent in *conversation*. It does not make you a GraphQL server engineer, and you should not claim to be one.
+> **Repo status: ❌ three mentions in the entire repository.** 🔵 The JD names GraphQL in a responsibility line. This section is written to make you competent in _conversation_. It does not make you a GraphQL server engineer, and you should not claim to be one.
 >
 > **After the interview, create `03-NodeJS/07-graphql-apis.md`.**
 
@@ -294,7 +299,7 @@ Lead with this if GraphQL comes up. It is true, it is specific, and it converts 
 | Monitoring | Per-endpoint metrics are natural | Per-endpoint metrics are meaningless; you need per-field tracing |
 | Best for | Service-to-service, simple resources, cache-heavy public APIs | Many varied clients, aggregation layers, mobile where payload size matters |
 
-**The senior line:** *"GraphQL moves complexity from the client to the server. That is a good trade when you have many different clients and over-fetching is a real cost — a storefront, a mobile app. It is a bad trade for a single first-party frontend or for service-to-service calls, where you have given up free HTTP caching and per-endpoint observability to solve a problem you did not have."*
+**The senior line:** _"GraphQL moves complexity from the client to the server. That is a good trade when you have many different clients and over-fetching is a real cost — a storefront, a mobile app. It is a bad trade for a single first-party frontend or for service-to-service calls, where you have given up free HTTP caching and per-endpoint observability to solve a problem you did not have."_
 
 ### 22.3 The mechanics
 
@@ -381,7 +386,7 @@ app.use('/graphql', (req, res, next) => { req.loaders = makeLoaders(db); next();
 
 ---
 
-## 23. Authentication & security — 🔥🔥🔥
+## 23. Authentication & security
 
 🔵 The JD names OAuth and JWT. **And you have the strongest possible story here**, because the UTEC VAPT work is real security engineering, not a hobby.
 
@@ -389,8 +394,12 @@ app.use('/graphql', (req, res, next) => { req.loaders = makeLoaders(db); next();
 
 ### 23.1 The whiteboard flow
 
+_Figure: 23.1 The whiteboard flow._
+
 ```mermaid
 sequenceDiagram
+    accTitle: 23.1 The whiteboard flow
+    accDescr: Diagram of 23.1 the whiteboard flow.
     participant C as Client
     participant A as API
     participant D as Database
@@ -408,7 +417,7 @@ sequenceDiagram
     A-->>C: new access token + ROTATED refresh token
 ```
 
-**Say this while drawing:** *"Authentication answers who you are; authorisation answers what you may do. They are separate steps and separate middleware, and conflating them is how you end up with a user who can read another tenant's data because the route only checked that a valid token existed."*
+**Say this while drawing:** _"Authentication answers who you are; authorisation answers what you may do. They are separate steps and separate middleware, and conflating them is how you end up with a user who can read another tenant's data because the route only checked that a valid token existed."_
 
 ### 23.2 JWT — the details that get probed
 
@@ -434,7 +443,7 @@ sequenceDiagram
 | `httpOnly` cookie | JavaScript cannot read it, so XSS cannot exfiltrate it. But it is sent automatically, so you now need CSRF defence |
 | **Recommended** | Refresh token in an `httpOnly; Secure; SameSite=Strict` cookie; access token in memory only. XSS cannot read the refresh token, `SameSite` handles most CSRF, and a page reload silently refreshes |
 
-**The mature line:** *"There is no storage location that is safe under XSS. If an attacker runs JavaScript on your origin they can make authenticated requests whether or not they can read the token. So the real defence is preventing XSS — output encoding, a content-security policy, and not trusting user HTML — and token storage is damage limitation on top of that."*
+**The mature line:** _"There is no storage location that is safe under XSS. If an attacker runs JavaScript on your origin they can make authenticated requests whether or not they can read the token. So the real defence is preventing XSS — output encoding, a content-security policy, and not trusting user HTML — and token storage is damage limitation on top of that."_
 
 ### 23.3 OAuth 2.0 and OIDC
 
@@ -474,3 +483,11 @@ sequenceDiagram
 - [ ] Every row of the threat table, with your VAPT evidence
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-dsa-live-coding-26-pro-to-sql.md) · [Folder index](./README.md) · [Next →](./06-testing-jd-required-re-to-aws-cloud.md)
+
+<!-- nav:end -->

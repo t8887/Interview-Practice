@@ -1,4 +1,13 @@
-# 🏥 CitiusTech Interview – Complete Preparation Guide (L1)
+---
+title: CitiusTech Interview – Complete Preparation Guide (L1)
+description: Notes on CitiusTech Interview – Complete Preparation Guide (L1).
+tags: [company, citiustech, l1]
+status: active
+updated: 2026-08-19
+series: {C: Coding problem}
+---
+
+# CitiusTech Interview – Complete Preparation Guide (L1)
 
 > **Candidate:** Onkar Mahesh Sawant
 > **Role:** Senior Software Engineer / L1 Full Stack Engineer
@@ -7,7 +16,7 @@
 
 ---
 
-## TABLE OF CONTENTS
+## Table of contents
 
 1. [CitiusTech Company Overview & Intelligence](#1-citiustech-company-overview--intelligence)
 2. [Interview Process & Round Structure](#2-interview-process--round-structure)
@@ -34,10 +43,11 @@
 ## 1. CitiusTech Company Overview & Intelligence
 
 ### About CitiusTech
+
 - **Founded:** 2006
 - **Headquarters:** Mumbai, India (also Singapore, US offices)
 - **Specialization:** Healthcare IT, Digital Health, Healthcare Cloud Solutions
-- **Key Focus Areas:** 
+- **Key Focus Areas:**
   - Healthcare application development (EHR, HIE, clinical workflows)
   - Healthcare data analytics & business intelligence
   - AI/ML solutions for healthcare
@@ -48,6 +58,7 @@
 - **Recognition:** ISO 27001 & 13485 certified; HIPAA compliant; recognized by Gartner in healthcare IT services
 
 ### Technology Practice at CitiusTech
+
 - Primarily product-driven (unlike consulting-heavy Deloitte/Capgemini)
 - Tech stack: Node.js, React.js, Python, Java, AWS, GCP, Docker, Kubernetes, microservices
 - Healthcare domain knowledge is a **major differentiator** — FHIR standards, HL7, HIPAA compliance, EHR workflows
@@ -55,6 +66,7 @@
 - Strong emphasis on **data security, patient privacy, and regulatory compliance**
 
 ### Why CitiusTech Matters for Your Profile
+
 | Factor | Detail |
 |--------|--------|
 | Role Type | Senior/Mid-level Full Stack Engineer (L1 level) |
@@ -66,6 +78,7 @@
 | Stack Alignment | 100% match on Node.js, React, AWS, databases |
 
 ### Interview Stats (April 2026)
+
 | Source | Metric | Value |
 |--------|--------|-------|
 | Glassdoor | Total reviews (all roles) | 2,847 |
@@ -97,6 +110,7 @@
 | **Typical (3–9 yrs, high confidence)** | **[figure kept offline]** | **890 reports, May 2026** |
 
 **Latest reported (AmbitionBox, live):**
+
 - [figure kept offline]years exp (2 days ago)
 - [figure kept offline]years exp (5 days ago)
 - [figure kept offline]years exp (1 week ago)
@@ -130,13 +144,15 @@
 
 **Key insight from L1 interviews:** Process is **shorter and more pleasant** than Big Four consulting roles. Focus is on **depth in 1-2 core areas** (backend OR frontend) rather than all 7 rounds. Healthcare context is **valuable but not mandatory** — they care more about good software engineering fundamentals.
 
-**Top skills CitiusTech looks for in L1:** 
+**Top skills CitiusTech looks for in L1:**
+
 - Backend: Node.js, SQL optimization, system design, AWS microservices
 - Frontend: React component architecture, performance optimization, state management
 - Full Stack: Problem-solving ability, code quality, testing mindset
 - Soft skills: Ownership, learning agility, healthcare domain curiosity
 
 **L1 Role Responsibilities:**
+
 - Build scalable healthcare platforms handling thousands of concurrent users
 - Contribute to architecture decisions for assigned features
 - Own 2-3 features end-to-end (backend + frontend + deployment)
@@ -153,7 +169,7 @@
 
 ### Your Specific Process (L1, Confirmed by AmbitionBox)
 
-```
+```text
 HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (System Design) → HR Round
 ```
 
@@ -169,6 +185,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 > 💻 **Coding platform:** Most use **HackerRank, LeetCode, or CoderPad** for live coding. Ensure you can share your screen and your code runs without errors.
 
 ### Typical L1 Timeline
+
 - **Day 0:** Apply or get referred
 - **Day 1-3:** HR screening call, schedule Round 1
 - **Day 5-7:** Technical Round 1 (Coding)
@@ -183,6 +200,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ## 3. Interview Day Logistics & Checklist
 
 ### Before the Interview Day
+
 - [ ] Review all sections 4-12 (self-intro, resume, technical topics)
 - [ ] Practice 2-3 system design problems related to healthcare (patient portal, healthcare analytics platform)
 - [ ] Do 10-15 LeetCode medium problems in your preferred language (JavaScript/TypeScript)
@@ -193,6 +211,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - [ ] Review FHIR basics (if time) — not required but impresses healthcare-focused companies
 
 ### Morning of Interview
+
 - [ ] Wake up 2 hours before first round
 - [ ] Light breakfast, water nearby (stay hydrated)
 - [ ] Wear business casual (visible on video from shoulders up) — CitiusTech is modern, no strict formal dress
@@ -202,6 +221,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - [ ] Have a notebook and pen beside you
 
 ### During the Interview
+
 - [ ] **Speak clearly and slowly** — especially names of technologies and company names
 - [ ] **Listen carefully to the entire question** before answering — don't interrupt
 - [ ] **Clarify ambiguous requirements** — ask 2-3 clarifying questions for system design problems
@@ -211,6 +231,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - [ ] **For system design:** Draw diagrams (use ASCII if needed), discuss trade-offs, ask about scale
 
 ### After the Interview
+
 - [ ] Thank the interviewer and ask when you can expect feedback
 - [ ] Write down feedback, questions asked, any topics you struggled with (for next round prep)
 - [ ] Email your contact within 1-2 hours thanking them for the opportunity, reiterating interest
@@ -237,6 +258,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 > I'm particularly interested in your work on multi-tenant healthcare SaaS platforms, and I believe my experience with microservices architecture, database optimization, and AWS will allow me to contribute immediately to your engineering team.
 
 **Key adaptations for healthcare focus:**
+
 - Mention the "direct impact" angle
 - Reference Vkonnect Health experience (directly relevant)
 - Show awareness of CitiusTech's product portfolio (multi-tenant SaaS, compliance)
@@ -257,9 +279,11 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Your Key Projects (To Highlight)
 
 #### Project 1: EY Risk.ai (Current Role at LTIMindtree)
+
 **What to emphasize:** Enterprise-scale AI system, microservices, real-time data processing
 
 **Talking points:**
+
 - "Built the backend API layer using Node.js, handling 50K+ monthly requests from web and mobile clients"
 - "Integrated GPT-4 and GPT-5.1 models with Azure Functions, managed prompt engineering and response caching in Redis"
 - "Designed RDS schema for storing risk assessment results, financial data, and audit logs with proper indexing for 100ms response times"
@@ -268,6 +292,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - **For CitiusTech:** "The experience managing HIPAA-like compliance for financial data translates directly to healthcare HIPAA requirements"
 
 **Common questions:**
+
 - Q: "How do you ensure low latency with GPT models?"
   - A: "We cache common risk assessment queries in Redis, use streaming for long responses, and batch user requests to optimize API call costs. For unique queries, we accept 2-5 second latency."
 
@@ -275,9 +300,11 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
   - A: "Each service (auth, risk-calc, reporting) was independent, deployed separately on Lambda. We used SQS for inter-service communication and CloudWatch for observability."
 
 #### Project 2: P&G Olay (Shopify ETL Migration)
+
 **What to emphasize:** Data pipeline engineering, cloud infrastructure, ETL at scale
 
 **Talking points:**
+
 - "Led the ETL design from BigCommerce (legacy) to Shopify (modern SaaS)"
 - "Built Node.js microservices to extract product data, inventory, and transaction logs"
 - "Used AWS Glue and Lambda for serverless ETL, ensured zero downtime during migration"
@@ -286,13 +313,16 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - **For CitiusTech:** "Healthcare data migration has similar compliance and data integrity concerns"
 
 **Common questions:**
+
 - Q: "How did you ensure no data loss during migration?"
   - A: "We ran dual systems for 2 weeks, validated row counts and checksums, used CDC (Change Data Capture) to sync incremental updates, and ran a parallel audit trail."
 
 #### Project 3: Vkonnect Health (Real-Time Health Platform)
+
 **What to emphasize:** Healthcare domain, real-time features, user engagement
 
 **Talking points:**
+
 - "Contributed to a health SaaS platform with 10K+ active monthly users"
 - "Implemented real-time consultation booking and status updates using WebSockets and Node.js"
 - "Built appointment notification system using Redis pub/sub and SMS/email gateways"
@@ -301,10 +331,12 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 - **For CitiusTech:** "Direct healthcare domain experience — understand patient workflows, regulatory requirements"
 
 **Common questions:**
+
 - Q: "How did you handle patient data privacy in a multi-tenant system?"
   - A: "Each tenant had a separate MongoDB database (logical isolation), all PII was encrypted at rest and in transit, access logs were audited, and we implemented row-level security for API endpoints."
 
 ### Resume Walkthrough Tips
+
 - **Be ready to deep-dive** on any project — interviewers will ask follow-ups
 - **Use specific numbers** — "50K requests" vs "lots of traffic," "100ms latency" vs "fast"
 - **Mention your role clearly** — did you own the feature or just contribute?
@@ -318,7 +350,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Core Topics (L1 Level Expected)
 
 #### 1. JavaScript Fundamentals
+
 **Must know:**
+
 - Hoisting (var, let, const behavior)
 - Closures and lexical scoping
 - Prototypes and prototype chain
@@ -329,16 +363,20 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Expected difficulty:** Easy to Medium
 
 **Sample questions:**
+
 1. **Hoisting:** What's the output?
-   ```javascript
+
+   ```js
    console.log(a);
    var a = 5;
    console.log(a);
    ```
+
    Answer: `undefined`, then `5` (var is hoisted as declaration but not initialization)
 
 2. **Closures:** Create a counter function that increments/decrements
-   ```javascript
+
+   ```js
    function createCounter() {
      let count = 0;
      return {
@@ -353,14 +391,15 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 3. **Promise chaining vs async/await:**
-   ```javascript
+
+   ```js
    // Promise chaining
    function fetchUser(id) {
      return fetch(`/api/users/${id}`)
        .then(res => res.json())
        .catch(err => console.error('Error:', err));
    }
-   
+
    // Async/await (preferred)
    async function fetchUser(id) {
      try {
@@ -373,7 +412,8 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 4. **this binding:**
-   ```javascript
+
+   ```js
    const obj = {
      name: 'Onkar',
      greet: function() {
@@ -388,7 +428,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 2. TypeScript Essentials
+
 **Must know:**
+
 - Basic types (string, number, boolean, any, unknown, never)
 - Interfaces vs types
 - Generics (function generics, class generics)
@@ -399,38 +441,41 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Expected difficulty:** Easy to Medium
 
 **Sample questions:**
+
 1. **Generics for a reusable API response:**
-   ```typescript
+
+   ```ts
    interface ApiResponse<T> {
      data: T;
      status: number;
      message: string;
    }
-   
+
    function handleResponse<T>(response: ApiResponse<T>): T {
      return response.data;
    }
-   
+
    // Usage
    interface User {
      id: number;
      name: string;
    }
-   
+
    const userResponse: ApiResponse<User> = {
      data: { id: 1, name: 'Onkar' },
      status: 200,
      message: 'Success'
    };
-   
+
    const user = handleResponse(userResponse); // type: User
    ```
 
 2. **Type guards:**
-   ```typescript
+
+   ```ts
    type Employee = { id: number; name: string; department: string };
    type Contractor = { id: number; name: string; agency: string };
-   
+
    function processWorker(worker: Employee | Contractor) {
      if ('department' in worker) {
        console.log(`Employee in ${worker.department}`);
@@ -441,26 +486,29 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 3. **Utility types:**
-   ```typescript
+
+   ```ts
    interface User {
      id: number;
      name: string;
      email: string;
      age: number;
    }
-   
+
    // Partial: all fields optional
    type UserUpdate = Partial<User>;
-   
+
    // Pick: select specific fields
    type UserPreview = Pick<User, 'id' | 'name'>;
-   
+
    // Omit: exclude specific fields
    type UserWithoutEmail = Omit<User, 'email'>;
    ```
 
 #### 3. Advanced Patterns
+
 **Nice to know:**
+
 - Design patterns: Factory, Singleton, Observer
 - Debounce/Throttle implementations
 - Memoization
@@ -469,8 +517,10 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Expected difficulty:** Medium
 
 **Sample question:**
+
 1. **Debounce function:**
-   ```typescript
+
+   ```ts
    function debounce<T extends (...args: any[]) => any>(
      fn: T,
      delay: number
@@ -481,7 +531,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        timeoutId = setTimeout(() => fn(...args), delay);
      };
    }
-   
+
    // Usage: search field that debounces API calls
    const debouncedSearch = debounce((query: string) => {
      console.log('Searching for:', query);
@@ -489,6 +539,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 ### Interview Tips for JS/TS
+
 - **Mention practical experience:** "I use TypeScript on the EY Risk.ai project where we have strict type checking for financial calculations"
 - **Show you know why:** Don't just say "use const instead of var" — explain the scope difference
 - **Ask clarifying questions:** "For the closure example, should I handle edge cases like negative numbers?"
@@ -501,7 +552,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Core Topics (L1 Level Expected)
 
 #### 1. Node.js Fundamentals
+
 **Must know:**
+
 - Event loop and async I/O model
 - Callbacks vs Promises vs async/await
 - Stream API (readable, writable, transform streams)
@@ -514,25 +567,27 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **Event loop:** Explain the output order
-   ```javascript
+
+   ```js
    console.log('1');
-   
+
    setTimeout(() => console.log('2'), 0);
-   
+
    Promise.resolve().then(() => console.log('3'));
-   
+
    console.log('4');
-   
+
    // Output: 1, 4, 3, 2
    // Explanation: Sync → Microtask (Promise) → Macrotask (setTimeout)
    ```
 
 2. **Streams for large file handling:**
-   ```javascript
+
+   ```js
    // Without streams: loads entire file into memory (bad for large files)
    const fs = require('fs');
    const data = fs.readFileSync('large-file.txt', 'utf8'); // Can crash if file is 1GB+
-   
+
    // With streams: processes in chunks (good for large files)
    fs.createReadStream('large-file.txt', { highWaterMark: 64 * 1024 })
      .pipe(transform)
@@ -540,29 +595,32 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 3. **Express middleware chain:**
-   ```javascript
+
+   ```js
    const express = require('express');
    const app = express();
-   
+
    // Middleware executes in order
    app.use((req, res, next) => {
      console.log('Auth middleware');
      req.user = { id: 1, name: 'Onkar' };
      next(); // pass control to next middleware
    });
-   
+
    app.use((req, res, next) => {
      console.log('Logging middleware');
      next();
    });
-   
+
    app.get('/profile', (req, res) => {
      res.json(req.user); // user is available from auth middleware
    });
    ```
 
 #### 2. Backend Architecture
+
 **Must know:**
+
 - RESTful API design (HTTP methods, status codes, error responses)
 - Authentication (JWT, sessions, OAuth)
 - Database connection pooling
@@ -575,10 +633,11 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **RESTful API design:** Implement a basic user CRUD endpoint
-   ```javascript
+
+   ```js
    const express = require('express');
    const router = express.Router();
-   
+
    // GET /users - List users
    router.get('/', async (req, res) => {
      try {
@@ -588,7 +647,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        res.status(500).json({ error: err.message });
      }
    });
-   
+
    // POST /users - Create user
    router.post('/', async (req, res) => {
      try {
@@ -599,7 +658,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        res.status(400).json({ error: err.message });
      }
    });
-   
+
    // GET /users/:id - Get specific user
    router.get('/:id', async (req, res) => {
      try {
@@ -610,7 +669,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        res.status(500).json({ error: err.message });
      }
    });
-   
+
    // PUT /users/:id - Update user
    router.put('/:id', async (req, res) => {
      try {
@@ -620,7 +679,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        res.status(500).json({ error: err.message });
      }
    });
-   
+
    // DELETE /users/:id - Delete user
    router.delete('/:id', async (req, res) => {
      try {
@@ -633,29 +692,31 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 2. **JWT authentication middleware:**
-   ```javascript
+
+   ```js
    const jwt = require('jsonwebtoken');
-   
+
    const authenticateToken = (req, res, next) => {
      const authHeader = req.headers['authorization'];
      const token = authHeader && authHeader.split(' ')[1]; // "Bearer TOKEN"
-     
+
      if (!token) return res.status(401).json({ error: 'No token' });
-     
+
      jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
        if (err) return res.status(403).json({ error: 'Invalid token' });
        req.user = user;
        next();
      });
    };
-   
+
    app.get('/protected', authenticateToken, (req, res) => {
      res.json({ user: req.user });
    });
    ```
 
 3. **Promise.all for parallel requests:**
-   ```javascript
+
+   ```js
    // Fetch user, posts, and comments in parallel
    async function fetchUserProfile(userId) {
      try {
@@ -672,7 +733,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 3. Performance & Optimization
+
 **Must know:**
+
 - Database query optimization (indexing, query plans)
 - Connection pooling (why, how, impact)
 - Caching (Redis, in-memory)
@@ -681,8 +744,10 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Expected difficulty:** Medium
 
 **Sample questions:**
+
 1. **Connection pooling impact:**
-   ```javascript
+
+   ```js
    // Bad: Creates a new connection per request
    app.get('/users/:id', async (req, res) => {
      const connection = await mysql.createConnection(config);
@@ -690,7 +755,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
      await connection.end();
      res.json(user);
    }); // If 1000 req/sec, you have 1000 concurrent connections → server overload
-   
+
    // Good: Reuse connection pool
    const pool = mysql.createPool(config); // Creates 10 connections by default
    app.get('/users/:id', async (req, res) => {
@@ -700,6 +765,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 ### Interview Tips for Node.js
+
 - **Use real project examples:** "In EY Risk.ai, we had 50K daily requests, so we implemented connection pooling to prevent database exhaustion"
 - **Explain trade-offs:** "We chose async/await over Promises because it's more readable for complex flows"
 - **Show awareness of production concerns:** Mention error handling, logging, monitoring
@@ -712,7 +778,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Core Topics (L1 Level Expected)
 
 #### 1. React Fundamentals
+
 **Must know:**
+
 - Components (functional, class-based)
 - JSX syntax and Virtual DOM
 - Props and state management
@@ -725,12 +793,13 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **Functional component with hooks:**
+
    ```jsx
    function UserProfile({ userId }) {
      const [user, setUser] = useState(null);
      const [loading, setLoading] = useState(true);
      const [error, setError] = useState(null);
-     
+
      useEffect(() => {
        const fetchUser = async () => {
          try {
@@ -744,14 +813,14 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
            setLoading(false);
          }
        };
-       
+
        fetchUser();
      }, [userId]); // Refetch when userId changes
-     
+
      if (loading) return <div>Loading...</div>;
      if (error) return <div>Error: {error}</div>;
      if (!user) return <div>No user found</div>;
-     
+
      return (
        <div>
          <h1>{user.name}</h1>
@@ -762,12 +831,13 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 2. **Custom hook for data fetching:**
+
    ```jsx
    function useFetch(url) {
      const [data, setData] = useState(null);
      const [loading, setLoading] = useState(true);
      const [error, setError] = useState(null);
-     
+
      useEffect(() => {
        const fetch = async () => {
          try {
@@ -782,10 +852,10 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        };
        fetch();
      }, [url]);
-     
+
      return { data, loading, error };
    }
-   
+
    // Usage
    function UserList() {
      const { data: users, loading } = useFetch('/api/users');
@@ -794,7 +864,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 2. Advanced React Patterns
+
 **Must know:**
+
 - Component composition and reusability
 - Controlled vs uncontrolled components
 - Higher-order components (HOC) and render props (less common now, but good to know)
@@ -806,21 +878,22 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **useCallback for memoization:**
+
    ```jsx
    function Parent() {
      const [count, setCount] = useState(0);
-     
+
      // Without useCallback: createFilter is recreated on every render
      // Bad for performance if child uses this in useEffect dependency
      const handleFilterChange = (filter) => {
        console.log('Filtering by:', filter);
      };
-     
+
      // With useCallback: function is memoized, only recreated if dependencies change
      const memoizedFilter = useCallback((filter) => {
        console.log('Filtering by:', filter);
      }, []); // Empty dependency array = never recreates
-     
+
      return (
        <>
          <Child onFilter={memoizedFilter} /> {/* Child won't re-render unnecessarily */}
@@ -828,25 +901,26 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        </>
      );
    }
-   
+
    function Child({ onFilter }) {
      // If onFilter changes, this useEffect runs
      useEffect(() => {
        console.log('onFilter changed');
      }, [onFilter]);
-     
+
      return <input onChange={(e) => onFilter(e.target.value)} />;
    }
    ```
 
 2. **Context API for authentication:**
+
    ```jsx
    const AuthContext = createContext();
-   
+
    function AuthProvider({ children }) {
      const [user, setUser] = useState(null);
      const [loading, setLoading] = useState(true);
-     
+
      useEffect(() => {
        // Fetch current user on mount
        fetch('/api/auth/me').then(res => res.json()).then(data => {
@@ -854,22 +928,22 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
          setLoading(false);
        });
      }, []);
-     
+
      const login = async (email, password) => {
        const res = await fetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
        const data = await res.json();
        setUser(data.user);
      };
-     
+
      const logout = () => setUser(null);
-     
+
      return (
        <AuthContext.Provider value={{ user, loading, login, logout }}>
          {children}
        </AuthContext.Provider>
      );
    }
-   
+
    // Usage
    function ProtectedPage() {
      const { user, loading } = useContext(AuthContext);
@@ -880,7 +954,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 3. Performance & Testing
+
 **Must know:**
+
 - React.memo for preventing unnecessary re-renders
 - Lazy loading and code splitting
 - Basic testing with Jest/React Testing Library
@@ -891,6 +967,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions — full content, unchanged, moved to [`04-React/08-testing.md`](../../04-React/07-testing.md)** during `/prep-restructure` (2026-08-19), per `_meta/INVENTORY.md`'s misfiled-content finding: the React.memo example and the RTL testing example.
 
 ### Interview Tips for React
+
 - **Show component thinking:** "I break down the UI into reusable, composable components"
 - **Mention performance:** "For the EY Risk.ai dashboard, we used React.memo and useMemo to optimize rendering of charts with large datasets"
 - **Explain trade-offs:** "Context API is great for small to medium apps, but for large apps with complex state, Redux/Zustand might be better"
@@ -903,7 +980,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Core Topics (L1 Level Expected)
 
 #### 1. Core AWS Services
+
 **Must know:**
+
 - EC2 (virtual servers, instance types, auto-scaling groups)
 - S3 (object storage, buckets, versioning, lifecycle policies)
 - Lambda (serverless functions, triggers, cold start)
@@ -916,41 +995,44 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **When to use Lambda vs EC2:**
-   ```
+
+   ```text
    Lambda:
    - Pros: Pay only for execution time, automatic scaling, no server management
    - Cons: Max 15 min execution, no persistent state, cold start latency
    - Use: Event-driven workloads (file uploads, API endpoints, scheduled jobs)
-   
+
    EC2:
    - Pros: Full control, long-running processes, persistent data
    - Cons: Pay for uptime even if unused, need to manage scaling
    - Use: Always-on services, batch processing, databases
-   
+
    For EY Risk.ai:
    - Lambda: API endpoints, triggered by SQS events
    - EC2: Background workers for long-running risk calculations
    ```
 
 2. **S3 versioning and lifecycle policies:**
-   ```
+
+   ```text
    Use case: Store medical images (DICOM files) for healthcare platform
-   
+
    Versioning: Enable on bucket so accidental deletes can be recovered
    Lifecycle policy:
    - Move objects > 90 days old to Glacier (cheaper storage)
    - Delete objects > 7 years old (compliance requirement)
-   
+
    Cost impact: 80% reduction in storage cost after 90 days
    ```
 
 3. **RDS read replicas for scalability:**
-   ```
+
+   ```text
    - Primary RDS: Handles writes, replicated to read replicas
    - Read replicas: Handle SELECT queries, can be in different regions
    - Use case: Analytics dashboard reads from read replica, doesn't affect primary
    - Failover: If primary fails, promote read replica to primary
-   
+
    In CitiusTech context:
    - Primary RDS: Stores patient data, receives updates from clinicians
    - Read replicas: Serve analytics, reports, audit logs
@@ -958,7 +1040,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 2. Serverless Architecture
+
 **Must know:**
+
 - API Gateway (request routing, throttling, CORS)
 - Lambda functions and event sources (SQS, SNS, S3, API Gateway)
 - Step Functions (workflow orchestration)
@@ -970,26 +1054,27 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **Building a serverless notification system:**
-   ```
+
+   ```js
    Architecture:
    1. API Gateway → POST /notify
    2. Lambda function triggered
    3. Publish to SNS (fan-out pattern)
    4. SQS queues for Email, SMS, Push services
    5. Worker Lambdas for each service
-   
+
    Benefits:
    - Scalable to millions of notifications
    - Decoupled services (can update SMS handler without affecting Email)
    - Cost: Pay only for actual notifications sent
-   
+
    Code example (simplified):
-   
+
    const sns = new AWS.SNS();
-   
+
    exports.handler = async (event) => {
      const { userId, message } = JSON.parse(event.body);
-     
+
      await sns.publish({
        TopicArn: 'arn:aws:sns:us-east-1:123456:notifications',
        Message: message,
@@ -997,23 +1082,24 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
          userId: { DataType: 'String', StringValue: userId }
        }
      }).promise();
-     
+
      return { statusCode: 200, body: 'Notification sent' };
    };
    ```
 
 2. **DynamoDB for healthcare alerts:**
-   ```
+
+   ```text
    Table structure:
    - PK (Partition Key): PatientID
    - SK (Sort Key): AlertTimestamp#AlertID
    - Attributes: AlertType, Severity, Message, Status
-   
+
    Queries:
    - Get all alerts for patient: Query with PatientID
    - Get alerts in last 24 hours: Query with PatientID and timestamp range
    - Mark alert as read: UpdateItem
-   
+
    Why DynamoDB over RDS for alerts:
    - High write throughput (alerts come fast)
    - Automatic scaling
@@ -1021,7 +1107,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 #### 3. Monitoring & Optimization
+
 **Must know:**
+
 - CloudWatch monitoring (metrics, alarms, logs)
 - Cost optimization (reserved instances, spot instances, right-sizing)
 - Security (IAM policies, encryption, VPC security groups)
@@ -1029,6 +1117,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Expected difficulty:** Medium
 
 ### Interview Tips for AWS
+
 - **Use real examples:** "In EY Risk.ai, we handle 50K daily requests with Lambda + API Gateway, which auto-scales without any manual intervention"
 - **Discuss cost:** "We optimized Lambda memory from 512MB to 256MB, reducing cost by 40%, though execution time increased slightly"
 - **Mention security:** "All S3 buckets are encrypted, VPC endpoints are used for private access to AWS services"
@@ -1041,7 +1130,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 ### Core Topics (L1 Level Expected)
 
 #### 1. SQL Fundamentals (MySQL)
+
 **Must know:**
+
 - CRUD operations (SELECT, INSERT, UPDATE, DELETE)
 - JOINs (INNER, LEFT, RIGHT, FULL OUTER)
 - Indexes and query optimization
@@ -1053,8 +1144,9 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **JOINS for patient and appointment data:**
+
    ```sql
-   SELECT 
+   SELECT
      p.PatientID,
      p.PatientName,
      COUNT(a.AppointmentID) as TotalAppointments,
@@ -1068,19 +1160,22 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 2. **Index optimization:**
+
    ```sql
    -- Problem: This query is slow on large tables
-   SELECT * FROM Appointments 
+   SELECT * FROM Appointments
    WHERE PatientID = 123 AND AppointmentDate >= '2026-01-01';
-   
+
    -- Solution: Create composite index on (PatientID, AppointmentDate)
    CREATE INDEX idx_patient_date ON Appointments(PatientID, AppointmentDate);
-   
+
    -- Now the query uses the index for faster retrieval
    ```
 
 #### 2. NoSQL (MongoDB)
+
 **Must know:**
+
 - Document structure and flexibility
 - CRUD operations (insertOne, findOne, updateOne, deleteOne)
 - Aggregation pipeline for complex queries
@@ -1092,7 +1187,8 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **Patient data model in MongoDB:**
-   ```javascript
+
+   ```js
    // Document-oriented: Patient with embedded healthcare data
    {
      _id: ObjectId("..."),
@@ -1118,7 +1214,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
      createdAt: ISODate("2020-01-01"),
      updatedAt: ISODate("2026-05-09")
    }
-   
+
    // Query: Find all appointments for a patient in last 30 days
    db.patients.find({
      patientID: "PAT-001",
@@ -1127,7 +1223,8 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 2. **Aggregation pipeline for healthcare analytics:**
-   ```javascript
+
+   ```js
    db.appointments.aggregate([
      {
        $match: {
@@ -1149,12 +1246,14 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
        $limit: 10
      }
    ]);
-   
+
    // Result: Top 10 doctors by appointment volume
    ```
 
 #### 3. Caching (Redis)
+
 **Must know:**
+
 - Data types (String, Hash, List, Set, Sorted Set)
 - Expiration and TTL
 - Use cases (session storage, caching, rate limiting, pub/sub)
@@ -1165,35 +1264,37 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 **Sample questions:**
 
 1. **Session caching in Redis:**
-   ```javascript
+
+   ```js
    const redis = require('redis');
    const client = redis.createClient();
-   
+
    // Store session after login
    await client.setEx(`session:${sessionID}`, 3600, JSON.stringify({
      userID: user.id,
      username: user.name,
      loginTime: new Date()
    }));
-   
+
    // Retrieve session
    const session = await client.get(`session:${sessionID}`);
    ```
 
 2. **Rate limiting with Redis:**
-   ```javascript
+
+   ```js
    // Limit requests to 100 per minute per user
    async function rateLimitCheck(userID) {
      const key = `rate_limit:${userID}`;
      const count = await client.incr(key);
-     
+
      if (count === 1) {
        await client.expire(key, 60); // Reset after 60 seconds
      }
-     
+
      return count <= 100;
    }
-   
+
    // Usage
    app.get('/api/data', async (req, res) => {
      const allowed = await rateLimitCheck(req.user.id);
@@ -1203,7 +1304,8 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 3. **Pub/Sub for real-time notifications:**
-   ```javascript
+
+   ```js
    // Subscribe to healthcare alerts
    const subscriber = redis.createClient();
    subscriber.subscribe('medical-alerts', (message) => {
@@ -1211,7 +1313,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
      // Notify connected clients (WebSocket, Server-Sent Events, etc.)
      broadcastToClients(alert);
    });
-   
+
    // Publish alert when critical reading is detected
    client.publish('medical-alerts', JSON.stringify({
      patientID: 'PAT-001',
@@ -1222,6 +1324,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
    ```
 
 ### Interview Tips for Databases
+
 - **Choose the right tool:** "We use MySQL for transactional data (appointments, patient records), MongoDB for flexible documents (medical history), Redis for session caching"
 - **Discuss trade-offs:** "Normalization prevents data duplication but requires JOINs; denormalization is faster but harder to maintain"
 - **Show scaling awareness:** "With 1M+ patients, we partition by TenantID in MongoDB and use read replicas in MySQL"
@@ -1233,9 +1336,13 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 
 ### Core Topics (L1 Level Expected)
 
-#### Problem 1: Patient Portal with Real-Time Notifications
+#### C1. Patient Portal with Real-Time Notifications
+
+<details>
+<summary>Answer</summary>
 
 **Requirements:**
+
 - 100K+ registered patients
 - Real-time appointment reminders (SMS, Email, In-app)
 - View medical history, test results, prescriptions
@@ -1244,7 +1351,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 
 **High-level architecture:**
 
-```
+```text
 Frontend (React):
 ├── Patient dashboard
 ├── Appointment booking
@@ -1280,17 +1387,20 @@ Monitoring:
 ```
 
 **Key design decisions:**
+
 - **Why MySQL for appointments?** ACID transactions ensure no double-booking
 - **Why MongoDB for medical history?** Flexible schema for different report types (lab, imaging, X-ray)
 - **Why SQS for notifications?** Decouple notification sending from main flow; ensures reliability
 - **Why WebSocket + SMS/Email?** Multi-channel ensures patient doesn't miss important reminders
 
 **Scale considerations:**
+
 - 100K patients × 2 appointments/year = 200K appointments/year (small DB)
 - Peak: 10K concurrent users viewing portal → need load balancer + horizontal scaling
 - Notifications: 200K appointments × 3 reminders = 600K notifications/year → SQS handles queue, multiple worker Lambdas process
 
 **Sample follow-up questions:**
+
 1. Q: "How do you handle duplicate notifications?"
    - A: "Use idempotency keys in SQS; each notification has a unique appointmentID + reminderType. Workers check Redis before sending."
 
@@ -1300,7 +1410,7 @@ Monitoring:
 3. Q: "How do you handle sudden traffic spike (1M notifications needed in 1 hour)?"
    - A: "SQS queue buffers all messages, worker Lambdas auto-scale based on queue depth, can process 1000s in parallel"
 
----
+</details>
 
 ## 12. Round 1 – Technical Round: DSA & Coding
 
@@ -1308,9 +1418,12 @@ Monitoring:
 
 **CitiusTech typically asks 1-2 medium problems in 60 min. Focus on correctness over optimization.**
 
-#### Problem 1: Valid Parentheses
+#### C1. Valid Parentheses
 
-```javascript
+<details>
+<summary>Answer</summary>
+
+```js
 /**
  * Given a string s containing parentheses, determine if it's valid.
  * Rules: () [] {} - each type must match, must be in correct order
@@ -1319,7 +1432,7 @@ Monitoring:
 function isValid(s) {
   const stack = [];
   const pairs = { ')': '(', ']': '[', '}': '{' };
-  
+
   for (const char of s) {
     if (char === '(' || char === '[' || char === '{') {
       stack.push(char);
@@ -1327,23 +1440,28 @@ function isValid(s) {
       if (stack.pop() !== pairs[char]) return false;
     }
   }
-  
+
   return stack.length === 0;
 }
 
 // Time: O(n), Space: O(n)
 ```
 
-#### Problem 2: Merge Two Sorted Lists
+</details>
 
-```javascript
+#### C2. Merge Two Sorted Lists
+
+<details>
+<summary>Answer</summary>
+
+```js
 /**
  * Merge two sorted linked lists
  */
 function mergeTwoLists(list1, list2) {
   const dummy = new ListNode(0);
   let current = dummy;
-  
+
   while (list1 && list2) {
     if (list1.val <= list2.val) {
       current.next = list1;
@@ -1354,7 +1472,7 @@ function mergeTwoLists(list1, list2) {
     }
     current = current.next;
   }
-  
+
   // Attach remaining nodes
   current.next = list1 || list2;
   return dummy.next;
@@ -1363,16 +1481,21 @@ function mergeTwoLists(list1, list2) {
 // Time: O(n + m), Space: O(1)
 ```
 
-#### Problem 3: Two Sum
+</details>
 
-```javascript
+#### C3. Two Sum
+
+<details>
+<summary>Answer</summary>
+
+```js
 /**
  * Find two numbers that add up to target
  * Example: nums = [2,7,11,15], target = 9 → [0,1]
  */
 function twoSum(nums, target) {
   const seen = {};
-  
+
   for (let i = 0; i < nums.length; i++) {
     const complement = target - nums[i];
     if (complement in seen) {
@@ -1380,14 +1503,17 @@ function twoSum(nums, target) {
     }
     seen[nums[i]] = i;
   }
-  
+
   return [];
 }
 
 // Time: O(n), Space: O(n)
 ```
 
+</details>
+
 ### Interview Tips for Coding
+
 - **Read problem carefully:** Ask clarifying questions
 - **State your approach:** "I'll use a hash map to track seen numbers, one pass through the array"
 - **Code clean:** Variable names, comments, proper indentation
@@ -1416,22 +1542,23 @@ This round evaluates your **depth in one area** and how you **explain complex ar
    - Scale? (10M patients total, or per tenant?)
 
 2. **Architecture:**
-   ```
+
+   ```text
    Data Ingestion:
    ├── S3 (CSV/FHIR uploads)
    ├── Lambda (triggers on upload)
    └── SQS queue (decouple processing)
-   
+
    Processing:
    ├── Spark jobs (batch ETL, hourly)
    ├── Data validation (FHIR schema validation)
    └── Data enrichment (geocoding, ICD coding)
-   
+
    Storage:
    ├── Warehouse: Redshift (tenants stored separately)
    ├── Cache: Redis (hot dashboards)
    └── Archive: Glacier (compliance, 7-year retention)
-   
+
    Analytics:
    ├── Dashboards: React frontend
    ├── API: Node.js (queries Redshift)
@@ -1485,6 +1612,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
      - "How does CitiusTech approach healthcare domain training for new engineers?"
 
 ### HR Tips
+
 - **Be authentic:** HR can tell if you're rehearsed
 - **Smile (even on video):** Comes across as warmth
 - **Listen fully** before answering — don't interrupt
@@ -1600,6 +1728,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 ### Your Target: [figure kept offline]PA
 
 **Breakdown (approximate):**
+
 - Base: [figure kept offline]PA
 - Annual bonus: 10–15% ([figure kept offline]PA)
 - ESOP: 0.5–1% per year over 4 years
@@ -1623,6 +1752,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
    - **Notice period:** LTIMindtree typically 3 months; negotiate to 30 days
 
 ### Red Flags (Don't Accept)
+
 - Significant pay cut (< [figure kept offline]PA) without clear growth path
 - No ESOP offer or vesting conditions unclear
 - Unclear promotion criteria or timeline
@@ -1635,21 +1765,25 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 ### Week Before Interview
 
 **Day 1-2:**
+
 - [ ] Read all sections 1-5 (company context, interview process, self-intro, resume)
 - [ ] Do 5-10 LeetCode medium problems (focus on correctness)
 - [ ] Review your 3 key projects, identify follow-up questions
 
 **Day 3-4:**
+
 - [ ] System design practice: Design patient portal (section 11)
 - [ ] Node.js deep dive: Event loop, async patterns, streams
 - [ ] React hooks: useState, useEffect, useContext, useCallback
 
 **Day 5-6:**
+
 - [ ] AWS basics: Lambda, S3, RDS, CloudFormation
 - [ ] Database deep dive: SQL JOINs, MongoDB aggregation, Redis caching
 - [ ] Soft skills: Practice self-intro (out loud), answer "Why CitiusTech?"
 
 **Day 7:**
+
 - [ ] Rest, light review only
 - [ ] Prepare room (quiet, good lighting, stable internet)
 - [ ] Test video call platform 1 hour before interview
@@ -1657,6 +1791,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 ### During the Interview
 
 **General mindset:**
+
 - **Slow down:** Talk slower than usual, pause between thoughts
 - **Ask questions:** "Can you clarify the requirements?" shows good engineering
 - **Think out loud:** Interviewers want to see your process
@@ -1666,6 +1801,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 **Per round strategy:**
 
 **Round 1 (Coding):**
+
 1. Read problem, ask clarifying questions (2-3 min)
 2. Explain approach before coding (2-3 min)
 3. Write code slowly, comment as you go (30-40 min)
@@ -1673,6 +1809,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 5. Discuss time/space complexity (3-5 min)
 
 **Round 2 (System Design):**
+
 1. Clarify requirements — ask scale, latency, consistency needs (3-5 min)
 2. Start with simple design, then improve (10-15 min)
 3. Draw diagrams, discuss components and trade-offs (30-40 min)
@@ -1680,6 +1817,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 5. Discuss monitoring, failure modes, how to test (5-10 min)
 
 **Round 3 (HR):**
+
 1. Be yourself, authentic answers resonate
 2. Show genuine interest in healthcare/product
 3. Ask about team, career growth, technical challenges
@@ -1702,6 +1840,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 ### Success Rate
 
 **Based on AmbitionBox data:**
+
 - **Positive experience:** 74% of L1 candidates
 - **Timeline:** 90% get feedback within 16 days
 - **With solid prep:** You should be in top 20% of candidates
@@ -1716,3 +1855,11 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 ---
 
 **You've got this.** CitiusTech values engineering excellence and ownership. Your experience with enterprise-scale systems, healthcare exposure (Vkonnect), and full-stack expertise positions you well. Go nail it! 🚀
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

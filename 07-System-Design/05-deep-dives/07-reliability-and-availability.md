@@ -1,4 +1,13 @@
-# 🛡️ Reliability & Availability
+---
+title: Reliability & Availability
+description: Notes on Reliability & Availability.
+tags: [system-design, reliability, availability]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
+# Reliability & Availability
 
 > **Chief Architect Note:** Reliability is not about never failing — it's about failing gracefully, recovering quickly, and learning from every failure.
 
@@ -16,16 +25,16 @@ In a distributed system, you can guarantee at most two of three properties:
 
 ### The Network Partition Scenario
 
-```
+```text
 Datacenters:
   DC-US (New York)      DC-EU (Frankfurt)
          ↓                     ↓
     [Database A]        [Database B]
          ↓                     ↓
     100 servers          100 servers
-         
+
          ↕ (Network link between DCs)
-         
+
 Network partition occurs: Link between DC-US and DC-EU fails
 
 Now:
@@ -38,7 +47,7 @@ Now:
 
 **When network partition happens, block writes to prevent inconsistency.**
 
-```
+```text
 User A (connected to DC-US): Writes data to Database A
   └─ DC-US processes write (Database A updated)
 
@@ -61,7 +70,7 @@ Result:
 
 **When network partition happens, keep accepting writes (merge conflicts later).**
 
-```
+```text
 User A (DC-US): Writes data to Database A
 User B (DC-EU): Writes CONFLICTING data to Database B
   (Both don't know about each other due to partition)
@@ -106,7 +115,7 @@ Merge conflict:
 
 **Bucket fills at fixed rate; each request costs one token. If bucket empty, request is rejected.**
 
-```javascript
+```js
 // Token Bucket Implementation
 class TokenBucket {
   constructor(capacity, refillRate) {
@@ -115,19 +124,19 @@ class TokenBucket {
     this.tokens = capacity;          // Start full
     this.lastRefill = Date.now();
   }
-  
+
   async consume(count = 1) {
     // Calculate tokens since last check
     const now = Date.now();
     const timePassed = (now - this.lastRefill) / 1000;  // seconds
     const tokensAdded = timePassed * this.refillRate;
-    
+
     this.tokens = Math.min(
       this.capacity,
       this.tokens + tokensAdded
     );
     this.lastRefill = now;
-    
+
     if (this.tokens >= count) {
       this.tokens -= count;
       return true;  // Request allowed
@@ -141,21 +150,22 @@ const bucket = new TokenBucket(100, 10);  // 100 tokens, 10 per second
 
 app.get('/api/data', async (req, res) => {
   const allowed = await bucket.consume(1);
-  
+
   if (!allowed) {
     return res.status(429).json({
       error: 'Too many requests',
       retryAfter: Math.ceil((1 - bucket.tokens) / bucket.refillRate)
     });
   }
-  
+
   // Process request
   res.json({ data: 'response' });
 });
 ```
 
 **Behavior:**
-```
+
+```text
 T=0s:   Bucket: 100 tokens, request arrives → consume 1 → 99 tokens left
 T=0.1s: Bucket: 99 + 1 = 100 tokens, request arrives → consume 1 → 99
 ...
@@ -164,25 +174,25 @@ T=1s:   Bucket: 10 new tokens added (10/sec refill) → 110, cap at 100
 
 ### Distributed Rate Limiting (Redis)
 
-```javascript
+```js
 // Rate limit per user across multiple servers
 async function isAllowed(userId) {
   const key = `rate-limit:${userId}`;
   const now = Date.now();
-  
+
   // Use Redis INCR (atomic counter)
   const count = await redis.incr(key);
-  
+
   // Set expiry on first request
   if (count === 1) {
     await redis.expire(key, 60);  // 1 minute window
   }
-  
+
   // Allow 100 requests per minute
   if (count <= 100) {
     return true;
   }
-  
+
   // Get TTL (how long until bucket resets)
   const ttl = await redis.ttl(key);
   throw new TooManyRequestsError(ttl);
@@ -211,35 +221,35 @@ async function isAllowed(userId) {
 
 **HALF-OPEN:** Testing if service recovered
 
-```javascript
+```js
 class CircuitBreaker {
   constructor(fn, options = {}) {
     this.fn = fn;
     this.failureThreshold = options.failureThreshold || 5;
     this.successThreshold = options.successThreshold || 2;
     this.timeout = options.timeout || 60000;  // ms
-    
+
     this.state = 'CLOSED';
     this.failures = 0;
     this.successes = 0;
     this.nextAttempt = Date.now();
   }
-  
+
   async execute(...args) {
     if (this.state === 'OPEN') {
       // Circuit is open
       if (Date.now() < this.nextAttempt) {
         throw new Error('Circuit breaker is OPEN');
       }
-      
+
       // Try half-open
       this.state = 'HALF_OPEN';
       console.log('Circuit HALF_OPEN: attempting recovery');
     }
-    
+
     try {
       const result = await this.fn(...args);
-      
+
       if (this.state === 'HALF_OPEN') {
         this.successes++;
         if (this.successes >= this.successThreshold) {
@@ -249,17 +259,17 @@ class CircuitBreaker {
           console.log('Circuit CLOSED: service recovered');
         }
       }
-      
+
       return result;
     } catch (error) {
       this.failures++;
-      
+
       if (this.failures >= this.failureThreshold) {
         this.state = 'OPEN';
         this.nextAttempt = Date.now() + this.timeout;
         console.log('Circuit OPEN: service is down');
       }
-      
+
       throw error;
     }
   }
@@ -287,10 +297,10 @@ app.get('/data', async (req, res) => {
 
 ### Circuit Breaker + Fallback
 
-```javascript
+```js
 async function getRecommendations(userId) {
   try {
-    return await breaker.execute(() => 
+    return await breaker.execute(() =>
       fetch(`/recommendations/${userId}`)
     );
   } catch (error) {
@@ -306,7 +316,7 @@ async function getRecommendations(userId) {
 
 ### Cascading Failures: Circuit Breaker Prevents Them
 
-```
+```text
 Without Circuit Breaker:
   Service A calls Service B (down)
     ├─ A waits 5 seconds for timeout (blocking 100 threads)
@@ -329,7 +339,7 @@ With Circuit Breaker:
 
 ### Problem with Traditional Hashing
 
-```
+```text
 Traditional: hash(key) % num_servers
 
 Cache: 4 servers
@@ -349,7 +359,7 @@ Result: 3 out of 3 keys remapped → massive cache miss storm
 
 **Virtual ring where both keys and servers are mapped. Adding/removing servers affects only nearby keys.**
 
-```
+```text
 Ring (0 to 360 degrees):
         (0°)
          ↑
@@ -382,7 +392,7 @@ Result: Only 1 out of 4 keys remapped (25%, vs 75% with traditional hashing)
 
 ### Consistent Hashing Implementation
 
-```javascript
+```js
 class ConsistentHash {
   constructor(virtualNodes = 150) {
     this.ring = {};  // hash → server
@@ -390,41 +400,41 @@ class ConsistentHash {
     this.servers = new Set();
     this.virtualNodes = virtualNodes;  // More nodes = more even distribution
   }
-  
+
   addServer(server) {
     this.servers.add(server);
-    
+
     // Add virtual nodes (replicate server 150 times on ring)
     for (let i = 0; i < this.virtualNodes; i++) {
       const hash = hashFn(`${server}:${i}`);
       this.ring[hash] = server;
       this.sortedKeys.push(hash);
     }
-    
+
     this.sortedKeys.sort((a, b) => a - b);
   }
-  
+
   removeServer(server) {
     this.servers.delete(server);
-    
+
     for (let i = 0; i < this.virtualNodes; i++) {
       const hash = hashFn(`${server}:${i}`);
       delete this.ring[hash];
     }
-    
+
     this.sortedKeys = this.sortedKeys.filter(k => this.ring[k] !== server);
   }
-  
+
   getServer(key) {
     const hash = hashFn(key);
-    
+
     // Find first server clockwise
     for (const nodeHash of this.sortedKeys) {
       if (nodeHash >= hash) {
         return this.ring[nodeHash];
       }
     }
-    
+
     // Wrapped around: first server
     return this.ring[this.sortedKeys[0]];
   }
@@ -453,7 +463,7 @@ console.log(ch.getServer('user:789'));  // might be 'server4'
 
 ---
 
-## ✅ Quick Revision Checklist — Reliability & Availability
+## Quick Revision Checklist — Reliability & Availability
 
 - [ ] Can I explain CAP theorem and pick CP or AP for a given scenario?
 - [ ] Do I know three rate-limiting algorithms?
@@ -464,3 +474,10 @@ console.log(ch.getServer('user:789'));  // might be 'server4'
 - [ ] Can I explain cascading failures and how circuit breakers prevent them?
 - [ ] Do I know how to detect and measure system reliability (uptime, P99 latency)?
 
+<!-- nav:start -->
+
+---
+
+[← Previous](./06-message-queues.md) · [Folder index](./README.md) · [Next →](./08-classic-design-problems.md)
+
+<!-- nav:end -->

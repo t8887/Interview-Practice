@@ -2,7 +2,6 @@
 title: System design — to Behavioral — the ELITE values
 description: 'Part 7 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: System design —; AI-assisted engineering — the Agentic Software Fact…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 7/9
@@ -10,7 +9,7 @@ part: 7/9
 
 # System design — to Behavioral — the ELITE values
 
-## 28. System design — 🔥🔥🔥
+## 28. System design
 
 🟡 Reasonable probability in the team-lead round. Scope for a ~6-year engineer is **one service designed well**, not a global platform.
 
@@ -26,12 +25,12 @@ part: 7/9
 **Failure mode, and this is the question that separates candidates:** if Redis is down, do you fail open or fail closed? For general API protection, fail **open** and alert, because taking the whole API down to enforce a rate limit is worse than the abuse. For login endpoints, fail **closed**. Having a per-endpoint answer is the senior response.
 **Trade-offs:** per-instance in-memory limiting is simpler and needs no dependency, but the effective limit becomes N × the intended one.
 
-### 28.2 Notification system — ⭐ **you have built this, so lead with it if given a choice**
+### 28.2 Notification system — you have built this, so lead with it if given a choice
 
 **Requirements:** multi-channel (push, SMS, email, WhatsApp), per-user preferences, templating, delivery logging, retries, priority.
 **Architecture (yours, from UTEC):** API validates and resolves templates and preferences → publish to SNS on a **priority topic** → SNS fans out to per-channel SQS queues → a Lambda per channel calls the provider → delivery logs to MongoDB → failures to a dead-letter queue; invalid FCM tokens are deactivated automatically; email bounces come back through SNS.
 **The design decisions to narrate as decisions:** priority routing, with high-priority queues at batch size 10 and no delay for OTPs, and low-priority at batch 100 with a 45-second window to cut invocation cost. SNS fan-out rather than direct invocation, so one failing channel cannot block the others and a new channel is a subscription rather than a code change. Mongo for logs because writes are append-only with a different response shape per channel.
-**Trade-offs to volunteer:** you analysed the DocumentDB I/O cost at roughly $922 a month for 4.19 billion I/Os and found a log table growing about 200,000 records per three to four months — so you can talk about the *cost* of a design, which almost no candidate can.
+**Trade-offs to volunteer:** you analysed the DocumentDB I/O cost at roughly $922 a month for 4.19 billion I/Os and found a log table growing about 200,000 records per three to four months — so you can talk about the _cost_ of a design, which almost no candidate can.
 **What you would change:** idempotency on send so a retry cannot double-notify, and a scheduled-send path.
 
 ### 28.3 The remaining eight, in brief
@@ -64,7 +63,7 @@ Have a sentence ready for each: **consistency versus availability** (and that CA
 
 ✅ **Verified from particle41.com:** Particle41 markets an **"Agentic Software Factory"** — experienced professionals paired with AI agents through delivery, where engineers "set direction and review outputs" while AI "handles the high-volume execution," inside established quality standards, with all IP belonging to the client. AI strategy, generative AI, chatbots and machine learning are named services. They have an open **AI Engineer** role covering RAG, agentic workflows, MCP servers and conversational agents.
 
-⚠️ **What I could not verify:** I fetched both the live *Full Stack Javascript & Database Developer* posting and the corroborating *Full Stack Javascript Developer* posting. **Neither mentions AI tools at all.** So the claim that this specific role's posting discusses tools such as Claude is **not supported by the postings I can read**. It may be true of a different req or of newer material I could not access.
+⚠️ **What I could not verify:** I fetched both the live _Full Stack Javascript & Database Developer_ posting and the corroborating _Full Stack Javascript Developer_ posting. **Neither mentions AI tools at all.** So the claim that this specific role's posting discusses tools such as Claude is **not supported by the postings I can read**. It may be true of a different req or of newer material I could not access.
 
 **What that means for you, practically:** treat AI-assisted engineering as **🟡 high-probability company-level context** — it is genuinely central to how Particle41 sells itself, so a lead or manager may well raise it — but **🟠 predicted** as an interview topic for this role, not reported. Prepare it well. Do not walk in assuming the whole loop is about AI.
 
@@ -74,34 +73,41 @@ Most candidates will answer with "I use Copilot and I check the output." You hav
 
 **That last phrase — "agent plus review" — is the whole point.** You did not remove the human; you made the human's review cheap and auditable. That is precisely the model Particle41 is selling.
 
-### 29.3 The five questions and how to answer them 🟠
+### 29.3 The five questions and how to answer them
 
-<details><summary><b>"How do you use AI tools while maintaining code quality?"</b></summary>
+<details>
+<summary>**"How do you use AI tools while maintaining code quality?"**</summary>
 
 > "I use it where the cost of being wrong is low and verification is cheap — boilerplate, test scaffolding, a first draft of a migration, unfamiliar syntax, explaining a codebase I have just joined. I do not use it as an authority on anything I could not check.
 >
 > The discipline is that I have to be able to explain every line I ship, because I am the one on call for it. Practically that means: I review generated code the same way I review a colleague's pull request, in the order correctness, security, performance, maintainability. I never accept a diff I have not read end to end. And I am most careful precisely where it is most confident, because plausible and correct are different properties and the model does not distinguish them.
 >
 > The place it has genuinely changed my throughput is tests and refactors — mechanical, high-volume, easy to verify. The place I do not let it lead is architecture, because a wrong architectural decision is expensive to reverse and the model has no stake in maintaining it."
+
 </details>
 
-<details><summary><b>"How do you validate AI-generated code?"</b></summary>
+<details>
+<summary>**"How do you validate AI-generated code?"**</summary>
 
 > "Layered, cheapest first. Type checking and lint catch the trivial mistakes. Then tests — but with the important caveat that I do not let the same model write the code and its tests unexamined, because it will happily test the behaviour it implemented rather than the behaviour I asked for. Then the security pass: injection, authentication and authorisation, secrets, data exposure. Then I read it for the failure modes a model characteristically produces.
 >
 > Concretely, the ones I check for every time: **hallucinated packages and APIs** — a method that reads perfectly and does not exist; **missing error handling**, because the happy path is what gets generated; **unbounded queries and missing pagination**; **N+1**, because generating per-item queries in a loop looks clean; **race conditions**, because a read-then-write across an await is invisible unless you are looking; **blocking synchronous calls**; and **outdated patterns** from training data, like callback-style Node or a deprecated auth flow.
 >
 > And one thing I insist on: it runs. Generated code that has never executed is a hypothesis."
+
 </details>
 
-<details><summary><b>"Where should AI-generated code NOT be trusted blindly?"</b></summary>
+<details>
+<summary>**"Where should AI-generated code NOT be trusted blindly?"**</summary>
 
 > "Four categories. **Anything security-relevant** — auth, crypto, permission checks, input validation — because a subtly wrong permission check looks exactly like a right one and no test catches it unless you thought to write that test. **Anything touching money or irreversible state**, payments, deletions, migrations, where a retry or an off-by-one is not recoverable. **Anything performance-critical at scale**, because generated code is correct on ten rows and quadratic on ten million. And **architecture**, because it optimises for looking reasonable, and a reasonable-looking wrong boundary is expensive for years.
 >
 > At EY that distinction was formal rather than a preference. Risk.ai produced risk assessments in a regulated domain, so the agent output was schema-validated, every decision and tool call was audit-logged, and a human analyst reviewed before anything counted. The design assumption was that the model would sometimes be wrong, so the system had to make wrongness visible and cheap to catch. That is the assumption I would bring to AI-generated code too."
+
 </details>
 
-<details><summary><b>"How would you review an AI-generated architecture?"</b></summary>
+<details>
+<summary>**"How would you review an AI-generated architecture?"**</summary>
 
 > "The same way I review any architecture, but with extra weight on two failure modes.
 >
@@ -110,18 +116,21 @@ Most candidates will answer with "I use Copilot and I check the output." You hav
 > Second, **it will be strong on components and weak on the seams**. The boxes will be right and the failure behaviour between them will be unexamined. So I probe the edges: what happens when this call times out, what is the consistency guarantee here, is this consumer idempotent given at-least-once delivery, what is the rollback for this migration, where does the data actually live and who can read it.
 >
 > Then I would ask what was rejected and why, because an architecture without stated trade-offs is a diagram, not a decision. If the answer has no trade-offs in it, it has not been designed yet."
+
 </details>
 
-<details><summary><b>"How do you prevent hallucinated APIs or packages reaching production?"</b></summary>
+<details>
+<summary>**"How do you prevent hallucinated APIs or packages reaching production?"**</summary>
 
 > "Mostly by making it impossible rather than by being careful, because vigilance does not scale.
 >
-> A hallucinated *API* dies at type checking or at the first test run, which is one more reason for a strict TypeScript setup. A hallucinated *package* is the more dangerous one, because it can be real — **slopsquatting**, where someone registers a plausible package name that models commonly invent, and now `npm install` succeeds and you have shipped someone else's code. The defences are process, not attention: a committed lockfile so nothing resolves differently in CI, `npm audit` and dependency scanning in the pipeline, an explicit review step on any pull request that adds a dependency, and a genuine question about whether the dependency is warranted, since most small ones are not.
+> A hallucinated _API_ dies at type checking or at the first test run, which is one more reason for a strict TypeScript setup. A hallucinated _package_ is the more dangerous one, because it can be real — **slopsquatting**, where someone registers a plausible package name that models commonly invent, and now `npm install` succeeds and you have shipped someone else's code. The defences are process, not attention: a committed lockfile so nothing resolves differently in CI, `npm audit` and dependency scanning in the pipeline, an explicit review step on any pull request that adds a dependency, and a genuine question about whether the dependency is warranted, since most small ones are not.
 >
 > At UTEC we had `npm audit` in CI from the VAPT work. I would add dependency-addition review to that, because a new package is a supply-chain decision and it deserves more scrutiny than a code change."
+
 </details>
 
-### 29.4 The AI code-review exercise 🟠
+### 29.4 The AI code-review exercise
 
 If they hand you generated code and say "review this," it is §26 with a different framing — use the same six-step order and rank by severity. R1 and R4 in §26 are deliberately written in the register that generated code tends to have: confident, plausible, structurally reasonable, and wrong in exactly the ways listed in §29.3.
 
@@ -209,7 +218,7 @@ Purpose: make every resume line defensible. 🔥 very likely · 🟡 possible ·
 | OpenSearch migration, search improved | "By how much, and how did you measure it?" | "Zero downtime how? What did you do about index/DB drift?" | 🔥 **⚠️ number conflict — fix it** | §30.1 |
 | Notification engine, built from scratch | "Draw the architecture." | "Why SNS→SQS and not direct invocation? What if the same notification sends twice?" | 🔥 | §28.2 |
 | VAPT: 0 critical, 0 high | "Which findings, and how did you fix them?" | "Why did it take a second audit?" | 🔥 | §23.4 |
-| EC2 → Lambda, 40% faster / 35% cheaper | "Where did the 40% come from?" | "What got *worse*? Cold starts? Connection limits?" | 🔥 | §30.3 |
+| EC2 → Lambda, 40% faster / 35% cheaper | "Where did the 40% come from?" | "What got _worse_? Cold starts? Connection limits?" | 🔥 | §30.3 |
 | EY Risk.ai, agentic re-architecture | "What is an agent here, concretely?" | "How did you evaluate it? What did it get wrong?" | 🔥 | §29.2, §30.2 |
 | ~90% agent accuracy | "How was that measured?" | "What was the human review process?" | 🔥 **don't lead with it unless defensible** | §30.2 |
 | Node.js + TypeScript, ~6 yrs | "Explain the event loop and the thread pool." | "Worker threads versus cluster?" | 🔥 | §11, §14 |
@@ -255,7 +264,7 @@ Use the 60-second version, then add:
 >
 > The reason Particle41 specifically is the AI-augmented delivery model. At EY I built the evaluation and audit layer that decided whether agent output was trustworthy enough to act on. That's the hard half of the problem you're selling, and it's the part I'd want to keep working on."
 
-**Delivery notes:** vary it, do not recite. Stop and let them interrupt. Finish on why *this* company, so the next question is theirs.
+**Delivery notes:** vary it, do not recite. Stop and let them interrupt. Finish on why _this_ company, so the next question is theirs.
 
 - [ ] All three rehearsed aloud, timed
 - [ ] Recorded myself once and listened back
@@ -269,26 +278,31 @@ Use the 60-second version, then add:
 **All answers below are built from real stories in [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) and [coforge-prep](../coforge-tech-lead/README.md). Nothing is invented.** Use STAR, and spend most of your time on Action and Result.
 
 ### E — Empowering
+
 **"Tell me about a time you helped someone else succeed."**
 > **S:** A junior developer at Vkonnect was stuck in callback-heavy Node code with unhandled promise rejections. **T:** Get them unblocked without simply rewriting it for them. **A:** Two pair-programming sessions where I explained the event loop and async/await rather than just the fix, then wrote a short reference document of the common patterns they could use without me. **R:** Within two weeks they independently shipped a feature with parallel API calls and database queries, with proper error handling. **Learning:** the reference document mattered more than the pairing, because it worked when I was not there. I now default to leaving something behind rather than answering the same question twice.
 
 ### L — Leadership
+
 **"Tell me about a time you took ownership without being asked."**
 > **S:** UTEC was approaching CloudFormation's 500-resource-per-stack limit. Nobody had raised it; it would have blocked every future deployment. **T:** It was not assigned to anyone. **A:** I mapped the resource growth, designed a nested-stack architecture splitting the platform into five domain stacks with shared resources at the root, and brought a plan rather than a problem. **R:** We scaled past 245 Lambda functions without hitting the limit, and the split gave us clearer domain boundaries as a side benefit. **Learning:** the useful skill was noticing the constraint before it became an outage.
 
 **Also usable:** the production incident at Vkonnect — declaring it, communicating on a cadence, rolling back before diagnosing, and writing the blameless postmortem (§30.3).
 
 ### I — Innovation
+
 **"Tell me about a performance or architecture improvement you introduced."**
 > **S:** UTEC's search ran on self-hosted Solr. It was slow, needed maintenance, and could not do proximity search, which matters when the product is "find a contractor near me." **T:** Modernise search without downtime. **A:** Designed OpenSearch index mappings with geo-point fields and a custom edge-n-gram analyser for autocomplete, built the CDC pipeline keeping the index in sync, ran **dual writes to both Solr and OpenSearch** during the transition, verified, cut reads over, then decommissioned Solr. **R:** Materially faster queries, a managed service with no server maintenance, and geo-distance search that was not previously possible. **Learning:** dual-write is what made it boring, and boring is the goal for a migration.
 
-**The EY alternative, which is stronger for this company:** re-architecting Risk.ai from a prompt pipeline to an agentic design — and note *how* you won the argument, which is the part they are really testing. A senior stakeholder favoured extending the existing pipeline; you built a two-week spike with evaluation numbers on real cases, presented both options against **their** criteria of quality, cost and migration risk, and conceded a genuine drawback of your own approach — orchestration complexity. The data decided it. **Learning: disagree with prototypes and numbers, not adjectives, and give the other side an honest ledger.**
+**The EY alternative, which is stronger for this company:** re-architecting Risk.ai from a prompt pipeline to an agentic design — and note _how_ you won the argument, which is the part they are really testing. A senior stakeholder favoured extending the existing pipeline; you built a two-week spike with evaluation numbers on real cases, presented both options against **their** criteria of quality, cost and migration risk, and conceded a genuine drawback of your own approach — orchestration complexity. The data decided it. **Learning: disagree with prototypes and numbers, not adjectives, and give the other side an honest ledger.**
 
 ### T — Teamwork
+
 **"Describe a disagreement with another engineer."**
 > **S:** At Vkonnect the team wanted GraphQL for all APIs. I disagreed — most endpoints were simple CRUD and GraphQL added real cost without a matching benefit. **T:** Make the case without making it personal. **A:** Presented a concrete comparison rather than an opinion: REST would ship roughly two weeks sooner with the same functionality, and I named where GraphQL genuinely won, which was the complex product-catalogue endpoint. **R:** We compromised — REST internally, GraphQL for the catalogue. **Learning:** the compromise was better than my original position. I had been arguing against GraphQL generally when the real answer was per-endpoint.
 
 ### E — Excellence
+
 **"Tell me about a production issue you prevented or fixed."**
 > **S:** UTEC's Lambdas intermittently returned stale data, roughly 5% of the time, and it was not reproducible on demand. **T:** Find it — intermittent bugs get ignored until they become an incident. **A:** Correlated failures with warm rather than cold containers, which pointed at module-scope state surviving between invocations. Found Lambda was reusing MySQL connections that the server had already timed out. Fixed it with pooling plus keep-alive, a health-check query before reusing a pooled connection, and automatic reconnect on the server-gone-away error. **R:** Intermittent errors from ~5% to near zero. **Learning:** "intermittent" usually means there is a variable you have not identified yet. Here it was container warmth.
 
@@ -300,3 +314,11 @@ Use the 60-second version, then add:
 - [ ] No story invented, and "I" versus "we" audited
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./06-testing-jd-required-re-to-aws-cloud.md) · [Folder index](./README.md) · [Next →](./08-team-lead-manager-roun-to-reported-versus-predic.md)
+
+<!-- nav:end -->

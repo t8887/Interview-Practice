@@ -2,7 +2,7 @@ import { scan } from './scan.mjs';
 import { fallbackId, normalize } from './ids.mjs';
 
 export const LEGACY = [
-  ['QH', /^(#{2,4})\s*Q(\d+)?\s*[:.)]\s*(.+)$/],
+  ['QH', /^(#{2,4})\s*Q(\d+[a-z]?)?\s*[:.)]\s*(.+)$/],
   ['QD', /^(#{2,4})\s*Q(\d+)\s*[—–-]\s*(.+)$/],
   ['PZ', /^(#{2,4})\s*Puzzle\s*#?(\d+)\s*[—–:.-]\s*(.+)$/],
   ['PR', /^(#{2,4})\s*Problem\s*#?(\d+)\s*[—–:.-]\s*(.+)$/],
@@ -23,7 +23,7 @@ export function classify(line) {
     m = re.exec(line);
     if (!m) continue;
     let level = 0, series = 'Q', number = null, q;
-    if (name === 'QH') { level = m[1].length; number = m[2] ? +m[2] : null; q = m[3]; }
+    if (name === 'QH') { level = m[1].length; number = m[2] && /^\d+$/.test(m[2]) ? +m[2] : null; q = m[3]; }
     else if (name === 'QD') { level = m[1].length; number = +m[2]; q = m[3]; }
     else if (name === 'PZ') { level = m[1].length; series = 'P'; number = +m[2]; q = m[3]; }
     else if (name === 'PR') { level = m[1].length; series = 'C'; number = +m[2]; q = m[3]; }

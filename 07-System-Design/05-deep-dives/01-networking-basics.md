@@ -1,12 +1,15 @@
 ---
-topic: Networking Basics (HTTP/HTTPS, DNS, TCP/UDP, REST/WebSocket)
+title: Networking Basics
+description: Notes on Networking Basics.
+tags: [system-design, networking, basics]
 level: expert
 status: solid
+updated: 2026-08-19
 last_reviewed: 2026-08-19
 next_review: 2026-08-20
 ---
 
-# 📡 Networking Basics
+# Networking Basics
 
 > **Chief Architect Note:** Every system design conversation starts with understanding how data physically travels. This is where your system's latency, security, and reliability are determined.
 
@@ -22,7 +25,7 @@ HTTPS is HTTP wrapped in **TLS encryption**. The connection handshake establishe
 
 ### The HTTP Request/Response Cycle
 
-```
+```text
 Client                                           Server
   |                                               |
   |------- TCP SYN ------>                       |
@@ -56,20 +59,20 @@ Client                                           Server
 
 ### HTTP Status Codes (Grouped)
 
-```
+```text
 1xx Informational
   100 Continue — "Send request body now"
-  
+
 2xx Success
   200 OK — Request succeeded
   201 Created — New resource created (include Location header)
   204 No Content — Success but no response body
-  
+
 3xx Redirect
   301 Moved Permanently — Old URL will never come back (browser caches)
   302 Found — Temporary redirect (browser won't cache)
   304 Not Modified — Resource unchanged since If-Modified-Since (save bandwidth)
-  
+
 4xx Client Error
   400 Bad Request — Malformed request
   401 Unauthorized — Authentication needed
@@ -77,7 +80,7 @@ Client                                           Server
   404 Not Found — Resource doesn't exist
   409 Conflict — Request conflicts with current state (e.g., duplicate user email)
   429 Too Many Requests — Rate limited
-  
+
 5xx Server Error
   500 Internal Server Error — Unhandled exception
   502 Bad Gateway — Upstream server returned invalid response
@@ -85,14 +88,15 @@ Client                                           Server
   504 Gateway Timeout — Upstream server didn't respond in time
 ```
 
-**Chief Architect Insight:** 
+**Chief Architect Insight:**
+
 - Return `201 Created` + `Location` header when creating resources — clients can immediately fetch the new resource.
 - Use `409 Conflict` for business logic violations (duplicate email), not `400`.
 - For rate limiting, return `429` with `Retry-After` header — clients know to wait.
 
 ### HTTPS: The TLS Handshake Deep Dive
 
-```javascript
+```js
 // Client-side perspective (Node.js)
 const https = require('https');
 
@@ -114,13 +118,14 @@ req.end();
 ```
 
 **TLS 1.3 vs 1.2:**
+
 - TLS 1.2: Separate handshake (2 round trips) → encrypted application data
 - TLS 1.3: Combined handshake (1 round trip) → encrypted application data immediately
 - In 2026, TLS 1.3 is standard; anything else is a security audit finding.
 
 ### HTTP Keep-Alive & Pipelining
 
-```
+```text
 Without Keep-Alive (HTTP 1.0 style):
 Request 1 → Response 1 → Connection close
 Request 2 → New TCP connection → Response 2 → Connection close
@@ -146,7 +151,7 @@ Your EY Risk.ai system needs to fetch risk documents from external APIs (Bloombe
 
 **Solution:** Use HTTP Keep-Alive + connection pooling:
 
-```javascript
+```js
 const https = require('https');
 
 // Create a persistent agent that reuses connections
@@ -159,7 +164,7 @@ const agent = new https.Agent({
 });
 
 async function fetchDocuments(urls) {
-  const promises = urls.map(url => 
+  const promises = urls.map(url =>
     https.get(url, { agent }, res => handleResponse(res))
   );
   return Promise.all(promises);
@@ -171,16 +176,32 @@ async function fetchDocuments(urls) {
 
 ### Common Interview Follow-ups
 
-**Q: Why return 201 with Location header instead of just 200?**
-A: The client gets the resource's URL immediately. In distributed systems, the new resource might not be visible in all replicas yet (replication lag). The Location header lets the client fetch from the exact place where it was created.
+#### Q1. Why return 201 with Location header instead of just 200?
 
-**Q: What's the difference between 401 and 403?**
-A: 401 means "prove who you are" (missing/invalid credentials). 403 means "I know who you are, but you don't have permission" (insufficient authorization/role). Frontend should redirect 401 to login page, but redirect 403 to "Access Denied" page.
+<details>
+<summary>Answer</summary>
 
-**Q: Is HTTP/2 always faster than HTTP/1.1?**
-A: HTTP/2 multiplexing is faster for many concurrent requests. But if you're making sequential requests with large response bodies, HTTP/1.1 Keep-Alive might be simpler and comparable. HTTP/3 (QUIC) is even better — built on UDP, faster handshake.
+The client gets the resource's URL immediately. In distributed systems, the new resource might not be visible in all replicas yet (replication lag). The Location header lets the client fetch from the exact place where it was created.
 
----
+</details>
+
+#### Q2. What's the difference between 401 and 403?
+
+<details>
+<summary>Answer</summary>
+
+401 means "prove who you are" (missing/invalid credentials). 403 means "I know who you are, but you don't have permission" (insufficient authorization/role). Frontend should redirect 401 to login page, but redirect 403 to "Access Denied" page.
+
+</details>
+
+#### Q3. Is HTTP/2 always faster than HTTP/1.1?
+
+<details>
+<summary>Answer</summary>
+
+HTTP/2 multiplexing is faster for many concurrent requests. But if you're making sequential requests with large response bodies, HTTP/1.1 Keep-Alive might be simpler and comparable. HTTP/3 (QUIC) is even better — built on UDP, faster handshake.
+
+</details>
 
 ## 1.2 DNS (Domain Name System)
 
@@ -190,7 +211,7 @@ DNS translates `example.com` (domain name) to `93.184.216.34` (IP address). With
 
 ### DNS Hierarchy & Lookup Flow
 
-```
+```text
 User types: example.com in browser
               ↓
 1. Browser checks local cache (memory)
@@ -218,6 +239,7 @@ User types: example.com in browser
 ```
 
 **Latency Breakdown (typical):**
+
 - Local cache hit: 0ms
 - ISP recursive resolver: 5–20ms
 - Full lookup (cache miss): 100–500ms
@@ -238,7 +260,8 @@ User types: example.com in browser
 Instead of returning a single IP, Route 53 can return different IPs based on:
 
 1. **Round-robin:** Rotate through multiple IPs
-   ```
+
+   ```text
    example.com → 1.1.1.1
    example.com → 2.2.2.2
    example.com → 3.3.3.3
@@ -246,19 +269,22 @@ Instead of returning a single IP, Route 53 can return different IPs based on:
    ```
 
 2. **Latency-based routing:** Return the IP of the server closest to the user
-   ```
+
+   ```text
    User in Singapore → example.com → Singapore data center IP
    User in New York → example.com → Virginia data center IP
    ```
 
 3. **Failover routing:** If primary server is unhealthy, return secondary IP
-   ```
+
+   ```text
    Health check on 1.1.1.1 → FAIL
    example.com → 2.2.2.2 (secondary)
    ```
 
 4. **Weighted routing:** A/B testing — 90% traffic to v1, 10% to v2
-   ```
+
+   ```text
    example.com (90%) → 1.1.1.1 (new version)
    example.com (10%) → 2.2.2.2 (canary)
    ```
@@ -267,12 +293,12 @@ Instead of returning a single IP, Route 53 can return different IPs based on:
 
 **For Deloitte Client Scenario (Financial Services):**
 
-```
+```text
 DNS Entry: api.financial-client.com (TTL = 60s for quick failover)
   ├─ Route 53 health checks every 30s on both endpoints
   ├─ Primary: us-east-1.api.internal (production)
   └─ Secondary: us-west-2.api.backup (warm standby)
-  
+
 If primary fails:
   - Route 53 detects failure in ~30s
   - Switches all traffic to secondary
@@ -281,7 +307,7 @@ If primary fails:
 
 ### Node.js DNS Resolution
 
-```javascript
+```js
 const dns = require('dns').promises;
 
 // Simple lookup
@@ -300,6 +326,7 @@ console.log(hostname); // ['example.com']
 ### TTL (Time To Live): The Critical Parameter
 
 **Too Short TTL (10s):**
+
 - ✅ DNS changes propagate immediately
 - ❌ DNS servers hammered with queries
 - ❌ Every client lookup hits authoritative server
@@ -307,6 +334,7 @@ console.log(hostname); // ['example.com']
 - **Use case:** During deployments/failovers
 
 **Too Long TTL (86400s = 1 day):**
+
 - ✅ DNS servers relaxed
 - ✅ Fewer queries overall
 - ❌ Changes take 24 hours to propagate
@@ -314,6 +342,7 @@ console.log(hostname); // ['example.com']
 - **Use case:** Static, rarely-changing addresses
 
 **Standard Best Practice:** TTL = 300s (5 minutes)
+
 - Changes propagate in ~10 minutes
 - Reasonable load on DNS servers
 - Failover in ~5–10 minutes
@@ -322,24 +351,36 @@ console.log(hostname); // ['example.com']
 
 ### Common Interview Follow-ups
 
-**Q: Why not use DNS for load balancing instead of a load balancer?**
-A: DNS round-robin doesn't work well because:
+#### Q4. Why not use DNS for load balancing instead of a load balancer?
+
+<details>
+<summary>Answer</summary>
+
+DNS round-robin doesn't work well because:
+
   1. Clients cache DNS results (may not round-robin evenly)
   2. No real-time health checks (failed server still gets traffic)
   3. Geolocation-based routing adds latency (DNS lookup → returned IP may not be truly closest)
-  
+
 Use DNS for geographic routing (failover between regions), but use an L7 load balancer (ALB, NGINX) for server-level load balancing.
 
-**Q: Can a CDN change its IP address and break my DNS cache?**
-A: Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to different IPs from different locations. That's why CDNs provide a CNAME, not an IP. You point your DNS to the CDN's CNAME, and the CDN's DNS handles the geo-routing.
+</details>
 
----
+#### Q5. Can a CDN change its IP address and break my DNS cache?
+
+<details>
+<summary>Answer</summary>
+
+Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to different IPs from different locations. That's why CDNs provide a CNAME, not an IP. You point your DNS to the CDN's CNAME, and the CDN's DNS handles the geo-routing.
+
+</details>
 
 ## 1.3 TCP vs UDP
 
 ### TCP (Transmission Control Protocol)
 
 **Characteristics:**
+
 - **Connection-oriented:** Establish connection (3-way handshake) before data transfer
 - **Guaranteed delivery:** Retransmit lost packets
 - **Ordered delivery:** Packets arrive in the order sent
@@ -347,11 +388,13 @@ A: Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to diff
 - **Error detection:** Checksums detect corruption
 
 **Overhead:**
+
 - Initial handshake: ~1 round trip (RTT)
 - Acknowledgments for each packet
 - Retransmission on loss (increases latency)
 
 **Use Cases:**
+
 - **HTTP/HTTPS** — web APIs, web services
 - **SSH** — secure remote command execution
 - **Email** (SMTP, IMAP) — need guaranteed delivery
@@ -361,6 +404,7 @@ A: Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to diff
 ### UDP (User Datagram Protocol)
 
 **Characteristics:**
+
 - **Connectionless:** No handshake, just send packets
 - **Best-effort delivery:** Packets may be lost (no retransmission)
 - **Unordered delivery:** Packets may arrive out of order
@@ -368,6 +412,7 @@ A: Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to diff
 - **Minimal overhead:** Small header, fast processing
 
 **Use Cases:**
+
 - **DNS queries** — simple query-response, can retry
 - **Video streaming** — dropped frame is better than buffering
 - **Online gaming** — latency matters more than perfection
@@ -379,17 +424,17 @@ A: Yes. CDNs often have geo-routed DNS — `cdn.example.com` may resolve to diff
 
 **TCP:** If packet 1 is lost and packet 2 arrives, TCP buffers packet 2 and waits for packet 1 to be retransmitted. Application can't process packet 2 until packet 1 arrives — **head-of-line blocking.**
 
-```
+```text
 Sender: 1 ──→ X (lost)
         2 ──→ Receiver (arrived, but buffered)
         3 ──→ Receiver (arrived, but buffered)
-        
+
 Receiver: Still waiting for packet 1. Packets 2, 3 are useless until 1 arrives.
 ```
 
 **UDP:** If packet 1 is lost, packets 2 and 3 are immediately available to the application.
 
-```
+```text
 Sender: 1 ──→ X (lost)
         2 ──→ Receiver (immediately available)
         3 ──→ Receiver (immediately available)
@@ -397,7 +442,7 @@ Sender: 1 ──→ X (lost)
 
 ### TCP MSS (Maximum Segment Size) & Fragmentation
 
-```javascript
+```js
 // TCP tries to fit data into one network frame (MTU = 1500 bytes typically)
 // TCP/IP headers = 40 bytes
 // Available for application data (MSS) = 1500 - 40 = 1460 bytes
@@ -417,12 +462,12 @@ Sender: 1 ──→ X (lost)
 
 **DASH (Dynamic Adaptive Streaming over HTTP)** uses TCP/HTTP, but here's the trick:
 
-```
+```text
 Instead of one continuous video stream:
   ├─ 10-second segment 1 (video1.ts) → 500KB → 1 HTTP request
   ├─ 10-second segment 2 (video2.ts) → 500KB → 1 HTTP request
   ├─ 10-second segment 3 (video3.ts) → 500KB → 1 HTTP request
-  
+
 Client can switch resolution mid-stream:
   ├─ If bandwidth drops, request lower resolution segment
   ├─ User buffers 20 seconds ahead
@@ -433,17 +478,28 @@ This avoids head-of-line blocking because each segment is an independent HTTP re
 
 ### Common Interview Follow-ups
 
-**Q: Why is UDP used for online gaming, not TCP?**
-A: In a competitive FPS game, if your shot packet is lost:
-  - TCP: Retransmit → 200ms latency → your shot is late
-  - UDP: Skip it → next packet immediately → opponent sees your position now
-  
+#### Q6. Why is UDP used for online gaming, not TCP?
+
+<details>
+<summary>Answer</summary>
+
+In a competitive FPS game, if your shot packet is lost:
+
+- TCP: Retransmit → 200ms latency → your shot is late
+- UDP: Skip it → next packet immediately → opponent sees your position now
+
 Latency matters more than perfection. Plus, the next packet often includes updated position, making the lost packet obsolete anyway.
 
-**Q: Can you build a reliable protocol on top of UDP?**
-A: Yes — QUIC (used in HTTP/3) does exactly this: UDP base + custom retransmission + ordered delivery. Same reliability as TCP, but without the head-of-line blocking.
+</details>
 
----
+#### Q7. Can you build a reliable protocol on top of UDP?
+
+<details>
+<summary>Answer</summary>
+
+Yes — QUIC (used in HTTP/3) does exactly this: UDP base + custom retransmission + ordered delivery. Same reliability as TCP, but without the head-of-line blocking.
+
+</details>
 
 ## 1.4 REST vs WebSocket
 
@@ -451,7 +507,7 @@ A: Yes — QUIC (used in HTTP/3) does exactly this: UDP base + custom retransmis
 
 **HTTP-based, Request-Response, Stateless:**
 
-```
+```text
 Client: GET /api/users/123
 Server: 200 OK { "id": 123, "name": "John", "email": "john@example.com" }
 Connection closes.
@@ -461,20 +517,24 @@ Server: 200 OK { same response } (Server doesn't remember previous request)
 ```
 
 **Advantages:**
+
 - Stateless — trivial to scale horizontally
 - Cacheable — HTTP caches (CDN, browser) work naturally
 - Bookmarkable — can share URLs
 - RESTful semantics clear (GET = read, POST = create, etc.)
 
 **Disadvantages:**
+
 - Polling required for real-time data
-  ```
+
+  ```text
   Client polls every 1 second:
     GET /api/notifications/count → 0
     GET /api/notifications/count → 0
     GET /api/notifications/count → 0
     GET /api/notifications/count → 1 (notification arrived!)
   ```
+
 - Latency — each request has HTTP overhead
 - Overhead — headers repeated for every request
 
@@ -482,7 +542,7 @@ Server: 200 OK { same response } (Server doesn't remember previous request)
 
 **Persistent, Full-Duplex, Bidirectional:**
 
-```
+```text
 Client connects: GET /ws (HTTP Upgrade header)
 Server accepts: 101 Switching Protocols
 
@@ -494,12 +554,14 @@ Now both client and server can send messages anytime:
 ```
 
 **Advantages:**
+
 - True real-time bidirectional communication
 - No polling overhead — server pushes immediately
 - Lower latency — no request-response cycle
 - Bandwidth efficient — minimal headers after handshake
 
 **Disadvantages:**
+
 - Stateful connection — server must remember each connection
 - Doesn't scale horizontally without shared state (Redis)
 - Can't be cached (persistent connection)
@@ -509,7 +571,7 @@ Now both client and server can send messages anytime:
 
 **Problem:** Single server with 1000 WebSocket connections. How does a new instance handle messages?
 
-```
+```text
 Server A: Handles clients 1-500
 Server B: Handles clients 501-1000
 
@@ -519,7 +581,7 @@ Server B doesn't have Client 250's connection — message lost!
 
 **Solution:** Redis Pub/Sub as a broker:
 
-```
+```text
 Server A: Client 250 connected
   └─ Subscribed to Redis channel "user:250:messages"
 
@@ -536,7 +598,7 @@ Result: Stateless architecture despite WebSocket's stateful nature
 
 ### Node.js WebSocket Implementation
 
-```javascript
+```js
 const WebSocket = require('ws');
 const express = require('express');
 const redis = require('redis');
@@ -549,7 +611,7 @@ const redisSubscriber = redisClient.duplicate();
 // Handle HTTP upgrade to WebSocket
 app.get('/ws', (req, res) => {
   const userId = req.query.user_id; // From JWT token in real app
-  
+
   server.handleUpgrade(req, req.socket, Buffer.alloc(0), (ws) => {
     handleWebSocket(ws, userId);
   });
@@ -557,7 +619,7 @@ app.get('/ws', (req, res) => {
 
 function handleWebSocket(ws, userId) {
   console.log(`User ${userId} connected`);
-  
+
   // Subscribe to this user's channel
   redisSubscriber.subscribe(`user:${userId}:messages`, (message) => {
     ws.send(JSON.stringify({
@@ -565,11 +627,11 @@ function handleWebSocket(ws, userId) {
       data: JSON.parse(message)
     }));
   });
-  
+
   // Handle incoming messages from client
   ws.on('message', (raw) => {
     const { type, targetUserId, text } = JSON.parse(raw);
-    
+
     if (type === 'chat') {
       // Publish to recipient's Redis channel
       redisClient.publish(
@@ -578,7 +640,7 @@ function handleWebSocket(ws, userId) {
       );
     }
   });
-  
+
   ws.on('close', () => {
     console.log(`User ${userId} disconnected`);
     redisSubscriber.unsubscribe(`user:${userId}:messages`);
@@ -589,6 +651,7 @@ server.listen(3000);
 ```
 
 **Key Points:**
+
 1. Each server subscribes to Redis channels for its connected clients
 2. When a message is published to a channel, all subscribed servers receive it
 3. Each server then routes the message to its local client connections
@@ -596,7 +659,7 @@ server.listen(3000);
 
 ### REST vs WebSocket Decision Tree
 
-```
+```text
 Do you need real-time bidirectional communication?
   ├─ NO → Use REST (simplest, scales well)
   └─ YES → Is latency < 100ms critical?
@@ -610,18 +673,34 @@ Do you have many concurrent connections?
 
 ### Common Interview Follow-ups
 
-**Q: Can you use WebSocket for a REST API?**
-A: Technically yes, but you're fighting the protocol. WebSocket is bidirectional and stateful; REST is unidirectional and stateless. Use WebSocket for features that need bidirectional communication (chat, live updates), and REST for everything else.
+#### Q8. Can you use WebSocket for a REST API?
 
-**Q: How do you handle WebSocket reconnection?**
-A: Client includes a session ID in WebSocket handshake. On reconnect, client sends the session ID. Server replays undelivered messages from that session from a message queue (Redis list or Kafka topic) since the disconnect.
+<details>
+<summary>Answer</summary>
 
-**Q: What happens if a client sends a WebSocket message while offline?**
-A: WebSocket doesn't send — connection is closed. The message is lost locally. For durability, client should use a local queue (IndexedDB in browser, SQLite on mobile) and retry on reconnect.
+Technically yes, but you're fighting the protocol. WebSocket is bidirectional and stateful; REST is unidirectional and stateless. Use WebSocket for features that need bidirectional communication (chat, live updates), and REST for everything else.
 
----
+</details>
 
-## ✅ Quick Revision Checklist — Networking Basics
+#### Q9. How do you handle WebSocket reconnection?
+
+<details>
+<summary>Answer</summary>
+
+Client includes a session ID in WebSocket handshake. On reconnect, client sends the session ID. Server replays undelivered messages from that session from a message queue (Redis list or Kafka topic) since the disconnect.
+
+</details>
+
+#### Q10. What happens if a client sends a WebSocket message while offline?
+
+<details>
+<summary>Answer</summary>
+
+WebSocket doesn't send — connection is closed. The message is lost locally. For durability, client should use a local queue (IndexedDB in browser, SQLite on mobile) and retry on reconnect.
+
+</details>
+
+## Quick Revision Checklist — Networking Basics
 
 - [ ] Can I explain the full HTTP request/response cycle, including TCP and TLS handshakes?
 - [ ] Do I know the difference between 301 and 302 redirects and when each is appropriate?
@@ -633,12 +712,15 @@ A: WebSocket doesn't send — connection is closed. The message is lost locally.
 - [ ] Do I know the difference between connection-oriented (TCP) and connectionless (UDP)?
 
 ## Prerequisites
+
 None — foundational. Read before `02-scalability.md` (load balancers assume you know L4 vs L7).
 
 ## Related
+
 [`07-System-Design/01-system-design-interview-prep.md`](./README.md) (this file's full technical depth vs. that file's one-line analogies for the same topics — read together as a warm-up + deep-dive pair). `17-CS-Fundamentals/networking/` (a light-touch pointer folder, not a duplicate — see its README for why this file already covers most of what that folder would otherwise re-derive).
 
 ## Interview Questions (hardest first)
+
 1. Explain why QUIC (HTTP/3) avoids TCP's head-of-line blocking even though it still uses TLS — connect it explicitly to this file's own head-of-line-blocking section.
 2. Walk through the EY Risk.ai connection-pooling scenario end-to-end: what was the before/after number, and what specifically in `https.Agent` configuration caused the change?
 3. TLS 1.2 vs. 1.3 — why is 1.3 a 1-RTT handshake instead of 2-RTT, and what got removed to make that possible?
@@ -646,15 +728,25 @@ None — foundational. Read before `02-scalability.md` (load balancers assume yo
 5. `dns.resolveSoa()` returns only SOA records — name the correct method for MX and TXT records (this file's own code comment gets this wrong; know the fix).
 
 ## Exercises
+
 1. Fix the misleading `dns.resolveSoa()` comment (claims "all record types," returns only SOA) and add a correct `dns.resolveMx()`/`dns.resolveTxt()` example.
 2. Extend the EY Risk.ai `https.Agent` example with a companion benchmark: instrument `maxSockets` at 8, 32, and 128 and explain the throughput/queuing trade-off observed at each.
 3. Add an HTTP/3 (QUIC) subsection matching the depth already given to TLS 1.3 — currently the one confirmed gap in an otherwise Expert-rated file.
 
 ## My Real-World Usage
+
 This file's EY Risk.ai connection-pooling scenario (3 min → 3 sec, real numbers, real `https.Agent` code) IS a real-world usage section already embedded in the file itself — one of the only files in the repo that does this unprompted.
 
 ## Common Mistakes
+
 - Treating HTTPS as "HTTP is now secure" without understanding the TLS handshake actually adds round-trips (1 for TLS 1.3, 2 for TLS 1.2) — a real latency cost, not a free security upgrade.
 - Assuming WebSocket "just works" across multiple backend servers without sticky sessions or a shared Pub/Sub layer.
 - Confusing `dns.lookup()` (uses the libuv thread pool, OS resolver) with `dns.resolve()` (uses c-ares, doesn't touch the thread pool) — same gotcha flagged in `03-NodeJS/01-event-loop.md`.
 
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-scalability.md)
+
+<!-- nav:end -->

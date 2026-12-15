@@ -8,7 +8,7 @@ export function wordCounts(text) {
   const sc = typeof text === 'string' ? scan(text) : text;
   const out = Object.create(null);
   const body = sc.lines
-    .map((l, i) => (sc.info[i].fm ? '' : l))
+    .map((l, i) => (sc.info[i].fm || sc.info[i].fenceOpen ? '' : l))
     .join('\n')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/\]\((?:[^()\s]|\([^)]*\))*\)/g, ']( )')

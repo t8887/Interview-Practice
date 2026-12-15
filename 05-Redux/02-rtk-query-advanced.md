@@ -1,3 +1,12 @@
+---
+title: RTK Query & Advanced Redux Patterns
+description: Notes on RTK Query & Advanced Redux Patterns.
+tags: [redux, rtk, query, advanced]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # RTK Query & Advanced Redux Patterns
 
 > **RTK Query** is Redux Toolkit's built-in data fetching and caching solution. It eliminates the need to write thunks, reducers, and loading state for API calls.
@@ -7,6 +16,7 @@
 ## 1. RTK Query — Setup
 
 ### Define an API Slice
+
 ```ts
 // features/api/apiSlice.ts
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
@@ -63,6 +73,7 @@ export const {
 ```
 
 ### Add to Store
+
 ```ts
 import { configureStore } from '@reduxjs/toolkit';
 import { apiSlice } from '../features/api/apiSlice';
@@ -81,6 +92,7 @@ export const store = configureStore({
 ## 2. Using RTK Query in Components
 
 ### Query (GET)
+
 ```tsx
 const UsersList = () => {
   const { data: users, isLoading, isError, error, refetch } = useGetUsersQuery();
@@ -97,6 +109,7 @@ const UsersList = () => {
 ```
 
 ### Mutation (POST/PUT/DELETE)
+
 ```tsx
 const AddUserForm = () => {
   const [addUser, { isLoading }] = useAddUserMutation();
@@ -119,10 +132,11 @@ const AddUserForm = () => {
 ## 3. Cache & Tags System
 
 **Tags** are RTK Query's automatic cache invalidation system:
+
 - `providesTags` — "this query provides data tagged as X"
 - `invalidatesTags` — "this mutation invalidates cache tagged as X"
 
-```
+```text
 getUsers (providesTags: ['User'])
     ↓
 addUser (invalidatesTags: ['User'])
@@ -130,7 +144,8 @@ addUser (invalidatesTags: ['User'])
 getUsers automatically refetches!
 ```
 
-**Interview Q:** *How does RTK Query handle cache invalidation?*
+**Interview Q:** _How does RTK Query handle cache invalidation?_
+
 - Tag-based: queries declare what data they provide, mutations declare what they invalidate
 - When a mutation invalidates a tag, all queries providing that tag automatically refetch
 - Supports granular tags: `[{ type: 'User', id: 5 }]` — only invalidate specific items
@@ -140,6 +155,7 @@ getUsers automatically refetches!
 ## 4. Advanced RTK Query Features
 
 ### Polling
+
 ```tsx
 const { data } = useGetUsersQuery(undefined, {
   pollingInterval: 30000, // refetch every 30s
@@ -147,6 +163,7 @@ const { data } = useGetUsersQuery(undefined, {
 ```
 
 ### Conditional Fetching
+
 ```tsx
 const { data } = useGetUserByIdQuery(userId, {
   skip: !userId, // don't fetch until userId exists
@@ -154,6 +171,7 @@ const { data } = useGetUserByIdQuery(userId, {
 ```
 
 ### Optimistic Updates
+
 ```ts
 updateUser: builder.mutation({
   query: ({ id, ...patch }) => ({ url: `/users/${id}`, method: 'PUT', body: patch }),
@@ -175,6 +193,7 @@ updateUser: builder.mutation({
 ```
 
 ### Transforming Responses
+
 ```ts
 getUsers: builder.query<User[], void>({
   query: () => '/users',
@@ -241,3 +260,11 @@ export const persistor = persistStore(store);
 | What is `baseQuery`? | The function RTK Query uses for every request. `fetchBaseQuery` wraps native fetch. You can write custom ones for axios, etc. |
 | How does RTK Query deduplicate? | Multiple components using the same query share one request. Data is reference-counted — cached until all subscribers unmount. |
 | What are `extraReducers` vs `reducers`? | `reducers` handle actions created by the same slice. `extraReducers` handle actions from other slices or thunks. |
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-redux-toolkit-fundamentals.md) · [Folder index](./README.md) · [Next →](./03-mnc-frequently-asked.md)
+
+<!-- nav:end -->

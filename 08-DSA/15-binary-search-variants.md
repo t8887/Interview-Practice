@@ -1,3 +1,12 @@
+---
+title: Binary Search Variants
+description: 'Pattern: 3 templates that solve 90% of binary search problems.'
+tags: [dsa, binary, search, variants]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Binary Search Variants
 
 > Migrated from `01-JavaScript/03-pattern-based-must-know.md` §3 during `/prep-restructure` (2026-08-19) — pure DSA content misfiled under `01-JavaScript/`. Content unchanged from the source.
@@ -6,7 +15,7 @@
 
 **Pattern: 3 templates that solve 90% of binary search problems.**
 
-```javascript
+```js
 // Template 1: Standard — find exact target
 function binarySearch(nums, target) {
     let left = 0, right = nums.length - 1;
@@ -103,14 +112,25 @@ function searchRotated(nums, target) {
 ```
 
 **Binary search applies when:**
+
 - "Sorted array" or "rotated sorted array"
 - "Find minimum/maximum that satisfies condition" (answer space)
 - "Koko eating bananas", "Split array largest sum", "Capacity to ship"
 
 ## Related
+
 [`10-binary-search.md`](./10-binary-search.md) — canonical, deeper treatment (Median of Two Sorted Arrays, JS-specific overflow-caveat correction, find-minimum-in-rotated variant). Read that file for the generalized Binary-Search-on-Answer template `_meta/KNOWLEDGE_GRAPH.md` flags as still missing.
 
 ## Exercises
+
 1. Generalize "Binary Search on Answer" (`shipWithinDays`'s shape) into a reusable `search(predicate, lo, hi)` helper and re-solve both this file's Ship-Within-Days and `10-binary-search.md`'s Koko problem with it.
 2. Hand-trace `leftBound` and `rightBound` on `[1,2,2,2,3]` searching for `2` — confirm they return the first and last index respectively.
 3. Modify `searchRotated` to handle duplicates (LC 81 — Search in Rotated Sorted Array II) and explain why duplicates break the O(log n) guarantee in the worst case.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./14-backtracking.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

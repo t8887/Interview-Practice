@@ -1,8 +1,18 @@
+---
+title: Testing — React Testing Library / Jest
+description: 'Must know: - React.memo for preventing unnecessary re-renders - Lazy loading and code splitting - Basic testing with Jest/React Testing Library -…'
+tags: [react, testing]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Testing — React Testing Library / Jest
 
 > Extracted from `12-Company/citiustech-L1-interview-prep.md` (§8.3 "Performance & Testing") during `/prep-restructure` (2026-08-19) — confirmed via `/prep-analyze` as content that was misfiled in a company-specific prep file instead of the topic folder it belongs to (`_meta/INVENTORY.md` Misfiled section). Content unchanged from the source; only location and surrounding cross-links are new.
 
 **Must know:**
+
 - `React.memo` for preventing unnecessary re-renders
 - Lazy loading and code splitting
 - Basic testing with Jest/React Testing Library
@@ -64,9 +74,19 @@ test('should submit form with user data', () => {
 - **Demonstrate testing mindset:** "I write tests for critical components using React Testing Library"
 
 ## Related
+
 [`03-memoization-performance.md`](./03-memoization-performance.md) (the `React.memo` example above is the same pattern taught in more depth there — this file's value is the RTL testing example, not a second memoization lesson). [`01-hooks-deep-dive.md`](./01-hooks-deep-dive.md) (mentions `eslint-plugin-react-hooks` as the tooling that would catch stale-closure bugs a test suite like this one is also positioned to catch).
 
 ## Exercises
-1. Write an RTL test for a controlled component's *invalid*-input path (e.g., the email field above with a malformed address) — this file only tests the happy path.
+
+1. Write an RTL test for a controlled component's _invalid_-input path (e.g., the email field above with a malformed address) — this file only tests the happy path.
 2. Add a test using `userEvent` (the more realistic successor to `fireEvent` for simulating user interaction) and explain the practical difference between the two.
 3. Write one test for a custom hook using `@testing-library/react-hooks`'s `renderHook` — testing hooks in isolation is a natural follow-up this file doesn't cover.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./06-mnc-frequently-asked.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

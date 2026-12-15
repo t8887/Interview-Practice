@@ -2,6 +2,7 @@
 title: Project Deep-Dive Cross-Questioning to Last 2 Days Revision Plan
 description: 'Part 5 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Project Deep-Dive Cross-Questioning; Node.js – Deep Technical Q&A; React.js – Technical Q…'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 part: 5/6
 ---
@@ -14,9 +15,14 @@ part: 5/6
 
 ### Architecture Challenges
 
-#### Q: You used Redis cache-aside. What happens if Redis goes down?
-**A:** "The app falls back to direct MySQL queries. Our cache layer was designed as a **performance optimization, not a dependency**. Code pattern:
-```javascript
+#### Q8. You used Redis cache-aside. What happens if Redis goes down?
+
+<details>
+<summary>Answer</summary>
+
+"The app falls back to direct MySQL queries. Our cache layer was designed as a **performance optimization, not a dependency**. Code pattern:
+
+```js
 async function getData(key) {
   try {
     const cached = await redis.get(key);
@@ -30,24 +36,46 @@ async function getData(key) {
   return data;
 }
 ```
+
 Performance degrades but service stays available. We also had CloudWatch alarms on Redis cluster health."
 
-#### Q: You say 30% faster search with OpenSearch. How did you measure that?
-**A:** "We ran identical search queries on both MySQL (LIKE-based) and OpenSearch for 2 weeks in production using shadow traffic. Measured P50 and P95 latency:
+</details>
+
+#### Q9. You say 30% faster search with OpenSearch. How did you measure that?
+
+<details>
+<summary>Answer</summary>
+
+"We ran identical search queries on both MySQL (LIKE-based) and OpenSearch for 2 weeks in production using shadow traffic. Measured P50 and P95 latency:
+
 - MySQL P95: 3.2 seconds
 - OpenSearch P95: 280ms
 - That's ~91% improvement at P95. The 30% figure was the average across all query types including simple lookups where MySQL was already fast."
 
-#### Q: What if your OpenSearch index gets out of sync with MySQL?
-**A:** "We handled this with:
+</details>
+
+#### Q10. What if your OpenSearch index gets out of sync with MySQL?
+
+<details>
+<summary>Answer</summary>
+
+"We handled this with:
+
 1. **Write-through:** On every MySQL write, an async event pushed the change to OpenSearch via SQS
 2. **Nightly reconciliation job:** Compared MySQL record count with OpenSearch doc count, flagged mismatches
 3. **Manual reindex trigger:** Admin API to force full reindex if drift detected
 4. **Trade-off:** We accepted eventual consistency (few seconds delay) for search, since real-time accuracy wasn't critical for search results"
 
-#### Q: You mention circuit breaker. Which library? How did you configure it?
-**A:** "We used `opossum` (Node.js circuit breaker library):
-```javascript
+</details>
+
+#### Q11. You mention circuit breaker. Which library? How did you configure it?
+
+<details>
+<summary>Answer</summary>
+
+"We used `opossum` (Node.js circuit breaker library):
+
+```js
 const CircuitBreaker = require('opossum');
 const breaker = new CircuitBreaker(callExternalAPI, {
   timeout: 10000,       // 10s timeout
@@ -57,21 +85,30 @@ const breaker = new CircuitBreaker(callExternalAPI, {
 breaker.fallback(() => getCachedResponse());
 breaker.on('open', () => logger.warn('Circuit OPEN for supplier API'));
 ```
+
 Configured per external service — stricter thresholds for critical services (payment), lenient for non-critical (analytics)."
+
+</details>
 
 ### Scaling Challenges
 
-#### Q: How would you scale UTEC from 1,000 to 1,000,000 concurrent users?
-**A:** "Step-by-step:
+#### Q12. How would you scale UTEC from 1,000 to 1,000,000 concurrent users?
+
+<details>
+<summary>Answer</summary>
+
+"Step-by-step:
 
 **1K → 10K:** Vertical scaling + Redis caching + DB indexing optimization (where we actually were)
 
 **10K → 100K:**
+
 - Horizontal scaling: Multiple EC2 instances behind ELB with sticky sessions → switch to stateless JWT
 - Database: Read replicas for report queries, connection pooling
 - CDN for static assets (CloudFront)
 
 **100K → 1M:**
+
 - Microservices split: Decompose monolith into Project Service, User Service, Search Service, Notification Service
 - Database sharding by `tenant_id` (multi-tenant SaaS model)
 - Event-driven architecture: EventBridge + SQS for async communication
@@ -81,8 +118,15 @@ Configured per external service — stricter thresholds for critical services (p
 
 **Cost optimization at scale:** Reserved instances for baseline, spot instances for batch processing, Lambda for spiky workloads"
 
-#### Q: What about cost optimization on AWS specifically?
-**A:** "Measures I implemented:
+</details>
+
+#### Q13. What about cost optimization on AWS specifically?
+
+<details>
+<summary>Answer</summary>
+
+"Measures I implemented:
+
 1. **Right-sizing:** CloudWatch CPU/memory metrics → downgraded t3.large to t3.medium (saved 30%)
 2. **Reserved instances:** 1-year commitment for prod servers (40% savings)
 3. **S3 lifecycle policies:** Moved old documents to S3 Infrequent Access after 90 days, Glacier after 1 year
@@ -90,14 +134,18 @@ Configured per external service — stricter thresholds for critical services (p
 5. **CloudWatch log retention:** Set to 30 days instead of indefinite
 6. **Cost Explorer alerts:** Weekly budget alerts, anomaly detection"
 
----
+</details>
 
 ## 6. Node.js – Deep Technical Q&A
 
-### Q1: Explain the Node.js Event Loop with all phases.
-**A:** 6 phases in order:
+### Q1. Explain the Node.js Event Loop with all phases
 
-```
+<details>
+<summary>Answer</summary>
+
+6 phases in order:
+
+```text
 ┌───────────────────────────┐
 │         Timers             │  ← setTimeout, setInterval
 ├───────────────────────────┤
@@ -115,7 +163,7 @@ Configured per external service — stricter thresholds for critical services (p
 
 Between EVERY phase: drain **microtask queue** — `process.nextTick()` first, then Promise callbacks.
 
-```javascript
+```js
 console.log('1');                          // sync
 setImmediate(() => console.log('2'));       // check phase
 setTimeout(() => console.log('3'), 0);     // timer phase
@@ -126,8 +174,12 @@ console.log('6');                          // sync
 // Output: 1, 6, 4, 5, 3, 2
 ```
 
-### Q2: Cluster module vs Worker Threads — when to use which?
-**A:**
+</details>
+
+### Q2. Cluster module vs Worker Threads — when to use which?
+
+<details>
+<summary>Answer</summary>
 
 | Aspect | Cluster | Worker Threads |
 |--------|---------|----------------|
@@ -137,7 +189,7 @@ console.log('6');                          // sync
 | **Communication** | IPC (Inter-Process Communication) | MessagePort |
 | **Isolation** | Full isolation (crash-safe) | Shares some memory (less isolated) |
 
-```javascript
+```js
 // Cluster — scale HTTP server across CPUs
 const cluster = require('cluster');
 const numCPUs = require('os').cpus().length;
@@ -165,14 +217,22 @@ function runHeavyTask(data) {
 
 **In UTEC:** "We used Cluster with PM2 for HTTP scaling, and Worker Threads for generating PDF reports (CPU-intensive) without blocking the main event loop."
 
-### Q3: How do you detect and fix memory leaks in Node.js?
-**A:** "My real debugging process from UTEC:
+</details>
+
+### Q3. How do you detect and fix memory leaks in Node.js?
+
+<details>
+<summary>Answer</summary>
+
+"My real debugging process from UTEC:
 
 **Detection:**
+
 1. CloudWatch memory metric showing steady climb (no plateau)
 2. `process.memoryUsage()` logged every 60s showing heapUsed growing
 
 **Diagnosis:**
+
 1. Enable `--inspect` flag: `node --inspect server.js`
 2. Chrome DevTools → Memory tab → Take Heap Snapshot
 3. Take 3 snapshots at 10-min intervals
@@ -180,6 +240,7 @@ function runHeavyTask(data) {
 5. Found: Event listener objects growing unbounded
 
 **Common causes:**
+
 - Unreleased event listeners (our case)
 - Global variables accumulating data
 - Closures holding references
@@ -187,17 +248,24 @@ function runHeavyTask(data) {
 - Forgotten timers (`setInterval` without `clearInterval`)
 
 **Prevention:**
+
 - `--max-old-space-size=2048` to set heap limit
 - `process.on('warning', ...)` for max listeners warning
 - Regular heap profiling in staging
 - Code review checklist for listener cleanup"
 
-### Q4: Explain Streams in depth. When did you use them?
-**A:** 4 types: Readable, Writable, Duplex, Transform.
+</details>
+
+### Q4. Explain Streams in depth. When did you use them?
+
+<details>
+<summary>Answer</summary>
+
+4 types: Readable, Writable, Duplex, Transform.
 
 **Real use case at UTEC:** "Exporting 500K construction records to CSV. Loading all into memory would OOM the server."
 
-```javascript
+```js
 const { Transform } = require('stream');
 const { pipeline } = require('stream/promises');
 
@@ -222,8 +290,13 @@ await pipeline(
 
 **Backpressure:** If the writable stream can't keep up, the readable stream automatically pauses. `pipeline()` handles this + error propagation.
 
-### Q5: Node.js performance tuning — what techniques have you used?
-**A:** 
+</details>
+
+### Q5. Node.js performance tuning — what techniques have you used?
+
+<details>
+<summary>Answer</summary>
+
 1. **Connection pooling:** MySQL pool with 10-50 connections (avoid connection creation overhead)
 2. **Compression:** `compression` middleware for gzip responses (60% smaller payloads)
 3. **Cluster mode:** PM2 with `max` instances (utilize all CPU cores)
@@ -233,15 +306,18 @@ await pipeline(
 7. **Payload optimization:** Pagination, field selection (`?fields=id,name,status`)
 8. **Queue heavy work:** Offload to SQS + Lambda instead of processing in request cycle
 
----
+</details>
 
 ## 7. React.js – Technical Q&A
 
-### Q1: React Hooks deep dive — explain the gotchas.
-**A:**
+### Q1. React Hooks deep dive — explain the gotchas
+
+<details>
+<summary>Answer</summary>
 
 **useState gotchas:**
-```javascript
+
+```js
 // ❌ Stale state in async
 const [count, setCount] = useState(0);
 const handleClick = () => {
@@ -259,7 +335,8 @@ const handleClick = () => {
 ```
 
 **useEffect gotchas:**
-```javascript
+
+```js
 // ❌ Missing dependency causes stale closure
 useEffect(() => {
   const interval = setInterval(() => {
@@ -277,9 +354,14 @@ useEffect(() => {
 }, []);
 ```
 
-### Q2: useEffect lifecycle — when does cleanup run?
-**A:**
-```
+</details>
+
+### Q2. useEffect lifecycle — when does cleanup run?
+
+<details>
+<summary>Answer</summary>
+
+```text
 Mount   → useEffect callback runs
 Update  → cleanup of PREVIOUS effect runs → new effect runs
 Unmount → cleanup runs
@@ -292,10 +374,14 @@ Timeline:
 
 **Key insight:** Effects run AFTER paint (async). Use `useLayoutEffect` to run BEFORE paint (sync, blocking).
 
-### Q3: How do you prevent unnecessary re-renders?
-**A:** 
+</details>
 
-```javascript
+### Q3. How do you prevent unnecessary re-renders?
+
+<details>
+<summary>Answer</summary>
+
+```js
 // 1. React.memo — skip re-render if props unchanged
 const ExpensiveList = React.memo(({ items }) => {
   return items.map(item => <Item key={item.id} {...item} />);
@@ -317,24 +403,32 @@ const handleDelete = useCallback((id) => {
 
 **React DevTools Profiler:** I use this to identify which components re-render and why. Look for "Why did this render?" info.
 
-### Q4: Context API vs Redux — real-world decision.
-**A:** "At UTEC's React admin panel:
+</details>
+
+### Q4. Context API vs Redux — real-world decision
+
+<details>
+<summary>Answer</summary>
+
+"At UTEC's React admin panel:
+
 - **Context** for: Theme, user auth/permissions, locale — low-frequency updates
 - **Redux** for: Project data, task lists, real-time notifications — high-frequency updates with many consumers
 
 **Why Redux over Context for data?**
+
 1. Context re-renders ALL consumers when value changes. With 50+ components consuming project data, this killed performance.
 2. Redux selectors (`useSelector`) only re-render when THEIR slice changes
 3. Redux DevTools for time-travel debugging was invaluable in a large app
 4. Middleware (thunk/saga) for complex async flows"
 
----
+</details>
 
 ## 8. JavaScript – Tricky Output & Concepts
 
 ### Output Prediction Questions
 
-```javascript
+```js
 // Q1: What's the output?
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 0);
@@ -348,7 +442,7 @@ for (let i = 0; i < 3; i++) {
 // Output: 0, 1, 2
 ```
 
-```javascript
+```js
 // Q2: What's the output?
 console.log(1);
 setTimeout(() => console.log(2), 0);
@@ -362,7 +456,7 @@ console.log(7);
 // Sync first → microtasks → macrotasks
 ```
 
-```javascript
+```js
 // Q3: What's the output?
 const obj = {
   name: 'Onkar',
@@ -373,7 +467,7 @@ console.log(obj.greet());      // 'Onkar' (this = obj)
 console.log(obj.greetArrow()); // undefined (arrow fn, this = global/module)
 ```
 
-```javascript
+```js
 // Q4: What's the output?
 console.log(typeof null);        // 'object' (JS bug, never fixed)
 console.log(typeof undefined);   // 'undefined'
@@ -383,7 +477,7 @@ console.log(NaN === NaN);        // false (NaN is not equal to itself)
 console.log(Number.isNaN(NaN));  // true (correct way to check)
 ```
 
-```javascript
+```js
 // Q5: What's the output?
 async function foo() {
   console.log('A');
@@ -400,7 +494,7 @@ console.log('D');
 
 ### Closure Deep Dive
 
-```javascript
+```js
 // Classic closure interview question
 function createFunctions() {
   const result = [];
@@ -421,7 +515,7 @@ console.log(fns[2]()); // 3
 
 ### Promise.all Polyfill
 
-```javascript
+```js
 function promiseAll(promises) {
   return new Promise((resolve, reject) => {
     if (!Array.isArray(promises)) return reject(new TypeError('Expected array'));
@@ -444,8 +538,12 @@ function promiseAll(promises) {
 
 ## 9. TypeScript – Key Questions
 
-### Q1: Generics with constraints
-```typescript
+### Q1. Generics with constraints
+
+<details>
+<summary>Answer</summary>
+
+```ts
 // Constrain T to objects with an 'id' property
 function findById<T extends { id: number }>(items: T[], id: number): T | undefined {
   return items.find(item => item.id === id);
@@ -457,8 +555,14 @@ findById([{ id: 1, name: 'A' }], 1);
 // findById(['a', 'b'], 1);
 ```
 
-### Q2: Discriminated Unions (real-world pattern)
-```typescript
+</details>
+
+### Q2. Discriminated Unions (real-world pattern)
+
+<details>
+<summary>Answer</summary>
+
+```ts
 type ApiResponse<T> =
   | { status: 'success'; data: T }
   | { status: 'error'; error: string }
@@ -473,8 +577,14 @@ function handleResponse(res: ApiResponse<User>) {
 }
 ```
 
-### Q3: Mapped Types & Utility Types
-```typescript
+</details>
+
+### Q3. Mapped Types & Utility Types
+
+<details>
+<summary>Answer</summary>
+
+```ts
 // Make all properties optional at one level deep
 type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
@@ -486,13 +596,16 @@ type UserUpdate = DeepPartial<User>;
 // { name?: string; address?: { city?: string; zip?: string } }
 ```
 
----
+</details>
 
 ## 10. AWS – Architecture & Cloud Q&A
 
-### Q1: Explain your AWS architecture for UTEC end-to-end.
-**A:**
-```
+### Q1. Explain your AWS architecture for UTEC end-to-end
+
+<details>
+<summary>Answer</summary>
+
+```text
 Client (React)
     ↓
 CloudFront (CDN for static assets)
@@ -517,8 +630,15 @@ CloudWatch (Monitoring, Alerts)
 CloudFormation (IaC, nested stacks)
 ```
 
-### Q2: Auto Scaling — how does it work?
-**A:** "We configured Auto Scaling Groups:
+</details>
+
+### Q2. Auto Scaling — how does it work?
+
+<details>
+<summary>Answer</summary>
+
+"We configured Auto Scaling Groups:
+
 - **Min:** 2 instances (HA)
 - **Max:** 8 instances
 - **Scale-out trigger:** Average CPU > 70% for 5 minutes → add 1 instance
@@ -528,8 +648,13 @@ CloudFormation (IaC, nested stacks)
 
 Also used **Target Tracking Scaling** for Lambda concurrency — set target at 70% utilization."
 
-### Q3: S3 security best practices you implemented.
-**A:**
+</details>
+
+### Q3. S3 security best practices you implemented
+
+<details>
+<summary>Answer</summary>
+
 1. **Bucket policy:** Deny public access globally
 2. **Presigned URLs:** For temporary access to documents (15-min expiry)
 3. **Server-side encryption:** AES-256 (SSE-S3) for all objects
@@ -537,12 +662,18 @@ Also used **Target Tracking Scaling** for Lambda concurrency — set target at 7
 5. **CORS:** Restricted to our domain only
 6. **Lifecycle rules:** Move to IA after 90 days, Glacier after 1 year
 
-### Q4: Lambda cold start — how did you handle it?
-**A:**
+</details>
+
+### Q4. Lambda cold start — how did you handle it?
+
+<details>
+<summary>Answer</summary>
+
 1. **Provisioned concurrency:** For critical APIs (user auth), kept 5 warm instances
 2. **Small deployment packages:** Separate node_modules layer, tree-shake unused code
 3. **SDK initialization outside handler:** Reuse DB connections across invocations
-```javascript
+
+```js
 // ✅ Outside handler — reused across warm invocations
 const mysql = require('mysql2/promise');
 const pool = mysql.createPool({ /* config */ });
@@ -554,14 +685,17 @@ exports.handler = async (event) => {
 };
 ```
 
----
+</details>
 
 ## 11. Database – MySQL, MongoDB, Redis, OpenSearch
 
 ### MySQL
 
-#### Q: Explain indexing strategies you used.
-**A:**
+#### Q14. Explain indexing strategies you used
+
+<details>
+<summary>Answer</summary>
+
 ```sql
 -- Composite index for common queries
 CREATE INDEX idx_project_status_date ON tasks(project_id, status, created_at);
@@ -577,8 +711,13 @@ ORDER BY created_at DESC LIMIT 20;
 
 **Leftmost prefix rule:** Index on `(A, B, C)` works for queries on `(A)`, `(A, B)`, `(A, B, C)` — NOT `(B, C)` alone.
 
-#### Q: How do you handle deadlocks in MySQL?
-**A:** 
+</details>
+
+#### Q15. How do you handle deadlocks in MySQL?
+
+<details>
+<summary>Answer</summary>
+
 1. **Detection:** `SHOW ENGINE INNODB STATUS` → latest deadlock info
 2. **Prevention:**
    - Always access tables in same order across transactions
@@ -586,13 +725,20 @@ ORDER BY created_at DESC LIMIT 20;
    - Use `SELECT ... FOR UPDATE` with `NOWAIT` or `SKIP LOCKED`
 3. **Handling:** Application-level retry with exponential backoff on deadlock error (1213)
 
+</details>
+
 ### MongoDB
 
-#### Q: Aggregation pipeline vs Map-Reduce — why pipeline?
-**A:** "Pipeline is faster (native C++), supports indexes, returns cursor. Map-Reduce is JavaScript-based and deprecated since MongoDB 5.0.
+#### Q16. Aggregation pipeline vs Map-Reduce — why pipeline?
+
+<details>
+<summary>Answer</summary>
+
+"Pipeline is faster (native C++), supports indexes, returns cursor. Map-Reduce is JavaScript-based and deprecated since MongoDB 5.0.
 
 Real example — top 10 users by order value:
-```javascript
+
+```js
 db.orders.aggregate([
   { $match: { status: 'completed', date: { $gte: ISODate('2025-01-01') } } },
   { $group: { _id: '$userId', totalSpent: { $sum: '$amount' }, orderCount: { $sum: 1 } } },
@@ -602,22 +748,34 @@ db.orders.aggregate([
   { $unwind: '$user' },
   { $project: { userName: '$user.name', totalSpent: 1, orderCount: 1 } }
 ]);
-```"
+```
 
-#### Q: MongoDB sharding — when and how?
-**A:** "Shard when single server can't handle write volume or data size exceeds disk.
+</details>
+
+#### Q17. MongoDB sharding — when and how?
+
+<details>
+<summary>Answer</summary>
+
+"Shard when single server can't handle write volume or data size exceeds disk.
 
 **Shard key selection is critical:**
+
 - Choose high-cardinality field (e.g., `userId`, `tenantId`)
 - Avoid monotonically increasing keys (`_id`, timestamps) — causes hot spots
 - Hashed shard key for even distribution
 
 **Trade-off:** Cross-shard queries (scatter-gather) are slower. Design queries to target a single shard."
 
+</details>
+
 ### Redis
 
-#### Q: Redis eviction policies — which did you use and why?
-**A:**
+#### Q18. Redis eviction policies — which did you use and why?
+
+<details>
+<summary>Answer</summary>
+
 | Policy | Behavior | Use Case |
 |--------|----------|----------|
 | `noeviction` | Error on full memory | When data loss is unacceptable |
@@ -628,9 +786,14 @@ db.orders.aggregate([
 
 "At UTEC, we used `allkeys-lru` because all our cached data could be regenerated from MySQL. No data loss risk."
 
-#### Q: Redis data structures — beyond simple key-value?
-**A:**
-```
+</details>
+
+#### Q19. Redis data structures — beyond simple key-value?
+
+<details>
+<summary>Answer</summary>
+
+```text
 String  → Caching API responses, session tokens
 Hash    → User profiles (HSET user:123 name "Onkar" role "admin")
 List    → Recent activity feed (LPUSH + LTRIM for fixed-size)
@@ -639,10 +802,15 @@ Sorted Set → Leaderboard (ZADD + ZRANGE)
 Stream  → Event streaming / message queue alternative
 ```
 
+</details>
+
 ### OpenSearch
 
-#### Q: How did you optimize OpenSearch query performance?
-**A:**
+#### Q20. How did you optimize OpenSearch query performance?
+
+<details>
+<summary>Answer</summary>
+
 1. **Index mappings:** Defined explicit types (`keyword` for exact match, `text` for full-text) instead of dynamic mapping
 2. **Analyzers:** Custom analyzer with `edge_ngram` tokenizer for autocomplete
 3. **Sharding:** 3 primary shards for parallel query execution
@@ -650,14 +818,16 @@ Stream  → Event streaming / message queue alternative
 5. **Caching:** OpenSearch query cache enabled for repeated queries
 6. **Result:** Sub-300ms P95 for search queries across 10M+ documents
 
----
+</details>
 
 ## 12. System Design & Architecture
 
-### Q1: Design a system like UTEC from scratch for 1M users.
+### Q1. Design a system like UTEC from scratch for 1M users
 
-**A:**
-```
+<details>
+<summary>Answer</summary>
+
+```text
                     ┌──────────────┐
                     │   CloudFront  │ (CDN, Static Assets)
                     └──────┬───────┘
@@ -688,9 +858,16 @@ Stream  → Event streaming / message queue alternative
    └────────────┘    └──────────────┘
 ```
 
-### Q2: How do you implement rate limiting?
-**A:** "Sliding window counter in Redis:
-```javascript
+</details>
+
+### Q2. How do you implement rate limiting?
+
+<details>
+<summary>Answer</summary>
+
+"Sliding window counter in Redis:
+
+```js
 async function rateLimit(userId, limit = 100, windowSec = 60) {
   const key = `ratelimit:${userId}`;
   const now = Date.now();
@@ -706,11 +883,17 @@ async function rateLimit(userId, limit = 100, windowSec = 60) {
   return count <= limit; // true = allowed
 }
 ```
+
 **In API Gateway:** Also used AWS API Gateway built-in throttling (10K requests/sec burst, 5K sustained) as first line of defense."
 
-### Q3: Design a real-time notification system.
-**A:**
-```
+</details>
+
+### Q3. Design a real-time notification system
+
+<details>
+<summary>Answer</summary>
+
+```text
 Event Trigger (API write)
     ↓
 SNS Topic (fan-out)
@@ -729,15 +912,19 @@ SNS Topic (fan-out)
 **Delivery guarantee:** At-least-once via SQS + idempotency keys.
 **Preferences:** User notification settings stored in DynamoDB.
 
----
+</details>
 
 ## 13. Scenario-Based Problem Solving (MOST IMPORTANT)
 
-### Scenario 1: API latency suddenly increases — what do you do?
+### Q21. Scenario 1: API latency suddenly increases — what do you do?
 
-**A:** "Structured debugging approach:
+<details>
+<summary>Answer</summary>
+
+"Structured debugging approach:
 
 **Minute 0-5 (Triage):**
+
 1. Check CloudWatch dashboard — is it all APIs or specific endpoints?
 2. Check if latency spike correlates with traffic spike (DDoS? Marketing campaign?)
 3. Check recent deployments — did someone push code in the last hour?
@@ -749,6 +936,7 @@ SNS Topic (fan-out)
 7. Check CPU/memory: Is the server resource-constrained?
 
 **Minute 15-30 (Fix):**
+
 - If DB: Kill long-running queries, add missing index, scale read replicas
 - If cache miss storm: Warm cache, increase TTL, add cache-aside fallback
 - If code regression: Rollback deployment
@@ -756,13 +944,19 @@ SNS Topic (fan-out)
 - If external API: Enable circuit breaker, serve cached/stale data
 
 **Post-incident:**
+
 - Root cause analysis document
 - Add monitoring for the specific failure mode
 - Runbook update for on-call engineers"
 
-### Scenario 2: Database becomes slow — how to debug?
+</details>
 
-**A:** "Step-by-step:
+### Q22. Scenario 2: Database becomes slow — how to debug?
+
+<details>
+<summary>Answer</summary>
+
+"Step-by-step:
 
 1. **`SHOW PROCESSLIST`** — identify long-running queries
 2. **Slow query log** — enable if not already: `SET GLOBAL slow_query_log = 'ON'; SET GLOBAL long_query_time = 1;`
@@ -775,6 +969,7 @@ SNS Topic (fan-out)
 6. **Check replication lag:** If using read replicas, lag causes stale reads
 
 **Quick fixes:**
+
 - Add composite index
 - Kill blocking queries
 - Enable query cache (if MySQL < 8.0)
@@ -783,22 +978,27 @@ SNS Topic (fan-out)
 
 **Long-term:** Query refactoring, schema optimization, sharding"
 
-### Scenario 3: Cache inconsistency — stale data being served.
+</details>
+
+### Scenario 3: Cache inconsistency — stale data being served
 
 **A:** "Diagnosis:
+
 1. **Identify the pattern:** Is it all keys or specific ones?
 2. **Check TTL:** Is TTL too long for this data type?
 3. **Check invalidation:** Is the write path properly invalidating/updating cache?
 4. **Race condition:** Are concurrent writes causing update→cache-set→older-write→cache-set?
 
 **Solutions by severity:**
+
 - **Quick:** Reduce TTL (5 min → 30 sec for volatile data)
 - **Medium:** Implement write-through cache — update DB + cache atomically
 - **Robust:** Use Redis `WATCH` for optimistic locking on critical keys
 - **Nuclear:** Cache-aside with version numbers — `key:v2` instead of invalidation
 
 **Pattern I use:**
-```javascript
+
+```js
 // Write path — update DB then invalidate cache
 await db.query('UPDATE users SET name = ? WHERE id = ?', [name, id]);
 await redis.del(`user:${id}`); // Next read will rebuild cache
@@ -807,13 +1007,17 @@ await redis.del(`user:${id}`); // Next read will rebuild cache
 await db.query('UPDATE users SET name = ? WHERE id = ?', [name, id]);
 const updated = await db.query('SELECT * FROM users WHERE id = ?', [id]);
 await redis.set(`user:${id}`, JSON.stringify(updated), 'EX', 300);
-```"
+```
 
-### Scenario 4: Production Service Failure — how do you respond?
+#### Q23. Scenario 4: Production Service Failure — how do you respond?
 
-**A:** "**Incident Response Framework (what I follow):**
+<details>
+<summary>Answer</summary>
+
+"**Incident Response Framework (what I follow):**
 
 **P1: Service Down (complete outage)**
+
 1. Acknowledge incident in Slack/PagerDuty
 2. Check: Is it infrastructure (AWS status page) or application?
 3. Check latest deployment — rollback if deployed in last 2 hours
@@ -822,25 +1026,30 @@ await redis.set(`user:${id}`, JSON.stringify(updated), 'EX', 300);
 6. Scale up if resource-constrained
 
 **P2: Degraded Performance**
+
 1. Identify affected component (DB, cache, external API)
 2. Enable fallback/circuit breaker if external dependency
 3. Scale horizontally if load-related
 4. Disable non-critical features (feature flags)
 
 **Communication:**
+
 - Status page update within 10 minutes
 - Stakeholder update every 30 minutes
 - Post-incident review within 48 hours"
 
-### Scenario 5: Rate limiting & throttling — design it.
+</details>
+
+### Scenario 5: Rate limiting & throttling — design it
 
 **A:** "Three layers:
 
 **Layer 1: API Gateway** — IP-based rate limiting (1000 req/min per IP)
-**Layer 2: Application** — User-based rate limiting (Redis sliding window, 100 req/min per user)  
+**Layer 2: Application** — User-based rate limiting (Redis sliding window, 100 req/min per user)\
 **Layer 3: Service** — Per-endpoint limiting (sensitive endpoints like `/login`: 5 attempts per 15 min)
 
 **Response when limited:**
+
 ```json
 HTTP 429 Too Many Requests
 {
@@ -851,11 +1060,12 @@ HTTP 429 Too Many Requests
   "resetAt": "2026-04-14T10:30:00Z"
 }
 Headers: Retry-After: 30, X-RateLimit-Limit: 100, X-RateLimit-Remaining: 0
-```"
+```
 
-### Scenario 6: High traffic event — system getting 10x normal load.
+### Scenario 6: High traffic event — system getting 10x normal load
 
 **A:** "Proactive measures I implement:
+
 1. **Pre-scale:** Manually increase ASG min from 2 → 6 instances before the event
 2. **Enable CDN caching:** Cache API responses for read-heavy endpoints at CloudFront edge (TTL 60s)
 3. **Database read replicas:** Add temporary replica, route read queries there
@@ -870,7 +1080,8 @@ Headers: Retry-After: 30, X-RateLimit-Limit: 100, X-RateLimit-Remaining: 0
 ## 14. DSA / Coding Questions
 
 ### Two Sum (HashMap approach)
-```javascript
+
+```js
 function twoSum(nums, target) {
   const map = new Map();
   for (let i = 0; i < nums.length; i++) {
@@ -884,7 +1095,8 @@ function twoSum(nums, target) {
 ```
 
 ### Debounce Polyfill
-```javascript
+
+```js
 function debounce(fn, delay) {
   let timer;
   return function(...args) {
@@ -895,7 +1107,8 @@ function debounce(fn, delay) {
 ```
 
 ### Throttle Polyfill
-```javascript
+
+```js
 function throttle(fn, limit) {
   let inThrottle = false;
   return function(...args) {
@@ -909,7 +1122,8 @@ function throttle(fn, limit) {
 ```
 
 ### Flatten Nested Array
-```javascript
+
+```js
 function flatten(arr) {
   return arr.reduce((acc, item) =>
     acc.concat(Array.isArray(item) ? flatten(item) : item), []);
@@ -918,7 +1132,8 @@ function flatten(arr) {
 ```
 
 ### Deep Clone Object
-```javascript
+
+```js
 function deepClone(obj) {
   if (obj === null || typeof obj !== 'object') return obj;
   if (obj instanceof Date) return new Date(obj);
@@ -932,13 +1147,14 @@ function deepClone(obj) {
 ```
 
 ### Implement Promise.all
-```javascript
+
+```js
 function promiseAll(promises) {
   return new Promise((resolve, reject) => {
     const results = [];
     let completed = 0;
     if (promises.length === 0) return resolve([]);
-    
+
     promises.forEach((promise, index) => {
       Promise.resolve(promise).then(value => {
         results[index] = value;
@@ -951,7 +1167,8 @@ function promiseAll(promises) {
 ```
 
 ### Check if Anagram
-```javascript
+
+```js
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;
   const count = {};
@@ -965,7 +1182,8 @@ function isAnagram(s, t) {
 ```
 
 ### Merge Two Sorted Arrays
-```javascript
+
+```js
 function mergeSorted(a, b) {
   const result = [];
   let i = 0, j = 0;
@@ -981,16 +1199,27 @@ function mergeSorted(a, b) {
 
 ## 15. Behavioral & Managerial Questions
 
-### Q1: Why Capgemini?
-**A:** "Capgemini is a global leader in digital transformation with operations across 50+ countries. What attracts me is:
+### Q1. Why Capgemini?
+
+<details>
+<summary>Answer</summary>
+
+"Capgemini is a global leader in digital transformation with operations across 50+ countries. What attracts me is:
+
 1. **Scale** — Capgemini works on large enterprise projects that match my experience with scaling systems like UTEC
 2. **Technology diversity** — Multi-cloud, multi-stack projects where I can grow
 3. **Innovation focus** — Capgemini's emphasis on AI and cloud-native aligns with my recent work on AI agents at EY Risk.ai
 4. **Career growth** — Path from Senior Engineer to Technical Architect/Lead is well-defined
 5. **Location** — Pune presence is ideal for me"
 
-### Q2: Tell me about a conflict with a team member.
-**A:** *(Use STAR format)*
+</details>
+
+### Q2. Tell me about a conflict with a team member
+
+<details>
+<summary>Answer</summary>
+
+_(Use STAR format)_
 
 "**Situation:** At UTEC, a senior developer disagreed with my decision to use OpenSearch for search, arguing MySQL full-text index was sufficient.
 
@@ -1000,25 +1229,39 @@ function mergeSorted(a, b) {
 
 **Result:** OpenSearch was 10x faster at P95 latency and supported features MySQL FTS couldn't (fuzzy matching, analyzers, aggregations). The developer appreciated the data-driven approach and became an advocate for OpenSearch. We documented the decision in an ADR (Architecture Decision Record)."
 
-### Q3: Tell me about a time you failed.
-**A:** "**Situation:** During UTEC's third-party logistics API integration, I estimated 2 weeks.
+</details>
+
+### Q3. Tell me about a time you failed
+
+<details>
+<summary>Answer</summary>
+
+"**Situation:** During UTEC's third-party logistics API integration, I estimated 2 weeks.
 
 **What went wrong:** The API documentation was outdated, had undocumented rate limits (50 req/min, not the 1000/min stated), and returned inconsistent error codes.
 
 **Impact:** Missed deadline by 8 days. The delayed integration blocked the QA team.
 
 **What I learned:**
+
 1. Always do a **spike/POC** before estimating third-party integrations
 2. Add **50% buffer** for external API work
 3. Contact the API provider early to verify docs
 4. I now create a **risk register** for every sprint with mitigation plans"
 
-### Q4: How do you handle pressure/tight deadlines?
-**A:** "Real example from P&G Olay migration:
+</details>
+
+### Q4. How do you handle pressure/tight deadlines?
+
+<details>
+<summary>Answer</summary>
+
+"Real example from P&G Olay migration:
 
 We had a hard deadline to migrate 10,000 products before Black Friday. Three weeks before, we were at 40%.
 
 **What I did:**
+
 1. **Broke work into parallel streams** — assigned batch ranges to 3 developers
 2. **Cut scope** — migrated core product data first, deferred images/reviews to phase 2
 3. **Automated testing** — built reconciliation script that ran nightly to catch issues early
@@ -1026,29 +1269,50 @@ We had a hard deadline to migrate 10,000 products before Black Friday. Three wee
 
 **Result:** Completed migration 2 days early. Zero data inconsistencies. Client was thrilled."
 
-### Q5: Where do you see yourself in 5 years?
-**A:** "Growing into a **Technical Architect** role where I:
+</details>
+
+### Q5. Where do you see yourself in 5 years?
+
+<details>
+<summary>Answer</summary>
+
+"Growing into a **Technical Architect** role where I:
+
 1. Design system architectures for enterprise-scale projects
 2. Make technology decisions across teams
 3. Mentor senior developers into technical leads
 4. Stay hands-on with code (at least 30% of my time)
 5. Contribute to Capgemini's technical excellence and knowledge sharing initiatives"
 
-### Q6: Why are you looking to leave LTIMindtree?
-**A:** "I've had great experiences at LTIMindtree, working on diverse projects like P&G and EY Risk.ai. I'm looking for:
+</details>
+
+### Q6. Why are you looking to leave LTIMindtree?
+
+<details>
+<summary>Answer</summary>
+
+"I've had great experiences at LTIMindtree, working on diverse projects like P&G and EY Risk.ai. I'm looking for:
+
 1. Larger-scale systems with greater architectural ownership
 2. More exposure to cloud-native and microservices architecture
 3. A clear growth path into architecture/lead roles
 Capgemini's project scale and global exposure aligns with these goals."
 
-### Q7: What is your expected CTC? How do you justify it?
-**A:** "Based on my 5+ years of experience, strong AWS/Node.js expertise, and proven impact (50% faster processing, 30% search improvements), I'm targeting [X LPA]. I bring:
+</details>
+
+### Q7. What is your expected CTC? How do you justify it?
+
+<details>
+<summary>Answer</summary>
+
+"Based on my 5+ years of experience, strong AWS/Node.js expertise, and proven impact (50% faster processing, 30% search improvements), I'm targeting [X LPA]. I bring:
+
 - Backend architecture experience at scale (110-member project)
 - Cloud-native expertise (Lambda, EC2, S3, OpenSearch, Redis)
 - AI/ML integration experience (EY Risk.ai)
 - Proven mentoring ability and team leadership"
 
----
+</details>
 
 ## 16. Questions to Ask the Interviewer
 
@@ -1083,13 +1347,15 @@ Capgemini's project scale and global exposure aligns with these goals."
 | Evening | Quick revision cheatsheet (Section 18) — screenshot on phone | 20 min |
 | Night | **SLEEP EARLY** — rested mind > cramming | - |
 
-### What to SKIP (low ROI for L2):
+### What to SKIP (low ROI for L2)
+
 - ❌ Deep DSA (linked lists, trees, graphs) — unlikely in L2
 - ❌ CSS/HTML questions
 - ❌ Theoretical OOP definitions (they want practical stories)
 - ❌ Memorizing exact API syntax
 
-### What to FOCUS (high ROI):
+### What to FOCUS (high ROI)
+
 - ✅ Project stories with numbers
 - ✅ "Why" behind every technology choice
 - ✅ Debugging/production-issue stories
@@ -1097,3 +1363,11 @@ Capgemini's project scale and global exposure aligns with these goals."
 - ✅ Trade-offs and alternatives
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-resume-project-defense-critical-part-3.md) · [Folder index](./README.md) · [Next →](./06-quick-revision-cheatsh-to-capgemini-liberty-mutu.md)
+
+<!-- nav:end -->

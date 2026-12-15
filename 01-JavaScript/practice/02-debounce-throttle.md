@@ -42,3 +42,11 @@ function throttle(func, delay) {
     };
 }
 ```
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-scratchpad.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

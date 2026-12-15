@@ -1,9 +1,19 @@
+---
+title: TypeScript Async Typing & Advanced Patterns — Deep Dive
+description: Notes on TypeScript Async Typing & Advanced Patterns — Deep Dive.
+tags: [typescript, async, advanced]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # TypeScript Async Typing & Advanced Patterns — Deep Dive
 
 ## Async Typing
 
 ### Typing Async Functions
-```typescript
+
+```ts
 // Return type is always Promise<T>
 async function fetchUser(id: number): Promise<User> {
     const res = await fetch(`/api/users/${id}`);
@@ -21,7 +31,8 @@ type UserResult = Awaited<ReturnType<typeof fetchUser>>; // User
 ```
 
 ### Typing Promises
-```typescript
+
+```ts
 // Promise constructor typing
 function delay(ms: number): Promise<void> {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -40,7 +51,7 @@ async function fetchAll() {
 // Promise.allSettled typing
 async function fetchSafe(urls: string[]) {
     const results = await Promise.allSettled(urls.map(url => fetch(url)));
-    
+
     results.forEach(result => {
         if (result.status === 'fulfilled') {
             console.log(result.value); // Response
@@ -52,7 +63,8 @@ async function fetchSafe(urls: string[]) {
 ```
 
 ### Typing Callbacks & Event Handlers
-```typescript
+
+```ts
 // Node.js callback pattern
 type NodeCallback<T> = (error: Error | null, result?: T) => void;
 
@@ -76,7 +88,7 @@ class TypedEmitter extends EventEmitter {
     emit<K extends keyof AppEvents>(event: K, ...args: Parameters<AppEvents[K]>): boolean {
         return super.emit(event, ...args);
     }
-    
+
     on<K extends keyof AppEvents>(event: K, listener: AppEvents[K]): this {
         return super.on(event, listener);
     }
@@ -86,7 +98,8 @@ class TypedEmitter extends EventEmitter {
 ## Advanced Patterns
 
 ### Template Literal Types
-```typescript
+
+```ts
 type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 type APIPath = `/api/v1/${string}`;
 
@@ -104,7 +117,8 @@ type UserGetters = Getters<User>;
 ```
 
 ### Conditional Types
-```typescript
+
+```ts
 // Infer keyword — extract types from other types
 type ReturnTypeOf<T> = T extends (...args: any[]) => infer R ? R : never;
 
@@ -122,7 +136,8 @@ type D = ToArrayNonDist<string | number>; // (string | number)[]
 ```
 
 ### Brand Types (Nominal Typing)
-```typescript
+
+```ts
 // TypeScript is structural — these are the same type:
 type UserId = string;
 type OrderId = string;
@@ -144,15 +159,16 @@ getUser(orderId);  // Error! OrderId is not assignable to UserId
 ```
 
 ### Builder Pattern with Strict Typing
-```typescript
+
+```ts
 class QueryBuilder<T extends Record<string, any>> {
     private conditions: Partial<T> = {};
-    
+
     where<K extends keyof T>(key: K, value: T[K]): this {
         this.conditions[key] = value;
         return this;
     }
-    
+
     build(): Partial<T> {
         return { ...this.conditions };
     }
@@ -171,7 +187,8 @@ const query = new QueryBuilder<UserFilter>()
 ```
 
 ### Strict Function Typing
-```typescript
+
+```ts
 // Function overloads
 function createElement(tag: 'input'): HTMLInputElement;
 function createElement(tag: 'div'): HTMLDivElement;
@@ -194,7 +211,8 @@ function parse(input: string, schema?: any) {
 ```
 
 ### Index Signatures & Record Patterns
-```typescript
+
+```ts
 // Strict index with known keys
 interface StrictConfig {
     database: string;
@@ -209,6 +227,7 @@ type HandlerMap = {
 ```
 
 ## tsconfig.json Key Options
+
 ```json
 {
     "compilerOptions": {
@@ -228,11 +247,36 @@ type HandlerMap = {
 
 ## Interview Questions
 
-**Q: How do you type a function that can return different types based on input?**
-> Function overloads for a few specific cases, or generic with conditional types for dynamic dispatch. Overloads give the best DX for known cases.
+### Q1. How do you type a function that can return different types based on input?
 
-**Q: What are branded/nominal types and when would you use them?**
-> TypeScript is structural, so `type UserId = string` and `type OrderId = string` are interchangeable. Brand types add a phantom property to make them incompatible. Use them for IDs, currencies, or any domain primitives that should not be mixed.
+<details>
+<summary>Answer</summary>
 
-**Q: How does `strict: true` change TypeScript behavior?**
-> It enables all strict type checking: `strictNullChecks` (null/undefined separate), `noImplicitAny`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitThis`, `alwaysStrict`. It catches many more bugs at compile time.
+Function overloads for a few specific cases, or generic with conditional types for dynamic dispatch. Overloads give the best DX for known cases.
+
+</details>
+
+### Q2. What are branded/nominal types and when would you use them?
+
+<details>
+<summary>Answer</summary>
+
+TypeScript is structural, so `type UserId = string` and `type OrderId = string` are interchangeable. Brand types add a phantom property to make them incompatible. Use them for IDs, currencies, or any domain primitives that should not be mixed.
+
+</details>
+
+### Q3. How does `strict: true` change TypeScript behavior?
+
+<details>
+<summary>Answer</summary>
+
+It enables all strict type checking: `strictNullChecks` (null/undefined separate), `noImplicitAny`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitThis`, `alwaysStrict`. It catches many more bugs at compile time.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-interfaces-vs-types.md) · [Folder index](./README.md) · [Next →](./06-mnc-frequently-asked.md)
+
+<!-- nav:end -->

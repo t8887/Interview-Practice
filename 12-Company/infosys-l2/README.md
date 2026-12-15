@@ -1,15 +1,23 @@
-# 🏢 Infosys L2 Interview – Complete Preparation Guide
+---
+title: Infosys L2 Interview – Complete Preparation Guide
+description: Notes on Infosys L2 Interview – Complete Preparation Guide.
+tags: [company, infosys, l2]
+status: active
+updated: 2026-04-15
+---
 
-> **Candidate:** Onkar Mahesh Sawant  
-> **Candidate ID:** [kept offline]  
-> **Interview Date:** 11-04-2026, 10:00 AM IST  
-> **Location:** Hinjewadi Phase 2, Infosys Limited, SDB 6 Ground Floor, Pune, 411057 (Near Grand Tamanna Hotel)  
-> **Role:** Senior Software Engineer (L2)  
+# Infosys L2 Interview – Complete Preparation Guide
+
+> **Candidate:** Onkar Mahesh Sawant\
+> **Candidate ID:** [kept offline]\
+> **Interview Date:** 11-04-2026, 10:00 AM IST\
+> **Location:** Hinjewadi Phase 2, Infosys Limited, SDB 6 Ground Floor, Pune, 411057 (Near Grand Tamanna Hotel)\
+> **Role:** Senior Software Engineer (L2)\
 > **Stack:** Node.js / React.js / TypeScript / AWS / MySQL / MongoDB
 
 ---
 
-## TABLE OF CONTENTS
+## Table of contents
 
 1. [Interview Day Logistics & Checklist](#1-interview-day-logistics--checklist)
 2. [Infosys L2 Interview Format](#2-infosys-l2-interview-format)
@@ -31,25 +39,29 @@
 
 ## 1. Interview Day Logistics & Checklist
 
-### 🎒 What to Carry
+### What to Carry
+
 - [ ] **Government ID Card** (PAN Card / Passport / Driving License — NOT Aadhaar as per their email)
 - [ ] Resume (2-3 printed copies)
 - [ ] Pen and notebook
 - [ ] Water bottle
 - [ ] Candidate ID: **[kept offline]** (memorize or keep written)
 
-### 👔 Dress Code
+### Dress Code
+
 - **Business formal attire is MANDATORY** (as per Infosys security guidelines)
 - Suit/blazer with formal shirt, formal trousers, formal shoes
 - Entry may be restricted if dress code not followed
 
-### ⚠️ Important Rules
+### Important Rules
+
 - **NO personal laptops allowed** on premises
 - Arrive **30 minutes early** (by 9:30 AM)
 - Carry your phone but keep it on silent during interview
 - If any issues on interview day, call: **[kept offline]** (toll-free) or email: [kept offline]
 
-### 🛣️ Location Tips
+### Location Tips
+
 - Hinjewadi Phase 2, SDB 6 Ground Floor (Near Grand Tamanna Hotel)
 - Since you're from Hinjewadi, plan for traffic — Phase 2 morning traffic can be heavy
 - Locate the exact building on Google Maps the night before
@@ -61,6 +73,7 @@
 Based on Glassdoor reviews and candidate experiences (2025-2026), Infosys L2 for experienced Senior Software Engineers typically follows:
 
 ### Round Structure
+
 | Round | Type | Duration | Focus |
 |-------|------|----------|-------|
 | L1 (Already Cleared) | Technical Screening | 45-60 min | Basic tech fundamentals |
@@ -68,6 +81,7 @@ Based on Glassdoor reviews and candidate experiences (2025-2026), Infosys L2 for
 | L3 (If applicable) | HR / Client Round | 30-45 min | Culture fit, salary, joining |
 
 ### What L2 Panelists Evaluate
+
 1. **Deep technical expertise** in your primary stack (Node.js, React)
 2. **System design thinking** – how you architect solutions
 3. **Problem-solving approach** – how you debug/resolve issues
@@ -76,6 +90,7 @@ Based on Glassdoor reviews and candidate experiences (2025-2026), Infosys L2 for
 6. **Real-world scenarios** – "What was the major error you resolved recently?"
 
 ### Common L2 Patterns (from Glassdoor March 2026)
+
 - They ask about **past working experience** and **recent error resolving scenarios**
 - **Logical thinking** about how you resolve issues
 - **Day to day activities** of current position
@@ -89,7 +104,7 @@ Based on Glassdoor reviews and candidate experiences (2025-2026), Infosys L2 for
 
 > **Practice this out loud 3-4 times tonight. Keep it 90 seconds.**
 
-### Script:
+### Script
 
 "Good morning! I'm Onkar Sawant, a Senior Software Developer with over 5 years of experience in full-stack development, primarily working with Node.js, React.js, TypeScript, and AWS.
 
@@ -107,43 +122,94 @@ I'm passionate about building scalable, high-performance systems and I enjoy men
 
 ## 4. Resume-Based Questions & Answers
 
-### Q1: Walk me through your most impactful project.
-**A:** "At Iprogrammer, I led backend development for UTEC — UltraTech's construction management platform with a 110-member team. I architected the AWS infrastructure using Lambda, EC2, S3, and OpenSearch. The key wins were:
+### Q1. Walk me through your most impactful project
+
+<details>
+<summary>Answer</summary>
+
+"At Iprogrammer, I led backend development for UTEC — UltraTech's construction management platform with a 110-member team. I architected the AWS infrastructure using Lambda, EC2, S3, and OpenSearch. The key wins were:
+
 - Enhanced search with OpenSearch, reducing query times by 30%
 - Optimized MySQL + Redis caching, cutting latency by 25%
 - Conducted VAPT testing ensuring security compliance
 - Integrated multiple third-party APIs, increasing customer satisfaction by 20%
 - Our team was awarded 'Best Team' recognition."
 
-### Q2: Explain the BigCommerce to Shopify migration you did at LTIMindtree.
-**A:** "For P&G Olay, we had to migrate high-volume e-commerce data from BigCommerce to Shopify. I designed Azure Functions to handle the migration pipeline. The challenge was mapping BigCommerce v2/v3 API schemas to Shopify's GraphQL mutations while maintaining 100% data consistency. I used batch operations and parallel processing to achieve 50% faster processing. For API calls, I implemented efficient pagination and parallel fetch patterns in Node.js, which reduced response times by 40%."
+</details>
 
-### Q3: Tell me about your experience with AI/Agentic AI at EY Risk.ai.
-**A:** "I worked on upgrading AI agents from GPT-4 to GPT-5.1 for an internal audit tool. This involved revamping the entire prompt infrastructure — rewriting system-level prompts, implementing prompt chaining, and fine-tuning agent behavior through systematic testing. I also built React UI changes and Node.js backend refinements based on user stories. The result was a 20% improvement in agent response quality."
+### Q2. Explain the BigCommerce to Shopify migration you did at LTIMindtree
 
-### Q4: What was the major error you resolved recently?
-**A:** "During the BigCommerce to Shopify migration, we encountered data inconsistency issues where product variants were being duplicated during batch processing. The root cause was a race condition in our parallel fetch operations — multiple Azure Function instances were processing overlapping data ranges. I implemented a distributed locking mechanism using Azure Blob lease and added idempotency keys to our Shopify GraphQL mutations. This eliminated duplicates and ensured 100% data consistency post-migration."
+<details>
+<summary>Answer</summary>
 
-### Q5: Why did you leave / are you looking to move?
-**A:** "I've had great experiences at LTIMindtree working on enterprise-scale projects. I'm looking for the next level of challenge — working on larger-scale systems with more architectural ownership. Infosys's scale of operations and the breadth of projects, especially in digital transformation, is very appealing to me."
+"For P&G Olay, we had to migrate high-volume e-commerce data from BigCommerce to Shopify. I designed Azure Functions to handle the migration pipeline. The challenge was mapping BigCommerce v2/v3 API schemas to Shopify's GraphQL mutations while maintaining 100% data consistency. I used batch operations and parallel processing to achieve 50% faster processing. For API calls, I implemented efficient pagination and parallel fetch patterns in Node.js, which reduced response times by 40%."
 
-### Q6: Explain the gap between Synechron and LTIMindtree (Dec 24 - March 25 at Synechron).
-**A:** "At Synechron, I was in Asurion Japan project where I was onboarding — going through directed learning, understanding project workflows, and participating in training sessions. It was a short engagement and I moved to LTIMindtree for a role that better aligned with my core Node.js and React expertise."
+</details>
 
-### Q7: Describe your day-to-day activities.
-**A:** "My typical day starts with a standup where I sync with the team on sprint progress. I spend most of my time on feature development or bug fixes — writing Node.js backend services, building React components, or working on Azure Functions. I do code reviews for junior developers, participate in architecture discussions, and write unit tests. I also coordinate with QA for testing and deployment cycles."
+### Q3. Tell me about your experience with AI/Agentic AI at EY Risk.ai
 
-### Q8: How do you mentor junior developers?
-**A:** "At Iprogrammer, I mentored juniors through structured code reviews where I'd explain not just what to fix but why. I enforced coding standards like consistent error handling, proper async/await patterns, and meaningful variable naming. I also conducted knowledge-sharing sessions on topics like Node.js event loop internals and AWS best practices."
+<details>
+<summary>Answer</summary>
 
----
+"I worked on upgrading AI agents from GPT-4 to GPT-5.1 for an internal audit tool. This involved revamping the entire prompt infrastructure — rewriting system-level prompts, implementing prompt chaining, and fine-tuning agent behavior through systematic testing. I also built React UI changes and Node.js backend refinements based on user stories. The result was a 20% improvement in agent response quality."
+
+</details>
+
+### Q4. What was the major error you resolved recently?
+
+<details>
+<summary>Answer</summary>
+
+"During the BigCommerce to Shopify migration, we encountered data inconsistency issues where product variants were being duplicated during batch processing. The root cause was a race condition in our parallel fetch operations — multiple Azure Function instances were processing overlapping data ranges. I implemented a distributed locking mechanism using Azure Blob lease and added idempotency keys to our Shopify GraphQL mutations. This eliminated duplicates and ensured 100% data consistency post-migration."
+
+</details>
+
+### Q5. Why did you leave / are you looking to move?
+
+<details>
+<summary>Answer</summary>
+
+"I've had great experiences at LTIMindtree working on enterprise-scale projects. I'm looking for the next level of challenge — working on larger-scale systems with more architectural ownership. Infosys's scale of operations and the breadth of projects, especially in digital transformation, is very appealing to me."
+
+</details>
+
+### Q6. Explain the gap between Synechron and LTIMindtree (Dec 24 - March 25 at Synechron)
+
+<details>
+<summary>Answer</summary>
+
+"At Synechron, I was in Asurion Japan project where I was onboarding — going through directed learning, understanding project workflows, and participating in training sessions. It was a short engagement and I moved to LTIMindtree for a role that better aligned with my core Node.js and React expertise."
+
+</details>
+
+### Q7. Describe your day-to-day activities
+
+<details>
+<summary>Answer</summary>
+
+"My typical day starts with a standup where I sync with the team on sprint progress. I spend most of my time on feature development or bug fixes — writing Node.js backend services, building React components, or working on Azure Functions. I do code reviews for junior developers, participate in architecture discussions, and write unit tests. I also coordinate with QA for testing and deployment cycles."
+
+</details>
+
+### Q8. How do you mentor junior developers?
+
+<details>
+<summary>Answer</summary>
+
+"At Iprogrammer, I mentored juniors through structured code reviews where I'd explain not just what to fix but why. I enforced coding standards like consistent error handling, proper async/await patterns, and meaningful variable naming. I also conducted knowledge-sharing sessions on topics like Node.js event loop internals and AWS best practices."
+
+</details>
 
 ## 5. JavaScript – Core Questions
 
-### Q1: What is a closure? Give a practical example.
-**A:** A closure is a function that retains access to its outer (lexical) scope even after the outer function has returned.
+### Q1. What is a closure? Give a practical example
 
-```javascript
+<details>
+<summary>Answer</summary>
+
+A closure is a function that retains access to its outer (lexical) scope even after the outer function has returned.
+
+```js
 function createCounter() {
   let count = 0;
   return {
@@ -156,17 +222,25 @@ counter.increment(); // 1
 counter.increment(); // 2
 counter.getCount(); // 2
 ```
+
 **Practical use:** Data privacy, factory functions, memoization, event handlers.
 
-### Q2: Explain the Event Loop in JavaScript.
-**A:** JavaScript is single-threaded. The event loop manages async operations by:
+</details>
+
+### Q2. Explain the Event Loop in JavaScript
+
+<details>
+<summary>Answer</summary>
+
+JavaScript is single-threaded. The event loop manages async operations by:
+
 1. **Call Stack** — executes synchronous code
 2. **Web APIs / Node APIs** — handle async operations (setTimeout, fetch, I/O)
 3. **Microtask Queue** — Promises, MutationObserver (higher priority)
 4. **Macrotask Queue** — setTimeout, setInterval, I/O callbacks
 5. The event loop checks: Call Stack empty → Microtask Queue (drain all) → one Macrotask → repeat
 
-```javascript
+```js
 console.log('1');
 setTimeout(() => console.log('2'), 0);
 Promise.resolve().then(() => console.log('3'));
@@ -174,8 +248,13 @@ console.log('4');
 // Output: 1, 4, 3, 2
 ```
 
-### Q3: What is the difference between `var`, `let`, and `const`?
-**A:**
+</details>
+
+### Q3. What is the difference between `var`, `let`, and `const`?
+
+<details>
+<summary>Answer</summary>
+
 | Feature | var | let | const |
 |---------|-----|-----|-------|
 | Scope | Function-scoped | Block-scoped | Block-scoped |
@@ -184,8 +263,13 @@ console.log('4');
 | Re-assignment | Yes | Yes | No |
 | TDZ (Temporal Dead Zone) | No | Yes | Yes |
 
-### Q4: Explain Promises and async/await. What is Promise.all vs Promise.allSettled?
-**A:** 
+</details>
+
+### Q4. Explain Promises and async/await. What is Promise.all vs Promise.allSettled?
+
+<details>
+<summary>Answer</summary>
+
 - **Promise** — represents an async operation's eventual result (pending → fulfilled/rejected)
 - **async/await** — syntactic sugar over Promises for cleaner async code
 - **Promise.all()** — resolves when ALL promises resolve; rejects if ANY rejects (fail-fast)
@@ -193,7 +277,7 @@ console.log('4');
 - **Promise.race()** — resolves/rejects with the first settled promise
 - **Promise.any()** — resolves with the first fulfilled; rejects only if all reject
 
-```javascript
+```js
 // Promise.all - use when all results needed, fail if any fails
 const [users, orders] = await Promise.all([fetchUsers(), fetchOrders()]);
 
@@ -205,30 +289,46 @@ results.forEach(r => {
 });
 ```
 
-### Q5: What is prototypal inheritance?
-**A:** In JavaScript, objects can inherit directly from other objects. Every object has an internal `[[Prototype]]` link. When a property isn't found on an object, JS looks up the prototype chain.
+</details>
 
-```javascript
+### Q5. What is prototypal inheritance?
+
+<details>
+<summary>Answer</summary>
+
+In JavaScript, objects can inherit directly from other objects. Every object has an internal `[[Prototype]]` link. When a property isn't found on an object, JS looks up the prototype chain.
+
+```js
 const animal = { speak() { return 'sound'; } };
 const dog = Object.create(animal);
 dog.bark = () => 'woof';
 dog.speak(); // 'sound' (inherited from prototype)
 ```
 
-### Q6: What is `this` keyword? How does it behave in different contexts?
-**A:**
+</details>
+
+### Q6. What is `this` keyword? How does it behave in different contexts?
+
+<details>
+<summary>Answer</summary>
+
 - **Global scope:** `window` (browser) / `global` (Node) / `undefined` (strict mode)
 - **Object method:** the object itself
 - **Arrow function:** inherits `this` from enclosing scope (lexical binding)
 - **Constructor / `new`:** the newly created instance
 - **`call/apply/bind`:** explicitly set `this`
 
-### Q7: Explain debounce and throttle.
-**A:**
+</details>
+
+### Q7. Explain debounce and throttle
+
+<details>
+<summary>Answer</summary>
+
 - **Debounce:** delays execution until after a pause in events (e.g., search input — wait until user stops typing)
 - **Throttle:** limits execution to at most once per interval (e.g., scroll handler — fire at most every 100ms)
 
-```javascript
+```js
 // Debounce
 function debounce(fn, delay) {
   let timer;
@@ -251,22 +351,33 @@ function throttle(fn, limit) {
 }
 ```
 
-### Q8: What is the difference between `==` and `===`?
-**A:** `==` does type coercion before comparison, `===` checks both value AND type without coercion. Always use `===` in production code.
+</details>
 
-```javascript
+### Q8. What is the difference between `==` and `===`?
+
+<details>
+<summary>Answer</summary>
+
+`==` does type coercion before comparison, `===` checks both value AND type without coercion. Always use `===` in production code.
+
+```js
 0 == '0'    // true (coercion)
 0 === '0'   // false (strict)
 null == undefined  // true
 null === undefined // false
 ```
 
----
+</details>
 
 ## 6. Node.js – Technical Questions
 
-### Q1: Explain the Node.js Event Loop in detail.
-**A:** Node.js event loop has 6 phases:
+### Q1. Explain the Node.js Event Loop in detail
+
+<details>
+<summary>Answer</summary>
+
+Node.js event loop has 6 phases:
+
 1. **Timers** — executes `setTimeout` and `setInterval` callbacks
 2. **Pending Callbacks** — I/O callbacks deferred from previous cycle
 3. **Idle/Prepare** — internal use only
@@ -276,7 +387,7 @@ null === undefined // false
 
 Between each phase, **microtasks** (Promise callbacks, `process.nextTick`) are drained. `process.nextTick` has higher priority than Promise microtasks.
 
-```javascript
+```js
 setImmediate(() => console.log('setImmediate'));
 setTimeout(() => console.log('setTimeout'), 0);
 process.nextTick(() => console.log('nextTick'));
@@ -284,8 +395,13 @@ Promise.resolve().then(() => console.log('promise'));
 // Output: nextTick → promise → setTimeout → setImmediate (usually)
 ```
 
-### Q2: How do you handle errors in Node.js?
-**A:**
+</details>
+
+### Q2. How do you handle errors in Node.js?
+
+<details>
+<summary>Answer</summary>
+
 1. **try/catch** for synchronous code and async/await
 2. **`.catch()`** for Promise chains
 3. **Error-first callbacks** (legacy pattern)
@@ -294,7 +410,7 @@ Promise.resolve().then(() => console.log('promise'));
 6. **Unhandled rejections:** `process.on('unhandledRejection', handler)`
 7. **Custom Error classes** for different error types:
 
-```javascript
+```js
 class AppError extends Error {
   constructor(message, statusCode) {
     super(message);
@@ -313,14 +429,21 @@ app.use((err, req, res, next) => {
 });
 ```
 
-### Q3: What are Streams in Node.js?
-**A:** Streams process data in chunks without loading everything into memory.
+</details>
+
+### Q3. What are Streams in Node.js?
+
+<details>
+<summary>Answer</summary>
+
+Streams process data in chunks without loading everything into memory.
+
 - **Readable** — reading data (fs.createReadStream, HTTP request)
 - **Writable** — writing data (fs.createWriteStream, HTTP response)
 - **Duplex** — both read and write (TCP socket)
 - **Transform** — modify data while reading/writing (gzip compression)
 
-```javascript
+```js
 const readable = fs.createReadStream('large-file.csv');
 const writable = fs.createWriteStream('output.csv');
 const transform = new Transform({
@@ -331,14 +454,24 @@ const transform = new Transform({
 readable.pipe(transform).pipe(writable);
 ```
 
-### Q4: What is the difference between `process.nextTick()` and `setImmediate()`?
-**A:** 
+</details>
+
+### Q4. What is the difference between `process.nextTick()` and `setImmediate()`?
+
+<details>
+<summary>Answer</summary>
+
 - `process.nextTick()` — fires BEFORE the event loop continues (microtask queue, after current operation)
 - `setImmediate()` — fires in the CHECK phase of the event loop (after Poll phase)
 - `nextTick` can starve I/O if used recursively; `setImmediate` is I/O-friendly
 
-### Q5: How do you scale a Node.js application?
-**A:**
+</details>
+
+### Q5. How do you scale a Node.js application?
+
+<details>
+<summary>Answer</summary>
+
 1. **Cluster module** — fork worker processes per CPU core
 2. **PM2** — process manager with load balancing
 3. **Horizontal scaling** — multiple instances behind a load balancer
@@ -347,14 +480,21 @@ readable.pipe(transform).pipe(writable);
 6. **Caching** — Redis for frequently accessed data
 7. **Database optimization** — indexing, connection pooling, read replicas
 
-### Q6: Explain middleware in Express.js.
-**A:** Middleware functions have access to `req`, `res`, `next`. They execute sequentially and can:
+</details>
+
+### Q6. Explain middleware in Express.js
+
+<details>
+<summary>Answer</summary>
+
+Middleware functions have access to `req`, `res`, `next`. They execute sequentially and can:
+
 - Execute code
 - Modify request/response
 - End the request-response cycle
 - Call `next()` to pass control
 
-```javascript
+```js
 // Auth middleware
 const authenticate = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
@@ -370,21 +510,32 @@ const authenticate = (req, res, next) => {
 app.use('/api', authenticate);
 ```
 
-### Q7: How do you implement JWT authentication?
-**A:**
+</details>
+
+### Q7. How do you implement JWT authentication?
+
+<details>
+<summary>Answer</summary>
+
 1. User logs in with credentials
 2. Server validates, generates JWT with `jwt.sign(payload, secret, { expiresIn })`
 3. Client stores token (httpOnly cookie preferred over localStorage)
 4. Client sends token in `Authorization: Bearer <token>` header
 5. Server middleware verifies with `jwt.verify(token, secret)`
 
-**JWT Components:** Header (algo + type) . Payload (claims) . Signature  
+**JWT Components:** Header (algo + type) . Payload (claims) . Signature\
 **How to invalidate JWT?** Token blacklist in Redis, short expiry + refresh tokens, or token versioning in DB.
 
-### Q8: What is connection pooling? Why is it important?
-**A:** Connection pooling maintains a cache of database connections that can be reused. Instead of opening/closing connections for each query, requests borrow from the pool and return after use. This reduces connection overhead, improves response times, and prevents database connection exhaustion.
+</details>
 
-```javascript
+### Q8. What is connection pooling? Why is it important?
+
+<details>
+<summary>Answer</summary>
+
+Connection pooling maintains a cache of database connections that can be reused. Instead of opening/closing connections for each query, requests borrow from the pool and return after use. This reduces connection overhead, improves response times, and prevents database connection exhaustion.
+
+```js
 const pool = mysql.createPool({
   host: 'localhost',
   user: 'root',
@@ -395,24 +546,35 @@ const pool = mysql.createPool({
 });
 ```
 
----
+</details>
 
 ## 7. React.js – Technical Questions
 
-### Q1: Explain the Virtual DOM and Reconciliation.
-**A:** React maintains a virtual DOM (JS object tree). When state changes:
+### Q1. Explain the Virtual DOM and Reconciliation
+
+<details>
+<summary>Answer</summary>
+
+React maintains a virtual DOM (JS object tree). When state changes:
+
 1. React creates a new virtual DOM tree
 2. **Diffing algorithm** compares new tree with old tree
 3. Identifies minimal changes needed
 4. **Batches** DOM updates and applies them in one go
 
 **Reconciliation rules:**
+
 - Different element types → tear down old tree, build new
 - Same type → keep node, update attributes
 - Keys help React identify which items changed in lists
 
-### Q2: Explain React Hooks — useState, useEffect, useRef, useMemo, useCallback.
-**A:**
+</details>
+
+### Q2. Explain React Hooks — useState, useEffect, useRef, useMemo, useCallback
+
+<details>
+<summary>Answer</summary>
+
 - **useState** — adds state to functional components
 - **useEffect** — side effects (data fetching, subscriptions). Cleanup via return function. Dependency array controls when it fires.
 - **useRef** — mutable ref that persists across renders without causing re-render
@@ -420,38 +582,60 @@ const pool = mysql.createPool({
 - **useCallback** — memoizes function references; prevents unnecessary child re-renders
 - **useContext** — access context values without prop drilling
 
-```javascript
+```js
 // useMemo vs useCallback
 const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 const memoizedCallback = useCallback(() => handleClick(id), [id]);
 ```
 
-### Q3: What causes unnecessary re-renders? How to optimize?
-**A:**
+</details>
+
+### Q3. What causes unnecessary re-renders? How to optimize?
+
+<details>
+<summary>Answer</summary>
+
 **Causes:** Parent re-renders, new object/array references in props, inline function creation, context value changes
 
 **Solutions:**
+
 1. `React.memo()` — skip re-render if props unchanged
 2. `useMemo` / `useCallback` — stable references
 3. State lifting / co-locating state closer to where it's used
 4. Memoize context values
 5. Use `React.lazy` + `Suspense` for code splitting
 
-### Q4: What is the difference between controlled and uncontrolled components?
-**A:**
+</details>
+
+### Q4. What is the difference between controlled and uncontrolled components?
+
+<details>
+<summary>Answer</summary>
+
 - **Controlled:** React manages form state via `useState`. Value set by state, updated via onChange.
 - **Uncontrolled:** DOM manages form state. Use `useRef` to access values. Less React-idiomatic.
 
-### Q5: Explain React Context vs Redux. When to use which?
-**A:**
+</details>
+
+### Q5. Explain React Context vs Redux. When to use which?
+
+<details>
+<summary>Answer</summary>
+
 - **Context:** Built-in, good for low-frequency updates (theme, locale, auth). Re-renders ALL consumers on change.
 - **Redux:** External library, optimized for high-frequency updates. Selector-based rendering, DevTools, middleware, time-travel debugging.
 - **Rule of thumb:** Context for simple shared state, Redux for complex state with many actions/reducers.
 
-### Q6: What are custom hooks? When do you create them?
-**A:** Custom hooks extract reusable stateful logic into functions prefixed with `use`.
+</details>
 
-```javascript
+### Q6. What are custom hooks? When do you create them?
+
+<details>
+<summary>Answer</summary>
+
+Custom hooks extract reusable stateful logic into functions prefixed with `use`.
+
+```js
 function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -471,20 +655,29 @@ function useFetch(url) {
 }
 ```
 
-### Q7: What is the difference between useEffect and useLayoutEffect?
-**A:**
+</details>
+
+### Q7. What is the difference between useEffect and useLayoutEffect?
+
+<details>
+<summary>Answer</summary>
+
 - `useEffect` — runs asynchronously AFTER paint (non-blocking)
 - `useLayoutEffect` — runs synchronously AFTER DOM mutations but BEFORE paint (blocking)
 - Use `useLayoutEffect` for DOM measurements or to prevent visual flickering
 
----
+</details>
 
 ## 8. TypeScript – Technical Questions
 
-### Q1: What are Generics? Why use them?
-**A:** Generics provide type-safe reusable code without losing type information.
+### Q1. What are Generics? Why use them?
 
-```typescript
+<details>
+<summary>Answer</summary>
+
+Generics provide type-safe reusable code without losing type information.
+
+```ts
 function getFirst<T>(arr: T[]): T | undefined {
   return arr[0];
 }
@@ -492,8 +685,13 @@ getFirst<number>([1, 2, 3]); // number
 getFirst<string>(['a', 'b']); // string
 ```
 
-### Q2: Explain `interface` vs `type` in TypeScript.
-**A:**
+</details>
+
+### Q2. Explain `interface` vs `type` in TypeScript
+
+<details>
+<summary>Answer</summary>
+
 | Feature | Interface | Type |
 |---------|-----------|------|
 | Extend | `extends` keyword | `&` intersection |
@@ -502,8 +700,13 @@ getFirst<string>(['a', 'b']); // string
 | Primitive aliases | No | Yes |
 | Use for | Object shapes, class contracts | Unions, computed types, primitives |
 
-### Q3: What are Utility Types?
-**A:**
+</details>
+
+### Q3. What are Utility Types?
+
+<details>
+<summary>Answer</summary>
+
 - `Partial<T>` — all properties optional
 - `Required<T>` — all properties required
 - `Pick<T, K>` — select specific properties
@@ -512,10 +715,16 @@ getFirst<string>(['a', 'b']); // string
 - `Readonly<T>` — all properties readonly
 - `ReturnType<T>` — extract return type of function
 
-### Q4: What is Type Narrowing?
-**A:** Refining types within conditional blocks using type guards.
+</details>
 
-```typescript
+### Q4. What is Type Narrowing?
+
+<details>
+<summary>Answer</summary>
+
+Refining types within conditional blocks using type guards.
+
+```ts
 function process(value: string | number) {
   if (typeof value === 'string') {
     // TypeScript knows value is string here
@@ -525,58 +734,114 @@ function process(value: string | number) {
 }
 ```
 
----
+</details>
 
 ## 9. AWS – Cloud Questions
 
-### Q1: Explain AWS Lambda. How did you use it in your projects?
-**A:** Lambda is serverless compute — runs code without managing servers, scales automatically, pay per execution.
+### Q1. Explain AWS Lambda. How did you use it in your projects?
+
+<details>
+<summary>Answer</summary>
+
+Lambda is serverless compute — runs code without managing servers, scales automatically, pay per execution.
 
 "At Reapmind, I migrated our Node.js application from EC2 to Lambda, which enhanced scalability and reduced infrastructure costs. I used AWS Serverless Framework to manage the CI/CD pipeline. At Iprogrammer (UTEC), Lambda handled event-driven processing for the construction management system."
 
-### Q2: How does API Gateway work with Lambda?
-**A:** API Gateway is the front door for Lambda. Client → API Gateway (routes, auth, rate limiting, CORS) → triggers Lambda → returns response. Supports REST and WebSocket APIs.
+</details>
 
-### Q3: Explain S3 use cases.
-**A:** Object storage for static assets, file uploads, backups, static website hosting, data lake storage. At UTEC, we used S3 for storing construction documents and assets. Features: versioning, lifecycle policies, cross-region replication, presigned URLs.
+### Q2. How does API Gateway work with Lambda?
 
-### Q4: How does Redis/ElastiCache improve performance?
-**A:** Redis is an in-memory data store. At UTEC, I used it for:
+<details>
+<summary>Answer</summary>
+
+API Gateway is the front door for Lambda. Client → API Gateway (routes, auth, rate limiting, CORS) → triggers Lambda → returns response. Supports REST and WebSocket APIs.
+
+</details>
+
+### Q3. Explain S3 use cases
+
+<details>
+<summary>Answer</summary>
+
+Object storage for static assets, file uploads, backups, static website hosting, data lake storage. At UTEC, we used S3 for storing construction documents and assets. Features: versioning, lifecycle policies, cross-region replication, presigned URLs.
+
+</details>
+
+### Q4. How does Redis/ElastiCache improve performance?
+
+<details>
+<summary>Answer</summary>
+
+Redis is an in-memory data store. At UTEC, I used it for:
+
 - **Caching** frequently queried data (cut DB latency by 25%)
 - **Session storage** for user sessions
 - **Rate limiting** for APIs
 - **Queue buffers** for background jobs
 
-### Q5: What is CloudFormation?
-**A:** Infrastructure as Code (IaC) — define AWS resources in JSON/YAML templates. "I implemented nested CloudFormation stacks to streamline deployment, reducing deployment time by 40%."
+</details>
 
-### Q6: Explain the difference between EC2, Lambda, and ECS.
-**A:**
+### Q5. What is CloudFormation?
+
+<details>
+<summary>Answer</summary>
+
+Infrastructure as Code (IaC) — define AWS resources in JSON/YAML templates. "I implemented nested CloudFormation stacks to streamline deployment, reducing deployment time by 40%."
+
+</details>
+
+### Q6. Explain the difference between EC2, Lambda, and ECS
+
+<details>
+<summary>Answer</summary>
+
 - **EC2** — virtual servers you manage (OS, scaling, patching)
 - **Lambda** — serverless functions (event-driven, no server management, max 15 min)
 - **ECS** — container orchestration (Docker containers, managed by AWS)
 - Choose Lambda for short-lived, event-driven tasks; EC2 for long-running processes; ECS for containerized apps.
 
-### Q7: What is VPC? Why is it important?
-**A:** Virtual Private Cloud — isolated network within AWS. Controls inbound/outbound traffic via Security Groups and NACLs. Enables private subnets for databases, public subnets for web servers.
+</details>
 
-### Q8: How did you use OpenSearch in your projects?
-**A:** "At UTEC, we integrated OpenSearch (managed ELK stack) for full-text search across construction data. I designed the index mappings, implemented search queries with filtering and aggregations, and optimized query performance — reducing search response times by 30%. Used analyzers for multi-language support."
+### Q7. What is VPC? Why is it important?
 
----
+<details>
+<summary>Answer</summary>
+
+Virtual Private Cloud — isolated network within AWS. Controls inbound/outbound traffic via Security Groups and NACLs. Enables private subnets for databases, public subnets for web servers.
+
+</details>
+
+### Q8. How did you use OpenSearch in your projects?
+
+<details>
+<summary>Answer</summary>
+
+"At UTEC, we integrated OpenSearch (managed ELK stack) for full-text search across construction data. I designed the index mappings, implemented search queries with filtering and aggregations, and optimized query performance — reducing search response times by 30%. Used analyzers for multi-language support."
+
+</details>
 
 ## 10. Database – MySQL & MongoDB
 
-### Q1: Explain different types of JOINs.
-**A:**
+### Q1. Explain different types of JOINs
+
+<details>
+<summary>Answer</summary>
+
 - **INNER JOIN** — only matching rows from both tables
 - **LEFT JOIN** — all rows from left + matching from right (NULL if no match)
 - **RIGHT JOIN** — all rows from right + matching from left
 - **FULL OUTER JOIN** — all rows from both (MySQL doesn't support, simulate with UNION)
 - **CROSS JOIN** — cartesian product
 
-### Q2: What is indexing? Types of indexes?
-**A:** Index is a data structure (B-tree/Hash) that speeds up data retrieval at the cost of write performance and storage.
+</details>
+
+### Q2. What is indexing? Types of indexes?
+
+<details>
+<summary>Answer</summary>
+
+Index is a data structure (B-tree/Hash) that speeds up data retrieval at the cost of write performance and storage.
+
 - **Primary Key Index** — unique, clustered
 - **Unique Index** — enforces uniqueness
 - **Composite Index** — multiple columns (leftmost prefix rule)
@@ -588,16 +853,28 @@ CREATE INDEX idx_user_email ON users(email);
 EXPLAIN SELECT * FROM users WHERE email = 'test@test.com';
 ```
 
-### Q3: What are ACID properties?
-**A:**
+</details>
+
+### Q3. What are ACID properties?
+
+<details>
+<summary>Answer</summary>
+
 - **Atomicity** — all or nothing (transaction completes fully or rolls back)
 - **Consistency** — database goes from one valid state to another
 - **Isolation** — concurrent transactions don't interfere
 - **Durability** — committed data persists even after crash
 
-### Q4: Explain MongoDB aggregation pipeline.
-**A:** A series of stages that transform documents:
-```javascript
+</details>
+
+### Q4. Explain MongoDB aggregation pipeline
+
+<details>
+<summary>Answer</summary>
+
+A series of stages that transform documents:
+
+```js
 db.orders.aggregate([
   { $match: { status: 'completed' } },
   { $group: { _id: '$userId', total: { $sum: '$amount' } } },
@@ -605,16 +882,27 @@ db.orders.aggregate([
   { $limit: 10 }
 ]);
 ```
+
 Common stages: `$match`, `$group`, `$project`, `$sort`, `$lookup` (join), `$unwind`, `$addFields`
 
-### Q5: SQL vs NoSQL — when to use which?
-**A:**
+</details>
+
+### Q5. SQL vs NoSQL — when to use which?
+
+<details>
+<summary>Answer</summary>
+
 - **SQL (MySQL):** Structured data, complex queries, ACID required, relationships (e-commerce, banking)
 - **NoSQL (MongoDB):** Flexible schema, horizontal scaling, document-based, rapid iteration (CMS, IoT, real-time apps)
 - "At UTEC I used **MySQL** for structured construction data with complex relationships, and at Reapmind I used **MongoDB** for flexible document storage in the health platform."
 
-### Q6: How do you optimize slow queries?
-**A:**
+</details>
+
+### Q6. How do you optimize slow queries?
+
+<details>
+<summary>Answer</summary>
+
 1. Use `EXPLAIN` to analyze query plan
 2. Add proper indexes (composite indexes for multi-column WHERE)
 3. Avoid `SELECT *` — select only needed columns
@@ -624,12 +912,15 @@ Common stages: `$match`, `$group`, `$project`, `$sort`, `$lookup` (join), `$unwi
 7. Avoid N+1 queries
 8. Denormalize when read-heavy
 
----
+</details>
 
 ## 11. System Design Questions
 
-### Q1: Design a URL Shortener (like bit.ly)
-**A:**
+### Q1. Design a URL Shortener (like bit.ly)
+
+<details>
+<summary>Answer</summary>
+
 - **Requirements:** Shorten URL, redirect to original, analytics, expiration
 - **API:** `POST /shorten { url }` → returns short code; `GET /:code` → 301 redirect
 - **Storage:** Key-value (code → URL). Use Base62 encoding of auto-increment ID or random hash
@@ -637,15 +928,27 @@ Common stages: `$match`, `$group`, `$project`, `$sort`, `$lookup` (join), `$unwi
 - **Collision handling:** Check existence, retry with new code
 - **Analytics:** Log clicks asynchronously via message queue (SQS)
 
-### Q2: Design a Real-time Notification System
-**A:**
+</details>
+
+### Q2. Design a Real-time Notification System
+
+<details>
+<summary>Answer</summary>
+
 - **Push methods:** WebSockets (real-time), SSE (server-sent events), push notifications
 - **Architecture:** API Server → Message Queue (SQS/SNS) → Notification Service → Delivery (Socket/Email/SMS)
 - **Storage:** User preferences in DB, notification log
 - **Scale:** Fan-out on write for small friend lists, fan-out on read for large
 
-### Q3: How would you design the UTEC system you built?
-**A:** "UTEC is a construction management system. 
+</details>
+
+### Q3. How would you design the UTEC system you built?
+
+<details>
+<summary>Answer</summary>
+
+"UTEC is a construction management system.
+
 - **Architecture:** Microservices on AWS (Lambda + API Gateway)
 - **Data layer:** MySQL for relational data (projects, users, tasks), S3 for documents, OpenSearch for search
 - **Caching:** Redis (ElastiCache) for frequently accessed data
@@ -654,29 +957,40 @@ Common stages: `$match`, `$group`, `$project`, `$sort`, `$lookup` (join), `$unwi
 - **Security:** IAM roles, Security Groups, VAPT-certified
 - **Deployment:** Nested CloudFormation stacks for IaC"
 
-### Q4: How do you handle API rate limiting?
-**A:**
+</details>
+
+### Q4. How do you handle API rate limiting?
+
+<details>
+<summary>Answer</summary>
+
 - **Token Bucket** or **Sliding Window** algorithm
 - Store in Redis: key = user/IP, value = request count with TTL
 - Return 429 Too Many Requests with Retry-After header
 - API Gateway native rate limiting
 
-### Q5: Explain Caching Strategies.
-**A:**
+</details>
+
+### Q5. Explain Caching Strategies
+
+<details>
+<summary>Answer</summary>
+
 - **Cache-aside (Lazy loading):** App checks cache → miss → query DB → populate cache
 - **Write-through:** App writes to cache + DB simultaneously
 - **Write-behind:** App writes to cache, cache async writes to DB
 - **TTL-based invalidation:** Set expiration time
 - "At UTEC, I used cache-aside with Redis. Cache hit ratio was ~85%, reducing DB load significantly."
 
----
+</details>
 
 ## 12. DSA / Coding Questions
 
 > Infosys L2 may ask 1-2 coding problems. Focus on these patterns:
 
 ### Two Sum (Most commonly asked at Infosys)
-```javascript
+
+```js
 function twoSum(nums, target) {
   const map = new Map();
   for (let i = 0; i < nums.length; i++) {
@@ -689,7 +1003,8 @@ function twoSum(nums, target) {
 ```
 
 ### Reverse a String
-```javascript
+
+```js
 function reverseString(str) {
   return str.split('').reverse().join('');
 }
@@ -702,7 +1017,8 @@ function reverseManual(str) {
 ```
 
 ### Check Palindrome
-```javascript
+
+```js
 function isPalindrome(str) {
   const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
   let left = 0, right = cleaned.length - 1;
@@ -715,7 +1031,8 @@ function isPalindrome(str) {
 ```
 
 ### Fibonacci (Iterative & Recursive)
-```javascript
+
+```js
 // Iterative O(n)
 function fibonacci(n) {
   if (n <= 1) return n;
@@ -726,7 +1043,8 @@ function fibonacci(n) {
 ```
 
 ### Find Duplicates in Array
-```javascript
+
+```js
 function findDuplicates(arr) {
   const seen = new Set();
   const duplicates = new Set();
@@ -739,7 +1057,8 @@ function findDuplicates(arr) {
 ```
 
 ### Merge Two Sorted Arrays
-```javascript
+
+```js
 function mergeSorted(a, b) {
   const result = [];
   let i = 0, j = 0;
@@ -752,7 +1071,8 @@ function mergeSorted(a, b) {
 ```
 
 ### FlattenArray (commonly asked for JS roles)
-```javascript
+
+```js
 function flatten(arr) {
   return arr.reduce((acc, item) =>
     acc.concat(Array.isArray(item) ? flatten(item) : item), []);
@@ -761,7 +1081,8 @@ function flatten(arr) {
 ```
 
 ### Debounce Implementation (Polyfill)
-```javascript
+
+```js
 function debounce(fn, delay) {
   let timer;
   return function(...args) {
@@ -775,30 +1096,69 @@ function debounce(fn, delay) {
 
 ## 13. Behavioral / HR Questions
 
-### Q1: Why Infosys?
-**A:** "Infosys is a global leader in digital transformation. The scale of projects, investment in innovation, and the opportunity to work on large enterprise-level systems is very appealing. I admire Infosys's training culture and the emphasis on continuous learning. Also, being based in Pune-Hinjewadi, it's a great fit for me geographically."
+### Q1. Why Infosys?
 
-### Q2: Tell me about a conflict with a team member and how you resolved it.
-**A:** "At Iprogrammer during the UTEC project, a junior developer and I had different views on the database schema design. He wanted a more normalized approach while I preferred some strategic denormalization for read performance. I proposed we benchmark both approaches with realistic data volumes. The results showed my approach was 3x faster for our read-heavy use case. He appreciated the data-driven approach, and we documented the decision for the team."
+<details>
+<summary>Answer</summary>
 
-### Q3: Tell me about a time you failed.
-**A:** "Early in the UTEC project, I underestimated the complexity of integrating a third-party logistics API. I committed to a 2-week timeline but the API documentation was outdated and had undocumented rate limits. I missed the deadline by a week. I learned to always do a thorough API spike/POC before committing to timelines, and now I always add buffer time for third-party integrations."
+"Infosys is a global leader in digital transformation. The scale of projects, investment in innovation, and the opportunity to work on large enterprise-level systems is very appealing. I admire Infosys's training culture and the emphasis on continuous learning. Also, being based in Pune-Hinjewadi, it's a great fit for me geographically."
 
-### Q4: How do you handle pressure/tight deadlines?
-**A:** "I prioritize ruthlessly — identify what's critical for the release vs what can be deferred. I communicate early with stakeholders if a deadline is at risk. During the P&G migration, we had a tight deadline to sync product catalogs. I broke the work into parallelizable tasks, delegated where possible, and we delivered on time by focusing on the critical path."
+</details>
 
-### Q5: Where do you see yourself in 5 years?
-**A:** "I see myself growing into a technical architect or engineering manager role, leading larger teams and making high-impact architectural decisions. I want to deepen my expertise in system design and cloud architecture while continuing to stay hands-on with code."
+### Q2. Tell me about a conflict with a team member and how you resolved it
 
-### Q6: What are your strengths and weaknesses?
-**A:**
+<details>
+<summary>Answer</summary>
+
+"At Iprogrammer during the UTEC project, a junior developer and I had different views on the database schema design. He wanted a more normalized approach while I preferred some strategic denormalization for read performance. I proposed we benchmark both approaches with realistic data volumes. The results showed my approach was 3x faster for our read-heavy use case. He appreciated the data-driven approach, and we documented the decision for the team."
+
+</details>
+
+### Q3. Tell me about a time you failed
+
+<details>
+<summary>Answer</summary>
+
+"Early in the UTEC project, I underestimated the complexity of integrating a third-party logistics API. I committed to a 2-week timeline but the API documentation was outdated and had undocumented rate limits. I missed the deadline by a week. I learned to always do a thorough API spike/POC before committing to timelines, and now I always add buffer time for third-party integrations."
+
+</details>
+
+### Q4. How do you handle pressure/tight deadlines?
+
+<details>
+<summary>Answer</summary>
+
+"I prioritize ruthlessly — identify what's critical for the release vs what can be deferred. I communicate early with stakeholders if a deadline is at risk. During the P&G migration, we had a tight deadline to sync product catalogs. I broke the work into parallelizable tasks, delegated where possible, and we delivered on time by focusing on the critical path."
+
+</details>
+
+### Q5. Where do you see yourself in 5 years?
+
+<details>
+<summary>Answer</summary>
+
+"I see myself growing into a technical architect or engineering manager role, leading larger teams and making high-impact architectural decisions. I want to deepen my expertise in system design and cloud architecture while continuing to stay hands-on with code."
+
+</details>
+
+### Q6. What are your strengths and weaknesses?
+
+<details>
+<summary>Answer</summary>
+
 - **Strengths:** Strong problem-solving skills, architectural thinking, ability to optimize performance, and mentoring ability
 - **Weakness:** "I tend to over-engineer solutions sometimes. I've been actively working on this by following the YAGNI principle — You Aren't Gonna Need It — and validating requirements before building."
 
-### Q7: Do you have any notice period? When can you join?
-**A:** Be honest about your current notice period. Infosys typically expects 30-60 days. If you can negotiate early release, mention it.
+</details>
 
----
+### Q7. Do you have any notice period? When can you join?
+
+<details>
+<summary>Answer</summary>
+
+Be honest about your current notice period. Infosys typically expects 30-60 days. If you can negotiate early release, mention it.
+
+</details>
 
 ## 14. Questions to Ask the Interviewer
 
@@ -815,6 +1175,7 @@ function debounce(fn, delay) {
 ## 15. Quick Revision Cheatsheet
 
 ### JavaScript Quick Hits
+
 | Concept | One-liner |
 |---------|-----------|
 | Closure | Function + its outer scope variables |
@@ -826,6 +1187,7 @@ function debounce(fn, delay) {
 | Destructuring | Extract values: `const {a, b} = obj;` |
 
 ### Node.js Quick Hits
+
 | Concept | One-liner |
 |---------|-----------|
 | Event Loop Phases | Timers → Pending → Poll → Check → Close |
@@ -835,6 +1197,7 @@ function debounce(fn, delay) {
 | Error Handling | Async: try/catch, Express: error middleware |
 
 ### React Quick Hits
+
 | Concept | One-liner |
 |---------|-----------|
 | Virtual DOM | JS representation of DOM, diffed for minimal updates |
@@ -845,6 +1208,7 @@ function debounce(fn, delay) {
 | Keys | Help React identify changed list items |
 
 ### AWS Quick Hits
+
 | Service | Purpose |
 |---------|---------|
 | Lambda | Serverless functions |
@@ -859,6 +1223,7 @@ function debounce(fn, delay) {
 | IAM | Access management |
 
 ### Impact Numbers to Remember (from your resume)
+
 - 50% faster processing (BigCommerce → Shopify batch operations)
 - 40% reduction in API response times (pagination + parallel fetch)
 - 30% faster search queries (OpenSearch at UTEC)
@@ -871,7 +1236,7 @@ function debounce(fn, delay) {
 
 ---
 
-## 🔥 TONIGHT'S PRIORITY STUDY ORDER (3-4 hours max)
+## TONIGHT'S PRIORITY STUDY ORDER (3-4 hours max)
 
 1. **Practice self-introduction out loud** (15 min) — Section 3
 2. **Resume-based Q&A** (30 min) — Section 4 (most likely to be asked)
@@ -887,7 +1252,7 @@ function debounce(fn, delay) {
 
 ---
 
-## ✅ FINAL REMINDERS
+## Final reminders
 
 - Sleep well tonight — a rested mind > cramming
 - Arrive by 9:30 AM
@@ -899,3 +1264,11 @@ function debounce(fn, delay) {
 - Emergency contact: 1800 419 5477
 
 **All the best, Onkar! You've got this! 🚀**
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

@@ -2,13 +2,14 @@
 title: Databases — 20 Q&A + 6 SQL Drills to Cloud & DevOps — AWS-Native, GCP-Ready
 description: 'Part 3 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Databases — 20 Q&A + 6 SQL Drills; React + Build Tools Refresher; Clou…'
 tags: [company, prep]
+status: active
 updated: 2026-08-19
 part: 3/4
 ---
 
 # Databases — 20 Q&A + 6 SQL Drills to Cloud & DevOps — AWS-Native, GCP-Ready
 
-## 6. 🗄️ Databases — 20 Q&A + 6 SQL Drills
+## 6. Databases — 20 Q&A + 6 SQL Drills
 
 **Working schema for all examples (also used in the drills):**
 
@@ -34,24 +35,51 @@ CREATE TABLE transactions (
 
 ### 6A. MySQL (Q1–Q8)
 
-**Q1: Explain the join types with this schema.**
-- `INNER JOIN` — only matching rows both sides: *users who have transactions*.
-- `LEFT JOIN` — all left rows, NULLs where no match: *all users incl. those with zero txns* (basis of drill D3).
+#### Q1. Explain the join types with this schema
+
+<details>
+<summary>Answer</summary>
+
+- `INNER JOIN` — only matching rows both sides: _users who have transactions_.
+- `LEFT JOIN` — all left rows, NULLs where no match: _all users incl. those with zero txns_ (basis of drill D3).
 - `RIGHT JOIN` — mirror of LEFT (rarely written; re-order tables instead).
 - `CROSS JOIN` — cartesian product (every user × every status, for report scaffolding).
 - `SELF JOIN` — table joined to itself (a txn to its refund parent).
 Interview reflex: "users **without** transactions" = `LEFT JOIN … WHERE t.id IS NULL` or `NOT EXISTS` — say both, prefer `NOT EXISTS` on big tables (stops at first match, no NULL surprises).
 
-**Q2: How does MySQL indexing actually work?**
+</details>
+
+#### Q2. How does MySQL indexing actually work?
+
+<details>
+<summary>Answer</summary>
+
 InnoDB indexes are **B+trees**. The **clustered index** = the table itself, ordered by primary key (why PK choice matters; why UUIDv4 PKs fragment pages — use `AUTO_INCREMENT` or time-ordered ids). **Secondary indexes** store the indexed columns + the PK, requiring a second lookup unless the index **covers** the query. **Composite indexes** obey the **leftmost-prefix rule**: `(user_id, created_at)` serves `WHERE user_id = ?` and `WHERE user_id = ? AND created_at > ?` but **not** `WHERE created_at > ?` alone. Range column goes **last**. A **covering index** (all selected columns in the index) skips the table entirely — `EXPLAIN` shows `Using index`. Costs: writes maintain every index; don't index low-cardinality columns alone (`status` — but `(status, created_at)` for sweeper queries is fine).
 
-**Q3: How do you diagnose a slow query?**
+</details>
+
+#### Q3. How do you diagnose a slow query?
+
+<details>
+<summary>Answer</summary>
+
 `EXPLAIN` (or `EXPLAIN ANALYZE` in 8.0 for actual timings): read **type** (`const` > `ref` > `range` > `index` ≫ `ALL` = full scan), **key** (index chosen — or NULL 🚨), **rows** (estimate), **Extra** (`Using filesort`/`Using temporary` = sort/group not served by an index). Process: slow-query log → `EXPLAIN` → check leftmost-prefix fit → add/adjust composite index → re-explain. Real causes I've hit: function on an indexed column (`DATE(created_at) = …` kills the index — rewrite as a range), leading-wildcard `LIKE '%x'`, implicit type conversion (string column, numeric literal), `OFFSET 100000` pagination (Q7).
 
-**Q4: What do transactions guarantee? (ACID, InnoDB specifics)**
+</details>
+
+#### Q4. What do transactions guarantee? (ACID, InnoDB specifics)
+
+<details>
+<summary>Answer</summary>
+
 **A**tomicity — all-or-nothing via undo logs; **C**onsistency — constraints hold at commit; **I**solation — Q5; **D**urability — redo log (WAL) fsync'd at commit. Node usage: get one connection from the pool, `BEGIN` … `COMMIT`/`ROLLBACK` in `finally`, **never** interleave two logical flows on one connection. Fintech reflex: debit + ledger entries + state transition = one transaction (§5.4/§5.5); cross-service consistency = outbox pattern, not distributed transactions.
 
-**Q5: Isolation levels — differences, anomalies, and what a payments system uses.**
+</details>
+
+#### Q5. Isolation levels — differences, anomalies, and what a payments system uses
+
+<details>
+<summary>Answer</summary>
 
 | Level | Prevents | Still allows | Note |
 |---|---|---|---|
@@ -62,10 +90,22 @@ InnoDB indexes are **B+trees**. The **clustered index** = the table itself, orde
 
 The anomaly to narrate: **lost update** — two concurrent "read balance 500, subtract 300, write" flows both succeed → balance −100 in effect. MVCC alone doesn't stop it. Fixes: `SELECT … FOR UPDATE` (pessimistic row lock), atomic single statement (`UPDATE wallet SET bal = bal - 300 WHERE user_id = ? AND bal >= 300` + check affectedRows), or optimistic versioning (`WHERE version = ?`). In payments: atomic conditional UPDATE first, `FOR UPDATE` when multi-row invariants require it.
 
-**Q6: How do deadlocks happen and how do you handle them?**
+</details>
+
+#### Q6. How do deadlocks happen and how do you handle them?
+
+<details>
+<summary>Answer</summary>
+
 Two transactions acquire row locks in opposite orders (T1 locks A then wants B; T2 locks B then wants A). InnoDB detects and kills one (`ER_LOCK_DEADLOCK 1213`). Prevention: lock rows in a **canonical order** (sort ids before multi-row updates), keep transactions short (no external API calls inside a transaction — the classic payments bug: calling the PSP while holding row locks), use conditional atomic updates over read-modify-write. Handling: deadlock errors are **retryable by design** — wrap in a small retry (3 attempts, jitter). Saying "1213 is normal at scale; you retry" is a senior tell.
 
-**Q7: OFFSET pagination is slow on big tables. What do you use?**
+</details>
+
+#### Q7. OFFSET pagination is slow on big tables. What do you use?
+
+<details>
+<summary>Answer</summary>
+
 `LIMIT 20 OFFSET 100000` reads and discards 100 020 rows — O(offset), and rows shift between pages. **Keyset (cursor) pagination:**
 
 ```sql
@@ -78,15 +118,32 @@ LIMIT 20;   -- walks idx_user_created directly; O(page) regardless of depth
 
 `id` in the tuple breaks `created_at` ties (stable order). API shape: return `next_cursor` (base64 of `created_at|id`). This is the pagination used in machine-coding task §9-MC3.
 
-**Q8: Design review: what's right/wrong with the `transactions` table above?**
+</details>
+
+#### Q8. Design review: what's right/wrong with the `transactions` table above?
+
+<details>
+<summary>Answer</summary>
+
 Right: integer paise; `txn_ref UNIQUE` (idempotent inserts — duplicate webhook = constraint violation, not double row); composite indexes matching the two hot queries (user history; status sweepers); FK for integrity. Would add at scale: `updated_at`, append-only `transaction_events` audit table (§5.4), partitioning by month once past ~100M rows (archival + recon jobs scan bounded partitions), and read replicas for reporting with the caveat of **replica lag** (never read your own writes from a replica right after payment — bad UX bug worth mentioning).
+
+</details>
 
 ### 6B. MongoDB (Q9–Q14)
 
-**Q9: When Mongo over MySQL (and the reverse)?**
+#### Q9. When Mongo over MySQL (and the reverse)?
+
+<details>
+<summary>Answer</summary>
+
 Mongo: flexible/evolving schema (bill formats differ per biller!), document-shaped reads (fetch user's whole card profile in one doc), horizontal scale via native sharding, high-volume event/log data. MySQL: relational integrity, multi-row invariants, mature transactional semantics — **the ledger and transactions live in MySQL; biller metadata, notification templates, user-preference docs can live in Mongo.** Answer with a split like that rather than a winner — CheQ's JD lists both, which tells you they run both.
 
-**Q10: Write an aggregation: monthly successful spend per user, top 5, last 90 days.**
+</details>
+
+#### Q10. Write an aggregation: monthly successful spend per user, top 5, last 90 days
+
+<details>
+<summary>Answer</summary>
 
 ```js
 db.transactions.aggregate([
@@ -105,39 +162,98 @@ db.transactions.aggregate([
 
 Say the optimization rule: `$match`/`$sort` early so they ride indexes; `$project` late; check with `.explain()`; `allowDiskUse` for big groups.
 
-**Q11: Mongo indexing — what's different from MySQL?**
+</details>
+
+#### Q11. Mongo indexing — what's different from MySQL?
+
+<details>
+<summary>Answer</summary>
+
 Same B-tree idea, same leftmost-prefix logic, plus the **ESR rule** for compound indexes: **E**quality fields, then **S**ort fields, then **R**ange fields — `{ userId: 1, createdAt: -1 }` for "user's txns newest-first." Mongo extras worth naming: **TTL indexes** (`expireAfterSeconds` — auto-purge OTPs/sessions), **partial indexes** (`{ status: 1 }` only where `status: 'PENDING'` — tiny index for the sweeper), **unique** (idempotency keys), **text/wildcard**. Watch: index builds on huge collections (rolling builds), and the same write-cost trade-off as MySQL.
 
-**Q12: Embed or reference? Give the decision rule.**
-**Embed** what you read together and what has bounded size (a bill's line items, a user's notification preferences). **Reference** what grows without bound or is queried independently (a user's transactions — unbounded array in the user doc is the classic 16MB-document-limit horror story). Rules of thumb: 1:few → embed; 1:many-unbounded → reference; many:many → reference; "data that's accessed together should be stored together" but never unbounded arrays. Denormalize read-hot snapshot fields (store `billerName` in the txn doc at write time — historical correctness is a *feature* in payments: the name at payment time shouldn't change retroactively).
+</details>
 
-**Q13: Do MongoDB transactions exist? Would you use them?**
+#### Q12. Embed or reference? Give the decision rule
+
+<details>
+<summary>Answer</summary>
+
+**Embed** what you read together and what has bounded size (a bill's line items, a user's notification preferences). **Reference** what grows without bound or is queried independently (a user's transactions — unbounded array in the user doc is the classic 16MB-document-limit horror story). Rules of thumb: 1:few → embed; 1:many-unbounded → reference; many:many → reference; "data that's accessed together should be stored together" but never unbounded arrays. Denormalize read-hot snapshot fields (store `billerName` in the txn doc at write time — historical correctness is a _feature_ in payments: the name at payment time shouldn't change retroactively).
+
+</details>
+
+#### Q13. Do MongoDB transactions exist? Would you use them?
+
+<details>
+<summary>Answer</summary>
+
 Yes — multi-document ACID transactions since 4.0 (replica sets) / 4.2 (sharded). But they cost: latency, lock contention, 60s default limit. The idiomatic answer: **model so single-document atomicity suffices** (a document updates atomically by itself — put the state + history array in one doc), reach for multi-doc transactions sparingly, and keep the money-critical invariants in MySQL anyway (Q9 split). Knowing they exist but preferring design-around = the senior answer.
 
-**Q14: What are change streams? Where would you use one here?**
+</details>
+
+#### Q14. What are change streams? Where would you use one here?
+
+<details>
+<summary>Answer</summary>
+
 `db.collection.watch()` — a cursor of real-time change events (insert/update/…), built on the oplog, resumable via resume tokens. Uses: cache invalidation (§6-Q18) without app-level hooks, syncing Mongo → OpenSearch (your UTEC search pipeline story: "we did this with a pipeline into OpenSearch"), notifying on payment-status writes. Caveats: needs replica set; consumer must handle resume-token persistence; not a message queue — pair with one for fan-out.
+
+</details>
 
 ### 6C. Redis (Q15–Q20)
 
-**Q15: Why is Redis fast, and which data structures do you actually use?**
+#### Q15. Why is Redis fast, and which data structures do you actually use?
+
+<details>
+<summary>Answer</summary>
+
 In-memory + single-threaded command loop (no lock contention, atomic commands) + efficient structures. Production uses: **string** (cache blobs, counters via `INCR` — rate limits), **hash** (session/user objects, `HINCRBY` for per-field counters), **list** (simple queues, `LPUSH`/`BRPOP`), **set** (dedupe, e.g. processed webhook ids), **sorted set** (leaderboards, sliding-window rate limiter §9-MC1, delayed-job queues by score=timestamp), plus TTLs on everything cacheable. Single-threaded caveat: one `KEYS *` or huge `SMEMBERS` blocks everyone — `SCAN` in production, always.
 
-**Q16: Explain caching patterns — which do you default to?**
+</details>
+
+#### Q16. Explain caching patterns — which do you default to?
+
+<details>
+<summary>Answer</summary>
+
 - **Cache-aside (lazy)** — app reads cache → miss → read DB → `SET` with TTL. Default; resilient (cache down = slow, not wrong). My UTEC pattern.
 - **Read-through / write-through** — cache library sits in line with the DB; writes update both synchronously. Consistent but write-latency cost.
 - **Write-behind** — write to cache, flush to DB async. Fast writes, **data-loss window — disqualified for payments**; fine for view counters.
 Answer shape: "cache-aside with TTL + explicit invalidation on write (Q18); write-through only for read-heavy config; write-behind never for money."
 
-**Q17: How do TTL and eviction work? Which policy would you set?**
-TTL: `SET k v EX 300`, `EXPIRE`, `TTL k`; expiry is lazy (on access) + active sampling. Eviction when `maxmemory` hits: `noeviction` (errors on write — right for Redis-as-store: locks, idempotency keys), `allkeys-lru` (right for pure cache), `volatile-lru/ttl` (mixed workloads, evict only TTL'd keys), `allkeys-lfu` (frequency beats recency for skewed access). Interview answer: **separate Redis instances by role** — cache instance `allkeys-lru`, state instance (locks/idempotency/rate limits) `noeviction` — because one instance mixing both silently evicts your locks under memory pressure. That failure mode is a great story to *predict*.
+</details>
 
-**Q18: Cache invalidation and the stampede problem.**
+#### Q17. How do TTL and eviction work? Which policy would you set?
+
+<details>
+<summary>Answer</summary>
+
+TTL: `SET k v EX 300`, `EXPIRE`, `TTL k`; expiry is lazy (on access) + active sampling. Eviction when `maxmemory` hits: `noeviction` (errors on write — right for Redis-as-store: locks, idempotency keys), `allkeys-lru` (right for pure cache), `volatile-lru/ttl` (mixed workloads, evict only TTL'd keys), `allkeys-lfu` (frequency beats recency for skewed access). Interview answer: **separate Redis instances by role** — cache instance `allkeys-lru`, state instance (locks/idempotency/rate limits) `noeviction` — because one instance mixing both silently evicts your locks under memory pressure. That failure mode is a great story to _predict_.
+
+</details>
+
+#### Q18. Cache invalidation and the stampede problem
+
+<details>
+<summary>Answer</summary>
+
 Invalidation options: TTL (bounded staleness — fine for a credit-score widget), delete-on-write (`DEL user:42:summary` after update; delete, don't set — avoids write races), event-driven (change streams/CDC → invalidator), versioned keys (`user:42:v7` — bump version, old keys age out). **Stampede:** hot key expires → 5 000 concurrent misses hammer MySQL. Fixes: (1) per-key mutex — one rebuilder, others wait or serve stale (`SET rebuild:k 1 NX EX 10`); (2) **jittered TTLs** (`300 + rand(60)` — never let a whole class of keys expire in sync); (3) stale-while-revalidate — serve expired value, refresh in background; (4) pre-warm known-hot keys on deploy. Month-end bill-due spikes at CheQ are exactly where this matters — say so.
 
-**Q19: Redis pub/sub vs Streams vs a real queue — when each?**
+</details>
+
+#### Q19. Redis pub/sub vs Streams vs a real queue — when each?
+
+<details>
+<summary>Answer</summary>
+
 **Pub/sub:** fire-and-forget broadcast; **no persistence — subscriber down = message gone**. Fine: live dashboards, invalidation pings, WebSocket fan-out across nodes. **Redis Streams:** append-only log with consumer groups, acks, replay (`XADD`/`XREADGROUP`/`XACK`) — a real lightweight queue with at-least-once semantics. **SQS/Pub/Sub/Kafka:** durability SLAs, DLQs, scale (my default for payment events — my UTEC stack was SQS/SNS with DLQs). Rule: money events never ride Redis pub/sub; anything requiring "must be processed" needs acks + persistence + DLQ.
 
-**Q20: Implement a distributed lock in Redis. What are the pitfalls?**
+</details>
+
+#### Q20. Implement a distributed lock in Redis. What are the pitfalls?
+
+<details>
+<summary>Answer</summary>
 
 ```js
 const { randomUUID } = require('crypto');
@@ -159,7 +275,9 @@ async function withLock(redis, resource, ttlMs, fn) {
 // use: cron singleton across replicas — withLock(redis, 'job:reminders:2026-07-14', 60000, run)
 ```
 
-Pitfalls to name: (1) **TTL vs job duration** — job outlives lock → two holders; heartbeat-extend or size TTL generously; (2) unlock-by-token via Lua (atomicity); (3) single Redis = single point of failure — **Redlock** (quorum over 5 nodes) exists but is debated (Kleppmann's fencing-token critique); the honest senior line: "for correctness-critical mutual exclusion I put the invariant in the database (unique constraint / conditional update) and use Redis locks only to avoid duplicate *work*, not to guarantee correctness."
+Pitfalls to name: (1) **TTL vs job duration** — job outlives lock → two holders; heartbeat-extend or size TTL generously; (2) unlock-by-token via Lua (atomicity); (3) single Redis = single point of failure — **Redlock** (quorum over 5 nodes) exists but is debated (Kleppmann's fencing-token critique); the honest senior line: "for correctness-critical mutual exclusion I put the invariant in the database (unique constraint / conditional update) and use Redis locks only to avoid duplicate _work_, not to guarantee correctness."
+
+</details>
 
 ### 6D. Six SQL drills — write by hand, then check
 
@@ -303,8 +421,8 @@ ORDER BY day DESC;
 </details>
 
 ---
-<a id="sec7"></a>
-## 7. ⚛️ React + Build Tools Refresher
+
+## 7. React + Build Tools Refresher
 
 ### 7.1 Pointers into your HCLTech prep (re-read, don't re-learn)
 
@@ -322,6 +440,7 @@ Add-ons worth 10 minutes each (not in HCLTech file): `React.memo` vs `useMemo` d
 ### 7.2 Webpack core concepts (JD names it explicitly)
 
 The mental model — **five nouns**:
+
 1. **Entry** — module(s) where dependency-graph building starts (`./src/index.js`).
 2. **Output** — bundled files + naming (`[name].[contenthash].js` → long-term caching; hash changes only when content does).
 3. **Loaders** — per-file transformers, applied right-to-left: webpack only speaks JS/JSON natively; `babel-loader` (JSX/TS), `css-loader` (CSS→JS module), `style-loader`/`MiniCssExtractPlugin` (inject vs extract).
@@ -382,10 +501,9 @@ const RewardsPage = React.lazy(() => import('./pages/RewardsPage')); // own chun
 
 ---
 
-<a id="sec8"></a>
-## 8. ☁️ Cloud & DevOps — AWS-Native, GCP-Ready
+## 8. Cloud & DevOps — AWS-Native, GCP-Ready
 
-### 8.1 GCP ↔ AWS service mapping (CheQ may be on either)
+### 8.1 GCP AWS service mapping (CheQ may be on either)
 
 | Need | AWS (your home) | GCP equivalent | One-line note |
 |---|---|---|---|
@@ -405,7 +523,7 @@ const RewardsPage = React.lazy(() => import('./pages/RewardsPage')); // own chun
 | Observability | CloudWatch | Cloud Logging + Monitoring (ex-Stackdriver) | structured JSON logs work identically |
 | IAM | IAM roles/policies | IAM + service accounts | GCP: service accounts attach to workloads — like instance profiles |
 
-**Delivery script:** pick the row they ask about, answer in AWS from experience, translate explicitly: *"At UTEC this was EventBridge → Lambda with an SQS DLQ; on GCP I'd wire Cloud Scheduler → Pub/Sub → Cloud Run with a dead-letter topic — same architecture, different nouns."*
+**Delivery script:** pick the row they ask about, answer in AWS from experience, translate explicitly: _"At UTEC this was EventBridge → Lambda with an SQS DLQ; on GCP I'd wire Cloud Scheduler → Pub/Sub → Cloud Run with a dead-letter topic — same architecture, different nouns."_
 
 ### 8.2 Docker essentials (you know this — have the artifacts ready)
 
@@ -434,7 +552,7 @@ Talking points: layer-caching order (lockfiles before source — deps rebuild on
 
 ### 8.3 Kubernetes core objects (conceptual fluency, honestly framed)
 
-Opening frame when K8s comes up: *"I haven't operated K8s in production — my orchestration experience is Lambda/serverless — but I know the object model and how my services should behave inside it."* Then prove it:
+Opening frame when K8s comes up: _"I haven't operated K8s in production — my orchestration experience is Lambda/serverless — but I know the object model and how my services should behave inside it."_ Then prove it:
 
 | Object | What it is | Your mental mapping |
 |---|---|---|
@@ -479,11 +597,18 @@ spec:
       resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
 ```
 
-The two probe types are a favorite question: **liveness** = "restart me if this fails" (deadlock detector); **readiness** = "don't route to me" (startup, drain during shutdown — ties to §3-Q25). Getting them backwards in production causes restart storms — knowing *that* is the senior tell.
+The two probe types are a favorite question: **liveness** = "restart me if this fails" (deadlock detector); **readiness** = "don't route to me" (startup, drain during shutdown — ties to §3-Q25). Getting them backwards in production causes restart storms — knowing _that_ is the senior tell.
 
 ### 8.4 CI/CD narrative — your UTEC story, told for this JD
 
-> "At UTEC I owned deployment infrastructure for a serverless estate — **245+ Lambdas across 5 environments** (dev → test → stage → preprod → prod). IaC was **nested CloudFormation** via SAM: a root stack composing network, data, and per-domain service stacks, `samconfig.toml` per environment, and **change sets reviewed before every prod deploy** — infrastructure diffs got code review like application code. Pipeline: Git branch → build + unit tests → deploy to dev → integration tests → promote the *same artifact* through environments with manual gates at preprod/prod. Rollback = redeploy previous template/artifact version; we rehearsed it. The **VAPT remediation rode this pipeline** — security fixes went through the same gates with scan verification at the end. The JD says 'leverage the DevOps team across all release cycles' — this was me being that DevOps leverage. In a GKE/Cloud Build world the nouns change — image per commit SHA, deployment rollout, `kubectl rollout undo` — but the discipline is identical: immutable artifacts, promotion not rebuild, gates, rehearsed rollback."
+> "At UTEC I owned deployment infrastructure for a serverless estate — **245+ Lambdas across 5 environments** (dev → test → stage → preprod → prod). IaC was **nested CloudFormation** via SAM: a root stack composing network, data, and per-domain service stacks, `samconfig.toml` per environment, and **change sets reviewed before every prod deploy** — infrastructure diffs got code review like application code. Pipeline: Git branch → build + unit tests → deploy to dev → integration tests → promote the _same artifact_ through environments with manual gates at preprod/prod. Rollback = redeploy previous template/artifact version; we rehearsed it. The **VAPT remediation rode this pipeline** — security fixes went through the same gates with scan verification at the end. The JD says 'leverage the DevOps team across all release cycles' — this was me being that DevOps leverage. In a GKE/Cloud Build world the nouns change — image per commit SHA, deployment rollout, `kubectl rollout undo` — but the discipline is identical: immutable artifacts, promotion not rebuild, gates, rehearsed rollback."
 
 ---
-<a id="sec9"></a>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-python-shell-crash-cou-to-fintech-domain-primer.md) · [Folder index](./README.md) · [Next →](./04-coding-practice-set-15-to-final-word.md)
+
+<!-- nav:end -->

@@ -2,7 +2,6 @@
 title: Team lead / manager round to Reported versus predicted question bank
 description: 'Part 8 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: Team lead / manager round; HR round; Questions you should ask; Mock…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 8/9
@@ -34,7 +33,7 @@ part: 8/9
 | **Remote work** | Written communication as the default, over-communicate status, overlap hours agreed explicitly. **Ask what their overlap expectation is** — a US-headquartered client base makes this a real question |
 | **Ambiguous requirements** | "I write down what I think was asked, including what I have assumed, and send it back before building. Assumptions in writing get corrected; assumptions in your head get discovered at the demo" |
 
-**The question most likely to catch you out 🟠:** *"You're joining a client team as an embedded engineer. Their code is a mess and their architecture is wrong. What do you do in week one?"*
+**The question most likely to catch you out 🟠:** _"You're joining a client team as an embedded engineer. Their code is a mess and their architecture is wrong. What do you do in week one?"_
 
 > "Nothing structural. In week one I would ship something small and useful and learn why the code is the way it is — most 'wrong' architecture is a reasonable decision under constraints I cannot see yet, and an engineer who arrives and starts rewriting burns the credibility they need to change anything. I would keep a private list of what I would change and why. Then once I have shipped a few things and earned some trust, I would raise the two items with the highest cost-to-risk ratio, with evidence, and offer to do them inside work already planned rather than asking for permission to refactor. Being right in week one and ignored is worse than being right in month two and heard."
 
@@ -57,7 +56,7 @@ That answer is specifically calibrated to an embedded-consultancy model, which i
 | **Why Particle41?** | §6.3. Lead with the embedded-team model matching how you have worked, then the stack, then the AI-delivery angle |
 | **Why are you looking?** | ⚠️ **Sensitive — use your prepared script.** Per your notes, the EY Risk.ai division restructured and your team was affected; it was not performance-related. Keep it to two sentences, no negativity, then pivot forward to what you have been building since. Full script: [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) |
 | **Current compensation** | Do not volunteer it. "I'd rather anchor on the role — my expectation is [X]. Happy to share current comp during documentation." If pressed, **state it honestly** — background verification and payslips will confirm it, and an inflated number is fatal — then immediately re-anchor on scope and market |
-| **Expected compensation** | ⚠️ **Decide your number before the screen.** Your most recent anchor in this repo is **[figure kept offline]PA** (coforge, lead-scope). Particle41 is a mid-size consultancy rather than a large services firm, and this is a senior individual-contributor role, so calibrate deliberately. Script: *"Based on ~6 years across Node, React and AWS, with serverless architecture and security remediation ownership, I'm targeting ₹[X] LPA. I'm open to discussing the overall package."* Full negotiation material: [tcs-L2-hr §9](../tcs-l2-hr/README.md) |
+| **Expected compensation** | ⚠️ **Decide your number before the screen.** Your most recent anchor in this repo is **[figure kept offline]PA** (coforge, lead-scope). Particle41 is a mid-size consultancy rather than a large services firm, and this is a senior individual-contributor role, so calibrate deliberately. Script: _"Based on ~6 years across Node, React and AWS, with serverless architecture and security remediation ownership, I'm targeting ₹[X] LPA. I'm open to discussing the overall package."_ Full negotiation material: [tcs-L2-hr §9](../tcs-l2-hr/README.md) |
 | **Notice period** | **Immediate joiner** — a genuine advantage for a consultancy staffing a client engagement. Say it early and unprompted; it is a differentiator, not a footnote |
 | **Location** | Pune. They have a real Pune office and most India roles are listed remote, so this is a fit rather than a problem |
 | **Remote or hybrid?** | Ask rather than assume — the current posting says India Remote, but a hybrid Pune role has also appeared on their board. **Also ask about working-hours overlap**, since the client base is US-centred |
@@ -80,6 +79,7 @@ That answer is specifically calibrated to an embedded-consultancy model, which i
 Ask two or three per round. Nothing here is answerable from their homepage, which is the whole test.
 
 ### For the technical interviewer
+
 - Which client engagement would this role sit on, and what is that team's actual stack? (**The most valuable question you can ask here** — a consultancy's "stack" varies per client, which is the lesson the [Kaiser file §0](../kaiser-permanente/README.md) had to learn.)
 - Is the JavaScript work mostly greenfield builds or modernising existing systems? The posting mentions application modernisation and those are quite different jobs.
 - How much of the role is backend versus frontend in practice? The title says full stack and database, and I want to know where the weight really sits.
@@ -87,6 +87,7 @@ Ask two or three per round. Nothing here is answerable from their homepage, whic
 - What does your testing setup look like on a typical engagement — is there a standard, or does it follow the client?
 
 ### For the team lead
+
 - How do you onboard someone onto a client codebase you did not write? What does week one look like?
 - What is the review bar? Who approves, and what blocks a merge?
 - What is the on-call situation, and who owns production for client work?
@@ -94,6 +95,7 @@ Ask two or three per round. Nothing here is answerable from their homepage, whic
 - When an engineer disagrees with a client's architectural decision, how does that conversation actually go?
 
 ### For the engineering manager
+
 - Your site describes an "Agentic Software Factory" — what does that mean concretely for an engineer day to day? Which parts of delivery are actually agent-driven now, and what is the review process before anything reaches a client?
 - How do you keep quality consistent across engagements when engineers rotate between clients?
 - What does progression look like on the individual-contributor track, and what distinguishes the level above this one?
@@ -101,6 +103,7 @@ Ask two or three per round. Nothing here is answerable from their homepage, whic
 - What does a successful first ninety days look like in this role?
 
 ### For HR
+
 - Remote or hybrid for this role, and what working-hours overlap is expected with US clients?
 - How long is a typical client engagement, and how are people moved between them?
 - What are the remaining stages and the expected timeline? (🟢 Reported processes range from about 3 to 12 days, so it is a fair question.)
@@ -117,50 +120,76 @@ Ask two or three per round. Nothing here is answerable from their homepage, whic
 ### Section A — JavaScript output (5 questions, 5 min)
 
 **A1**
+
 ```js
 console.log(typeof null, typeof undefined, typeof NaN, typeof []);
 ```
-<details><summary>Answer</summary>`object undefined number object` — `typeof null` is the famous historical bug; `NaN` is a number; arrays are objects. Use `Array.isArray()`.</details>
+
+<details>
+<summary>Answer</summary>
+
+`object undefined number object` — `typeof null` is the famous historical bug; `NaN` is a number; arrays are objects. Use `Array.isArray()`.</details>
 
 **A2**
+
 ```js
 const o = { a: 1 };
 const arr = [o, o];
 arr[0].a = 2;
 console.log(arr[1].a, JSON.stringify(arr));
 ```
-<details><summary>Answer</summary>`2 [{"a":2},{"a":2}]` — both entries are the same reference.</details>
+
+<details>
+<summary>Answer</summary>
+
+`2 [{"a":2},{"a":2}]` — both entries are the same reference.</details>
 
 **A3**
+
 ```js
 setTimeout(() => console.log('t'), 0);
 Promise.resolve().then(() => console.log('p1')).then(() => console.log('p2'));
 queueMicrotask(() => console.log('q'));
 console.log('s');
 ```
-<details><summary>Answer</summary>`s p1 q p2 t` — sync first. Then the microtask queue drains **in order**: `p1` was queued before `q`, and `p2` is only queued once `p1` resolves, so it lands after `q`. The timer is last.</details>
+
+<details>
+<summary>Answer</summary>
+
+`s p1 q p2 t` — sync first. Then the microtask queue drains **in order**: `p1` was queued before `q`, and `p2` is only queued once `p1` resolves, so it lands after `q`. The timer is last.</details>
 
 **A4**
+
 ```js
 function f() { return this; }
 const g = f.bind({ x: 1 }).bind({ x: 2 });
 console.log(g().x);
 ```
-<details><summary>Answer</summary>`1` — **a bound function cannot be rebound.** The second `bind` wraps the first, whose `this` is already fixed.</details>
+
+<details>
+<summary>Answer</summary>
+
+`1` — **a bound function cannot be rebound.** The second `bind` wraps the first, whose `this` is already fixed.</details>
 
 **A5**
+
 ```js
 const a = [1, 2, 3];
 const b = a;
 a.length = 0;
 console.log(b, a === b);
 ```
-<details><summary>Answer</summary>`[] true` — setting `length = 0` truncates in place, and `b` is the same array.</details>
+
+<details>
+<summary>Answer</summary>
+
+`[] true` — setting `length = 0` truncates in place, and `b` is the same array.</details>
 
 ### Section B — JavaScript coding (3 questions, 25 min)
 
 **B1 (5 min)** Write `groupBy(arr, keyFn)` returning an object of arrays.
-<details><summary>Solution</summary>
+<details>
+<summary>Solution</summary>
 
 ```js
 const groupBy = (arr, keyFn) =>
@@ -170,14 +199,20 @@ const groupBy = (arr, keyFn) =>
     return acc;
   }, Object.create(null));   // null prototype — a key named "constructor" cannot collide
 ```
+
 Mention `Object.groupBy` exists in modern runtimes.
+
 </details>
 
 **B2 (8 min)** Write `debounce(fn, wait)` with a working `cancel()`.
-<details><summary>Solution</summary>§17 P13, plus `wrapped.cancel = () => { clearTimeout(timer); timer = null; }`. Traps: `this` forwarding, argument forwarding, `clearTimeout` on every call.</details>
+<details>
+<summary>Solution</summary>
+
+§17 P13, plus `wrapped.cancel = () => { clearTimeout(timer); timer = null; }`. Traps: `this` forwarding, argument forwarding, `clearTimeout` on every call.</details>
 
 **B3 (12 min)** Given an array of orders `{id, customerId, total, status}`, return the top 3 customers by total value of `paid` orders, each with their order count. Sort by total descending, breaking ties by customer id ascending.
-<details><summary>Solution</summary>
+<details>
+<summary>Solution</summary>
 
 ```js
 const topCustomers = (orders, n = 3) => {
@@ -194,27 +229,38 @@ const topCustomers = (orders, n = 3) => {
     .slice(0, n);
 };
 ```
+
 **Marked on:** filtering before aggregating, the explicit tie-break (which the question asked for and most candidates skip), and O(n log k) rather than sorting inside a loop. Edge cases: empty input, no paid orders, fewer than three customers, floating-point totals on money.
+
 </details>
 
 ### Section C — Node.js (2 questions, 10 min)
 
 **C1** An endpoint takes 4 seconds and blocks every other request while it runs. Name three possible causes and the fix for each.
-<details><summary>Answer</summary>Any three from §12.3, with the fix: a synchronous filesystem or crypto call → the async form; a CPU-heavy loop or huge `JSON.parse` → worker thread or a queued job; catastrophic regex backtracking → rewrite and bound the input. The key phrase is **event-loop blocking**, and the diagnostic is **event-loop lag high while CPU may be low**.</details>
+<details>
+<summary>Answer</summary>
+
+Any three from §12.3, with the fix: a synchronous filesystem or crypto call → the async form; a CPU-heavy loop or huge `JSON.parse` → worker thread or a queued job; catastrophic regex backtracking → rewrite and bound the input. The key phrase is **event-loop blocking**, and the diagnostic is **event-loop lag high while CPU may be low**.</details>
 
 **C2** What is wrong with this, and what happens in production?
+
 ```js
 app.get('/users', async (req, res) => {
   const users = await User.find({});
   res.json(users);
 });
 ```
-<details><summary>Answer</summary>No pagination — the whole collection is loaded into memory and serialised, so memory scales with the table and the event loop blocks during serialisation. No error handling, so a database failure produces an unhandled rejection and a hanging request in Express 4. No field projection, so password hashes and internal fields may be returned. No limit on the response size. Fix: cursor pagination with a hard maximum limit, an explicit projection, and the async wrapper.</details>
+
+<details>
+<summary>Answer</summary>
+
+No pagination — the whole collection is loaded into memory and serialised, so memory scales with the table and the event loop blocks during serialisation. No error handling, so a database failure produces an unhandled rejection and a hanging request in Express 4. No field projection, so password hashes and internal fields may be returned. No limit on the response size. Fix: cursor pagination with a hard maximum limit, an explicit projection, and the async wrapper.</details>
 
 ### Section D — SQL (2 problems, 15 min)
 
 **D1** Given `employees(id, name, department_id, salary)`, return each department's second-highest salary.
-<details><summary>Solution</summary>
+<details>
+<summary>Solution</summary>
 
 ```sql
 SELECT department_id, salary AS second_highest FROM (
@@ -224,16 +270,21 @@ SELECT department_id, salary AS second_highest FROM (
 ) t
 WHERE rk = 2;
 ```
+
 `DENSE_RANK` so ties are treated as one salary level. Departments with only one distinct salary correctly return no row — say that out loud, because the interviewer is checking whether you noticed.
+
 </details>
 
 **D2** `orders(id, customer_id, created_at, total)` has 20 million rows. This is slow — diagnose and fix it.
+
 ```sql
 SELECT * FROM orders
 WHERE YEAR(created_at) = 2026 AND customer_id = 42
 ORDER BY created_at DESC LIMIT 20;
 ```
-<details><summary>Solution</summary>
+
+<details>
+<summary>Solution</summary>
 
 Two problems. `YEAR(created_at)` wraps the column in a function, making the predicate **non-sargable**, so no index on `created_at` can be used. And `SELECT *` prevents a covering index and moves unnecessary data.
 
@@ -243,20 +294,25 @@ WHERE customer_id = 42
   AND created_at >= '2026-01-01' AND created_at < '2027-01-01'
 ORDER BY created_at DESC LIMIT 20;
 ```
+
 Index: `(customer_id, created_at DESC)` — equality first, then the range and sort column, per ESR. Then confirm with `EXPLAIN ANALYZE`. Bonus: for deep paging, keyset rather than OFFSET.
+
 </details>
 
 ### Section E — React (1 task, 12 min)
 
 **E1** Build a component that fetches `/api/items` on mount and renders loading, error with a retry button, empty, and success states.
-<details><summary>Solution sketch + what is marked</summary>
+<details>
+<summary>Solution sketch + what is marked</summary>
 
 Use a single status union rather than three booleans; `AbortController` cleanup; a `reload` function for retry; a `key`ed list with stable ids; `!r.ok` throwing so HTTP errors are not treated as success. **The most commonly missed points:** the empty state as distinct from loading, and the cleanup. See §15.2 exercise 6.
+
 </details>
 
 ### Section F — Debugging (1 task, 8 min)
 
 **F1** Find every bug.
+
 ```js
 router.post('/transfer', async (req, res) => {
   const { from, to, amount } = req.body;
@@ -268,11 +324,14 @@ router.post('/transfer', async (req, res) => {
   }
 });
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **Six.** (1) **Race condition** — read-then-write, so concurrent transfers overdraw (§25 B9). (2) **Not atomic** — the first update can succeed and the second fail, destroying money; it needs a transaction. (3) **`>` should be `>=`** — an exact-balance transfer is rejected. (4) **No else branch** — insufficient funds sends no response at all, so the request hangs. (5) **No validation** — `amount` could be negative, which reverses the transfer, or a string, which concatenates. (6) **No authorisation** — nothing checks that the caller owns the `from` account. Also: no idempotency key, so a client retry transfers twice.
 
 Finding the missing `else` and the negative-amount case is what distinguishes a strong answer.
+
 </details>
 
 ### Scoring
@@ -296,8 +355,9 @@ Finding the missing `else` and the negative-amount case is what distinguishes a 
 Have someone run this, or self-administer aloud with a timer and a recorder.
 
 **0–5 · Introduction**
+
 1. Tell me about yourself. (§32, 60-second version.)
-2. Which project are you proudest of, and what was *your* part in it?
+2. Which project are you proudest of, and what was _your_ part in it?
 
 **5–15 · JavaScript**
 3. Explain the event loop. Where do microtasks fit?
@@ -345,6 +405,7 @@ Have someone run this, or self-administer aloud with a timer and a recorder.
 Calibrated to ~6 years. **No fresher questions here** — these are judgement questions, and there is rarely one right answer. What is scored is whether you name trade-offs.
 
 **Architecture (12 min)**
+
 1. Design a multi-channel notification service. (**§28.2 — you have built this. Lead with it.**)
 2. Why SNS fan-out into SQS rather than direct invocation? What does that cost you?
 3. Same requirements, but on a single EC2 box with no AWS managed services. What changes?
@@ -387,7 +448,7 @@ Calibrated to ~6 years. **No fresher questions here** — these are judgement qu
 
 **Your questions (3 min)** — §36, team-lead and manager sets.
 
-**The bar:** at this level, "it depends" is a *correct* opening — provided you immediately say what it depends on. An answer with no trade-off in it reads as inexperience regardless of how confident it sounds.
+**The bar:** at this level, "it depends" is a _correct_ opening — provided you immediately say what it depends on. An answer with no trade-off in it reads as inexperience regardless of how confident it sounds.
 
 ---
 
@@ -431,9 +492,9 @@ Silence is the only genuinely wrong answer. Use these:
 >
 > **You:** "Good — negatives rule out anything that assumes sortedness or positivity. Edge cases I'd want to handle: an array shorter than two elements, and duplicates like `[3,3]` with target 6, where both indices are valid and distinct.
 >
-> Brute force is two nested loops checking every pair, O(n²) time and O(1) space. I won't write that unless you want it, because there's a one-pass version. As I walk the array, for each number I know exactly what I need — target minus the current value. So I keep a map from value to index, and for each element I check whether its complement is already in the map. That's O(n) time and O(n) space. The one detail I need to get right is inserting *after* checking, otherwise an element could match itself when the target is double that value.
+> Brute force is two nested loops checking every pair, O(n²) time and O(1) space. I won't write that unless you want it, because there's a one-pass version. As I walk the array, for each number I know exactly what I need — target minus the current value. So I keep a map from value to index, and for each element I check whether its complement is already in the map. That's O(n) time and O(n) space. The one detail I need to get right is inserting _after_ checking, otherwise an element could match itself when the target is double that value.
 >
-> Let me write it." *(writes the §17 P1 solution, narrating)*
+> Let me write it." _(writes the §17 P1 solution, narrating)_
 >
 > "Now let me trace it. `[2,7,11,15]`, target 9. i=0, value 2, I need 7, map is empty so no match, store 2 → 0. i=1, value 7, I need 2, that's in the map at index 0, so I return `[0,1]`. Correct.
 >
@@ -458,7 +519,7 @@ Adjusted from the default ordering using the evidence in this file. **Three chan
 | 🔥🔥🔥🔥🔥 | **JavaScript** | Universal, and your strongest asset. §8, §9 |
 | 🔥🔥🔥🔥🔥 | **Node.js** | 🔵 core to the role, and your strongest backend area. §11–§14 |
 | 🔥🔥🔥🔥🔥 | **Live coding** | 🟢 reported directly. §17, §40 |
-| 🔥🔥🔥🔥🔥 | **SQL / databases** | ⬆️ **raised** — 🔵 *"Database"* is in the job title. §18, §19 |
+| 🔥🔥🔥🔥🔥 | **SQL / databases** | ⬆️ **raised** — 🔵 _"Database"_ is in the job title. §18, §19 |
 | 🔥🔥🔥🔥 | **React** | 🟢 reported in the live round. §15 |
 | 🔥🔥🔥🔥 | **HTML/CSS** | ⬆️⬆️ **raised sharply from 🔥🔥** — 🟢 the single most specifically reported item, and ❌ a total repo gap. §16 |
 | 🔥🔥🔥🔥 | **APIs (REST)** | 🔵 a named responsibility. §21 |
@@ -517,8 +578,16 @@ The distinction this table draws is the most important thing in this file. **Do 
 | Code review of flawed code | Review | 🟠 PREDICTED (from the Agentic Software Factory positioning) | Medium | Medium |
 | **Reviewing AI-generated code** | AI | 🟠 **PREDICTED — company positioning only. ⚠️ Not in either JD I fetched** | Medium | Medium |
 | System design of a single service | Design | 🟠 PREDICTED (lead round) | Medium | Hard |
-| Docker / Kubernetes | DevOps | 🔴 LOW-CONFIDENCE — not in this JD; it appears in their *separate* DevOps roles | Low | — |
+| Docker / Kubernetes | DevOps | 🔴 LOW-CONFIDENCE — not in this JD; it appears in their _separate_ DevOps roles | Low | — |
 | Python / data engineering | Data | 🔴 LOW-CONFIDENCE — a different role family entirely | Very low | — |
 | .NET | Backend | 🔴 LOW-CONFIDENCE — their .NET role is a **separate posting** | Very low | — |
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./07-system-design-to-behavioral-the-elite-v.md) · [Folder index](./README.md) · [Next →](./09-top-50-questions-to-pr-to-post-interview-close-t.md)
+
+<!-- nav:end -->

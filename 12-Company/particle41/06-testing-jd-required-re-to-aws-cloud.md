@@ -1,18 +1,18 @@
 ---
-title: Testing — JD-required repo gap to AWS / cloud —
+title: Testing — JD-required repo gap to AWS / cloud
 description: 'Part 6 of 9 of Particle41 — Full Stack JavaScript & Database Developer — Interview Prep: Testing — JD-required repo gap; Debugging round — 12 find-the-bug ex…'
 tags: [company, prep]
-level: company-prep
 status: active
 updated: 2026-12-15
 part: 6/9
+series: {B: Bug hunt}
 ---
 
-# Testing — JD-required repo gap to AWS / cloud —
+# Testing — JD-required repo gap to AWS / cloud
 
 ## 24. Testing — JD-required repo gap
 
-> **Repo status: ❌** [04-React/08-testing.md](../../04-React/07-testing.md) is **72 lines, React-only**, and was itself salvaged out of another company's prep file. **There is no backend testing content in this repository at all.** 🔵 The JD names it twice, as a responsibility: *"write unit tests and validate the functionality of developed features, and write integration tests to ensure different elements function as intended."*
+> **Repo status: ❌** [04-React/08-testing.md](../../04-React/07-testing.md) is **72 lines, React-only**, and was itself salvaged out of another company's prep file. **There is no backend testing content in this repository at all.** 🔵 The JD names it twice, as a responsibility: _"write unit tests and validate the functionality of developed features, and write integration tests to ensure different elements function as intended."_
 >
 > **After the interview, create `03-NodeJS/08-testing-jest-supertest.md`** — it is already listed as a planned file in `_meta/state.json` and still unwritten.
 
@@ -46,7 +46,7 @@ router.post('/orders', authenticate, validate(createOrderSchema), async (req, re
 });
 ```
 
-### 24.4 Write these five tests ✍️
+### 24.4 Write these five tests
 
 🔵 This is exactly the exercise the JD implies, and 🟠 it is a plausible take-home component.
 
@@ -121,7 +121,7 @@ describe('POST /v1/orders', () => {
 });
 ```
 
-**Four things in that file are what an interviewer is actually looking for:** asserting the call *into* the service, not only the response; asserting the service was **not** called on a rejected request; asserting the `Location` header rather than only the status; and asserting that internals do not leak on a 500. That last one is a security test disguised as an error test, and almost nobody writes it.
+**Four things in that file are what an interviewer is actually looking for:** asserting the call _into_ the service, not only the response; asserting the service was **not** called on a rejected request; asserting the `Location` header rather than only the status; and asserting that internals do not leak on a 500. That last one is a security test disguised as an error test, and almost nobody writes it.
 
 ### 24.5 The techniques worth naming
 
@@ -131,7 +131,7 @@ describe('POST /v1/orders', () => {
 - **HTTP mocking:** `nock` or `msw`. Do not hit a third party in a test suite.
 - **Test isolation:** each test sets up its own data and cleans up. Tests that must run in a given order are broken tests. Use a transaction rolled back per test, or truncate between tests.
 - **Test data:** factory functions with overrides, `makeOrder({ status: 'paid' })`, so a schema change is one edit rather than forty.
-- **Coverage:** useful as a *floor* on critical paths, actively harmful as a target — chasing 100% produces tests written to touch lines rather than to assert behaviour. Say that; it reads as experience.
+- **Coverage:** useful as a _floor_ on critical paths, actively harmful as a target — chasing 100% produces tests written to touch lines rather than to assert behaviour. Say that; it reads as experience.
 - **React Testing Library:** query by role and label, the way a user finds things, not by test id or class. `userEvent` over `fireEvent`. Wrap network in `msw`. → [04-React/08-testing.md](../../04-React/07-testing.md)
 
 - [ ] The philosophy answer, rehearsed aloud
@@ -147,7 +147,8 @@ describe('POST /v1/orders', () => {
 
 **Read each, find the bug, then expand.**
 
-### B1 — async/await in a loop
+### B1. async/await in a loop
+
 ```js
 async function getAll(ids) {
   const out = [];
@@ -155,34 +156,46 @@ async function getAll(ids) {
   return out;   // always []
 }
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 `forEach` does not await its callback, so `getAll` returns before any push happens — and rejections are unhandleable. Fix: `return Promise.all(ids.map(fetchUser))`, or a `for…of` loop with `await` if sequencing matters. Add bounded concurrency (§17 P15) when `ids` can be large.
+
 </details>
 
-### B2 — the promise that never rejects visibly
+### B2. the promise that never rejects visibly
+
 ```js
 app.get('/u/:id', async (req, res) => {
   const user = await db.findUser(req.params.id);   // throws when the DB is down
   res.json(user);
 });
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 In Express 4 a rejection inside an async handler is not caught, so `next(err)` is never called, the response is never sent, and **the request hangs until the client times out**. Fix: the `asyncHandler` wrapper from §11.3, or Express 5. Also: no 404 handling when the user does not exist.
+
 </details>
 
-### B3 — error middleware that never runs
+### B3. error middleware that never runs
+
 ```js
 app.use((err, req, res, next) => res.status(500).json({ error: err.message }));
 app.get('/health', (req, res) => res.send('ok'));
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 Error middleware is registered **before** the routes, so it never sees their errors — Express matches in registration order. Move it last. Second bug: `err.message` is returned to the client on a 500, leaking internals. Return a generic message and log the detail with a request id.
+
 </details>
 
-### B4 — the memory leak
+### B4. the memory leak
+
 ```js
 const cache = {};
 app.get('/report/:id', async (req, res) => {
@@ -191,12 +204,16 @@ app.get('/report/:id', async (req, res) => {
   res.json(cache[id]);
 });
 ```
-<details><summary>Bug + fix</summary>
 
-An unbounded module-scope cache that nothing evicts — heap grows until the process dies, and reports are served stale forever. Fix: an LRU with a max size and a TTL, or Redis with an explicit expiry, plus an invalidation rule. **Second, subtler bug:** two concurrent requests for a cold `id` both run the expensive build. Cache the *promise* rather than the resolved value to deduplicate in-flight work.
+<details>
+<summary>Bug + fix</summary>
+
+An unbounded module-scope cache that nothing evicts — heap grows until the process dies, and reports are served stale forever. Fix: an LRU with a max size and a TTL, or Redis with an explicit expiry, plus an invalidation rule. **Second, subtler bug:** two concurrent requests for a cold `id` both run the expensive build. Cache the _promise_ rather than the resolved value to deduplicate in-flight work.
+
 </details>
 
-### B5 — the stale closure
+### B5. the stale closure
+
 ```jsx
 function Timer() {
   const [n, setN] = useState(0);
@@ -207,43 +224,59 @@ function Timer() {
   return <p>{n}</p>;
 }
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 The interval closes over `n` from the first render, so it forever computes `0 + 1`, and the display sticks at 1. Fix: the functional update `setN(c => c + 1)`, which needs no dependency at all. Alternative fixes: add `n` to the deps and accept the interval being recreated, or hold the latest value in a ref (§15.1).
+
 </details>
 
-### B6 — the useEffect race
+### B6. the useEffect race
+
 ```jsx
 useEffect(() => {
   fetch(`/api/search?q=${q}`).then(r => r.json()).then(setResults);
 }, [q]);
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 Three bugs. No cleanup, so a slow earlier response can land after a faster later one and overwrite it with stale data — a correctness bug. No error handling, so a failed fetch rejects unhandled. And `q` is not URL-encoded, so a query containing `&` or `#` breaks the request. Fix: `AbortController` plus an `alive` flag, a `.catch`, and `encodeURIComponent` (§15.1).
+
 </details>
 
-### B7 — the SQL bug
+### B7. the SQL bug
+
 ```js
 const q = `SELECT * FROM users WHERE name LIKE '%${req.query.name}%' ORDER BY ${req.query.sort}`;
 const rows = await db.query(q);
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 **SQL injection on both interpolations.** Fix the `LIKE` with a parameter: `WHERE name LIKE ?` with `` `%${name}%` `` passed as a value. **The `ORDER BY` cannot be parameterised** — placeholders bind values, not identifiers — so it must be whitelisted: `const sort = ALLOWED.includes(req.query.sort) ? req.query.sort : 'created_at'`. That second half is the part most candidates miss, because they only think about the `WHERE` clause. Also: `SELECT *` will happily return the password hash, and there is no `LIMIT`.
+
 </details>
 
-### B8 — the MongoDB bug
+### B8. the MongoDB bug
+
 ```js
 const user = await User.findOne({ email: req.body.email, password: req.body.password });
 if (user) return res.json({ token: sign(user) });
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 **NoSQL injection.** A JSON body of `{"email":{"$gt":""},"password":{"$gt":""}}` matches the first user in the collection and logs the attacker in as them. Two independent failures: the body is not type-validated, and **the password is stored and compared in plaintext**. Fix: validate that both fields are strings, look up by email alone, then `bcrypt.compare` the password against a stored hash. Also return the same generic error for unknown email and wrong password, so the endpoint does not enumerate accounts.
+
 </details>
 
-### B9 — the race condition
+### B9. the race condition
+
 ```js
 async function withdraw(accountId, amount) {
   const acct = await db.get(accountId);
@@ -251,14 +284,18 @@ async function withdraw(accountId, amount) {
   await db.update(accountId, { balance: acct.balance - amount });
 }
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 Classic read-then-write race. Two concurrent withdrawals both read a balance of 100, both pass the check, and both write 50 — the account has paid out 100 twice. The `await` between the read and the write is precisely where another request interleaves.
 
 Three fixes, and naming more than one is the senior answer: do it in **one atomic statement**, `UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ?` and check the affected-row count; or take a **pessimistic lock** with `SELECT … FOR UPDATE` inside a transaction; or use **optimistic concurrency** with a version column and retry on conflict. The atomic single statement is usually best because it needs no lock held across a round-trip.
+
 </details>
 
-### B10 — the authentication bug
+### B10. the authentication bug
+
 ```js
 function authenticate(req, res, next) {
   const token = req.headers.authorization?.split(' ')[1];
@@ -268,12 +305,16 @@ function authenticate(req, res, next) {
   next();
 }
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 **`jwt.decode` does not verify the signature.** It just base64-decodes. Anyone can hand-craft `{"sub":"admin","role":"admin"}`, base64 it, and be an administrator. Fix: `jwt.verify(token, key, { algorithms: ['RS256'], issuer, audience })` inside a try/catch — and **pin the algorithm explicitly** to close the `alg: none` attack. Secondary issues: no expiry check (which `verify` handles), and the whole token payload is trusted as `req.user` rather than extracting the claims you need.
+
 </details>
 
-### B11 — the performance bug
+### B11. the performance bug
+
 ```js
 app.get('/orders', async (req, res) => {
   const orders = await Order.find({});
@@ -284,14 +325,18 @@ app.get('/orders', async (req, res) => {
   res.json(orders);
 });
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 Three compounding problems. **No pagination** — `find({})` loads every order in the collection into memory. **N+1, twice over** — two extra queries per order, so 1,000 orders means 2,001 queries, executed **sequentially** because each is awaited in the loop. And the whole thing is serialised into one enormous JSON response.
 
 Fix: paginate with a cursor and a limit; replace the loop with one `$lookup` aggregation, or batch with `Customer.find({_id: {$in: ids}})` and `Item.find({orderId: {$in: ids}})` and stitch in memory; and return only the fields the client needs. This single example touches §12, §18 and §22 — it is the best all-round rehearsal on this list.
+
 </details>
 
-### B12 — the blocked event loop
+### B12. the blocked event loop
+
 ```js
 app.get('/report', (req, res) => {
   const raw = fs.readFileSync('./big.json', 'utf8');
@@ -300,19 +345,20 @@ app.get('/report', (req, res) => {
   res.json({ n: rows.length, hash: hash.toString('hex') });
 });
 ```
-<details><summary>Bug + fix</summary>
+
+<details>
+<summary>Bug + fix</summary>
 
 Every operation here is synchronous, so the one JavaScript thread is blocked for the whole duration and **no other request is served** — including health checks, which is how this takes an instance out of the load balancer. Symptom: event-loop lag through the roof while CPU may look moderate.
 
 Fix: `fs.promises.readFile`, or better, stream and parse incrementally so a large file does not enter the heap whole; `crypto.pbkdf2` in its async form, which uses the libuv thread pool; and if the parsing is genuinely heavy, a worker thread or a queued job returning `202` (§14). Note the honest nuance: async `pbkdf2` does not make it free, it moves it to the pool — with four pool threads, five concurrent requests still queue.
-</details>
 
 - [ ] All 12 diagnosed without expanding the answer
 - [ ] B9 — can name all three race fixes
 - [ ] B10 — can explain decode versus verify
 - [ ] B11 — can name all three problems
 
----
+</details>
 
 ## 26. Code review round — 5 exercises
 
@@ -320,7 +366,8 @@ Fix: `fs.promises.readFile`, or better, stream and parse incrementally so a larg
 
 **For each: what problems can you identify?** Try to find them before expanding. **Review in a fixed order** — correctness, then security, then performance, then maintainability — so you never freeze wondering what to say first.
 
-<details><summary><b>R1 — the user registration endpoint</b></summary>
+<details>
+<summary>**R1 — the user registration endpoint**</summary>
 
 ```js
 app.post('/register', async (req, res) => {
@@ -339,10 +386,12 @@ app.post('/register', async (req, res) => {
 **Correctness** — a race between the existence check and the insert means two concurrent registrations both pass; the real defence is a unique constraint on `email` plus catching the duplicate-key error. No input validation on email format or password strength.
 **API design** — 400 for an existing user should probably be 409 Conflict. The response body is a bare string rather than the error envelope. No rate limiting on a public endpoint invites enumeration and abuse.
 **Maintainability** — data access, business logic and HTTP are all in one handler; none of this is unit-testable without an HTTP server (§21.6).
-**The line to say:** *"I'd block this on the role assignment and the plaintext password before we even discuss style."* Leading with severity is how a senior reviews.
+**The line to say:** _"I'd block this on the role assignment and the plaintext password before we even discuss style."_ Leading with severity is how a senior reviews.
+
 </details>
 
-<details><summary><b>R2 — the data-processing service</b></summary>
+<details>
+<summary>**R2 — the data-processing service**</summary>
 
 ```js
 class ReportService {
@@ -367,9 +416,11 @@ class ReportService {
 **Security** — `userId` is interpolated into a filesystem path, so a crafted value is a path-traversal risk. There is no check that the caller is allowed to read this user's data.
 **Reliability** — if `sendEmail` fails the work is lost with no retry. The temp file is never cleaned up. Nothing is transactional.
 **Design** — the class does four unrelated things: query, compute, render, deliver. Split it, and move the whole thing to a queued job that writes to object storage and emails a presigned link — which is exactly the UTEC pattern you built.
+
 </details>
 
-<details><summary><b>R3 — the React component</b></summary>
+<details>
+<summary>**R3 — the React component**</summary>
 
 ```jsx
 function UserList({ filter }) {
@@ -389,14 +440,16 @@ function UserList({ filter }) {
 }
 ```
 
-**The critical bug** — `useEffect` has **no dependency array**, so it runs after *every* render. It fetches, sets state, re-renders, fetches again: an infinite request loop that will hammer the API. This is the one to lead with.
+**The critical bug** — `useEffect` has **no dependency array**, so it runs after _every_ render. It fetches, sets state, re-renders, fetches again: an infinite request loop that will hammer the API. This is the one to lead with.
 **Security** — `dangerouslySetInnerHTML` with a user-supplied bio is stored XSS. Either render it as text or sanitise with DOMPurify.
 **Correctness** — the index as a key breaks when the filtered list reorders. `u.name.includes(filter)` throws if `name` is null, and it is case-sensitive, which is probably not intended.
 **Performance** — no cleanup, so unmounting mid-flight sets state on a dead component and a slow response can overwrite a newer one. Filtering runs on every render.
 **Accessibility** — a click handler on a non-interactive `li` with no keyboard equivalent and no role.
+
 </details>
 
-<details><summary><b>R4 — the API client with a retry</b></summary>
+<details>
+<summary>**R4 — the API client with a retry**</summary>
 
 ```js
 const API_KEY = 'sk_live_51H8xK2eZvKYlo2C';
@@ -422,9 +475,11 @@ export async function callPaymentApi(payload) {
 **Reliability** — no backoff, so five immediate retries amplify load against a struggling dependency; no jitter; no timeout, so a hung connection hangs the caller forever; no circuit breaker. Falling out of the loop returns `undefined` rather than throwing, so the caller cannot tell success from failure.
 **Observability** — `console.log('retrying')` records nothing useful: no attempt number, no status, no request id, no correlation to the payload.
 **Fix:** §17 P16 plus an explicit timeout, an `res.ok` check, retry only on 429 and 5xx, and an idempotency key.
+
 </details>
 
-<details><summary><b>R5 — the "clever" utility</b></summary>
+<details>
+<summary>**R5 — the "clever" utility**</summary>
 
 ```js
 export const p = (a, b, c) => a ? (b ? a[b] ? a[b] : c : a) : c;
@@ -444,6 +499,7 @@ export function process(data) {
 **Design** — the multiplier chain is a lookup table pretending to be control flow: `const RATES = { A: 1.1, B: 1.2, C: 1.3 }` turns three branches into one line, and adding a type becomes a data change rather than a code change. Unknown types are silently dropped, which hides bad data instead of surfacing it. Floating-point multiplication on what look like monetary values will produce rounding errors — money should be integer minor units.
 **Style** — `var` instead of `const`; `==` instead of `===`; an index loop where `map` or `flatMap` expresses the intent.
 **The review point that matters most:** these are not style nits, they are a maintenance cost. **But say the constructive version:** "the multiplier table would make this a data change rather than a code change" lands far better than "this is bad code." 🔵 The JD explicitly names collaboration and mentoring, and how you deliver a review is being assessed alongside what you find.
+
 </details>
 
 ### 26.1 The review framework — use this out loud
@@ -463,9 +519,10 @@ export function process(data) {
 - [ ] Found the missing dependency array in R3
 - [ ] Found the double-charge risk and the `res.ok` bug in R4
 - [ ] Can deliver a review constructively, ranked by severity
+
 ---
 
-## 27. AWS / cloud — 🔥🔥🔥
+## 27. AWS / cloud
 
 🔵 The JD names AWS, Azure and GCP together, which is services-company phrasing for "some cloud, we will place you." AWS is your strongest platform, so lead with it and be brief and honest about the other two.
 
@@ -473,9 +530,10 @@ export function process(data) {
 
 **Your credibility here is unusually high:** UTEC ran 245+ Lambda functions across five nested CloudFormation stacks. Very few candidates at this level have operated serverless at that size. Do not undersell it.
 
-### 27.1 The four practical questions 🟠
+### 27.1 The four practical questions
 
-<details><summary><b>"When would you choose Lambda over EC2?"</b></summary>
+<details>
+<summary>**"When would you choose Lambda over EC2?"**</summary>
 
 > "It comes down to the traffic shape and who I want operating the thing. Lambda when the workload is spiky or unpredictable, when the work is genuinely event-driven, and when I would rather not own patching, scaling and capacity — I pay per invocation and idle costs nothing. EC2, or a container on ECS or EKS, when the load is steady, when I need long-running processes or WebSocket connections, when I have specific runtime or memory requirements, or when the per-request price at high steady volume makes Lambda more expensive than a reserved instance.
 >
@@ -484,9 +542,11 @@ export function process(data) {
 > UTEC was the right call for Lambda — bursty traffic driven by campaigns, hundreds of small independent handlers, and no server management for a 110-person team. If it had been one steady high-throughput service, I would have containerised it."
 
 Volunteering the drawbacks is what makes this answer land.
+
 </details>
 
-<details><summary><b>"SNS versus SQS versus EventBridge?"</b></summary>
+<details>
+<summary>**"SNS versus SQS versus EventBridge?"**</summary>
 
 | | SNS | SQS | EventBridge |
 |---|---|---|---|
@@ -498,10 +558,12 @@ Volunteering the drawbacks is what makes this answer land.
 
 > "The pattern I actually used at UTEC is SNS fan-out into SQS per consumer, which is the standard combination — SNS gives you one-to-many so the publisher doesn't need to know its subscribers, and the SQS queue in front of each consumer gives you buffering, retries and a dead-letter queue. In the notification engine, one publish reached push, SMS, email and WhatsApp independently, so a failure in the email path could not block SMS, and adding a channel was a new subscription rather than a code change.
 >
-> EventBridge is the one I would reach for when routing depends on the *content* of the event, or when integrating a SaaS provider, and it gives you archive and replay, which SNS does not. For high-throughput internal fan-out, SNS plus SQS is cheaper and simpler."
+> EventBridge is the one I would reach for when routing depends on the _content_ of the event, or when integrating a SaaS provider, and it gives you archive and replay, which SNS does not. For high-throughput internal fan-out, SNS plus SQS is cheaper and simpler."
+
 </details>
 
-<details><summary><b>"How would you make a Node API highly available on AWS?"</b></summary>
+<details>
+<summary>**"How would you make a Node API highly available on AWS?"**</summary>
 
 > "Multi-AZ at every layer, because a single availability zone is a single point of failure.
 >
@@ -510,13 +572,16 @@ Volunteering the drawbacks is what makes this answer land.
 > Then the parts people forget: graceful shutdown on SIGTERM so a deploy does not drop in-flight requests; rolling or blue-green deploys; CloudWatch alarms on p95 latency, error rate and queue depth rather than only on CPU; and a tested runbook. Availability is an operational property, not an architecture diagram — if failover has never been rehearsed, you do not know that you have it.
 >
 > The serverless variant of the same thing is API Gateway plus Lambda, which is multi-AZ by default. That is what UTEC ran, and it is why availability was largely someone else's problem — but the trade is cold starts and the connection-pool issue, so it is a choice, not a free win."
+
 </details>
 
-<details><summary><b>"How do you handle secrets and least privilege?"</b></summary>
+<details>
+<summary>**"How do you handle secrets and least privilege?"**</summary>
 
 > "Secrets Manager or SSM Parameter Store with encryption, never environment variables committed anywhere, and rotation where the service supports it. For IAM, a role per function or service with only the actions and resources it needs — the failure mode I have actually seen is a shared execution role that accumulates permissions until every function can do everything, which is how one compromised handler becomes total compromise. At UTEC we had a shared Lambda execution role, and that is genuinely the thing I would change if I rebuilt it: scoping per stack would have cost little and bought real blast-radius reduction."
 
 Naming a weakness in your own architecture, with the fix, is one of the strongest senior signals available. Interviewers remember it.
+
 </details>
 
 ### 27.2 The service map worth having ready
@@ -536,7 +601,7 @@ Naming a weakness in your own architecture, with the fix, is one of the stronges
 | CDN | CloudFront | Static assets and caching at the edge |
 | IaC | CloudFormation / SAM / CDK | **You hit the 500-resource stack limit and designed nested stacks around it** |
 
-### 27.3 Azure and GCP — the honest 30 seconds 🔵
+### 27.3 Azure and GCP — the honest 30 seconds
 
 > "My depth is AWS. The mapping transfers cleanly though — Lambda to Azure Functions or Cloud Functions, SQS to Service Bus or Pub/Sub, S3 to Blob Storage or Cloud Storage, RDS to Azure SQL or Cloud SQL, CloudWatch to Monitor or Cloud Logging. What actually transfers is not the service names, it is the reasoning: managed versus self-run, how you decouple with a queue, how you scale reads, how you do least-privilege identity. I would be productive on Azure or GCP within a couple of weeks; I would not claim to have run production on either."
 
@@ -549,3 +614,11 @@ That is exactly the right register for a consultancy that places engineers acros
 - [ ] The honest Azure/GCP framing
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./05-database-performance-t-to-authentication-securit.md) · [Folder index](./README.md) · [Next →](./07-system-design-to-behavioral-the-elite-v.md)
+
+<!-- nav:end -->

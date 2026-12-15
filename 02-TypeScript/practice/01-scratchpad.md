@@ -21,7 +21,7 @@ const LogFunc = (name: string): string => {
 console.log(LogFunc("Onkar"));
 
 
-// Generics 
+// Generics
 const GenFunc = <T>(args: T) => {
     return typeof args
 }
@@ -46,3 +46,11 @@ console.log(pair(1, "Hey"));
 
 // genrics in Interface type
 ```
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md)
+
+<!-- nav:end -->

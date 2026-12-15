@@ -2,20 +2,21 @@
 title: Capgemini L2 Interview – Complete Preparation Guide
 description: 'Index of the 6-part guide: Capgemini L2 Interview – Complete Preparation Guide.'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 ---
 
-# 🏢 Capgemini L2 Interview – Complete Preparation Guide
+# Capgemini L2 Interview – Complete Preparation Guide
 
-> **Candidate:** Onkar Mahesh Sawant  
-> **Role:** Senior Software Engineer (Node.js / React / AWS)  
-> **Experience:** 5+ years Full Stack  
-> **Primary Stack:** Node.js, React.js, TypeScript, AWS, MySQL, MongoDB, Redis, OpenSearch  
+> **Candidate:** Onkar Mahesh Sawant\
+> **Role:** Senior Software Engineer (Node.js / React / AWS)\
+> **Experience:** 5+ years Full Stack\
+> **Primary Stack:** Node.js, React.js, TypeScript, AWS, MySQL, MongoDB, Redis, OpenSearch\
 > **Interview Type:** L2 — Deep Technical + Managerial + Scenario-Based
 
 ---
 
-## TABLE OF CONTENTS
+## Table of contents
 
 1. [L2 Interview Breakdown & Strategy](./01-l2-interview-breakdown-to-self-introduction.md#1-l2-interview-breakdown--strategy)
 2. [TODO Preparation Checklist](./01-l2-interview-breakdown-to-self-introduction.md#2-todo-preparation-checklist)
@@ -42,4 +43,20 @@ updated: 2026-05-17
 ## Parts
 
 <!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [L2 Interview Breakdown & Strategy to Self Introduction](./01-l2-interview-breakdown-to-self-introduction.md) | Part 1 of 6 of Capgemini L2 Interview – Complete Preparation Guide: L2 Interview Breakdown & Strategy; TODO Preparation Checklist; Self Introduction | — |
+| 2 | [4. Resume & Project Defense (CRITICAL)](./02-resume-project-defense-critical-part-1.md) | Part 2 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Resume & Project Defense (CRITICAL) (PROJECT 1: UTEC by UltraTech (Iprogrammer Solutions,… | — |
+| 3 | [Resume & Project Defense (CRITICAL) (continued 2)](./03-resume-project-defense-critical-part-2.md) | Part 3 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Resume & Project Defense (CRITICAL) (PROJECT 2: P&G Olay – BigCommerce → Shopify Migratio… | — |
+| 4 | [Resume & Project Defense (CRITICAL) (continued 3)](./04-resume-project-defense-critical-part-3.md) | Part 4 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Resume & Project Defense (CRITICAL) (PROJECT 4: Vkonnect Health (Reapmind Innovations, Fe… | — |
+| 5 | [Project Deep-Dive Cross-Questioning to Last 2 Days Revision Plan](./05-project-deep-dive-cros-to-last-2-days-revision-p.md) | Part 5 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Project Deep-Dive Cross-Questioning; Node.js – Deep Technical Q&A; React.js – Technical Q… | — |
+| 6 | [Quick Revision Cheatsheet to Capgemini – Liberty Mutual Client: Interview Intelligence](./06-quick-revision-cheatsh-to-capgemini-liberty-mutu.md) | Part 6 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Quick Revision Cheatsheet; Capgemini – Liberty Mutual Client: Interview Intelligence | — |
 <!-- index:end -->
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

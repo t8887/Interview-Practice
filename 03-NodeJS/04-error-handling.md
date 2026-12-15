@@ -1,8 +1,18 @@
+---
+title: Node.js Error Handling — Deep Dive
+description: Notes on Node.js Error Handling — Deep Dive.
+tags: [nodejs, error, handling]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Node.js Error Handling — Deep Dive
 
 ## Error Types
 
 ### Operational Errors (Expected, Handle Gracefully)
+
 - Failed database connection
 - Request timeout
 - Invalid user input
@@ -10,6 +20,7 @@
 - Rate limit exceeded
 
 ### Programmer Errors (Bugs, Should Crash)
+
 - Reading property of undefined
 - Passing wrong type to a function
 - Forgetting to await a promise
@@ -20,7 +31,8 @@
 ## Patterns
 
 ### 1. Express Error Handling
-```javascript
+
+```js
 // Custom error class
 class AppError extends Error {
     constructor(message, statusCode) {
@@ -46,14 +58,14 @@ app.get('/users/:id', asyncHandler(async (req, res) => {
 // Centralized error middleware (MUST have 4 params)
 app.use((err, req, res, next) => {
     console.error(err.stack);
-    
+
     if (err.isOperational) {
         return res.status(err.statusCode).json({
             status: 'error',
             message: err.message
         });
     }
-    
+
     // Programmer error — don't leak details
     res.status(500).json({
         status: 'error',
@@ -63,7 +75,8 @@ app.use((err, req, res, next) => {
 ```
 
 ### 2. Global Error Handlers
-```javascript
+
+```js
 // Uncaught exceptions (synchronous)
 process.on('uncaughtException', (err) => {
     console.error('UNCAUGHT EXCEPTION:', err);
@@ -86,14 +99,15 @@ process.on('SIGTERM', () => {
         db.disconnect();
         process.exit(0);
     });
-    
+
     // Force kill after timeout
     setTimeout(() => process.exit(1), 10000);
 });
 ```
 
 ### 3. Error Handling in Different Layers
-```javascript
+
+```js
 // Service layer — throw operational errors
 class UserService {
     static async getById(id) {
@@ -101,7 +115,7 @@ class UserService {
         if (!user) throw new AppError('User not found', 404);
         return user;
     }
-    
+
     static async create(data) {
         try {
             return await db.query('INSERT INTO users ...', [data]);
@@ -137,51 +151,53 @@ async function queryWithRetry(sql, params, retries = 3) {
 ```
 
 ### 4. Graceful Shutdown
-```javascript
+
+```js
 const http = require('http');
 
 function createServer(app) {
     const server = http.createServer(app);
-    
+
     let isShuttingDown = false;
-    
+
     async function shutdown(signal) {
         if (isShuttingDown) return;
         isShuttingDown = true;
-        
+
         console.log(`${signal} received. Starting graceful shutdown...`);
-        
+
         // 1. Stop accepting new connections
         server.close(async () => {
             console.log('HTTP server closed');
-            
+
             // 2. Close database connections
             await db.end();
             console.log('Database connections closed');
-            
+
             // 3. Close Redis
             await redis.quit();
             console.log('Redis connection closed');
-            
+
             process.exit(0);
         });
-        
+
         // 4. Force shutdown after timeout
         setTimeout(() => {
             console.error('Forced shutdown after timeout');
             process.exit(1);
         }, 30000);
     }
-    
+
     process.on('SIGTERM', () => shutdown('SIGTERM'));
     process.on('SIGINT', () => shutdown('SIGINT'));
-    
+
     return server;
 }
 ```
 
 ### 5. Validation Pattern
-```javascript
+
+```js
 // Using Joi (or Zod for TypeScript)
 const Joi = require('joi');
 
@@ -207,7 +223,8 @@ app.post('/users', validate(createUserSchema), asyncHandler(createUser));
 ```
 
 ## Error Handling Checklist
-```
+
+```js
 ✅ Custom error classes with statusCode and isOperational
 ✅ Async handler wrapper for all routes
 ✅ Centralized error middleware (4 params)
@@ -222,11 +239,36 @@ app.post('/users', validate(createUserSchema), asyncHandler(createUser));
 
 ## Interview Questions
 
-**Q: How do you handle errors in Express async routes?**
-> Wrap async handlers to catch rejections and pass to next(). Use centralized error middleware. Separate operational errors (expected, handle gracefully) from programmer errors (unexpected, crash and restart).
+### Q1. How do you handle errors in Express async routes?
 
-**Q: What happens if you throw inside a callback?**
-> It becomes an uncaught exception. Callbacks don't have a built-in way to propagate errors up — you must pass errors as the first argument (error-first convention) or use promises/async-await instead.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you implement graceful shutdown?**
-> Listen for SIGTERM/SIGINT, stop accepting new requests (server.close), wait for in-flight requests to complete, close DB/Redis connections, then exit. Set a timeout for forced shutdown.
+Wrap async handlers to catch rejections and pass to next(). Use centralized error middleware. Separate operational errors (expected, handle gracefully) from programmer errors (unexpected, crash and restart).
+
+</details>
+
+### Q2. What happens if you throw inside a callback?
+
+<details>
+<summary>Answer</summary>
+
+It becomes an uncaught exception. Callbacks don't have a built-in way to propagate errors up — you must pass errors as the first argument (error-first convention) or use promises/async-await instead.
+
+</details>
+
+### Q3. How do you implement graceful shutdown?
+
+<details>
+<summary>Answer</summary>
+
+Listen for SIGTERM/SIGINT, stop accepting new requests (server.close), wait for in-flight requests to complete, close DB/Redis connections, then exit. Set a timeout for forced shutdown.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./03-streams-workers.md) · [Folder index](./README.md) · [Next →](./05-express-design.md)
+
+<!-- nav:end -->

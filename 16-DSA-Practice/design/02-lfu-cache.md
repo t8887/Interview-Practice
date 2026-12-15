@@ -112,3 +112,11 @@ module.exports = { LFUCache };
 // 2. Compare against ./lru-cache.js — explain in one sentence why LFU needs
 //    3 maps where LRU needs only 1 (or 2, for the DLL version).
 ```
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-lru-cache.md) · [Folder index](./README.md) · [Next →](./03-trie.md)
+
+<!-- nav:end -->

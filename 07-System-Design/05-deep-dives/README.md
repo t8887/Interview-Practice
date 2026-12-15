@@ -1,4 +1,12 @@
-# 📘 System Design Interview Prep — Index
+---
+title: System Design Interview Prep — Index
+description: Notes on System Design Interview Prep — Index.
+tags: [system-design, deep, dives]
+status: draft
+updated: 2026-08-19
+---
+
+# System Design Interview Prep — Index
 
 > **Restructure note (2026-08-19):** This file used to fully duplicate the 8 deep-dive files below — same 8 sections, same subtopics, ~6,980 words of scope overlap confirmed via `/prep-analyze` (`_meta/REPOSITORY_ANALYSIS.md`) and verified again during `/prep-restructure`. It's now a pure index into those files, **plus the one thing this file had that they didn't: a memorable one-line analogy per concept.** That analogy layer is kept below rather than discarded — use it as a 5-minute pre-interview warm-up, then go deep in the linked file for anything that needs more than a one-liner.
 
@@ -21,7 +29,7 @@ For rapid-fire condensed Q&A across all of these, see [`../04-mnc-frequently-ask
 
 ---
 
-## 🧠 Memorable analogies (5-minute warm-up — the one thing this file uniquely had)
+## Memorable analogies (5-minute warm-up — the one thing this file uniquely had)
 
 ### 1. Networking
 
@@ -56,7 +64,7 @@ For rapid-fire condensed Q&A across all of these, see [`../04-mnc-frequently-ask
 | Concept | Analogy |
 |---|---|
 | Redis/Memcached | The whiteboard in your office — the most-used formulas, so you don't reopen the textbook every time. |
-| LRU vs LFU | Clearing your closet by what you haven't worn *longest* vs. what you've worn *least often overall*. |
+| LRU vs LFU | Clearing your closet by what you haven't worn _longest_ vs. what you've worn _least often overall_. |
 | Write-through vs write-back | Notebook + computer entry simultaneously, vs. a sticky note now, typed up later (faster, riskier). |
 | Cache stampede | A concert ticket drops at noon and 10,000 people hit the site the same second the cache just expired. |
 
@@ -89,7 +97,7 @@ For rapid-fire condensed Q&A across all of these, see [`../04-mnc-frequently-ask
 
 ---
 
-## 📌 Master Reference: Which Concept Applies Where
+## Master Reference: Which Concept Applies Where
 
 | Scenario | Key Concepts |
 |---|---|
@@ -108,4 +116,27 @@ For rapid-fire condensed Q&A across all of these, see [`../04-mnc-frequently-ask
 
 ---
 
-*Classic Design Problems' full worked solutions (URL shortener, Twitter, WhatsApp, YouTube, Uber, plus 3 abbreviated) now live only in [`08-classic-design-problems.md`](./08-classic-design-problems.md) — this file no longer carries a third, lighter copy of the same 8 problems.*
+_Classic Design Problems' full worked solutions (URL shortener, Twitter, WhatsApp, YouTube, Uber, plus 3 abbreviated) now live only in [`08-classic-design-problems.md`](./08-classic-design-problems.md) — this file no longer carries a third, lighter copy of the same 8 problems._
+
+## Notes
+
+<!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [Networking Basics](./01-networking-basics.md) | Notes on Networking Basics. | expert |
+| 2 | [Scalability](./02-scalability.md) | Notes on Scalability. | intermediate |
+| 3 | [Databases](./03-databases.md) | Notes on Databases. | intermediate |
+| 4 | [Caching](./04-caching.md) | Notes on Caching. | intermediate |
+| 5 | [System Architecture](./05-system-architecture.md) | Notes on System Architecture. | intermediate |
+| 6 | [Message Queues](./06-message-queues.md) | Notes on Message Queues. | intermediate |
+| 7 | [Reliability & Availability](./07-reliability-and-availability.md) | Notes on Reliability & Availability. | intermediate |
+| 8 | [Classic Design Problems](./08-classic-design-problems.md) | Notes on Classic Design Problems. | intermediate |
+<!-- index:end -->
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

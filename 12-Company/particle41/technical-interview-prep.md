@@ -1,10 +1,19 @@
+---
+title: Particle41 Technical Interview Prep — Full Stack JavaScript Developer
+description: 'Interview: Technical Interview\ Date: 21 September 2026\ Interview time: 4:00 PM IST\ Role: Full Stack JavaScript Developer\ Primary stack to prepare:…'
+tags: [company, technical]
+status: active
+updated: 2026-12-15
+series: {C: Coding problem}
+---
+
 # Particle41 Technical Interview Prep — Full Stack JavaScript Developer
 
-**Interview:** Technical Interview  
-**Date:** 21 September 2026  
-**Interview time:** 4:00 PM IST  
-**Role:** Full Stack JavaScript Developer  
-**Primary stack to prepare:** JavaScript / TypeScript, Node.js, React.js, AWS, REST/GraphQL, SQL/NoSQL  
+**Interview:** Technical Interview\
+**Date:** 21 September 2026\
+**Interview time:** 4:00 PM IST\
+**Role:** Full Stack JavaScript Developer\
+**Primary stack to prepare:** JavaScript / TypeScript, Node.js, React.js, AWS, REST/GraphQL, SQL/NoSQL\
 **Research updated:** 21 September 2026
 
 ---
@@ -23,7 +32,7 @@ Use this priority:
 
 ---
 
-# 0. Priority Plan Before 4 PM
+## 0. Priority Plan Before 4 PM
 
 Assuming you start around **11:30 AM**:
 
@@ -56,11 +65,11 @@ If time becomes short, revise these first:
 
 ---
 
-# 1. What the Research Says About Particle41
+## 1. What the Research Says About Particle41
 
 ## 1.1 Reported Particle41 developer interview questions
 
-### 🔴 Reported: React/CSS live-coding round
+### Reported: React/CSS live-coding round
 
 A Particle41 Software Developer candidate reported:
 
@@ -73,7 +82,7 @@ Reported live problem:
 
 > Arrange three images diagonally from the top-right to the bottom-left in a 3×3 matrix and code the layout while explaining the approach.
 
-### 🔴 Reported: Browser → HTTP request
+### Reported: Browser → HTTP request
 
 A Senior Developer candidate reported two technical rounds followed by HR.
 
@@ -83,7 +92,7 @@ Reported question:
 
 This is important because it tests whether you understand the system beyond framework APIs.
 
-### 🔴 Reported: Programming + SQL + architecture + project discussion
+### Reported: Programming + SQL + architecture + project discussion
 
 A Software Developer candidate reported:
 
@@ -117,7 +126,7 @@ Then reason through it.
 
 ---
 
-# 2. Current Particle41 Full Stack JavaScript Role — What They Can Test
+## 2. Current Particle41 Full Stack JavaScript Role — What They Can Test
 
 The current public role specifically mentions:
 
@@ -187,7 +196,7 @@ So AWS is worth serious preparation even though this exact role is not an "AWS D
 
 ---
 
-# 3. Your 60–90 Second Introduction
+## 3. Your 60–90 Second Introduction
 
 Use something close to this naturally:
 
@@ -203,9 +212,12 @@ Keep it conversational. Do not spend 3–4 minutes on the introduction.
 
 ---
 
-# 4. JavaScript — Must-Know Questions
+## 4. JavaScript — Must-Know Questions
 
-## ⭐ Q1. What is the JavaScript event loop?
+### Q1. What is the JavaScript event loop?
+
+<details>
+<summary>Answer</summary>
 
 JavaScript executes synchronous code on a call stack.
 
@@ -239,9 +251,12 @@ C
 B
 ```
 
----
+</details>
 
-## ⭐ Q2. Node.js event loop vs browser event loop?
+### Q2. Node.js event loop vs browser event loop?
+
+<details>
+<summary>Answer</summary>
 
 Browser:
 
@@ -265,9 +280,12 @@ Node-specific mechanisms include:
 - filesystem APIs
 - libuv thread pool
 
----
+</details>
 
-## ⭐ Q3. `process.nextTick()` vs Promise vs `setImmediate()` vs `setTimeout()`
+### Q3. `process.nextTick()` vs Promise vs `setImmediate()` vs `setTimeout()`
+
+<details>
+<summary>Answer</summary>
 
 Simplified priority:
 
@@ -280,11 +298,14 @@ Simplified priority:
 
 `setTimeout(fn, 0)` executes in the **timers** phase when its threshold has elapsed.
 
-Do not claim `setImmediate` is *always* before `setTimeout(0)`; ordering can depend on context.
+Do not claim `setImmediate` is _always_ before `setTimeout(0)`; ordering can depend on context.
 
----
+</details>
 
-## ⭐ Q4. What is a closure?
+### Q4. What is a closure?
+
+<details>
+<summary>Answer</summary>
 
 A closure is when a function keeps access to variables from its lexical scope even after the outer function has returned.
 
@@ -317,32 +338,38 @@ Potential issue:
 
 Closures can retain references longer than necessary and contribute to memory usage if large objects remain reachable.
 
----
+</details>
 
-## Q5. `var` vs `let` vs `const`
+### Q5. `var` vs `let` vs `const`
 
-### `var`
+<details>
+<summary>Answer</summary>
+
+**`var`**
 
 - function scoped
 - declaration hoisted and initialized with `undefined`
 - can be redeclared
 
-### `let`
+**`let`**
 
 - block scoped
 - hoisted but inaccessible in TDZ before initialization
 - can be reassigned
 
-### `const`
+**`const`**
 
 - block scoped
 - must be initialized
 - binding cannot be reassigned
 - object contents can still mutate
 
----
+</details>
 
-## Q6. What is hoisting?
+### Q6. What is hoisting?
+
+<details>
+<summary>Answer</summary>
 
 Declarations are processed before execution.
 
@@ -368,9 +395,12 @@ let b = 10;
 
 `let` and `const` are hoisted but remain in the temporal dead zone until initialized.
 
----
+</details>
 
-## ⭐ Q7. Explain `this`
+### Q7. Explain `this`
+
+<details>
+<summary>Answer</summary>
 
 `this` depends primarily on **how a function is called**.
 
@@ -387,9 +417,12 @@ user.show();
 
 Arrow functions do not create their own `this`; they capture it lexically.
 
----
+</details>
 
-## Q8. `call`, `apply`, `bind`
+### Q8. `call`, `apply`, `bind`
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function introduce(city) {
@@ -409,11 +442,14 @@ bound("Pune");
 - `apply` → invoke immediately; args as array
 - `bind` → return a new function with bound context
 
----
+</details>
 
-## ⭐ Q9. Promise methods
+### Q9. Promise methods
 
-### `Promise.all`
+<details>
+<summary>Answer</summary>
+
+**`Promise.all`**
 
 All must succeed. Rejects immediately if one rejects.
 
@@ -421,29 +457,35 @@ All must succeed. Rejects immediately if one rejects.
 const values = await Promise.all([p1, p2, p3]);
 ```
 
-### `Promise.allSettled`
+**`Promise.allSettled`**
 
 Waits for all, regardless of rejection.
 
-### `Promise.race`
+**`Promise.race`**
 
 Settles as soon as the first promise settles.
 
-### `Promise.any`
+**`Promise.any`**
 
 Resolves when the first promise fulfills. Rejects with `AggregateError` if all reject.
 
----
+</details>
 
-## Q10. What happens when you use `await`?
+### Q10. What happens when you use `await`?
+
+<details>
+<summary>Answer</summary>
 
 `await` does not block the Node.js process.
 
 It pauses execution of the **current async function** until the promise settles, allowing the event loop to continue handling other work.
 
----
+</details>
 
-## ⭐ Q11. Sequential vs parallel async calls
+### Q11. Sequential vs parallel async calls
+
+<details>
+<summary>Answer</summary>
 
 Sequential:
 
@@ -463,9 +505,12 @@ const [user, orders] = await Promise.all([
 
 This can significantly reduce latency.
 
----
+</details>
 
-## Q12. Shallow copy vs deep copy
+### Q12. Shallow copy vs deep copy
+
+<details>
+<summary>Answer</summary>
 
 Shallow:
 
@@ -483,9 +528,12 @@ const copy = structuredClone(original);
 
 Avoid using JSON stringify/parse as a general deep-clone solution because it loses several data types and cannot handle all structures.
 
----
+</details>
 
-## Q13. `==` vs `===`
+### Q13. `==` vs `===`
+
+<details>
+<summary>Answer</summary>
 
 `==` performs type coercion.
 
@@ -493,9 +541,12 @@ Avoid using JSON stringify/parse as a general deep-clone solution because it los
 
 Prefer `===` unless coercion is deliberately required.
 
----
+</details>
 
-## Q14. Map vs Object
+### Q14. Map vs Object
+
+<details>
+<summary>Answer</summary>
 
 `Map`:
 
@@ -511,9 +562,12 @@ Object:
 - integrates naturally with JSON
 - property keys are strings/symbols
 
----
+</details>
 
-## Q15. `map`, `filter`, `reduce`
+### Q15. `map`, `filter`, `reduce`
+
+<details>
+<summary>Answer</summary>
 
 ```js
 const nums = [1, 2, 3, 4];
@@ -525,9 +579,12 @@ nums.reduce((sum, n) => sum + n, 0);
 
 Know that `map()` should conceptually transform values, not be used just for side effects.
 
----
+</details>
 
-## Q16. Debounce vs throttle
+### Q16. Debounce vs throttle
+
+<details>
+<summary>Answer</summary>
 
 **Debounce:** execute after calls stop for a period.
 
@@ -545,9 +602,12 @@ Use for:
 - mouse movement
 - rate-controlled UI updates
 
----
+</details>
 
-## Q17. Prototype and prototype chain
+### Q17. Prototype and prototype chain
+
+<details>
+<summary>Answer</summary>
 
 JavaScript uses prototype-based inheritance.
 
@@ -566,11 +626,14 @@ dog.name = "Max";
 dog.speak();
 ```
 
----
+</details>
 
-# 5. Node.js — Highest Priority
+## 5. Node.js — Highest Priority
 
-## ⭐ Q1. Explain Node.js architecture
+### Q1. Explain Node.js architecture
+
+<details>
+<summary>Answer</summary>
 
 A strong answer:
 
@@ -586,9 +649,12 @@ Components:
 - OS async I/O
 - libuv worker pool
 
----
+</details>
 
-## ⭐ Q2. How can Node.js handle thousands of concurrent requests if JavaScript is single-threaded?
+### Q2. How can Node.js handle thousands of concurrent requests if JavaScript is single-threaded?
+
+<details>
+<summary>Answer</summary>
 
 Because concurrency is not the same as parallel JavaScript execution.
 
@@ -603,15 +669,18 @@ For I/O-heavy workloads:
 
 Node performs well when handlers avoid blocking CPU-heavy synchronous work.
 
----
+</details>
 
-## ⭐ Q3. Event loop vs libuv vs thread pool
+### Q3. Event loop vs libuv vs thread pool
 
-### Event loop
+<details>
+<summary>Answer</summary>
+
+**Event loop**
 
 Schedules callbacks and controls async flow.
 
-### libuv
+**libuv**
 
 Native library implementing:
 
@@ -621,7 +690,7 @@ Native library implementing:
 - timers
 - networking integration
 
-### Thread pool
+**Thread pool**
 
 Used for tasks including commonly:
 
@@ -634,11 +703,14 @@ Do not say every async Node operation runs in the thread pool.
 
 Network sockets usually rely on OS event notification mechanisms.
 
----
+</details>
 
-## ⭐ Q4. Worker Threads vs Cluster
+### Q4. Worker Threads vs Cluster
 
-### Worker Threads
+<details>
+<summary>Answer</summary>
+
+**Worker Threads**
 
 Multiple threads inside one Node process.
 
@@ -652,7 +724,7 @@ Good for:
 
 Can share memory through `SharedArrayBuffer`.
 
-### Cluster / multiple processes
+**Cluster / multiple processes**
 
 Multiple Node processes.
 
@@ -664,13 +736,16 @@ Useful to:
 
 In modern production systems, process managers, containers and orchestration can also run multiple Node instances rather than relying exclusively on the `cluster` module.
 
-### Interview sentence
+**Interview sentence**
 
 > Worker Threads are primarily for parallel CPU-bound work inside a process; multiple Node processes/cluster are primarily used to scale request handling across CPU cores with isolated memory.
 
----
+</details>
 
-## ⭐ Q5. What happens if CPU-heavy work runs on the Node main thread?
+### Q5. What happens if CPU-heavy work runs on the Node main thread?
+
+<details>
+<summary>Answer</summary>
 
 It blocks the event loop.
 
@@ -690,13 +765,16 @@ Solutions:
 - optimize algorithm
 - native/service-level processing when appropriate
 
----
+</details>
 
-## ⭐ Q6. A Node API becomes slow as concurrent users increase. How do you investigate?
+### Q6. A Node API becomes slow as concurrent users increase. How do you investigate?
+
+<details>
+<summary>Answer</summary>
 
 Start by measuring, not guessing.
 
-### 1. Observe
+**1. Observe**
 
 Check:
 
@@ -710,7 +788,7 @@ Check:
 - DB connection pool
 - downstream API latency
 
-### 2. Identify layer
+**2. Identify layer**
 
 Is time spent in:
 
@@ -723,7 +801,7 @@ Is time spent in:
 - queueing?
 - lock/contention?
 
-### 3. Node-specific investigation
+**3. Node-specific investigation**
 
 Look for:
 
@@ -734,7 +812,7 @@ Look for:
 - event-loop blocking
 - too many sequential awaits
 
-### 4. Database
+**4. Database**
 
 Check:
 
@@ -746,7 +824,7 @@ Check:
 - unnecessary columns
 - query plans
 
-### 5. Improvements
+**5. Improvements**
 
 Depending on root cause:
 
@@ -764,13 +842,16 @@ Depending on root cause:
 - reduce payload
 - timeout/retry/circuit-breaker strategy
 
-### Strong ending
+**Strong ending**
 
 > I would load-test again after every meaningful change and compare p95/p99 latency rather than assuming the optimization worked.
 
----
+</details>
 
-## Q7. What is event-loop lag?
+### Q7. What is event-loop lag?
+
+<details>
+<summary>Answer</summary>
 
 The difference between when a callback should run and when the event loop can actually execute it.
 
@@ -783,9 +864,12 @@ High lag often indicates:
 
 It is useful as a Node health metric.
 
----
+</details>
 
-## Q8. How do you detect a Node memory leak?
+### Q8. How do you detect a Node memory leak?
+
+<details>
+<summary>Answer</summary>
 
 Look at:
 
@@ -812,9 +896,12 @@ Useful tools:
 - APM tools
 - heap profiles
 
----
+</details>
 
-## Q9. What are streams?
+### Q9. What are streams?
+
+<details>
+<summary>Answer</summary>
 
 Streams process data incrementally rather than loading an entire payload into memory.
 
@@ -843,17 +930,23 @@ Good for:
 - compression
 - uploads/downloads
 
----
+</details>
 
-## Q10. What is backpressure?
+### Q10. What is backpressure?
+
+<details>
+<summary>Answer</summary>
 
 Backpressure happens when a producer generates data faster than the consumer can process it.
 
 Node streams provide mechanisms to slow the producer until the consumer catches up.
 
----
+</details>
 
-## Q11. Express middleware
+### Q11. Express middleware
+
+<details>
+<summary>Answer</summary>
 
 Middleware can:
 
@@ -880,9 +973,12 @@ app.get("/users", async (req, res, next) => {
 });
 ```
 
----
+</details>
 
-## ⭐ Q12. How would you structure a production Node API?
+### Q12. How would you structure a production Node API?
+
+<details>
+<summary>Answer</summary>
 
 One possible structure:
 
@@ -917,9 +1013,12 @@ Database
 
 Keep controllers thin.
 
----
+</details>
 
-## Q13. Global error handling
+### Q13. Global error handling
+
+<details>
+<summary>Answer</summary>
 
 Do not expose internal stack traces to clients.
 
@@ -935,9 +1034,12 @@ Standardize errors:
 
 Log internal context separately.
 
----
+</details>
 
-## ⭐ Q14. JWT authentication flow
+### Q14. JWT authentication flow
+
+<details>
+<summary>Answer</summary>
 
 1. user authenticates
 2. server validates credentials
@@ -956,9 +1058,12 @@ Security concerns:
 - validate issuer/audience when relevant
 - avoid trusting role claims blindly when permission state can change
 
----
+</details>
 
-## Q15. Authentication vs authorization
+### Q15. Authentication vs authorization
+
+<details>
+<summary>Answer</summary>
 
 Authentication:
 
@@ -968,9 +1073,12 @@ Authorization:
 
 > What are you allowed to do?
 
----
+</details>
 
-## Q16. Rate limiting
+### Q16. Rate limiting
+
+<details>
+<summary>Answer</summary>
 
 Common approach:
 
@@ -993,9 +1101,12 @@ Algorithms:
 
 Distributed implementation can use Redis.
 
----
+</details>
 
-## Q17. Graceful shutdown
+### Q17. Graceful shutdown
+
+<details>
+<summary>Answer</summary>
 
 On `SIGTERM`:
 
@@ -1007,11 +1118,14 @@ On `SIGTERM`:
 
 Critical in containers and orchestrated environments.
 
----
+</details>
 
-# 6. React.js — Highest Priority
+## 6. React.js — Highest Priority
 
-## ⭐ Q1. What causes a React component to re-render?
+### Q1. What causes a React component to re-render?
+
+<details>
+<summary>Answer</summary>
 
 Common triggers:
 
@@ -1024,9 +1138,12 @@ A re-render means React calls the component function again; it does **not** nece
 
 React compares the new tree with the previous one and applies required DOM updates.
 
----
+</details>
 
-## ⭐ Q2. Virtual DOM and reconciliation
+### Q2. Virtual DOM and reconciliation
+
+<details>
+<summary>Answer</summary>
 
 React creates an in-memory representation of UI.
 
@@ -1039,9 +1156,12 @@ When state/props change:
 
 Keys help React identify list items across renders.
 
----
+</details>
 
-## ⭐ Q3. Why are keys important?
+### Q3. Why are keys important?
+
+<details>
+<summary>Answer</summary>
 
 Bad:
 
@@ -1061,9 +1181,12 @@ items.map(item => (
 ))
 ```
 
----
+</details>
 
-## ⭐ Q4. `useEffect`
+### Q4. `useEffect`
+
+<details>
+<summary>Answer</summary>
 
 Used to synchronize a component with an external system.
 
@@ -1091,9 +1214,12 @@ Cleanup runs:
 - before effect is re-run due to dependency change
 - when component unmounts
 
----
+</details>
 
-## Q5. Common `useEffect` mistakes
+### Q5. Common `useEffect` mistakes
+
+<details>
+<summary>Answer</summary>
 
 - missing dependency
 - infinite loop
@@ -1103,11 +1229,14 @@ Cleanup runs:
 - stale closure
 - race conditions in data fetching
 
----
+</details>
 
-## ⭐ Q6. `useMemo` vs `useCallback` vs `React.memo`
+### Q6. `useMemo` vs `useCallback` vs `React.memo`
 
-### `useMemo`
+<details>
+<summary>Answer</summary>
+
+**`useMemo`**
 
 Memoizes a calculated value.
 
@@ -1118,7 +1247,7 @@ const filtered = useMemo(
 );
 ```
 
-### `useCallback`
+**`useCallback`**
 
 Memoizes a function reference.
 
@@ -1128,7 +1257,7 @@ const handleClick = useCallback(() => {
 }, [id]);
 ```
 
-### `React.memo`
+**`React.memo`**
 
 Can skip rendering when props compare equal.
 
@@ -1140,9 +1269,12 @@ const Row = React.memo(function Row({ item }) {
 
 Do not use memoization blindly. It has its own overhead and complexity.
 
----
+</details>
 
-## Q7. `useRef`
+### Q7. `useRef`
+
+<details>
+<summary>Answer</summary>
 
 Stores a mutable value that survives renders without causing a re-render.
 
@@ -1154,9 +1286,12 @@ const inputRef = useRef(null);
 inputRef.current?.focus();
 ```
 
----
+</details>
 
-## Q8. Controlled vs uncontrolled component
+### Q8. Controlled vs uncontrolled component
+
+<details>
+<summary>Answer</summary>
 
 Controlled:
 
@@ -1176,9 +1311,12 @@ const ref = useRef();
 
 DOM maintains state.
 
----
+</details>
 
-## ⭐ Q9. Context vs Redux
+### Q9. Context vs Redux
+
+<details>
+<summary>Answer</summary>
 
 Context is good for values that need to be shared through a subtree:
 
@@ -1196,9 +1334,12 @@ Redux or another dedicated state system can help when:
 
 Also distinguish **server state** from client UI state. Tools such as TanStack Query are often a better fit for caching and synchronizing server data than putting all remote data into Redux.
 
----
+</details>
 
-## Q10. How would you improve React performance?
+### Q10. How would you improve React performance?
+
+<details>
+<summary>Answer</summary>
 
 First profile.
 
@@ -1217,9 +1358,12 @@ Then possible improvements:
 - optimize images
 - avoid huge JS bundles
 
----
+</details>
 
-## Q11. Code splitting
+### Q11. Code splitting
+
+<details>
+<summary>Answer</summary>
 
 ```jsx
 const Dashboard = React.lazy(() => import("./Dashboard"));
@@ -1231,9 +1375,12 @@ const Dashboard = React.lazy(() => import("./Dashboard"));
 
 Reduces initial bundle size.
 
----
+</details>
 
-## Q12. Stale closure
+### Q12. Stale closure
+
+<details>
+<summary>Answer</summary>
 
 ```jsx
 function Counter() {
@@ -1258,9 +1405,12 @@ Fix depends on need:
 - ref
 - redesign effect
 
----
+</details>
 
-## Q13. Error Boundary
+### Q13. Error Boundary
+
+<details>
+<summary>Answer</summary>
 
 Error boundaries catch rendering/lifecycle errors in descendants and show fallback UI.
 
@@ -1268,9 +1418,12 @@ Traditional error boundaries are implemented with class components.
 
 They don't automatically catch every async/event-handler error.
 
----
+</details>
 
-## Q14. How do you prevent XSS in React?
+### Q14. How do you prevent XSS in React?
+
+<details>
+<summary>Answer</summary>
 
 React escapes strings rendered in JSX by default.
 
@@ -1289,9 +1442,9 @@ Also:
 - avoid unsafe DOM APIs
 - do not store secrets in frontend code
 
----
+</details>
 
-# 7. 🔴 Particle41 Live Layout Problem
+## 7. Particle41 Live Layout Problem
 
 ## Arrange 3 images diagonally from top-right → bottom-left in a 3×3 grid
 
@@ -1367,11 +1520,14 @@ What to explain while coding:
 
 ---
 
-# 8. AWS — Highest Priority
+## 8. AWS — Highest Priority
 
-## ⭐ Q1. EC2 vs Lambda
+### Q1. EC2 vs Lambda
 
-### EC2
+<details>
+<summary>Answer</summary>
+
+**EC2**
 
 Use when:
 
@@ -1382,7 +1538,7 @@ Use when:
 
 You manage more infrastructure.
 
-### Lambda
+**Lambda**
 
 Use when:
 
@@ -1400,9 +1556,12 @@ Tradeoffs:
 - connection management
 - less infrastructure control
 
----
+</details>
 
-## ⭐ Q2. Design a serverless REST API
+### Q2. Design a serverless REST API
+
+<details>
+<summary>Answer</summary>
 
 ```text
 Client
@@ -1429,9 +1588,12 @@ Secrets Manager → secrets
 X-Ray/OpenTelemetry → tracing
 ```
 
----
+</details>
 
-## ⭐ Q3. What happens when API Gateway invokes Lambda?
+### Q3. What happens when API Gateway invokes Lambda?
+
+<details>
+<summary>Answer</summary>
 
 1. client sends HTTP request
 2. API Gateway validates/routs request depending on configuration
@@ -1451,9 +1613,12 @@ Be ready for:
 - validation
 - observability
 
----
+</details>
 
-## ⭐ Q4. Lambda cold start
+### Q4. Lambda cold start
+
+<details>
+<summary>Answer</summary>
 
 A cold start occurs when AWS needs to initialize a new execution environment.
 
@@ -1473,9 +1638,12 @@ Reduce impact by:
 - avoid unnecessary VPC dependency
 - Provisioned Concurrency for latency-sensitive workloads
 
----
+</details>
 
-## Q5. Lambda concurrency
+### Q5. Lambda concurrency
+
+<details>
+<summary>Answer</summary>
 
 Each active invocation generally consumes concurrency.
 
@@ -1490,9 +1658,12 @@ Important:
 
 > Automatic Lambda scaling does not mean your database can accept unlimited simultaneous connections.
 
----
+</details>
 
-## ⭐ Q6. Lambda + RDS connection problem
+### Q6. Lambda + RDS connection problem
+
+<details>
+<summary>Answer</summary>
 
 If many Lambda instances create DB connections simultaneously, RDS may become overloaded.
 
@@ -1506,9 +1677,12 @@ Mitigations:
 - optimize transactions
 - use a database architecture appropriate to the access pattern
 
----
+</details>
 
-## ⭐ Q7. IAM
+### Q7. IAM
+
+<details>
+<summary>Answer</summary>
 
 IAM controls authentication and authorization for AWS resources.
 
@@ -1524,9 +1698,12 @@ Best practice:
 
 Prefer roles over embedding static access keys in application code.
 
----
+</details>
 
-## Q8. IAM role vs user
+### Q8. IAM role vs user
+
+<details>
+<summary>Answer</summary>
 
 User:
 
@@ -1542,9 +1719,12 @@ Example:
 
 Lambda assumes an execution role to access S3.
 
----
+</details>
 
-## ⭐ Q9. Security Group vs NACL
+### Q9. Security Group vs NACL
+
+<details>
+<summary>Answer</summary>
 
 Security Group:
 
@@ -1558,9 +1738,12 @@ NACL:
 - stateless
 - allow and deny rules
 
----
+</details>
 
-## Q10. Public vs private subnet
+### Q10. Public vs private subnet
+
+<details>
+<summary>Answer</summary>
 
 Public subnet:
 
@@ -1579,9 +1762,12 @@ App/EC2 → private subnets
 RDS → private subnets
 ```
 
----
+</details>
 
-## ⭐ Q11. S3 use cases
+### Q11. S3 use cases
+
+<details>
+<summary>Answer</summary>
 
 - static assets
 - uploads
@@ -1599,17 +1785,23 @@ Important features:
 - presigned URLs
 - event notifications
 
----
+</details>
 
-## Q12. Presigned URL
+### Q12. Presigned URL
+
+<details>
+<summary>Answer</summary>
 
 Allows a client temporary permission to upload/download a specific S3 object without exposing AWS credentials.
 
 Good for direct browser/mobile uploads to S3.
 
----
+</details>
 
-## Q13. CloudFront
+### Q13. CloudFront
+
+<details>
+<summary>Answer</summary>
 
 CDN that caches/distributes content through edge locations.
 
@@ -1621,11 +1813,14 @@ Benefits:
 - can front S3/API origins
 - integrates with AWS WAF
 
----
+</details>
 
-## ⭐ Q14. SQS vs SNS vs EventBridge
+### Q14. SQS vs SNS vs EventBridge
 
-### SQS
+<details>
+<summary>Answer</summary>
+
+**SQS**
 
 Queue.
 
@@ -1636,13 +1831,13 @@ Use when:
 - consumer pulls messages
 - decoupling
 
-### SNS
+**SNS**
 
 Pub/sub notification fan-out.
 
 One published message can reach multiple subscribers.
 
-### EventBridge
+**EventBridge**
 
 Event bus/routing.
 
@@ -1657,9 +1852,12 @@ Quick sentence:
 
 > SQS stores work for consumers, SNS broadcasts messages to subscribers, and EventBridge routes events based on rules.
 
----
+</details>
 
-## Q15. Standard vs FIFO SQS
+### Q15. Standard vs FIFO SQS
+
+<details>
+<summary>Answer</summary>
 
 Standard:
 
@@ -1675,9 +1873,12 @@ FIFO:
 
 Still design consumers idempotently.
 
----
+</details>
 
-## ⭐ Q16. CloudWatch
+### Q16. CloudWatch
+
+<details>
+<summary>Answer</summary>
 
 Use for:
 
@@ -1698,9 +1899,12 @@ For a slow API, correlate:
 - CPU/memory if relevant
 - request IDs/traces
 
----
+</details>
 
-## Q17. Multi-AZ vs read replica in RDS
+### Q17. Multi-AZ vs read replica in RDS
+
+<details>
+<summary>Answer</summary>
 
 Multi-AZ:
 
@@ -1713,9 +1917,12 @@ Read replica:
 
 Do not describe a read replica as primarily an HA replacement for Multi-AZ.
 
----
+</details>
 
-## Q18. ALB
+### Q18. Alb
+
+<details>
+<summary>Answer</summary>
 
 Application Load Balancer works at Layer 7 and routes HTTP/HTTPS based on:
 
@@ -1725,9 +1932,12 @@ Application Load Balancer works at Layer 7 and routes HTTP/HTTPS based on:
 
 Use to distribute traffic across application targets.
 
----
+</details>
 
-## Q19. Auto Scaling
+### Q19. Auto Scaling
+
+<details>
+<summary>Answer</summary>
 
 Automatically changes instance/task capacity based on:
 
@@ -1738,9 +1948,12 @@ Automatically changes instance/task capacity based on:
 
 Design stateless application instances when possible.
 
----
+</details>
 
-## Q20. Secrets
+### Q20. Secrets
+
+<details>
+<summary>Answer</summary>
 
 Do not hard-code:
 
@@ -1756,11 +1969,11 @@ Use:
 - encryption
 - secret rotation strategy
 
----
+</details>
 
-# 9. REST / GraphQL / API Design
+## 9. REST / GraphQL / API Design
 
-## ⭐ REST principles to discuss
+## REST principles to discuss
 
 A good REST API should have:
 
@@ -1853,9 +2066,12 @@ Mitigate with:
 
 ---
 
-# 10. Databases
+## 10. Databases
 
-## ⭐ Q1. What is an index?
+### Q1. What is an index?
+
+<details>
+<summary>Answer</summary>
 
 An index is an additional data structure that helps locate rows/documents without scanning everything.
 
@@ -1871,9 +2087,12 @@ Costs:
 
 An index must match the real query pattern.
 
----
+</details>
 
-## ⭐ Q2. Composite index
+### Q2. Composite index
+
+<details>
+<summary>Answer</summary>
 
 Suppose:
 
@@ -1886,9 +2105,12 @@ Good for queries beginning with the leftmost indexed columns, depending on DB an
 
 Know the concept of the **leftmost prefix**.
 
----
+</details>
 
-## Q3. How do you investigate a slow SQL query?
+### Q3. How do you investigate a slow SQL query?
+
+<details>
+<summary>Answer</summary>
 
 1. reproduce
 2. check query plan / `EXPLAIN`
@@ -1901,9 +2123,12 @@ Know the concept of the **leftmost prefix**.
 9. paginate
 10. evaluate schema/data model
 
----
+</details>
 
-## Q4. Normalization
+### Q4. Normalization
+
+<details>
+<summary>Answer</summary>
 
 Normalization reduces duplication and update anomalies.
 
@@ -1915,9 +2140,12 @@ Common forms:
 
 In performance-sensitive systems, selective denormalization can be reasonable if tradeoffs are understood.
 
----
+</details>
 
-## Q5. Transaction / ACID
+### Q5. Transaction / ACID
+
+<details>
+<summary>Answer</summary>
 
 - Atomicity
 - Consistency
@@ -1930,9 +2158,12 @@ Be ready to explain where transactions matter:
 - inventory update
 - multi-table related writes
 
----
+</details>
 
-## ⭐ Q6. SQL vs MongoDB
+### Q6. SQL vs MongoDB
+
+<details>
+<summary>Answer</summary>
 
 SQL:
 
@@ -1951,9 +2182,12 @@ MongoDB:
 
 Do not answer "Mongo is faster." Performance depends on workload, schema and indexes.
 
----
+</details>
 
-## Q7. MongoDB indexing
+### Q7. MongoDB indexing
+
+<details>
+<summary>Answer</summary>
 
 Same principle:
 
@@ -1962,11 +2196,11 @@ Same principle:
 - inspect execution plans
 - too many indexes hurt writes and storage
 
----
+</details>
 
-# 11. System Design Scenarios They Could Ask
+## 11. System Design Scenarios They Could Ask
 
-## ⭐ Scenario 1: Design a scalable Node REST API
+## Scenario 1: Design a scalable Node REST API
 
 ```text
 Client
@@ -2064,7 +2298,7 @@ Why queues:
 
 ---
 
-# 12. 🔴 Browser Question: What Happens When You Enter a URL?
+## 12. Browser Question: What Happens When You Enter a URL?
 
 Particle41 has reportedly asked a variation of this.
 
@@ -2099,13 +2333,16 @@ If asked "why is an HTTP request created?", explain that a URL identifies a reso
 
 ---
 
-# 13. JavaScript Coding Problems
+## 13. JavaScript Coding Problems
 
 Do these **without looking at the answer first**.
 
 ---
 
-## 🧠 Problem 1 — Group users by age
+### C1. Group users by age
+
+<details>
+<summary>Answer</summary>
 
 Input:
 
@@ -2149,9 +2386,12 @@ Time: O(n)
 Space: O(n)
 ```
 
----
+</details>
 
-## 🧠 Problem 2 — Two Sum
+### C2. Two Sum
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function twoSum(nums, target) {
@@ -2178,9 +2418,12 @@ Time: O(n)
 Space: O(n)
 ```
 
----
+</details>
 
-## 🧠 Problem 3 — Valid Anagram
+### C3. Valid Anagram
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function isAnagram(a, b) {
@@ -2208,9 +2451,12 @@ function isAnagram(a, b) {
 }
 ```
 
----
+</details>
 
-## ⭐ 🧠 Problem 4 — Longest substring without repeating characters
+### C4. Longest substring without repeating characters
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function lengthOfLongestSubstring(s) {
@@ -2244,9 +2490,12 @@ Time: O(n)
 Space: O(k)
 ```
 
----
+</details>
 
-## ⭐ 🧠 Problem 5 — Minimum subarray length ≥ target
+### C5. Minimum subarray length ≥ target
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function minSubArrayLen(nums, target) {
@@ -2274,9 +2523,12 @@ function minSubArrayLen(nums, target) {
 
 Only valid for the standard version where numbers are positive.
 
----
+</details>
 
-## 🧠 Problem 6 — Remove duplicates
+### C6. Remove duplicates
+
+<details>
+<summary>Answer</summary>
 
 Primitive array:
 
@@ -2296,9 +2548,12 @@ function uniqueById(items) {
 }
 ```
 
----
+</details>
 
-## 🧠 Problem 7 — Flatten nested array
+### C7. Flatten nested array
+
+<details>
+<summary>Answer</summary>
 
 Built-in:
 
@@ -2327,9 +2582,12 @@ function flatten(arr) {
 }
 ```
 
----
+</details>
 
-## ⭐ 🧠 Problem 8 — Implement debounce
+### C8. Implement debounce
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function debounce(fn, delay) {
@@ -2347,9 +2605,12 @@ function debounce(fn, delay) {
 
 Be ready to explain why `function` rather than arrow can be useful here: it preserves dynamic `this`.
 
----
+</details>
 
-## 🧠 Problem 9 — Implement throttle
+### C9. Implement throttle
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function throttle(fn, interval) {
@@ -2368,9 +2629,12 @@ function throttle(fn, interval) {
 
 Mention there are more advanced trailing/leading implementations.
 
----
+</details>
 
-## ⭐ 🧠 Problem 10 — Promise output
+### C10. Promise output
+
+<details>
+<summary>Answer</summary>
 
 What is output?
 
@@ -2402,9 +2666,9 @@ Answer:
 2
 ```
 
----
+</details>
 
-## ⭐ 🧠 Problem 11 — Async/await output
+### C11. Async/await output
 
 ```js
 console.log("A");
@@ -2420,6 +2684,9 @@ test();
 console.log("D");
 ```
 
+<details>
+<summary>Answer</summary>
+
 Output:
 
 ```text
@@ -2433,9 +2700,12 @@ Reason:
 
 Execution before `await` is synchronous. Continuation after fulfilled promise runs as a microtask.
 
----
+</details>
 
-## 🧠 Problem 12 — Frequency count
+### C12. Frequency count
+
+<details>
+<summary>Answer</summary>
 
 Find first non-repeating character:
 
@@ -2455,9 +2725,12 @@ function firstUniqueChar(str) {
 }
 ```
 
----
+</details>
 
-## 🧠 Problem 13 — Reverse words
+### C13. Reverse words
+
+<details>
+<summary>Answer</summary>
 
 Input:
 
@@ -2481,9 +2754,12 @@ function reverseWords(str) {
 }
 ```
 
----
+</details>
 
-## 🧠 Problem 14 — Find duplicates
+### C14. Find duplicates
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function findDuplicates(arr) {
@@ -2502,9 +2778,12 @@ function findDuplicates(arr) {
 }
 ```
 
----
+</details>
 
-## 🧠 Problem 15 — Merge intervals
+### C15. Merge intervals
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function mergeIntervals(intervals) {
@@ -2537,9 +2816,12 @@ O(n log n)
 
 because of sorting.
 
----
+</details>
 
-## 🧠 Problem 16 — Retry async operation
+### C16. Retry async operation
+
+<details>
+<summary>Answer</summary>
 
 ```js
 async function retry(fn, maxAttempts = 3) {
@@ -2565,9 +2847,12 @@ In production discuss:
 - idempotency
 - maximum deadline
 
----
+</details>
 
-## 🧠 Problem 17 — Concurrency with independent APIs
+### C17. Concurrency with independent APIs
+
+<details>
+<summary>Answer</summary>
 
 Bad:
 
@@ -2587,9 +2872,12 @@ const [a, b, c] = await Promise.all([
 ]);
 ```
 
----
+</details>
 
-## 🧠 Problem 18 — Count words
+### C18. Count words
+
+<details>
+<summary>Answer</summary>
 
 ```js
 function wordFrequency(text) {
@@ -2604,9 +2892,9 @@ function wordFrequency(text) {
 }
 ```
 
----
+</details>
 
-# 14. Coding Interview Method
+## 14. Coding Interview Method
 
 Particle41's wording says the technical interview is collaborative.
 
@@ -2651,9 +2939,12 @@ Always give time and space complexity.
 
 ---
 
-# 15. Production / Real-World Questions
+## 15. Production / Real-World Questions
 
-## ⭐ Q1. An API works locally but fails in production. What do you check?
+### Q1. An API works locally but fails in production. What do you check?
+
+<details>
+<summary>Answer</summary>
 
 - logs/request ID
 - env variables
@@ -2672,9 +2963,12 @@ Always give time and space complexity.
 
 Start with evidence.
 
----
+</details>
 
-## ⭐ Q2. Third-party API becomes slow
+### Q2. Third-party API becomes slow
+
+<details>
+<summary>Answer</summary>
 
 Protect your service with:
 
@@ -2689,9 +2983,12 @@ Protect your service with:
 
 Never allow an uncontrolled downstream request to block indefinitely.
 
----
+</details>
 
-## Q3. A request is getting duplicated
+### Q3. A request is getting duplicated
+
+<details>
+<summary>Answer</summary>
 
 Check:
 
@@ -2705,9 +3002,12 @@ Check:
 
 Use idempotency keys for sensitive create operations.
 
----
+</details>
 
-## Q4. How do you secure a Node API?
+### Q4. How do you secure a Node API?
+
+<details>
+<summary>Answer</summary>
 
 - HTTPS
 - input validation
@@ -2724,9 +3024,9 @@ Use idempotency keys for sensitive create operations.
 - protect against injection
 - timeouts/payload limits
 
----
+</details>
 
-# 16. Testing
+## 16. Testing
 
 ## Unit test
 
@@ -2759,9 +3059,12 @@ Tests complete behavior from client boundary through running system.
 
 ---
 
-# 17. TypeScript Questions
+## 17. TypeScript Questions
 
-## Q1. `interface` vs `type`
+### Q1. `interface` vs `type`
+
+<details>
+<summary>Answer</summary>
 
 Both can describe object shapes.
 
@@ -2776,9 +3079,12 @@ Both can describe object shapes.
 
 Neither is universally "better."
 
----
+</details>
 
-## Q2. `any` vs `unknown`
+### Q2. `any` vs `unknown`
+
+<details>
+<summary>Answer</summary>
 
 `any` disables type safety.
 
@@ -2794,9 +3100,12 @@ function handle(value: unknown) {
 
 Prefer `unknown` for truly unknown values.
 
----
+</details>
 
-## Q3. Generics
+### Q3. Generics
+
+<details>
+<summary>Answer</summary>
 
 ```ts
 function first<T>(items: T[]): T | undefined {
@@ -2806,9 +3115,12 @@ function first<T>(items: T[]): T | undefined {
 
 Preserves type information while keeping code reusable.
 
----
+</details>
 
-## Q4. Union + discriminated union
+### Q4. Union + discriminated union
+
+<details>
+<summary>Answer</summary>
 
 ```ts
 type Result =
@@ -2824,9 +3136,9 @@ function handle(result: Result) {
 }
 ```
 
----
+</details>
 
-# 18. High-Probability Rapid-Fire Questions
+## 18. High-Probability Rapid-Fire Questions
 
 Try answering each in **30–60 seconds**.
 
@@ -2855,104 +3167,104 @@ Try answering each in **30–60 seconds**.
 
 ## Node.js
 
-21. What is V8?
-22. What is libuv?
-23. Explain Node event loop.
-24. What uses libuv thread pool?
-25. Cluster vs Worker Threads.
-26. How does Node handle concurrent requests?
-27. Why avoid sync APIs in request handlers?
-28. Streams and backpressure.
-29. Buffer.
-30. Middleware.
-31. Error handling.
-32. Graceful shutdown.
-33. Process vs thread.
-34. How to profile Node API.
-35. How to fix high response time.
-36. How to detect memory leak.
-37. REST API best practices.
-38. Authentication vs authorization.
-39. JWT.
-40. OAuth 2.0 concept.
-41. Rate limiting.
-42. Redis caching.
-43. How do you invalidate cache?
-44. How do you prevent cache stampede?
-45. Logging strategy.
+ 1. What is V8?
+ 2. What is libuv?
+ 3. Explain Node event loop.
+ 4. What uses libuv thread pool?
+ 5. Cluster vs Worker Threads.
+ 6. How does Node handle concurrent requests?
+ 7. Why avoid sync APIs in request handlers?
+ 8. Streams and backpressure.
+ 9. Buffer.
+10. Middleware.
+11. Error handling.
+12. Graceful shutdown.
+13. Process vs thread.
+14. How to profile Node API.
+15. How to fix high response time.
+16. How to detect memory leak.
+17. REST API best practices.
+18. Authentication vs authorization.
+19. JWT.
+20. OAuth 2.0 concept.
+21. Rate limiting.
+22. Redis caching.
+23. How do you invalidate cache?
+24. How do you prevent cache stampede?
+25. Logging strategy.
 
 ## React
 
-46. Virtual DOM.
-47. Reconciliation.
-48. Why keys?
-49. `useState`.
-50. `useEffect`.
-51. effect cleanup.
-52. stale closure.
-53. `useMemo`.
-54. `useCallback`.
-55. `React.memo`.
-56. `useRef`.
-57. controlled/uncontrolled.
-58. Context API.
-59. Context vs Redux.
-60. custom hook.
-61. React rendering performance.
-62. code splitting.
-63. lazy loading.
-64. Error Boundary.
-65. React security.
-66. CSS Grid vs Flexbox.
+ 1. Virtual DOM.
+ 2. Reconciliation.
+ 3. Why keys?
+ 4. `useState`.
+ 5. `useEffect`.
+ 6. effect cleanup.
+ 7. stale closure.
+ 8. `useMemo`.
+ 9. `useCallback`.
+10. `React.memo`.
+11. `useRef`.
+12. controlled/uncontrolled.
+13. Context API.
+14. Context vs Redux.
+15. custom hook.
+16. React rendering performance.
+17. code splitting.
+18. lazy loading.
+19. Error Boundary.
+20. React security.
+21. CSS Grid vs Flexbox.
 
 ## AWS
 
-67. EC2 vs Lambda.
-68. API Gateway.
-69. Lambda cold start.
-70. Lambda concurrency.
-71. Lambda + RDS connections.
-72. IAM.
-73. role vs user.
-74. S3.
-75. presigned URL.
-76. CloudFront.
-77. security group vs NACL.
-78. public/private subnet.
-79. ALB.
-80. Auto Scaling.
-81. CloudWatch.
-82. SQS.
-83. SNS.
-84. EventBridge.
-85. Step Functions.
-86. RDS Multi-AZ vs replica.
-87. Secrets Manager.
-88. VPC.
-89. serverless architecture.
-90. CI/CD on AWS.
+ 1. EC2 vs Lambda.
+ 2. API Gateway.
+ 3. Lambda cold start.
+ 4. Lambda concurrency.
+ 5. Lambda + RDS connections.
+ 6. IAM.
+ 7. role vs user.
+ 8. S3.
+ 9. presigned URL.
+10. CloudFront.
+11. security group vs NACL.
+12. public/private subnet.
+13. ALB.
+14. Auto Scaling.
+15. CloudWatch.
+16. SQS.
+17. SNS.
+18. EventBridge.
+19. Step Functions.
+20. RDS Multi-AZ vs replica.
+21. Secrets Manager.
+22. VPC.
+23. serverless architecture.
+24. CI/CD on AWS.
 
-## DB / API
+## Db / API
 
-91. SQL index.
-92. composite index.
-93. transactions.
-94. ACID.
-95. normalization.
-96. query optimization.
-97. SQL vs MongoDB.
-98. Mongo indexes.
-99. pagination.
-100. REST vs GraphQL.
-101. GraphQL N+1.
-102. API versioning.
-103. idempotency.
-104. optimistic vs pessimistic locking.
-105. connection pooling.
+1. SQL index.
+2. composite index.
+3. transactions.
+4. ACID.
+5. normalization.
+6. query optimization.
+7. SQL vs MongoDB.
+8. Mongo indexes.
+9. pagination.
+10. REST vs GraphQL.
+11. GraphQL N+1.
+12. API versioning.
+13. idempotency.
+14. optimistic vs pessimistic locking.
+15. connection pooling.
 
 ---
 
-# 19. Project Questions — Prepare These From Your Experience
+## 19. Project Questions — Prepare These From Your Experience
 
 Particle41 has historically asked candidates about project architecture and their actual role.
 
@@ -2970,7 +3282,7 @@ DB / OpenSearch / Redis
 AWS infrastructure
 ```
 
-## ⭐ Your UTEC story
+## Your UTEC story
 
 Prepare:
 
@@ -2992,7 +3304,7 @@ Prepare:
 
 ---
 
-## ⭐ Your VKonnect Health story
+## Your VKonnect Health story
 
 Prepare:
 
@@ -3007,7 +3319,7 @@ Prepare:
 
 ---
 
-## ⭐ EY Risk.ai story
+## EY Risk.ai story
 
 Prepare:
 
@@ -3023,7 +3335,7 @@ Prepare:
 
 ---
 
-# 20. Real-World Scenario Questions
+## 20. Real-World Scenario Questions
 
 ## Scenario: "Users complain the application is slow."
 
@@ -3094,7 +3406,7 @@ Potential:
 
 ---
 
-# 21. Questions You Can Ask Particle41
+## 21. Questions You Can Ask Particle41
 
 Pick 2–3.
 
@@ -3120,7 +3432,7 @@ Particle41 publicly emphasizes AI-assisted engineering, so this is a particularl
 
 ---
 
-# 22. If You Don't Know an Answer
+## 22. If You Don't Know an Answer
 
 Do **not** bluff.
 
@@ -3136,11 +3448,11 @@ This matches the collaborative/problem-solving signal from Particle41's public i
 
 ---
 
-# 23. Last 20-Minute Revision
+## 23. Last 20-Minute Revision
 
 Read only this.
 
-## JavaScript
+## JavaScript quick list
 
 ```text
 Call stack
@@ -3158,7 +3470,7 @@ Know:
 - map/reduce
 - sliding window
 
-## Node
+## Node quick list
 
 ```text
 V8
@@ -3178,7 +3490,7 @@ Know:
 - diagnose before optimizing
 - cache + index + pool + scale only based on bottleneck
 
-## React
+## React quick list
 
 Know:
 
@@ -3190,7 +3502,7 @@ Know:
 - context vs Redux
 - stale closure
 
-## AWS
+## AWS quick list
 
 Know:
 
@@ -3226,49 +3538,49 @@ Be able to write without reference:
 
 ---
 
-# 24. Research Sources
+## 24. Research Sources
 
 These are the sources used to distinguish **reported Particle41 questions** from general preparation.
 
-1. Particle41 — Current Full Stack JavaScript Developer job  
-   https://job-boards.greenhouse.io/particle41llc/jobs/5055990008
+1. Particle41 — Current Full Stack JavaScript Developer job\
+   <https://job-boards.greenhouse.io/particle41llc/jobs/5055990008>
 
-2. Particle41 — Careers  
-   https://particle41.com/careers/
+2. Particle41 — Careers\
+   <https://particle41.com/careers/>
 
-3. Glassdoor — Particle41 interview reports  
-   https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384.htm
+3. Glassdoor — Particle41 interview reports\
+   <https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384.htm>
 
-4. Glassdoor — Particle41 interview reports page 2  
-   https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384_P2.htm
+4. Glassdoor — Particle41 interview reports page 2\
+   <https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384_P2.htm>
 
-5. Glassdoor — Particle41 interview reports page 3  
-   https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384_P3.htm
+5. Glassdoor — Particle41 interview reports page 3\
+   <https://www.glassdoor.com/Interview/Particle41-Interview-Questions-E1500384_P3.htm>
 
-6. Particle41 — Company / technology overview  
-   https://particle41.com/
+6. Particle41 — Company / technology overview\
+   <https://particle41.com/>
 
-7. Particle41 — Process and engineering tools  
-   https://particle41.com/process
+7. Particle41 — Process and engineering tools\
+   <https://particle41.com/process>
 
-8. Particle41 — Preemptive Love case study (AWS/DevOps/microservices)  
-   https://particle41.com/case-studies/preemptive_love/
+8. Particle41 — Preemptive Love case study (AWS/DevOps/microservices)\
+   <https://particle41.com/case-studies/preemptive_love/>
 
-9. Particle41 — COBOL-to-cloud case study (AWS Lambda / microservices / containers)  
-   https://particle41.com/case-studies/rto/
+9. Particle41 — COBOL-to-cloud case study (AWS Lambda / microservices / containers)\
+   <https://particle41.com/case-studies/rto/>
 
-10. Particle41 — High Traffic Event Management case study  
-    https://particle41.com/case-studies/particle41cs/
+10. Particle41 — High Traffic Event Management case study\
+    <https://particle41.com/case-studies/particle41cs/>
 
-11. Particle41 — Page Design case study (React/JavaScript/API)  
-    https://particle41.com/case-studies/pagedesign/
+11. Particle41 — Page Design case study (React/JavaScript/API)\
+    <https://particle41.com/case-studies/pagedesign/>
 
-12. Coderbyte — Candidate assessment guide  
-    https://help.coderbyte.com/knowledge/candidate-guide-to-taking-an-assessment
+12. Coderbyte — Candidate assessment guide\
+    <https://help.coderbyte.com/knowledge/candidate-guide-to-taking-an-assessment>
 
 ---
 
-# Final reminder
+## Final reminder
 
 Particle41's public evidence points more toward:
 
@@ -3299,3 +3611,11 @@ Requirement
 ```
 
 That is the mode to stay in throughout the interview.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./09-top-50-questions-to-pr-to-post-interview-close-t.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

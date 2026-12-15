@@ -12,7 +12,8 @@ const CONVERT = /^(01-JavaScript\/Practice\/.*\.js|02-TypeScript\/Practice\/.*\.
 const out = { ref: REF, files: {}, code: {} };
 for (const p of files) {
   if (p.endsWith('.md') && !p.startsWith('.claude/') && p !== 'CLAUDE.md') {
-    const text = g('show', `${REF}:${p}`).replace(/\r\n/g, '\n');
+    // source typo: a closing fence followed by a stray quote never closed the block
+    const text = g('show', `${REF}:${p}`).replace(/\r\n/g, '\n').replace(/^(\s*```)"[ \t]*$/gm, '$1');
     const sc = scan(text);
     out.files[p] = {
       words: wordCounts(sc),

@@ -1,9 +1,22 @@
+---
+title: Node.js Streams & Worker Threads — Deep Dive
+description: Notes on Node.js Streams & Worker Threads — Deep Dive.
+tags: [nodejs, streams, workers]
+level: intermediate
+status: draft
+updated: 2026-12-15
+---
+
 # Node.js Streams & Worker Threads — Deep Dive
 
 ## Streams
 
-### Why Streams?
-```javascript
+### Q1. Why Streams?
+
+<details>
+<summary>Answer</summary>
+
+```js
 // BAD: Load entire file into memory
 const data = fs.readFileSync('huge-file.csv'); // 2GB? OOM!
 
@@ -12,14 +25,18 @@ const stream = fs.createReadStream('huge-file.csv');
 stream.on('data', (chunk) => processChunk(chunk));
 ```
 
+</details>
+
 ### Four Types
+
 1. **Readable** — source of data (fs.createReadStream, http request)
 2. **Writable** — destination (fs.createWriteStream, http response)
 3. **Duplex** — both readable and writable (net.Socket, TCP)
 4. **Transform** — modify data in transit (zlib.createGzip, crypto)
 
 ### Basic Stream Usage
-```javascript
+
+```js
 const fs = require('fs');
 const zlib = require('zlib');
 
@@ -43,7 +60,8 @@ async function compress(input, output) {
 ```
 
 ### Custom Readable Stream
-```javascript
+
+```js
 const { Readable } = require('stream');
 
 class CounterStream extends Readable {
@@ -52,7 +70,7 @@ class CounterStream extends Readable {
         this.max = max;
         this.current = 0;
     }
-    
+
     _read() {
         if (this.current <= this.max) {
             this.push({ count: this.current++ });
@@ -67,7 +85,8 @@ counter.on('data', (data) => console.log(data));
 ```
 
 ### Custom Transform Stream
-```javascript
+
+```js
 const { Transform } = require('stream');
 
 class CSVToJSON extends Transform {
@@ -75,7 +94,7 @@ class CSVToJSON extends Transform {
         super({ objectMode: true });
         this.headers = headers;
     }
-    
+
     _transform(chunk, encoding, callback) {
         const line = chunk.toString().trim();
         const values = line.split(',');
@@ -88,7 +107,8 @@ class CSVToJSON extends Transform {
 ```
 
 ### Backpressure
-```javascript
+
+```js
 // When writable can't keep up with readable
 const readable = fs.createReadStream('large-file');
 const writable = fs.createWriteStream('output');
@@ -107,24 +127,25 @@ readable.on('data', (chunk) => {
 ```
 
 ### HTTP Streaming Response
-```javascript
+
+```js
 const http = require('http');
 
 http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    
+
     // Stream large dataset
     const cursor = db.collection('users').find().cursor();
-    
+
     res.write('[');
     let first = true;
-    
+
     cursor.on('data', (doc) => {
         if (!first) res.write(',');
         res.write(JSON.stringify(doc));
         first = false;
     });
-    
+
     cursor.on('end', () => {
         res.write(']');
         res.end();
@@ -134,16 +155,18 @@ http.createServer((req, res) => {
 
 ## Worker Threads
 
-> **Not the same thing as the libuv thread pool.** The thread pool (`UV_THREADPOOL_SIZE`, default 4) runs a fixed set of *native* operations — `fs`, select `crypto`, `zlib`, `dns.lookup()` — and never runs your application's JavaScript. Worker Threads, below, spin up a separate V8 isolate that *does* run your JS, in parallel with the main thread. Full comparison table: [`01-event-loop.md` §16](./01-event-loop.md#16-libuv-thread-pool-vs-worker-threads) — not restated here.
+> **Not the same thing as the libuv thread pool.** The thread pool (`UV_THREADPOOL_SIZE`, default 4) runs a fixed set of _native_ operations — `fs`, select `crypto`, `zlib`, `dns.lookup()` — and never runs your application's JavaScript. Worker Threads, below, spin up a separate V8 isolate that _does_ run your JS, in parallel with the main thread. Full comparison table: [`01-event-loop.md` §16](./01-event-loop.md#16-libuv-thread-pool-vs-worker-threads) — not restated here.
 
 ### When to Use
+
 - CPU-intensive computation (hashing, image processing, parsing)
 - NOT for I/O (use async I/O instead — it's already non-blocking)
 - Heavy JSON parsing/serialization
 - Complex math/crypto operations
 
 ### Basic Worker
-```javascript
+
+```js
 // main.js
 const { Worker } = require('worker_threads');
 
@@ -174,7 +197,8 @@ parentPort.postMessage(heavyComputation(workerData));
 ```
 
 ### Worker Pool Pattern
-```javascript
+
+```js
 const { Worker } = require('worker_threads');
 const os = require('os');
 
@@ -183,21 +207,21 @@ class WorkerPool {
         this.workerScript = workerScript;
         this.pool = [];
         this.queue = [];
-        
+
         for (let i = 0; i < poolSize; i++) {
             this.pool.push({ busy: false, worker: this._createWorker() });
         }
     }
-    
+
     _createWorker() {
         const worker = new Worker(this.workerScript);
         return worker;
     }
-    
+
     async execute(data) {
         return new Promise((resolve, reject) => {
             const available = this.pool.find(w => !w.busy);
-            
+
             if (available) {
                 this._run(available, data, resolve, reject);
             } else {
@@ -205,29 +229,29 @@ class WorkerPool {
             }
         });
     }
-    
+
     _run(entry, data, resolve, reject) {
         entry.busy = true;
         entry.worker.postMessage(data);
-        
+
         const onMessage = (result) => {
             entry.busy = false;
             entry.worker.removeListener('error', onError);
             resolve(result);
             this._processQueue();
         };
-        
+
         const onError = (err) => {
             entry.busy = false;
             entry.worker.removeListener('message', onMessage);
             reject(err);
             this._processQueue();
         };
-        
+
         entry.worker.once('message', onMessage);
         entry.worker.once('error', onError);
     }
-    
+
     _processQueue() {
         if (this.queue.length === 0) return;
         const available = this.pool.find(w => !w.busy);
@@ -240,7 +264,8 @@ class WorkerPool {
 ```
 
 ### SharedArrayBuffer (Shared Memory)
-```javascript
+
+```js
 // main.js
 const { Worker } = require('worker_threads');
 
@@ -257,7 +282,8 @@ Atomics.add(sharedArray, 0, 1); // thread-safe increment
 ```
 
 ## Cluster Mode (Process-Level Scaling)
-```javascript
+
+```js
 const cluster = require('cluster');
 const http = require('http');
 const os = require('os');
@@ -265,11 +291,11 @@ const os = require('os');
 if (cluster.isPrimary) {
     const numCPUs = os.cpus().length;
     console.log(`Primary ${process.pid} forking ${numCPUs} workers`);
-    
+
     for (let i = 0; i < numCPUs; i++) {
         cluster.fork();
     }
-    
+
     cluster.on('exit', (worker, code, signal) => {
         console.log(`Worker ${worker.process.pid} died, restarting...`);
         cluster.fork(); // auto-restart
@@ -284,11 +310,36 @@ if (cluster.isPrimary) {
 
 ## Interview Questions
 
-**Q: Cluster vs Worker Threads?**
-> Cluster: multiple processes, each with own event loop and memory. Good for scaling HTTP servers across CPUs. Worker threads: multiple threads in one process, share memory, good for CPU-intensive tasks within a request.
+### Q2. Cluster vs Worker Threads?
 
-**Q: What is backpressure?**
-> When a writable stream can't consume data as fast as the readable produces it. The writable's internal buffer fills up. `.write()` returns false, signaling the readable to pause. When the buffer drains, a 'drain' event fires and reading resumes. `pipe()` handles this automatically.
+<details>
+<summary>Answer</summary>
 
-**Q: When would you NOT use streams?**
-> Small files that fit in memory — streams add overhead. When you need the entire content before processing (e.g., JSON.parse of a complete object). When the data is already in memory.
+Cluster: multiple processes, each with own event loop and memory. Good for scaling HTTP servers across CPUs. Worker threads: multiple threads in one process, share memory, good for CPU-intensive tasks within a request.
+
+</details>
+
+### Q3. What is backpressure?
+
+<details>
+<summary>Answer</summary>
+
+When a writable stream can't consume data as fast as the readable produces it. The writable's internal buffer fills up. `.write()` returns false, signaling the readable to pause. When the buffer drains, a 'drain' event fires and reading resumes. `pipe()` handles this automatically.
+
+</details>
+
+### Q4. When would you NOT use streams?
+
+<details>
+<summary>Answer</summary>
+
+Small files that fit in memory — streams add overhead. When you need the entire content before processing (e.g., JSON.parse of a complete object). When the data is already in memory.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-async-patterns.md) · [Folder index](./README.md) · [Next →](./04-error-handling.md)
+
+<!-- nav:end -->

@@ -1,29 +1,42 @@
+---
+title: Stack & Queue — Deep Dive
+description: Notes on Stack & Queue — Deep Dive.
+tags: [dsa, stack, queue]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Stack & Queue — Deep Dive
 
 ## Core Concepts
 
 ### Stack (LIFO)
+
 - **Use cases**: undo/redo, browser history, parsing expressions, DFS
 - **Operations**: push O(1), pop O(1), peek O(1)
 - In JS: use array with `push()` and `pop()`
 
 ### Queue (FIFO)
+
 - **Use cases**: BFS, task scheduling, rate limiting, message queues
 - **Operations**: enqueue O(1), dequeue O(1), front O(1)
 - In JS: `push()` + `shift()` is O(n)! Use linked list or index-based for O(1)
 
 ### Monotonic Stack
+
 - Stack that maintains increasing or decreasing order
 - Used for: next greater/smaller element, temperatures, histogram
 
 ## Key Patterns
 
 ### 1. Valid Parentheses
-```javascript
+
+```js
 function isValid(s) {
     const stack = [];
     const map = { ')': '(', ']': '[', '}': '{' };
-    
+
     for (const char of s) {
         if (char in map) {
             if (stack.pop() !== map[char]) return false;
@@ -37,30 +50,31 @@ function isValid(s) {
 ```
 
 ### 2. Min Stack
-```javascript
+
+```js
 class MinStack {
     constructor() {
         this.stack = [];
         this.minStack = []; // parallel stack tracking minimum
     }
-    
+
     push(val) {
         this.stack.push(val);
-        const min = this.minStack.length === 0 
-            ? val 
+        const min = this.minStack.length === 0
+            ? val
             : Math.min(val, this.minStack[this.minStack.length - 1]);
         this.minStack.push(min);
     }
-    
+
     pop() {
         this.stack.pop();
         this.minStack.pop();
     }
-    
+
     top() {
         return this.stack[this.stack.length - 1];
     }
-    
+
     getMin() {
         return this.minStack[this.minStack.length - 1];
     }
@@ -69,11 +83,12 @@ class MinStack {
 ```
 
 ### 3. Daily Temperatures (Monotonic Stack)
-```javascript
+
+```js
 function dailyTemperatures(temperatures) {
     const result = new Array(temperatures.length).fill(0);
     const stack = []; // stores INDICES, not values
-    
+
     for (let i = 0; i < temperatures.length; i++) {
         while (stack.length && temperatures[i] > temperatures[stack[stack.length - 1]]) {
             const prevIndex = stack.pop();
@@ -89,7 +104,8 @@ function dailyTemperatures(temperatures) {
 ```
 
 ### 4. Evaluate Reverse Polish Notation
-```javascript
+
+```js
 function evalRPN(tokens) {
     const stack = [];
     const ops = {
@@ -98,7 +114,7 @@ function evalRPN(tokens) {
         '*': (a, b) => a * b,
         '/': (a, b) => Math.trunc(a / b),
     };
-    
+
     for (const token of tokens) {
         if (token in ops) {
             const b = stack.pop();
@@ -113,10 +129,11 @@ function evalRPN(tokens) {
 ```
 
 ### 5. Generate Parentheses (Stack/Backtracking)
-```javascript
+
+```js
 function generateParenthesis(n) {
     const result = [];
-    
+
     function backtrack(current, open, close) {
         if (current.length === 2 * n) {
             result.push(current);
@@ -125,7 +142,7 @@ function generateParenthesis(n) {
         if (open < n) backtrack(current + '(', open + 1, close);
         if (close < open) backtrack(current + ')', open, close + 1);
     }
-    
+
     backtrack('', 0, 0);
     return result;
 }
@@ -133,31 +150,32 @@ function generateParenthesis(n) {
 ```
 
 ### 6. Implement Queue using Stacks
-```javascript
+
+```js
 class MyQueue {
     constructor() {
         this.pushStack = [];
         this.popStack = [];
     }
-    
+
     push(x) {
         this.pushStack.push(x);
     }
-    
+
     pop() {
         this._transfer();
         return this.popStack.pop();
     }
-    
+
     peek() {
         this._transfer();
         return this.popStack[this.popStack.length - 1];
     }
-    
+
     empty() {
         return this.pushStack.length === 0 && this.popStack.length === 0;
     }
-    
+
     _transfer() {
         if (this.popStack.length === 0) {
             while (this.pushStack.length) {
@@ -170,14 +188,15 @@ class MyQueue {
 ```
 
 ### 7. Largest Rectangle in Histogram
-```javascript
+
+```js
 function largestRectangleArea(heights) {
     const stack = []; // indices of increasing heights
     let maxArea = 0;
-    
+
     for (let i = 0; i <= heights.length; i++) {
         const h = i === heights.length ? 0 : heights[i];
-        
+
         while (stack.length && h < heights[stack[stack.length - 1]]) {
             const height = heights[stack.pop()];
             const width = stack.length === 0 ? i : i - stack[stack.length - 1] - 1;
@@ -192,7 +211,8 @@ function largestRectangleArea(heights) {
 ```
 
 ## Efficient Queue in JavaScript
-```javascript
+
+```js
 // For interview: explain why shift() is O(n) and use this instead
 class Queue {
     constructor() {
@@ -225,7 +245,16 @@ class Queue {
 | 8 | Sliding Window Maximum | Monotonic deque | #239 |
 
 ## Interview Talking Points
+
 - "Monotonic stack: every element is pushed/popped at most once, so it's O(n) total"
 - "I store indices not values — indices let me calculate distances/widths"
 - "The min stack trick: maintain a parallel stack that tracks the minimum at each level"
 - "For the queue with two stacks: amortized O(1) because each element is transferred exactly once"
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./03-two-pointers.md) · [Folder index](./README.md) · [Next →](./05-sliding-window.md)
+
+<!-- nav:end -->

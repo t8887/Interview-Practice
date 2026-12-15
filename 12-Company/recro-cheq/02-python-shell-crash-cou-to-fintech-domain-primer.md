@@ -2,13 +2,14 @@
 title: Python + Shell Crash Course for Batch/Cron — PRIORITY GAP to Fintech Domain Primer — Speak CheQ's Language
 description: 'Part 2 of 4 of Recro × CheQ — Node.js Developer Interview: Complete Preparation Guide: Python + Shell Crash Course for Batch/Cron — PRIORITY GAP; Fintech Dom…'
 tags: [company, prep]
+status: active
 updated: 2026-08-19
 part: 2/4
 ---
 
 # Python + Shell Crash Course for Batch/Cron — PRIORITY GAP to Fintech Domain Primer — Speak CheQ's Language
 
-## 4. 🐍 Python + Shell Crash Course for Batch/Cron — PRIORITY GAP
+## 4. Python + Shell Crash Course for Batch/Cron — PRIORITY GAP
 
 > The JD asks for "2+ years of experience writing batch/cron jobs using Python and Shell scripting." You have ~0 years of Python. **This section exists so that gap costs you at most 5 awkward seconds instead of the offer.**
 
@@ -17,7 +18,7 @@ part: 2/4
 **Never claim the 2 years.** A single follow-up ("which Python version? used pandas? virtualenv or poetry?") exposes it, and in an agency pipeline a caught exaggeration is fatal. Instead:
 
 > **"How much Python and Shell experience do you have?"**
-> "Straight answer: my production batch and cron experience is in **Node.js**, not Python. At UltraTech I ran scheduled jobs as EventBridge-cron Lambdas — settlement-style data syncs, notification digests, SQS batch consumers with DLQs — and at P&G I ran a large batch migration on Azure Functions, where I solved the classic batch problems: overlapping runs, idempotency, checkpointing, reconciliation of ~100K records. So the *discipline* of batch jobs — scheduling, locking, retries, exit codes, alerting — I've done for years. The *syntax* I've been closing deliberately: I've written a set of Python and shell scripts recently — log rotation, CSV reconciliation, a retry-with-backoff poller, DB backups. Python is a smaller language than JavaScript; give me a fortnight in your codebase and you won't be able to tell this was a gap."
+> "Straight answer: my production batch and cron experience is in **Node.js**, not Python. At UltraTech I ran scheduled jobs as EventBridge-cron Lambdas — settlement-style data syncs, notification digests, SQS batch consumers with DLQs — and at P&G I ran a large batch migration on Azure Functions, where I solved the classic batch problems: overlapping runs, idempotency, checkpointing, reconciliation of ~100K records. So the _discipline_ of batch jobs — scheduling, locking, retries, exit codes, alerting — I've done for years. The _syntax_ I've been closing deliberately: I've written a set of Python and shell scripts recently — log rotation, CSV reconciliation, a retry-with-backoff poller, DB backups. Python is a smaller language than JavaScript; give me a fortnight in your codebase and you won't be able to tell this was a gap."
 
 Why this works: leads with truth (credibility), immediately supplies **equivalent experience** (the interviewer's real question is "can you own our cron jobs?"), shows **initiative already taken**, and ends confident, not apologetic.
 
@@ -80,9 +81,9 @@ if __name__ == "__main__":
     print("running as a script")
 ```
 
-**The five stumbling blocks for a JS dev (say these if asked "what's different?"):** indentation is syntax; `snake_case`; no `===` (Python `==` is already strict, `is` checks identity); truthiness includes empty list/dict/string; and default sync execution — no event loop unless you opt into `asyncio` (batch scripts rarely need it — that's a *feature* for cron work).
+**The five stumbling blocks for a JS dev (say these if asked "what's different?"):** indentation is syntax; `snake_case`; no `===` (Python `==` is already strict, `is` checks identity); truthiness includes empty list/dict/string; and default sync execution — no event loop unless you opt into `asyncio` (batch scripts rarely need it — that's a _feature_ for cron work).
 
-### 4.3 Python ↔ Node syntax cheat sheet
+### 4.3 Python Node syntax cheat sheet
 
 | Concept | Node.js | Python |
 |---|---|---|
@@ -115,7 +116,7 @@ if __name__ == "__main__":
 
 **The five fields (memorize the mnemonic "minute hour dom month dow"):**
 
-```
+```text
 ┌───────── minute        (0–59)
 │ ┌─────── hour          (0–23)
 │ │ ┌───── day of month  (1–31)
@@ -148,17 +149,19 @@ Commands: `crontab -e` (edit), `crontab -l` (list); system-wide: `/etc/cron.d/`.
 > **Model answer:** "At UTEC every scheduled job was an EventBridge cron rule triggering a Lambda — settlement-style syncs, digest notifications. In K8s I'd use a **CronJob** object or GCP Cloud Scheduler → Pub/Sub. I avoid in-process node-cron in replicated services because every replica fires — unless I add a Redis `SET NX` lock so only one instance wins (§6-Q20). "
 
 **Fintech cron gotchas (drop any one of these to sound like you've been burned):**
+
 1. **Timezone:** servers run UTC; "9 AM reminder" means 03:30 UTC. Store schedule TZ explicitly (`CRON_TZ=Asia/Kolkata` / scheduler timezone field). DST doesn't affect IST, but your GCP region defaults will.
 2. **Overlap:** job still running when the next tick fires → double processing. Fix: lockfile (`flock -n`), Redis lock, or K8s CronJob `concurrencyPolicy: Forbid`.
 3. **Missed runs:** machine down at 02:00 → job never ran. Cloud schedulers retry; cron doesn't. Design jobs to **catch up from last checkpoint**, not "process yesterday."
 4. **Idempotency:** every batch job must be safe to re-run — the P&G migration lesson (STAR-4).
 
 ---
+
 ### 4.5 Eight practice scripts (write each once by hand before the interview)
 
 Progress: [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7 · [ ] 8
 
-**Script 1 — Log rotation (Shell).** *Compress logs older than 1 day, delete archives older than 30; safe to re-run.*
+**Script 1 — Log rotation (Shell).** _Compress logs older than 1 day, delete archives older than 30; safe to re-run._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -189,7 +192,7 @@ echo "[$(date -Is)] done"
 
 </details>
 
-**Script 2 — CSV reconciliation job (Python).** *Compare internal transactions vs gateway settlement file; report missing/mismatched. The single most CheQ-relevant script here.*
+**Script 2 — CSV reconciliation job (Python).** _Compare internal transactions vs gateway settlement file; report missing/mismatched. The single most CheQ-relevant script here._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -240,7 +243,7 @@ if __name__ == "__main__":
 
 </details>
 
-**Script 3 — Retry-with-backoff API poller (Python).** *Poll a status endpoint until terminal state; exponential backoff + jitter; give up after N attempts.*
+**Script 3 — Retry-with-backoff API poller (Python).** _Poll a status endpoint until terminal state; exponential backoff + jitter; give up after N attempts._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -284,7 +287,7 @@ if __name__ == "__main__":
 
 </details>
 
-**Script 4 — MySQL backup (Shell).** *Nightly dump, compress, upload, prune; fail loudly.*
+**Script 4 — MySQL backup (Shell).** _Nightly dump, compress, upload, prune; fail loudly._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -319,7 +322,7 @@ echo "[$(date -Is)] OK -> $OUT"
 
 </details>
 
-**Script 5 — Settlement report generator (Python).** *Query yesterday's transactions, aggregate by status, emit CSV + summary. Runnable via sqlite3; swap connector for MySQL.*
+**Script 5 — Settlement report generator (Python).** _Query yesterday's transactions, aggregate by status, emit CSV + summary. Runnable via sqlite3; swap connector for MySQL._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -375,7 +378,7 @@ if __name__ == "__main__":
 
 </details>
 
-**Script 6 — File watcher (Python).** *Watch an SFTP-drop directory; process new settlement files exactly once.*
+**Script 6 — File watcher (Python).** _Watch an SFTP-drop directory; process new settlement files exactly once._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -420,7 +423,7 @@ if __name__ == "__main__":
 
 </details>
 
-**Script 7 — Bulk reminder job (Python).** *Send due-bill reminders in batches; rate-limited; idempotent per (user, bill, day); dry-run flag.*
+**Script 7 — Bulk reminder job (Python).** _Send due-bill reminders in batches; rate-limited; idempotent per (user, bill, day); dry-run flag._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -470,7 +473,7 @@ if __name__ == "__main__":
 
 </details>
 
-**Script 8 — Cleanup job (Shell).** *Purge temp/export files older than 7 days, warn on low disk; the "smallest real cron job" they might ask you to write live.*
+**Script 8 — Cleanup job (Shell).** _Purge temp/export files older than 7 days, warn on low disk; the "smallest real cron job" they might ask you to write live._
 
 <details>
 <summary>✍️ Solution</summary>
@@ -503,14 +506,14 @@ echo "[$(date -Is)] disk at ${USED}% — OK"
 </details>
 
 ---
-<a id="sec5"></a>
-## 5. 💳 Fintech Domain Primer — Speak CheQ's Language
+
+## 5. Fintech Domain Primer — Speak CheQ's Language
 
 > You don't need to be a payments veteran; you need to show you **think in payments failure modes**. Each concept below ends with the likely interview question it unlocks.
 
 ### 5.1 Credit card bill payment flow (CheQ's core loop)
 
-```
+```text
 User (CheQ app)
   │ 1. Fetch bill (biller/BBPS* fetch: amount due, min due, due date)
   ▼
@@ -525,7 +528,7 @@ Issuer posts credit to the card account (can take hours → user anxiety → sta
   │ 6. T+1/T+2: settlement files → reconciliation (§5.6) → rewards (CheQ Chips) release
 ```
 
-*BBPS = Bharat Bill Payment System (NPCI's interoperable bill rails; credit-card bill category is why apps like CheQ/Cred can pay any bank's bill). Two-phase reality to internalize: **collection** (user→CheQ) and **remittance** (CheQ→issuer) are separate legs that fail independently — most of the hard engineering is in the gap between them.*
+_BBPS = Bharat Bill Payment System (NPCI's interoperable bill rails; credit-card bill category is why apps like CheQ/Cred can pay any bank's bill). Two-phase reality to internalize: **collection** (user→CheQ) and **remittance** (CheQ→issuer) are separate legs that fail independently — most of the hard engineering is in the gap between them._
 
 > **Likely Q: "Design the happy path and the two ugliest failure modes of a bill payment."**
 > Happy path above. Ugly #1: **collected but remittance failed** → money with us, bill unpaid → auto-retry remittance with backoff; if still failing, refund + alert; never leave the state ambiguous. Ugly #2: **webhook lost** (PSP sent, we were down) → payment stuck INITIATED → periodic **status-poll sweeper** for stale intents (poller = §4 Script 3) reconciles the truth from the PSP API. Both answers hinge on the state machine (§5.4) + idempotency (§5.2).
@@ -557,7 +560,7 @@ app.post('/payments', async (req, res) => {
 });
 ```
 
-Details that score: the claim must be **atomic** (`SET NX`, or a DB unique constraint on the key column — the DB version survives Redis loss and is what I'd use for money); same key + *different* body should be rejected (422) by storing a request hash; retries must also flow through to the **PSP** (gateways accept idempotency keys too — end-to-end, not just at your edge).
+Details that score: the claim must be **atomic** (`SET NX`, or a DB unique constraint on the key column — the DB version survives Redis loss and is what I'd use for money); same key + _different_ body should be rejected (422) by storing a request hash; retries must also flow through to the **PSP** (gateways accept idempotency keys too — end-to-end, not just at your edge).
 
 > **Likely Q: "User double-taps Pay — walk me through exactly why they aren't charged twice."** — Answer with the above, end-to-end: client key → server claim → PSP key.
 
@@ -592,7 +595,7 @@ Checklist: raw body, `timingSafeEqual` (timing attacks), **fast 2xx then async p
 
 Never a bare `status` string mutated ad hoc — an explicit machine with legal transitions:
 
-```
+```text
 INITIATED ──► COLLECT_PENDING ──► COLLECTED ──► REMIT_PENDING ──► SUCCESS
      │               │                │               │             │
      ▼               ▼                ▼               ▼             ▼
@@ -637,14 +640,14 @@ Every money movement writes **two entries — a debit and a credit — that alwa
 | Payable-to-issuer (liability ↑) | | 4,500 |
 | Fee revenue | | 10 |
 
-Why interviewers care: the invariant (`SUM(debits) = SUM(credits)`, always) makes bugs *detectable* — if the books don't balance, code is wrong, full stop. Vocabulary: journal entry, account, posting, trial balance. One sentence of humility works: "I haven't built a ledger service, but I know the invariant and why fintechs insist on append-only double entries — and I'd never model balances as a mutable column that code `+=`s."
+Why interviewers care: the invariant (`SUM(debits) = SUM(credits)`, always) makes bugs _detectable_ — if the books don't balance, code is wrong, full stop. Vocabulary: journal entry, account, posting, trial balance. One sentence of humility works: "I haven't built a ledger service, but I know the invariant and why fintechs insist on append-only double entries — and I'd never model balances as a mutable column that code `+=`s."
 
 > **Likely Q: "How would you store user wallet balances?"** — Balance = **derived** from the entries (`SUM` over postings, with periodic snapshots for speed), not a source-of-truth column. Concurrency: append entries in a DB transaction; balance checks via `SELECT ... FOR UPDATE` on the snapshot or a constraint.
 
 ### 5.6 Reconciliation & settlement
 
 - **Settlement:** the PSP/bank actually moving your money, in batches — T+1/T+2, cut-off times, MDR/fees deducted, one lump credit for thousands of transactions.
-- **Reconciliation:** proving three views agree — **(1)** your DB, **(2)** PSP/gateway settlement file, **(3)** bank statement ("3-way recon"). Daily batch job (typically Python — this is *exactly* the JD's batch/cron line) that classifies breaks:
+- **Reconciliation:** proving three views agree — **(1)** your DB, **(2)** PSP/gateway settlement file, **(3)** bank statement ("3-way recon"). Daily batch job (typically Python — this is _exactly_ the JD's batch/cron line) that classifies breaks:
 
 | Break | Meaning | Action |
 |---|---|---|
@@ -682,4 +685,11 @@ Beyond §3-Q30's mechanics, fintech adds **velocity rules**: N payment attempts 
 > **Likely Q: "Why is `0.1 + 0.2 !== 0.3` and what does that mean for our schema?"** — binary floats can't represent decimal tenths; therefore `amount_paise BIGINT` / `DECIMAL(12,2)`, integer math in code, format at the edge.
 
 ---
-<a id="sec6"></a>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md) · [Folder index](./README.md) · [Next →](./03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md)
+
+<!-- nav:end -->

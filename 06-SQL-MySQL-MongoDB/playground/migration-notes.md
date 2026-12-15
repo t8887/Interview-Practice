@@ -1,7 +1,10 @@
 ---
-topic: SQL Playground — Migration & Compatibility Mapping
+title: SQL Playground — Migration Notes
+description: How the five notes that already lived in 06-SQL-MySQL-MongoDB/ map onto the runnable database in playground/, and every decision that mapping forced.
+tags: [sql-mysql-mongodb, migration, notes]
 level: intermediate
 status: solid
+updated: 2026-09-07
 last_reviewed: 2026-09-07
 next_review: 2026-09-08
 ---
@@ -44,7 +47,7 @@ The task brief supplied a mapping table. I re-derived it from the files rather t
 | `colors`, `sizes` | `colors`, `sizes` | Real tables, direct |
 | `accounts` | `accounts` | Real table (§4 — **missing from the brief's table**) |
 | `admins` | `admins` | Real table (§4 — missing from the brief's table) |
-| `articles` | `articles` | Real table, FULLTEXT index deliberately *not* pre-created (§4) |
+| `articles` | `articles` | Real table, FULLTEXT index deliberately _not_ pre-created (§4) |
 | `transactions` | `transactions` | Real table (§4 — missing from the brief's table) |
 
 ### Why `orders.user_id` and not `orders.customer_id`
@@ -110,7 +113,7 @@ Per `CLAUDE.md` rule 1, I grepped all four files for `FROM|JOIN|INTO|UPDATE|TABL
 
 **Recommended fix (needs your call, since only one pointer line per file is permitted):** backtick the aliases in `01-joins-indexing.md` L174/L179 and `05-mnc-frequently-asked.md` L249/L250 — `` AS `rank` `` — or rename them to `rnk`, which is what `01-joins-indexing.md` L213 already does correctly. Two-minute edit, four lines, and it removes a live wrong answer from the repo: pasting L174 into an interviewer's shared editor produces a syntax error.
 
-`playground/compat_check.sql` runs the `05` block in corrected form so the query *shape* is still covered, and labels it as corrected.
+`playground/compat_check.sql` runs the `05` block in corrected form so the query _shape_ is still covered, and labels it as corrected.
 
 ### 5b. Three statements are schema-defining and are deliberately not run
 
@@ -163,3 +166,11 @@ Full command output: `playground/VERIFICATION.md`.
 - `playground/compat_check.sql` — the runnable gate behind §7
 - `COMPATIBILITY.md` — MySQL 8.4 vs 8.0 differences
 - `_CURRICULUM.md` — concept → existing note → playground question map
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md)
+
+<!-- nav:end -->

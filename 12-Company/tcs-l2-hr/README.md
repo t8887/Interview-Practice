@@ -1,17 +1,25 @@
+---
+title: TCS L2 Technical Round + Managerial Round + HR Round
+description: Notes on TCS L2 Technical Round + Managerial Round + HR Round.
+tags: [company, tcs, l2, hr]
+status: active
+updated: 2026-06-08
+---
+
 # TCS L2 Technical Round + Managerial Round + HR Round
 
 ## Comprehensive Interview Preparation for Node.js + AWS Backend Developer
 
-**Prepared for:** Onkar Sawant  
-**Target Role:** Node.js + AWS Backend Developer (L2)  
-**Company:** Tata Consultancy Services (TCS)  
-**Your Profile:** 5+ years Node.js, 1+ year React, AWS/OpenSearch expertise, large-scale systems  
-**Document Purpose:** Advanced L2 interview mastery across technical, managerial, and HR rounds  
+**Prepared for:** Onkar Sawant\
+**Target Role:** Node.js + AWS Backend Developer (L2)\
+**Company:** Tata Consultancy Services (TCS)\
+**Your Profile:** 5+ years Node.js, 1+ year React, AWS/OpenSearch expertise, large-scale systems\
+**Document Purpose:** Advanced L2 interview mastery across technical, managerial, and HR rounds\
 **Last Updated:** May 2026
 
 ---
 
-## TABLE OF CONTENTS
+## Table of contents
 
 1. [Understanding TCS L2 Round](#1-understanding-tcs-l2-round)
 2. [Deep Project-Based Cross Questioning](#2-deep-project-based-cross-questioning)
@@ -28,9 +36,12 @@
 
 ---
 
-## 1. UNDERSTANDING TCS L2 ROUND
+## 1. Understanding TCS L2 round
 
-### What is L2 at TCS?
+### Q6. What is L2 at TCS?
+
+<details>
+<summary>Answer</summary>
 
 **L2 = Senior Engineer / Tech Lead (4-7 years experience)**
 
@@ -39,6 +50,8 @@
 - Mentor juniors and drive quality
 - Think about scalability, cost, and operations
 - Communicate with clients and managers fluently
+
+</details>
 
 ### L1 vs L2: Key Differences
 
@@ -143,18 +156,21 @@ TCS is a client-facing company. Interviewers will evaluate:
 
 ---
 
-## 2. DEEP PROJECT-BASED CROSS QUESTIONING
+## 2. Deep project-based cross questioning
 
 ### Project 1: UTEC (Large-Scale Construction Management System)
 
-**Your role:** Senior Node.js Developer, Backend Architect  
-**Team size:** 110+ members  
-**Scope:** Construction project management, real-time collaboration, document search  
+**Your role:** Senior Node.js Developer, Backend Architect\
+**Team size:** 110+ members\
+**Scope:** Construction project management, real-time collaboration, document search\
 **Key metrics:** 99.9% uptime, 30% search latency reduction
 
 #### Question Set 1: Architecture & Scalability
 
-**Q1: "Describe UTEC's backend architecture. Why did you choose Lambda over EC2?"**
+#### Q1. "Describe UTEC's backend architecture. Why did you choose Lambda over EC2?"
+
+<details>
+<summary>Answer</summary>
 
 **Strong L2 Answer:** "UTEC had unpredictable traffic patterns. During business hours, we'd see 10K requests/min; off-peak, maybe 100/min. Here's the trade-off analysis:
 
@@ -189,9 +205,12 @@ TCS is a client-facing company. Interviewers will evaluate:
 
 **How Senior Engineers Answer:** Senior engineers add numbers, mention decisions they'd revisit, discuss what they learned.
 
----
+</details>
 
-**Q2: "You achieved 99.9% uptime. How did you design for reliability?"**
+#### Q2. "You achieved 99.9% uptime. How did you design for reliability?"
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:** "99.9% uptime = 8.76 hours downtime/year. Here's our strategy:
 
@@ -204,7 +223,7 @@ TCS is a client-facing company. Interviewers will evaluate:
 
 2. **Failure Scenarios & Handling:**
 
-    ```
+    ```text
     Scenario 1: Single Lambda cold start too slow
     → Solution: Provisioned Concurrency (always warm)
 
@@ -239,9 +258,12 @@ TCS is a client-facing company. Interviewers will evaluate:
 - ❌ "We just trusted AWS" (no proactive monitoring)
 - ❌ Can't explain how you'd debug an outage
 
----
+</details>
 
-**Q3: "Tell me about OpenSearch optimization. The 30% latency reduction — explain the full journey."**
+#### Q3. "Tell me about OpenSearch optimization. The 30% latency reduction — explain the full journey."
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer (STAR + Technical Depth):**
 
@@ -253,7 +275,7 @@ TCS is a client-facing company. Interviewers will evaluate:
 
 _Step 1: Root Cause Analysis_
 
-```
+```text
 Before optimization:
 - Query: Full text search on raw document text
 - DynamoDB scan: Check every item
@@ -273,7 +295,7 @@ Why not just optimize DynamoDB?
 
 _Step 3: Implementation_
 
-```javascript
+```js
 // Mapping strategy: tell OpenSearch how to index fields
 const mapping = {
     properties: {
@@ -303,7 +325,7 @@ const query = {
 
 _Step 4: Indexing Pipeline_
 
-```
+```text
 DynamoDB Table (source of truth)
     ↓ (DynamoDB Streams)
 Lambda (UpdateSearchIndex)
@@ -313,7 +335,7 @@ OpenSearch (search index, updated in real-time)
 
 _Step 5: Caching Layer_
 
-```
+```text
 Redis (ElastiCache)
 ├─ Cache: Top 100 searches (65% hit rate)
 ├─ TTL: 5 minutes
@@ -341,11 +363,14 @@ Redis (ElastiCache)
 - ❌ Not addressing how to keep index fresh
 - ❌ Can't explain trade-offs (consistency lag, cost)
 
----
+</details>
 
 ### Project 2: P&G Olay (Azure Functions + Shopify Migration)
 
-**Q4: "You led Azure Functions for BigCommerce to Shopify migration. Walk through the system design."**
+#### Q4. "You led Azure Functions for BigCommerce to Shopify migration. Walk through the system design."
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:** "**Situation:** P&G wanted to migrate 50K+ products from BigCommerce to Shopify without downtime.
 
@@ -358,7 +383,7 @@ Redis (ElastiCache)
 
 **Design:**
 
-```
+```text
 Phase 1: Dual Write (safety net)
 ┌─────────────────────────┐
 │ P&G Admin Panel         │
@@ -383,7 +408,7 @@ Turn off BigCommerce after validation period.
 
 **Azure Functions** (serverless, similar to Lambda):
 
-```
+```text
 Function 1: SyncProducts
 ├─ Trigger: Timer (every 5 min)
 ├─ Action: Fetch from BigCommerce API v3
@@ -406,7 +431,7 @@ Function 3: ValidateConsistency
 
 1. **Idempotency:** If sync runs twice, don't double-create products
 
-    ```javascript
+    ```js
     const idempotencyKey = `${productId}:${lastModifiedDate}`;
     const existing = await dynamodb.get(idempotencyKey);
     if (existing) return existing; // Return cached result
@@ -418,7 +443,8 @@ Function 3: ValidateConsistency
     - After 3 failures, send to DLQ (SQS queue)
 
 3. **Data Mapping:**
-    ```javascript
+
+    ```js
     // BigCommerce → Shopify transform
     const shopifyProduct = {
         title: bigcommerce.name,
@@ -440,17 +466,20 @@ Function 3: ValidateConsistency
 - Successful cutover in 7 days
 - Zero customer impact"
 
----
+</details>
 
 ### Project 3: Vkonnect Health (Lambda to Serverless, 99.99% uptime)
 
-**Q5: "Vkonnect had high uptime SLA (99.99%). How did you architect for this?"**
+#### Q5. "Vkonnect had high uptime SLA (99.99%). How did you architect for this?"
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:** "99.99% = 52 minutes downtime/year. At healthcare scale, this is critical.
 
 **Design Pattern: Bulkhead + Circuit Breaker**
 
-```
+```text
 Request
   ↓
 API Gateway (throttle: 10K RPS max)
@@ -466,7 +495,7 @@ API Gateway (throttle: 10K RPS max)
 
 **Circuit Breaker** (prevent cascading failures):
 
-```javascript
+```js
 class CircuitBreaker {
     constructor(threshold = 5) {
         this.failureCount = 0;
@@ -503,7 +532,7 @@ await apiBreaker.call(() => externalHealthAPI.call());
 
 **Observability for 99.99% SLA:**
 
-```
+```text
 CloudWatch Metrics (1-second granularity)
 ├─ Lambda errors: 0% (target)
 ├─ P99 latency: < 500ms
@@ -523,13 +552,16 @@ On-call SLA
 
 **Result:** 99.99% uptime achieved, gained client trust."
 
----
+</details>
 
-## 3. ADVANCED AWS BACKEND QUESTIONS
+## 3. Advanced AWS backend questions
 
 ### 3.1 Lambda & API Gateway Deep Dive
 
-**Q: "Explain Lambda cold starts. You have a payment API with 100ms SLA. How do you ensure it's met?"**
+#### Q7. "Explain Lambda cold starts. You have a payment API with 100ms SLA. How do you ensure it's met?"
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:** "Cold start = ~1-2 seconds. With 100ms SLA, cold starts are unacceptable.
 
@@ -537,7 +569,7 @@ On-call SLA
 
 1. **Provisioned Concurrency** (Best but costs extra)
 
-    ```
+    ```text
     AWS Lambda Config:
     └─ Reserved Concurrency: 100 (keep 100 instances warm)
     └─ Provisioned Concurrency: 50 (keep 50 actively running)
@@ -548,7 +580,7 @@ On-call SLA
 
 2. **Bundle Size Optimization**
 
-    ```
+    ```text
     Before: 5MB (includes dev dependencies)
     After: 1.2MB (prod dependencies only)
 
@@ -562,7 +594,7 @@ On-call SLA
 
 3. **Memory Optimization**
 
-    ```
+    ```js
     Memory = CPU allocation (more memory = faster CPU)
 
     Payment function (CPU-intensive):
@@ -579,7 +611,7 @@ On-call SLA
 
 4. **Lazy Loading**
 
-    ```javascript
+    ```js
     // Instead of loading all modules at startup
     const SDK = require("aws-sdk"); // 500ms
     const mysql = require("mysql"); // 300ms
@@ -604,7 +636,7 @@ On-call SLA
 - Cost ($50/month) is acceptable for payment reliability
 - Business impact of failure is high
 - Risk: If we scale beyond 50 concurrent, cold start again
-    - Solution: Monitor concurrency, auto-increase"
+  - Solution: Monitor concurrency, auto-increase"
 
 **Mistakes to Avoid:**
 
@@ -612,13 +644,16 @@ On-call SLA
 - ❌ Using 10GB memory unnecessarily (cost explodes)
 - ❌ Not measuring actual cold start impact (guess != data)
 
----
+</details>
 
-**Q: "Design API rate limiting for 100K users, 1K users active simultaneously. How do you prevent abuse?"**
+#### Q8. "Design API rate limiting for 100K users, 1K users active simultaneously. How do you prevent abuse?"
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:**
 
-````
+````js
 Rate Limiting Strategy (multi-layered)
 
 Layer 1: API Gateway (AWS-managed)
@@ -679,7 +714,7 @@ class RateLimiter {
 - Distributed hash (user ID determines which Redis node)
 - Fallback: If Redis down, slightly elevated limits vs complete block"
 
-```
+```text
 
 ---
 
@@ -704,7 +739,7 @@ DECISION FOR 10K ORDERS/MINUTE: → EventBridge (simpler, cheaper, sufficient th
 
 Architecture:
 
-```
+```text
 OrderService (API Gateway + Lambda)
   ├─ Create order in DynamoDB
   └─ PutEvents to EventBridge
@@ -738,11 +773,11 @@ If Lambda fails twice:
 - Lambda: Track invocation duration, errors
 - DynamoDB: Monitor consumed capacity (scale if > 80%)
 - Alert if:
-    - DLQ message count > 10 (means failures happening)
-    - Lambda error rate > 0.1%
-    - Order processing latency > 5 seconds"
+  - DLQ message count > 10 (means failures happening)
+  - Lambda error rate > 0.1%
+  - Order processing latency > 5 seconds"
 
-```
+```text
 
 ---
 
@@ -787,7 +822,7 @@ fs.readFile('large.txt', (err, data) => { // While reading, event loop processes
 
 // Event loop doesn't wait, moves to next item console.log('Reading...'); // Prints before file loads
 
-````
+````js
 
 **Real Example: Slow API vs Fast API**
 
@@ -823,7 +858,7 @@ Async/await doesn't make it faster, it makes it CONCURRENT
 
 **Node.js Clustering for Multi-Core**
 
-```javascript
+```js
 const cluster = require("cluster");
 const os = require("os");
 const app = require("./app");
@@ -849,15 +884,18 @@ if (cluster.isMaster) {
 // 4-core system: 4x throughput
 ```
 
----
+</details>
 
 ### Memory Leaks in Node.js
 
-**Q: "A Lambda function has increasing memory usage over time. How would you debug?"**
+#### Q9. "A Lambda function has increasing memory usage over time. How would you debug?"
+
+<details>
+<summary>Answer</summary>
 
 **L2 Answer:**
 
-````
+````js
 Symptom: Lambda memory warning (after 10K invocations)
 ├─ Hour 1: 128MB used (fine)
 ├─ Hour 2: 256MB used (increasing)
@@ -888,7 +926,7 @@ exports.handler = async (event) => {
 
 Step 2: Analyze heap snapshots
 
-```
+```text
 Compare two snapshots (100 invocations apart)
 ├─ Snapshot 1: 50 invocations (baseline)
 ├─ Snapshot 2: 150 invocations (after 100 more)
@@ -901,7 +939,7 @@ $ clinic doctor -- node your-lambda.js
 
 Step 3: Common causes
 
-```
+```js
 CAUSE 1: Global variable accumulation
 ❌ WRONG:
 let cache = [];
@@ -978,7 +1016,7 @@ exports.handler = async (event) => {
 - Regular heap snapshot analysis in CI/CD
 - Memory profiling in dev before deploy"
 
-```
+```text
 
 ---
 
@@ -994,7 +1032,7 @@ Challenge: 5GB > 10GB max Lambda memory, can't load entirely
 
 Solution: Stream processing (read chunks)
 
-```javascript
+```js
 const aws = require("aws-sdk");
 const s3 = new aws.S3();
 
@@ -1060,7 +1098,7 @@ function processBatch(lines) {
 - Time: Process while reading (not download-then-process)
 - Cost: Faster Lambda execution"
 
-```
+```text
 
 ---
 
@@ -1083,7 +1121,7 @@ edge cache) │ │ │ │ ├─ Throttling: 10K RPS │ │ │ │ ├─ Au
 
 Detailed Architecture
 
-````
+````js
 
 **Component 1: Order Service**
 
@@ -1177,7 +1215,7 @@ exports.handler = async (event) => {
 
 **Component 3: Failure Handling (Saga Pattern)**
 
-```
+```text
 Happy Path:
 Order Created → Payment OK → Inventory Reserved → Notification Sent
 
@@ -1196,7 +1234,7 @@ Order Created → Payment OK → Inventory FAILED
 Implementation:
 ```
 
-```javascript
+```js
 // Payment Service with compensation
 async function processPayment(order) {
     try {
@@ -1265,9 +1303,9 @@ async function reserveInventory(order) {
 | **Search (100M products)** | Slow queries                     | OpenSearch indices + caching                          |
 | **Multi-region**           | Latency + failover               | DynamoDB global tables + Route 53 failover            |
 
----
+</details>
 
-## 6. PRODUCTION INCIDENT & DEBUGGING ROUND
+## 6. Production incident & debugging round
 
 ### Incident 1: Lambda Timeout During Peak Hours
 
@@ -1277,7 +1315,7 @@ async function reserveInventory(order) {
 
 **Step 1: Gather Data (5 minutes)**
 
-```
+```text
 CloudWatch dashboard check:
 ├─ Duration: P99 went from 2s → 13s (getting close to 15s limit)
 ├─ Invocations: Normal (10K/min, expected)
@@ -1289,7 +1327,7 @@ Hypothesis: DynamoDB bottleneck
 
 **Step 2: Root Cause Analysis (10 minutes)**
 
-```
+```text
 Check DynamoDB metrics:
 ├─ Consumed RCU (Read Capacity Units):
 │  ├─ Morning: 1000 RCU (plenty of room, limit is 40K)
@@ -1308,7 +1346,7 @@ Code review found:
 
 **Step 3: Immediate Fix (3 minutes deployment)**
 
-```javascript
+```js
 // BEFORE: Scan (bad for large tables)
 const result = await dynamodb
     .scan({
@@ -1334,7 +1372,7 @@ const result = await dynamodb
 
 **Step 4: Prevention (permanent fix)**
 
-```
+```text
 1. Create GSI on status field (if not exists):
    aws dynamodb update-table \
      --table-name Orders \
@@ -1367,7 +1405,7 @@ const result = await dynamodb
 
 **Investigation:**
 
-````
+````js
 Symptom progression:
 Hour 0: 256MB (fine)
 Hour 1: 384MB (alert at 80%)
@@ -1391,7 +1429,7 @@ exports.handler = async (event) => {
 
 Step 2: Fix:
 
-```javascript
+```js
 const NodeCache = require("node-cache");
 const cache = new NodeCache({ stdTTL: 600 }); // 10-min auto-expire
 
@@ -1405,7 +1443,7 @@ exports.handler = async (event) => {
 
 Result: Memory stable at 256MB (no growth)
 
-```
+```text
 
 ---
 
@@ -1426,7 +1464,7 @@ Step 3: Fix options: Option A: Wait for bulk indexing to finish (not ideal) Opti
 
 Step 4: Implement:
 
-```javascript
+```js
 // Separate queues for indexing
 const bulkQueue = new PQueue({ concurrency: 1, interval: 10000, maxSize: 100 });
 const searchQueue = new PQueue({ concurrency: 50 });
@@ -1446,7 +1484,7 @@ searchQueue.add(() => userSearch(query));
 
 Result: Search always responsive
 
-```
+```text
 
 ---
 
@@ -2024,3 +2062,11 @@ Last Updated: May 2026
 *Good luck with your TCS L2 interview!*
 
 ```
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

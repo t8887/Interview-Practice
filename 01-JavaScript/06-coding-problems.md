@@ -1,3 +1,13 @@
+---
+title: 'PART 2: PRACTICAL CODING PROBLEMS — Sorting, Hash Maps, Arrays, Strings, Polyfills & More'
+description: 'Notes on PART 2: PRACTICAL CODING PROBLEMS — Sorting, Hash Maps, Arrays, Strings, Polyfills & More.'
+tags: [javascript, coding, problems]
+level: intermediate
+status: draft
+updated: 2026-08-19
+series: {C: Coding problem}
+---
+
 # PART 2: PRACTICAL CODING PROBLEMS — Sorting, Hash Maps, Arrays, Strings, Polyfills & More
 
 > **Sources:** LeetCode, GreatFrontEnd, BigFrontEnd, GeeksforGeeks, HackerRank, Glassdoor, AmbitionBox
@@ -7,13 +17,13 @@
 
 ---
 
-## SECTION 10: SORTING ALGORITHMS
+## Section 10: sorting algorithms
 
 ### C49. Bubble Sort
-**Where asked:** Wipro, Infosys, TCS, Accenture
 
 Implement bubble sort that sorts an array in ascending order.
-```javascript
+
+```js
 function bubbleSort(arr) {
   // Your code here
 }
@@ -23,10 +33,12 @@ console.log(bubbleSort([64, 34, 25, 12, 22, 11, 90]));
 // Expected: [11, 12, 22, 25, 34, 64, 90]
 ```
 
+**Where asked:** Wipro, Infosys, TCS, Accenture
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function bubbleSort(arr) {
   const n = arr.length;
   for (let i = 0; i < n - 1; i++) {
@@ -42,19 +54,18 @@ function bubbleSort(arr) {
   return arr;
 }
 ```
+
 > **Time:** O(n²) worst/avg, O(n) best (already sorted with `swapped` optimization)
 > **Space:** O(1) — in-place
 > **Key Insight:** Repeatedly swaps adjacent elements. Largest element "bubbles" to the end each pass. The `swapped` flag exits early if no swaps happen (already sorted).
 
 </details>
 
----
-
 ### C50. Selection Sort
-**Where asked:** TCS, Cognizant, HCL
 
 Implement selection sort that sorts an array in ascending order.
-```javascript
+
+```js
 function selectionSort(arr) {
   // Your code here
 }
@@ -64,10 +75,12 @@ console.log(selectionSort([29, 10, 14, 37, 13]));
 // Expected: [10, 13, 14, 29, 37]
 ```
 
+**Where asked:** TCS, Cognizant, HCL
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function selectionSort(arr) {
   const n = arr.length;
   for (let i = 0; i < n - 1; i++) {
@@ -82,18 +95,17 @@ function selectionSort(arr) {
   return arr;
 }
 ```
+
 > **Time:** O(n²) always | **Space:** O(1)
 > **Key Insight:** Finds the minimum element in the unsorted portion and swaps it to the correct position. Fewer swaps than bubble sort.
 
 </details>
 
----
-
 ### C51. Merge Sort (Divide & Conquer)
-**Where asked:** Google, Amazon, Microsoft, Flipkart, Uber
 
 Implement merge sort using divide and conquer.
-```javascript
+
+```js
 function mergeSort(arr) {
   // Your code here
 }
@@ -107,10 +119,12 @@ console.log(mergeSort([38, 27, 43, 3, 9, 82, 10]));
 // Expected: [3, 9, 10, 27, 38, 43, 82]
 ```
 
+**Where asked:** Google, Amazon, Microsoft, Flipkart, Uber
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function mergeSort(arr) {
   if (arr.length <= 1) return arr;
 
@@ -133,18 +147,17 @@ function merge(left, right) {
   return result.concat(left.slice(i)).concat(right.slice(j));
 }
 ```
+
 > **Time:** O(n log n) always | **Space:** O(n)
 > **Key Insight:** Divides array in half, recursively sorts each half, then merges. Stable sort. Preferred when you need guaranteed O(n log n).
 
 </details>
 
----
-
 ### C52. Quick Sort
-**Where asked:** Google, Amazon, Atlassian, Razorpay
 
 Implement quick sort. Pick a pivot, partition, and recursively sort.
-```javascript
+
+```js
 function quickSort(arr) {
   // Your code here
 }
@@ -154,10 +167,12 @@ console.log(quickSort([10, 7, 8, 9, 1, 5]));
 // Expected: [1, 5, 7, 8, 9, 10]
 ```
 
+**Where asked:** Google, Amazon, Atlassian, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function quickSort(arr) {
   if (arr.length <= 1) return arr;
 
@@ -173,18 +188,17 @@ function quickSort(arr) {
   return [...quickSort(left), pivot, ...quickSort(right)];
 }
 ```
+
 > **Time:** O(n log n) avg, O(n²) worst | **Space:** O(log n) stack
 > **Key Insight:** Pick a pivot, partition into left (smaller) and right (larger), recursively sort. In-place version exists but this is cleaner for interviews.
 
 </details>
 
----
-
 ### C53. Sort an array of 0s, 1s, and 2s (Dutch National Flag)
-**Where asked:** Amazon, Microsoft, Flipkart, Paytm, PhonePe
 
 Sort in a single pass using O(1) space. (Hint: three pointers)
-```javascript
+
+```js
 function sortColors(arr) {
   // Your code here
 }
@@ -194,10 +208,12 @@ console.log(sortColors([2, 0, 2, 1, 1, 0]));
 // Expected: [0, 0, 1, 1, 2, 2]
 ```
 
+**Where asked:** Amazon, Microsoft, Flipkart, Paytm, PhonePe
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function sortColors(arr) {
   let low = 0, mid = 0, high = arr.length - 1;
 
@@ -216,20 +232,19 @@ function sortColors(arr) {
   return arr;
 }
 ```
+
 > **Time:** O(n) single pass | **Space:** O(1)
 > **Key Insight:** Three pointers — `low` for 0s boundary, `mid` for current, `high` for 2s boundary. Swaps elements into correct regions.
 
 </details>
 
----
-
-## SECTION 11: HASH MAP / OBJECT PROBLEMS
+## Section 11: hash map / object problems
 
 ### C54. Two Sum (return indices)
-**Where asked:** Google, Amazon, Meta, Microsoft, Uber, Flipkart (THE most asked problem)
 
 Given an array and a target, return indices of two numbers that add up to target. Use a hash map for O(n).
-```javascript
+
+```js
 function twoSum(nums, target) {
   // Your code here
 }
@@ -239,10 +254,12 @@ console.log(twoSum([2, 7, 11, 15], 9));  // [0, 1]
 console.log(twoSum([3, 2, 4], 6));       // [1, 2]
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft, Uber, Flipkart (THE most asked problem)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function twoSum(nums, target) {
   const map = new Map();
 
@@ -256,18 +273,17 @@ function twoSum(nums, target) {
   return [];
 }
 ```
+
 > **Time:** O(n) | **Space:** O(n)
 > **Key Insight:** Store `{value: index}` in a Map. For each element, check if `target - current` exists in the Map. One-pass solution.
 
 </details>
 
----
-
 ### C55. Frequency Counter (Count character occurrences)
-**Where asked:** Amazon, Flipkart, Swiggy, CRED, Razorpay
 
 Return an object with character frequencies for a given string.
-```javascript
+
+```js
 function charFrequency(str) {
   // Your code here
 }
@@ -277,10 +293,12 @@ console.log(charFrequency('javascript'));
 // Expected: { j: 1, a: 2, v: 1, s: 1, c: 1, r: 1, i: 1, p: 1, t: 1 }
 ```
 
+**Where asked:** Amazon, Flipkart, Swiggy, CRED, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function charFrequency(str) {
   const freq = {};
   for (const char of str) {
@@ -289,17 +307,16 @@ function charFrequency(str) {
   return freq;
 }
 ```
+
 > **Key Insight:** `freq[char] = (freq[char] || 0) + 1` is the universal pattern for counting. Works with strings, arrays, anything.
 
 </details>
 
----
-
 ### C56. Group Anagrams
-**Where asked:** Google, Amazon, Meta, Uber
 
 Group strings that are anagrams of each other.
-```javascript
+
+```js
 function groupAnagrams(strs) {
   // Your code here
 }
@@ -309,10 +326,12 @@ console.log(groupAnagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']));
 // Expected: [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
 ```
 
+**Where asked:** Google, Amazon, Meta, Uber
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function groupAnagrams(strs) {
   const map = new Map();
 
@@ -325,18 +344,17 @@ function groupAnagrams(strs) {
   return Array.from(map.values());
 }
 ```
+
 > **Time:** O(n * k log k) where k = max string length | **Space:** O(n)
 > **Key Insight:** Anagrams have the same sorted characters. Use sorted string as the Map key.
 
 </details>
 
----
-
 ### C57. First Non-Repeating Character
-**Where asked:** Amazon, Microsoft, Goldman Sachs, Flipkart
 
 Return the first character that appears only once. Return null if none.
-```javascript
+
+```js
 function firstNonRepeating(str) {
   // Your code here
 }
@@ -346,10 +364,12 @@ console.log(firstNonRepeating('aabbcdd')); // 'c'
 console.log(firstNonRepeating('aabb'));     // null
 ```
 
+**Where asked:** Amazon, Microsoft, Goldman Sachs, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function firstNonRepeating(str) {
   const freq = {};
   for (const char of str) {
@@ -361,18 +381,17 @@ function firstNonRepeating(str) {
   return null;
 }
 ```
+
 > **Time:** O(n) two passes | **Space:** O(1) — max 26 chars
 > **Key Insight:** First pass builds frequency map, second pass finds the first char with count 1. Order matters — must iterate original string, not the object.
 
 </details>
 
----
-
 ### C58. Find Duplicates in Array
-**Where asked:** Flipkart, Paytm, Swiggy, Meesho
 
 Return an array of elements that appear more than once.
-```javascript
+
+```js
 function findDuplicates(arr) {
   // Your code here
 }
@@ -381,10 +400,12 @@ function findDuplicates(arr) {
 console.log(findDuplicates([1, 2, 3, 2, 4, 5, 5, 6])); // [2, 5]
 ```
 
+**Where asked:** Flipkart, Paytm, Swiggy, Meesho
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function findDuplicates(arr) {
   const seen = new Set();
   const duplicates = new Set();
@@ -397,18 +418,17 @@ function findDuplicates(arr) {
   return [...duplicates];
 }
 ```
+
 > **Time:** O(n) | **Space:** O(n)
 > **Key Insight:** Use a Set for O(1) lookups. If we've seen it before, it's a duplicate.
 
 </details>
 
----
-
 ### C59. Most Frequent Element (Majority Element)
-**Where asked:** Amazon, Google, Microsoft
 
 Return the element that appears more than n/2 times.
-```javascript
+
+```js
 function majorityElement(nums) {
   // Your code here
 }
@@ -417,10 +437,12 @@ function majorityElement(nums) {
 console.log(majorityElement([2, 2, 1, 1, 1, 2, 2])); // 2
 ```
 
+**Where asked:** Amazon, Google, Microsoft
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function majorityElement(nums) {
   const map = {};
   for (const num of nums) {
@@ -429,18 +451,17 @@ function majorityElement(nums) {
   }
 }
 ```
+
 > **Time:** O(n) | **Space:** O(n)
 > **Key Insight:** Count frequencies, return the one that appears more than n/2 times. Can also use Boyer-Moore Voting Algorithm for O(1) space.
 
 </details>
 
----
-
 ### C60. Intersection of Two Arrays
-**Where asked:** Meta, Amazon, Flipkart
 
 Return elements common to both arrays (unique).
-```javascript
+
+```js
 function intersection(arr1, arr2) {
   // Your code here
 }
@@ -450,29 +471,30 @@ console.log(intersection([1, 2, 2, 1], [2, 2]));      // [2]
 console.log(intersection([4, 9, 5], [9, 4, 9, 8, 4])); // [9, 4]
 ```
 
+**Where asked:** Meta, Amazon, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function intersection(arr1, arr2) {
   const set1 = new Set(arr1);
   return [...new Set(arr2.filter(item => set1.has(item)))];
 }
 ```
+
 > **Time:** O(n + m) | **Space:** O(n)
 > **Key Insight:** Convert one array to a Set for O(1) lookups, then filter the other.
 
 </details>
 
----
-
-## SECTION 12: STRING MANIPULATION
+## Section 12: string manipulation
 
 ### C61. Reverse a String (multiple ways)
-**Where asked:** Every company (warm-up)
 
 Implement at least 2 different approaches to reverse a string.
-```javascript
+
+```js
 // Method 1: Built-in
 const reverse1 = str => { /* Your code */ };
 
@@ -485,12 +507,15 @@ const reverse3 = str => { /* Your code */ };
 // Test:
 console.log(reverse1('hello'));  // 'olleh'
 ```
+
 > **Follow-up:** Reverse without affecting special characters: `"a,b$c"` → `"c,b$a"`
+
+**Where asked:** Every company (warm-up)
 
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 // Method 1: Built-in
 const reverse1 = str => str.split('').reverse().join('');
 
@@ -506,17 +531,16 @@ function reverse2(str) {
 // Method 3: Reduce
 const reverse3 = str => str.split('').reduce((rev, char) => char + rev, '');
 ```
+
 > **Follow-up:** Reverse without affecting special characters: `"a,b$c"` → `"c,b$a"`
 
 </details>
 
----
-
 ### C62. Check if String is Palindrome
-**Where asked:** Amazon, Infosys, TCS, Goldman Sachs
 
 Handle: uppercase, spaces, special characters. Use two-pointer approach.
-```javascript
+
+```js
 function isPalindrome(str) {
   // Your code here
 }
@@ -526,10 +550,12 @@ console.log(isPalindrome('A man, a plan, a canal: Panama')); // true
 console.log(isPalindrome('race a car'));                      // false
 ```
 
+**Where asked:** Amazon, Infosys, TCS, Goldman Sachs
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function isPalindrome(str) {
   const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
   let left = 0, right = cleaned.length - 1;
@@ -542,18 +568,17 @@ function isPalindrome(str) {
   return true;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(n) for cleaned string
 > **Key Insight:** Remove non-alphanumeric chars, lowercase, then use two-pointer approach from both ends.
 
 </details>
 
----
-
 ### C63. Longest Substring Without Repeating Characters
-**Where asked:** Google, Amazon, Meta, Microsoft, Uber (very frequently asked)
 
 Return the length of the longest substring without repeating characters.
-```javascript
+
+```js
 function lengthOfLongestSubstring(s) {
   // Your code here
 }
@@ -564,10 +589,12 @@ console.log(lengthOfLongestSubstring('bbbbb'));     // 1
 console.log(lengthOfLongestSubstring('pwwkew'));    // 3 ('wke')
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft, Uber (very frequently asked)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function lengthOfLongestSubstring(s) {
   const seen = new Map();
   let maxLen = 0;
@@ -584,18 +611,17 @@ function lengthOfLongestSubstring(s) {
   return maxLen;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(min(n, 26))
 > **Key Insight:** Sliding window with a Map tracking last-seen index. When a repeat is found, slide the window start forward.
 
 </details>
 
----
-
 ### C64. Check if Two Strings are Anagrams
-**Where asked:** Amazon, Goldman Sachs, Flipkart, Paytm
 
 Return true if both strings are anagrams of each other.
-```javascript
+
+```js
 function isAnagram(s, t) {
   // Your code here
 }
@@ -605,10 +631,12 @@ console.log(isAnagram('anagram', 'nagaram')); // true
 console.log(isAnagram('rat', 'car'));          // false
 ```
 
+**Where asked:** Amazon, Goldman Sachs, Flipkart, Paytm
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function isAnagram(s, t) {
   if (s.length !== t.length) return false;
 
@@ -621,18 +649,17 @@ function isAnagram(s, t) {
   return true;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1) — max 26 lowercase letters
 > **Key Insight:** Build frequency map from first string, decrement for second. If any goes below 0 or is missing, not an anagram.
 
 </details>
 
----
-
 ### C65. String Compression
-**Where asked:** Amazon, Microsoft, Bloomberg
 
 `"aabcccccaaa"` → `"a2bc5a3"`. Return original if compressed isn't shorter.
-```javascript
+
+```js
 function compressString(str) {
   // Your code here
 }
@@ -642,10 +669,12 @@ console.log(compressString('aabcccccaaa')); // 'a2bc5a3'
 console.log(compressString('abc'));          // 'abc' (no compression needed)
 ```
 
+**Where asked:** Amazon, Microsoft, Bloomberg
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function compressString(str) {
   let compressed = '';
   let count = 1;
@@ -662,17 +691,16 @@ function compressString(str) {
   return compressed.length < str.length ? compressed : str;
 }
 ```
+
 > **Key Insight:** Count consecutive chars. Only append count if > 1. Return original if compressed isn't shorter.
 
 </details>
 
----
-
 ### C66. Title Case a String
-**Where asked:** Swiggy, CRED, Meesho
 
 Capitalize the first letter of each word.
-```javascript
+
+```js
 function titleCase(str) {
   // Your code here
 }
@@ -681,10 +709,12 @@ function titleCase(str) {
 console.log(titleCase('the quick brown fox')); // 'The Quick Brown Fox'
 ```
 
+**Where asked:** Swiggy, CRED, Meesho
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function titleCase(str) {
   return str
     .toLowerCase()
@@ -696,15 +726,13 @@ function titleCase(str) {
 
 </details>
 
----
-
-## SECTION 13: ARRAY MANIPULATION
+## Section 13: array manipulation
 
 ### C67. Flatten a Nested Array (any depth)
-**Where asked:** Google, Amazon, Meta, Flipkart, Razorpay
 
 Flatten deeply nested arrays. Implement without using `.flat()`.
-```javascript
+
+```js
 function flatten(arr) {
   // Your code here
 }
@@ -713,10 +741,12 @@ function flatten(arr) {
 console.log(flatten([1, [2, [3, [4]], 5]])); // [1, 2, 3, 4, 5]
 ```
 
+**Where asked:** Google, Amazon, Meta, Flipkart, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 // Method 1: Recursive
 function flatten(arr) {
   const result = [];
@@ -742,18 +772,17 @@ function flattenReduce(arr) {
 // Method 3: Built-in (know this exists but interviewers may ask you to implement)
 // arr.flat(Infinity)
 ```
+
 > **Time:** O(n) where n = total elements | **Space:** O(n)
 > **Key Insight:** Recursively spread nested arrays. Interviewers love this because it tests recursion + array methods.
 
 </details>
 
----
-
 ### C68. Remove Duplicates from Sorted Array (in-place)
-**Where asked:** Google, Amazon, Meta, Microsoft
 
 Modify the array in-place. Return the count of unique elements.
-```javascript
+
+```js
 function removeDuplicates(nums) {
   // Your code here
 }
@@ -764,10 +793,12 @@ const k = removeDuplicates(arr);
 console.log(k, arr.slice(0, k)); // 5, [0, 1, 2, 3, 4]
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function removeDuplicates(nums) {
   if (nums.length === 0) return 0;
 
@@ -781,18 +812,17 @@ function removeDuplicates(nums) {
   return i + 1;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Two-pointer technique. Slow pointer `i` tracks unique elements, fast pointer `j` scans forward.
 
 </details>
 
----
-
 ### C69. Move Zeroes to End
-**Where asked:** Meta, Amazon, Microsoft, Flipkart
 
 Move all zeroes to end while maintaining order of non-zero elements. In-place.
-```javascript
+
+```js
 function moveZeroes(nums) {
   // Your code here
 }
@@ -802,10 +832,12 @@ console.log(moveZeroes([0, 1, 0, 3, 12]));   // [1, 3, 12, 0, 0]
 console.log(moveZeroes([0, 0, 1]));           // [1, 0, 0]
 ```
 
+**Where asked:** Meta, Amazon, Microsoft, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function moveZeroes(nums) {
   let insertPos = 0;
 
@@ -818,18 +850,17 @@ function moveZeroes(nums) {
   return nums;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Maintain `insertPos` for the next non-zero element. Swap non-zero elements to the front.
 
 </details>
 
----
-
 ### C70. Maximum Subarray Sum (Kadane's Algorithm)
-**Where asked:** Google, Amazon, Microsoft, Goldman Sachs, Uber
 
 Find the contiguous subarray with the maximum sum. (Hint: Kadane's Algorithm)
-```javascript
+
+```js
 function maxSubArray(nums) {
   // Your code here
 }
@@ -840,10 +871,12 @@ console.log(maxSubArray([1]));                                // 1
 console.log(maxSubArray([-1]));                               // -1
 ```
 
+**Where asked:** Google, Amazon, Microsoft, Goldman Sachs, Uber
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function maxSubArray(nums) {
   let maxSum = nums[0];
   let currentSum = nums[0];
@@ -856,18 +889,17 @@ function maxSubArray(nums) {
   return maxSum;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** At each position, decide: start a new subarray here, or extend the previous one. This is Kadane's Algorithm — a MUST KNOW.
 
 </details>
 
----
-
 ### C71. Rotate Array by K positions
-**Where asked:** Amazon, Microsoft, Flipkart
 
 Rotate right by k steps. Do it in O(1) space. (Hint: three-reverse trick)
-```javascript
+
+```js
 function rotateArray(nums, k) {
   // Your code here
 }
@@ -876,10 +908,12 @@ function rotateArray(nums, k) {
 console.log(rotateArray([1, 2, 3, 4, 5, 6, 7], 3)); // [5, 6, 7, 1, 2, 3, 4]
 ```
 
+**Where asked:** Amazon, Microsoft, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function rotateArray(nums, k) {
   k = k % nums.length;
 
@@ -898,18 +932,17 @@ function rotateArray(nums, k) {
   return nums;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Three-reverse trick. `k % n` handles cases where k > array length.
 
 </details>
 
----
-
 ### C72. Product of Array Except Self
-**Where asked:** Google, Amazon, Meta, Microsoft, Uber
 
 Return an array where each element is the product of all other elements. No division allowed.
-```javascript
+
+```js
 function productExceptSelf(nums) {
   // Your code here
 }
@@ -919,10 +952,12 @@ console.log(productExceptSelf([1, 2, 3, 4])); // [24, 12, 8, 6]
 console.log(productExceptSelf([-1, 1, 0, -3, 3])); // [0, 0, 9, 0, 0]
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft, Uber
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function productExceptSelf(nums) {
   const n = nums.length;
   const result = new Array(n).fill(1);
@@ -942,18 +977,17 @@ function productExceptSelf(nums) {
   return result;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1) — output array doesn't count
 > **Key Insight:** Two passes — left products then right products. Each position gets (product of all left) * (product of all right). No division needed.
 
 </details>
 
----
-
 ### C73. Find Missing Number (0 to n)
-**Where asked:** Amazon, Microsoft, Goldman Sachs
 
 Array contains n distinct numbers from 0 to n. Find the missing one.
-```javascript
+
+```js
 function missingNumber(nums) {
   // Your code here
 }
@@ -964,10 +998,12 @@ console.log(missingNumber([0, 1]));       // 2
 console.log(missingNumber([9, 6, 4, 2, 3, 5, 7, 0, 1])); // 8
 ```
 
+**Where asked:** Amazon, Microsoft, Goldman Sachs
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function missingNumber(nums) {
   const n = nums.length;
   const expectedSum = (n * (n + 1)) / 2;
@@ -975,18 +1011,17 @@ function missingNumber(nums) {
   return expectedSum - actualSum;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Sum of 0..n = n*(n+1)/2. Subtract actual sum to find the missing one. Or use XOR approach.
 
 </details>
 
----
-
 ### C74. Merge Two Sorted Arrays
-**Where asked:** Google, Amazon, Meta
 
 Merge two sorted arrays into one sorted array.
-```javascript
+
+```js
 function mergeSorted(arr1, arr2) {
   // Your code here
 }
@@ -995,10 +1030,12 @@ function mergeSorted(arr1, arr2) {
 console.log(mergeSorted([1, 3, 5], [2, 4, 6])); // [1, 2, 3, 4, 5, 6]
 ```
 
+**Where asked:** Google, Amazon, Meta
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function mergeSorted(arr1, arr2) {
   const result = [];
   let i = 0, j = 0;
@@ -1014,20 +1051,19 @@ function mergeSorted(arr1, arr2) {
   return result;
 }
 ```
+
 > **Time:** O(n + m) | **Space:** O(n + m)
 > **Key Insight:** Two-pointer approach — compare heads of both arrays, push the smaller one.
 
 </details>
 
----
-
-## SECTION 14: TWO POINTERS & SLIDING WINDOW
+## Section 14: two pointers & sliding window
 
 ### C75. Valid Parentheses
-**Where asked:** Google, Amazon, Meta, Microsoft, Goldman Sachs (very frequently asked)
 
 Return true if the string has valid matching brackets. (Hint: stack)
-```javascript
+
+```js
 function isValid(s) {
   // Your code here
 }
@@ -1038,10 +1074,12 @@ console.log(isValid('(]'));     // false
 console.log(isValid('{[]}'));   // true
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft, Goldman Sachs (very frequently asked)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function isValid(s) {
   const stack = [];
   const map = { ')': '(', '}': '{', ']': '[' };
@@ -1057,18 +1095,17 @@ function isValid(s) {
   return stack.length === 0;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(n)
 > **Key Insight:** Use a stack. Push opening brackets, pop for closing brackets. If the popped bracket doesn't match, invalid.
 
 </details>
 
----
-
 ### C76. Container With Most Water
-**Where asked:** Google, Amazon, Meta, Uber
 
 Find two lines that together with the x-axis form a container holding the most water.
-```javascript
+
+```js
 function maxArea(height) {
   // Your code here
 }
@@ -1077,10 +1114,12 @@ function maxArea(height) {
 console.log(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7])); // 49
 ```
 
+**Where asked:** Google, Amazon, Meta, Uber
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function maxArea(height) {
   let left = 0, right = height.length - 1;
   let maxWater = 0;
@@ -1096,18 +1135,17 @@ function maxArea(height) {
   return maxWater;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Two pointers from both ends. Move the shorter wall inward (keeping the taller one gives better chance of larger area).
 
 </details>
 
----
-
 ### C77. Maximum Sum Subarray of Size K (Sliding Window)
-**Where asked:** Amazon, Microsoft, Flipkart
 
 Find the maximum sum of any contiguous subarray of size k.
-```javascript
+
+```js
 function maxSumSubarray(arr, k) {
   // Your code here
 }
@@ -1116,10 +1154,12 @@ function maxSumSubarray(arr, k) {
 console.log(maxSumSubarray([2, 1, 5, 1, 3, 2], 3)); // 9 (subarray: [5, 1, 3])
 ```
 
+**Where asked:** Amazon, Microsoft, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function maxSumSubarray(arr, k) {
   let maxSum = 0;
   let windowSum = 0;
@@ -1137,18 +1177,17 @@ function maxSumSubarray(arr, k) {
   return maxSum;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Sliding window of fixed size. Instead of recalculating sum, add the new element and subtract the element leaving the window.
 
 </details>
 
----
-
 ### C78. Three Sum (find triplets that sum to 0)
-**Where asked:** Google, Amazon, Meta, Microsoft (VERY frequently asked)
 
 Find all unique triplets that sum to zero. No duplicate triplets.
-```javascript
+
+```js
 function threeSum(nums) {
   // Your code here
 }
@@ -1157,10 +1196,12 @@ function threeSum(nums) {
 console.log(threeSum([-1, 0, 1, 2, -1, -4])); // [[-1, -1, 2], [-1, 0, 1]]
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft (VERY frequently asked)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function threeSum(nums) {
   nums.sort((a, b) => a - b);
   const result = [];
@@ -1188,20 +1229,19 @@ function threeSum(nums) {
   return result;
 }
 ```
+
 > **Time:** O(n²) | **Space:** O(1) ignoring output
 > **Key Insight:** Sort first, fix one element, then use two-pointer for the remaining pair. Skip duplicates to avoid duplicate triplets.
 
 </details>
 
----
-
-## SECTION 15: POLYFILLS & UTILITY IMPLEMENTATIONS
+## Section 15: polyfills & utility implementations
 
 ### C79. Implement Array.prototype.map
-**Where asked:** Flipkart, Razorpay, CRED, Swiggy, Meesho, PhonePe
 
 Must handle: `thisArg`, index, original array reference, sparse arrays.
-```javascript
+
+```js
 Array.prototype.myMap = function(callback, thisArg) {
   // Your code here
 };
@@ -1211,10 +1251,12 @@ console.log([1, 2, 3].myMap(x => x * 2)); // [2, 4, 6]
 console.log([1, 2, 3].myMap((x, i) => x + i)); // [1, 3, 5]
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED, Swiggy, Meesho, PhonePe
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Array.prototype.myMap = function(callback, thisArg) {
   const result = [];
   for (let i = 0; i < this.length; i++) {
@@ -1225,15 +1267,14 @@ Array.prototype.myMap = function(callback, thisArg) {
   return result;
 };
 ```
+
 > **Key Insight:** Must handle: `thisArg`, index parameter, original array reference, sparse arrays (`i in this`).
 
 </details>
 
----
-
 ### C80. Implement Array.prototype.filter
-**Where asked:** Flipkart, Razorpay, CRED, Swiggy
-```javascript
+
+```js
 Array.prototype.myFilter = function(callback, thisArg) {
   // Your code here
 };
@@ -1242,10 +1283,12 @@ Array.prototype.myFilter = function(callback, thisArg) {
 console.log([1, 2, 3, 4, 5].myFilter(x => x > 3)); // [4, 5]
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED, Swiggy
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Array.prototype.myFilter = function(callback, thisArg) {
   const result = [];
   for (let i = 0; i < this.length; i++) {
@@ -1259,13 +1302,11 @@ Array.prototype.myFilter = function(callback, thisArg) {
 
 </details>
 
----
-
 ### C81. Implement Array.prototype.reduce
-**Where asked:** Google, Flipkart, Razorpay, CRED
 
 Handle: no initial value (use first element), throw on empty array with no initial value.
-```javascript
+
+```js
 Array.prototype.myReduce = function(callback, initialValue) {
   // Your code here
 };
@@ -1275,10 +1316,12 @@ console.log([1, 2, 3, 4].myReduce((acc, curr) => acc + curr, 0)); // 10
 console.log([1, 2, 3, 4].myReduce((acc, curr) => acc + curr));    // 10
 ```
 
+**Where asked:** Google, Flipkart, Razorpay, CRED
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Array.prototype.myReduce = function(callback, initialValue) {
   let accumulator = initialValue;
   let startIndex = 0;
@@ -1298,17 +1341,16 @@ Array.prototype.myReduce = function(callback, initialValue) {
   return accumulator;
 };
 ```
+
 > **Key Insight:** Handle the case when no `initialValue` is provided — use first element and start from index 1. Throw on empty array with no initial value.
 
 </details>
 
----
-
 ### C82. Implement debounce
-**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED, Swiggy, Paytm (extremely popular)
 
 Only execute after delay with no new calls. Must preserve `this` context.
-```javascript
+
+```js
 function debounce(fn, delay) {
   // Your code here
 }
@@ -1321,10 +1363,12 @@ search('hel');
 search('hello'); // Only "Searching: hello" fires after 300ms
 ```
 
+**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED, Swiggy, Paytm (extremely popular)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function debounce(fn, delay) {
   let timer;
   return function(...args) {
@@ -1335,17 +1379,16 @@ function debounce(fn, delay) {
   };
 }
 ```
+
 > **Key Insight:** Clears previous timer on every call. Only executes after the specified delay with no new calls. Must preserve `this` context with `apply`.
 
 </details>
 
----
-
 ### C83. Implement throttle
-**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED
 
 Execute immediately, block further calls until time limit passes.
-```javascript
+
+```js
 function throttle(fn, limit) {
   // Your code here
 }
@@ -1355,10 +1398,12 @@ const log = throttle(() => console.log('Scrolled!'), 1000);
 // Calling log() rapidly will only fire once per second
 ```
 
+**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function throttle(fn, limit) {
   let inThrottle = false;
   return function(...args) {
@@ -1372,17 +1417,16 @@ function throttle(fn, limit) {
   };
 }
 ```
+
 > **Key Insight:** Executes immediately, then blocks further calls until the time limit passes. Debounce delays execution; throttle limits frequency.
 
 </details>
 
----
-
 ### C84. Implement Function.prototype.bind
-**Where asked:** Google, Flipkart, Razorpay, CRED, PhonePe
 
 Must support partial application (pre-filled args).
-```javascript
+
+```js
 Function.prototype.myBind = function(context, ...boundArgs) {
   // Your code here
 };
@@ -1396,10 +1440,12 @@ const bound = greet.myBind(person, 'Hello');
 console.log(bound('!')); // 'Hello, Alice!'
 ```
 
+**Where asked:** Google, Flipkart, Razorpay, CRED, PhonePe
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Function.prototype.myBind = function(context, ...boundArgs) {
   const fn = this;
   return function(...callArgs) {
@@ -1407,15 +1453,14 @@ Function.prototype.myBind = function(context, ...boundArgs) {
   };
 };
 ```
+
 > **Key Insight:** Must support partial application (pre-filled args). Use `apply` to set `this` context.
 
 </details>
 
----
-
 ### C85. Implement Function.prototype.call and apply
-**Where asked:** Flipkart, Razorpay, CRED
-```javascript
+
+```js
 Function.prototype.myCall = function(context, ...args) {
   // Your code here
 };
@@ -1430,10 +1475,12 @@ console.log(greet.myCall({ name: 'Bob' }, 'Hi'));     // 'Hi, Bob'
 console.log(greet.myApply({ name: 'Bob' }, ['Hi']));  // 'Hi, Bob'
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Function.prototype.myCall = function(context, ...args) {
   context = context || globalThis;
   const uniqueKey = Symbol();
@@ -1452,17 +1499,16 @@ Function.prototype.myApply = function(context, args = []) {
   return result;
 };
 ```
+
 > **Key Insight:** Temporarily attach the function to the context object using a Symbol (no collision), invoke it, then clean up.
 
 </details>
 
----
-
 ### C86. Deep Clone an Object
-**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED
 
 Handle: nested objects, arrays, Date, RegExp. Use recursion.
-```javascript
+
+```js
 function deepClone(obj) {
   // Your code here
 }
@@ -1475,10 +1521,12 @@ console.log(original.b.c); // 2 (unchanged)
 console.log(cloned.b.c);   // 99
 ```
 
+**Where asked:** Google, Amazon, Flipkart, Razorpay, CRED
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function deepClone(obj) {
   if (obj === null || typeof obj !== 'object') return obj;
   if (obj instanceof Date) return new Date(obj);
@@ -1493,17 +1541,16 @@ function deepClone(obj) {
   return clone;
 }
 ```
+
 > **Key Insight:** Recursively clone. Handle special types (Date, RegExp). Use `hasOwnProperty` to skip prototype chain. For circular refs, use a WeakMap.
 
 </details>
 
----
-
 ### C87. Implement Promise.all
-**Where asked:** Google, Amazon, Meta, Flipkart, Razorpay
 
 Track results by index, count completions, reject on first failure.
-```javascript
+
+```js
 function promiseAll(promises) {
   // Your code here
 }
@@ -1522,10 +1569,12 @@ promiseAll([
 ]).catch(console.log); // 'Error!'
 ```
 
+**Where asked:** Google, Amazon, Meta, Flipkart, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function promiseAll(promises) {
   return new Promise((resolve, reject) => {
     const results = [];
@@ -1548,17 +1597,16 @@ function promiseAll(promises) {
   });
 }
 ```
+
 > **Key Insight:** Track results by index (not push order). Count completions. Reject immediately on first failure. Wrap with `Promise.resolve()` to handle non-promise values.
 
 </details>
 
----
-
 ### C88. Implement curry
-**Where asked:** Google, Amazon, Flipkart, CRED, Razorpay
 
 Compare collected args with function arity (`fn.length`). Collect until enough.
-```javascript
+
+```js
 function curry(fn) {
   // Your code here
 }
@@ -1573,10 +1621,12 @@ console.log(curriedAdd(1)(2, 3));   // 6
 console.log(curriedAdd(1, 2, 3));   // 6
 ```
 
+**Where asked:** Google, Amazon, Flipkart, CRED, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function curry(fn) {
   return function curried(...args) {
     if (args.length >= fn.length) {
@@ -1588,17 +1638,16 @@ function curry(fn) {
   };
 }
 ```
+
 > **Key Insight:** Compare collected args length with the function's expected arity (`fn.length`). If enough args, execute. Otherwise, return a function that collects more.
 
 </details>
 
----
-
 ### C89. Implement memoize
-**Where asked:** Google, Amazon, Flipkart, Razorpay
 
 Cache results keyed by arguments. Return cached value if available.
-```javascript
+
+```js
 function memoize(fn) {
   // Your code here
 }
@@ -1613,10 +1662,12 @@ console.log(factorial(5)); // 120 (computed)
 console.log(factorial(5)); // 120 (from cache)
 ```
 
+**Where asked:** Google, Amazon, Flipkart, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function memoize(fn) {
   const cache = new Map();
   return function(...args) {
@@ -1628,17 +1679,16 @@ function memoize(fn) {
   };
 }
 ```
+
 > **Key Insight:** Cache results keyed by stringified arguments. `JSON.stringify` works for most cases. For complex objects, consider a WeakMap or custom hashing.
 
 </details>
 
----
-
 ### C90. Implement Array.prototype.flat
-**Where asked:** Flipkart, Razorpay, Swiggy
 
 Respect depth parameter. Default depth = 1. `Infinity` flattens completely.
-```javascript
+
+```js
 Array.prototype.myFlat = function(depth = 1) {
   // Your code here
 };
@@ -1649,10 +1699,12 @@ console.log([1, [2, [3, [4]]]].myFlat(2));          // [1, 2, 3, [4]]
 console.log([1, [2, [3, [4]]]].myFlat(Infinity));   // [1, 2, 3, 4]
 ```
 
+**Where asked:** Flipkart, Razorpay, Swiggy
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 Array.prototype.myFlat = function(depth = 1) {
   const result = [];
 
@@ -1670,17 +1722,16 @@ Array.prototype.myFlat = function(depth = 1) {
   return result;
 };
 ```
+
 > **Key Insight:** Respects depth parameter. Decrements depth on each recursive level. `Infinity` flattens completely.
 
 </details>
 
----
-
 ### C91. Implement pipe and compose
-**Where asked:** Razorpay, CRED, Flipkart
 
 `pipe`: left-to-right. `compose`: right-to-left.
-```javascript
+
+```js
 const pipe = /* Your code */;
 const compose = /* Your code */;
 
@@ -1693,29 +1744,30 @@ console.log(pipe(add1, double, square)(2));    // 36 → (2+1)=3, *2=6, ^2=36
 console.log(compose(square, double, add1)(2)); // 36 → (2+1)=3, *2=6, ^2=36
 ```
 
+**Where asked:** Razorpay, CRED, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 // pipe: left to right
 const pipe = (...fns) => (x) => fns.reduce((acc, fn) => fn(acc), x);
 
 // compose: right to left
 const compose = (...fns) => (x) => fns.reduceRight((acc, fn) => fn(acc), x);
 ```
+
 > **Key Insight:** `pipe` uses `reduce` (left→right), `compose` uses `reduceRight` (right→left). Both are functional programming essentials.
 
 </details>
 
----
-
-## SECTION 16: RECURSION & DYNAMIC PROGRAMMING
+## Section 16: recursion & dynamic programming
 
 ### C92. Fibonacci (Multiple Approaches)
-**Where asked:** Every company
 
 Implement three ways: naive recursive, memoized, iterative.
-```javascript
+
+```js
 // Recursive (naive)
 function fibRecursive(n) { /* Your code */ }
 
@@ -1730,10 +1782,12 @@ console.log(fibIterative(10)); // 55
 console.log(fibMemo(10));      // 55
 ```
 
+**Where asked:** Every company
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 // Recursive (naive) — O(2^n)
 function fibRecursive(n) {
   if (n <= 1) return n;
@@ -1758,17 +1812,16 @@ function fibIterative(n) {
   return curr;
 }
 ```
+
 > **Key Insight:** Naive recursion is O(2ⁿ). Memoization brings it to O(n). Iterative is O(n) with O(1) space. Know all three approaches.
 
 </details>
 
----
-
 ### C93. Climbing Stairs (DP)
-**Where asked:** Google, Amazon, Microsoft, Flipkart
 
 You can climb 1 or 2 steps at a time. How many distinct ways to reach step n?
-```javascript
+
+```js
 function climbStairs(n) {
   // Your code here
 }
@@ -1778,10 +1831,12 @@ console.log(climbStairs(5));  // 8
 console.log(climbStairs(10)); // 89
 ```
 
+**Where asked:** Google, Amazon, Microsoft, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function climbStairs(n) {
   if (n <= 2) return n;
   let prev = 1, curr = 2;
@@ -1793,18 +1848,17 @@ function climbStairs(n) {
   return curr;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Same as Fibonacci! `ways(n) = ways(n-1) + ways(n-2)`. You can take 1 or 2 steps at a time.
 
 </details>
 
----
-
 ### C94. Coin Change (Minimum Coins)
-**Where asked:** Google, Amazon, Goldman Sachs
 
 Given coin denominations and a target amount, find the fewest coins to make that amount. Return -1 if impossible.
-```javascript
+
+```js
 function coinChange(coins, amount) {
   // Your code here
 }
@@ -1814,10 +1868,12 @@ console.log(coinChange([1, 5, 10, 25], 30)); // 2 (25 + 5)
 console.log(coinChange([2], 3));              // -1
 ```
 
+**Where asked:** Google, Amazon, Goldman Sachs
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function coinChange(coins, amount) {
   const dp = new Array(amount + 1).fill(Infinity);
   dp[0] = 0;
@@ -1833,20 +1889,19 @@ function coinChange(coins, amount) {
   return dp[amount] === Infinity ? -1 : dp[amount];
 }
 ```
+
 > **Time:** O(amount × coins) | **Space:** O(amount)
 > **Key Insight:** Bottom-up DP. `dp[i]` = minimum coins to make amount `i`. For each amount, try every coin.
 
 </details>
 
----
-
-## SECTION 17: LINKED LIST (IN JAVASCRIPT)
+## Section 17: linked list (in javascript)
 
 ### C95. Reverse a Linked List
-**Where asked:** Google, Amazon, Meta, Microsoft, Flipkart
 
 Use three pointers: `prev`, `current`, `next`.
-```javascript
+
+```js
 class ListNode {
   constructor(val, next = null) {
     this.val = val;
@@ -1881,10 +1936,12 @@ const list = createList([1, 2, 3, 4, 5]);
 console.log(listToArray(reverseList(list))); // [5, 4, 3, 2, 1]
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft, Flipkart
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 class ListNode {
   constructor(val, next = null) {
     this.val = val;
@@ -1924,27 +1981,28 @@ function listToArray(head) {
   return result;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Three pointers: `prev`, `current`, `next`. At each step, reverse the pointer and advance.
 
 </details>
 
----
-
 ### C96. Detect Cycle in Linked List (Floyd's Algorithm)
-**Where asked:** Google, Amazon, Microsoft
 
 Tortoise and Hare: slow moves 1, fast moves 2. If they meet, cycle exists.
-```javascript
+
+```js
 function hasCycle(head) {
   // Your code here
 }
 ```
 
+**Where asked:** Google, Amazon, Microsoft
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function hasCycle(head) {
   let slow = head;
   let fast = head;
@@ -1958,20 +2016,19 @@ function hasCycle(head) {
   return false;
 }
 ```
+
 > **Time:** O(n) | **Space:** O(1)
 > **Key Insight:** Tortoise and Hare algorithm. Slow moves 1 step, fast moves 2 steps. If they meet, there's a cycle. If fast reaches null, no cycle.
 
 </details>
 
----
-
-## SECTION 18: MISCELLANEOUS INTERVIEW FAVORITES
+## Section 18: miscellaneous interview favorites
 
 ### C97. Event Emitter
-**Where asked:** Google, Amazon, Meta, Flipkart, Atlassian
 
 Implement `on`, `off`, `emit`, and `once` methods.
-```javascript
+
+```js
 class EventEmitter {
   constructor() {
     // Your code here
@@ -1992,10 +2049,12 @@ emitter.off('greet', greet);
 emitter.emit('greet', 'Bob');   // (nothing)
 ```
 
+**Where asked:** Google, Amazon, Meta, Flipkart, Atlassian
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 class EventEmitter {
   constructor() {
     this.events = {};
@@ -2029,17 +2088,16 @@ class EventEmitter {
   }
 }
 ```
+
 > **Key Insight:** Store listeners in an object keyed by event name. `once` wraps the listener to auto-remove after first invocation.
 
 </details>
 
----
-
 ### C98. Implement get (safe deep property access)
-**Where asked:** Flipkart, Razorpay, CRED, Atlassian
 
 Handle dot notation and bracket notation: `'a.b[0].c'`
-```javascript
+
+```js
 function get(obj, path, defaultValue) {
   // Your code here
 }
@@ -2051,10 +2109,12 @@ console.log(get(data, 'a.b[1].c', 'N/A'));  // 'N/A'
 console.log(get(data, 'x.y.z', 'default')); // 'default'
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED, Atlassian
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function get(obj, path, defaultValue) {
   const keys = Array.isArray(path) ? path : path.replace(/\[(\d+)\]/g, '.$1').split('.');
 
@@ -2067,25 +2127,26 @@ function get(obj, path, defaultValue) {
   return result === undefined ? defaultValue : result;
 }
 ```
+
 > **Key Insight:** Parse the path string, handle both dot notation and bracket notation. Bail out early if any intermediate value is null/undefined.
 
 </details>
 
----
-
 ### C99. Implement setInterval using setTimeout
-**Where asked:** Flipkart, Razorpay
-```javascript
+
+```js
 function mySetInterval(callback, delay) {
   // Your code here
   // Return an object with a clear() method
 }
 ```
 
+**Where asked:** Flipkart, Razorpay
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function mySetInterval(callback, delay) {
   let timerId;
 
@@ -2104,13 +2165,11 @@ function mySetInterval(callback, delay) {
 
 </details>
 
----
-
 ### C100. LRU Cache
-**Where asked:** Google, Amazon, Meta, Microsoft (very popular)
 
 Implement `get(key)` and `put(key, value)` in O(1). (Hint: JS Map preserves insertion order)
-```javascript
+
+```js
 class LRUCache {
   constructor(capacity) {
     // Your code here
@@ -2129,10 +2188,12 @@ cache.put(3, 3);           // evicts key 2
 console.log(cache.get(2)); // -1
 ```
 
+**Where asked:** Google, Amazon, Meta, Microsoft (very popular)
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 class LRUCache {
   constructor(capacity) {
     this.capacity = capacity;
@@ -2158,18 +2219,17 @@ class LRUCache {
   }
 }
 ```
+
 > **Time:** O(1) for both get and put | **Space:** O(capacity)
 > **Key Insight:** JavaScript `Map` preserves insertion order. Delete + re-set moves a key to the end. First key = least recently used.
 
 </details>
 
----
-
 ### C101. Implement Promise.allSettled
-**Where asked:** Flipkart, Razorpay, CRED
 
 Unlike `Promise.all`, this waits for ALL promises (fulfilled OR rejected).
-```javascript
+
+```js
 function promiseAllSettled(promises) {
   // Your code here
 }
@@ -2183,10 +2243,12 @@ promiseAllSettled([
 // [{status:'fulfilled', value:1}, {status:'rejected', reason:'Error'}, {status:'fulfilled', value:3}]
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function promiseAllSettled(promises) {
   return Promise.all(
     promises.map(promise =>
@@ -2200,13 +2262,11 @@ function promiseAllSettled(promises) {
 
 </details>
 
----
-
 ### C102. Flatten an Object (nested to dot notation)
-**Where asked:** Flipkart, Razorpay, CRED, Atlassian
 
 `{ a: { b: 1, c: { d: 2 } } }` → `{ 'a.b': 1, 'a.c.d': 2 }`
-```javascript
+
+```js
 function flattenObject(obj, prefix = '', result = {}) {
   // Your code here
 }
@@ -2216,10 +2276,12 @@ console.log(flattenObject({ a: { b: 1, c: { d: 2 } }, e: 3 }));
 // { 'a.b': 1, 'a.c.d': 2, e: 3 }
 ```
 
+**Where asked:** Flipkart, Razorpay, CRED, Atlassian
+
 <details>
 <summary>Solution</summary>
 
-```javascript
+```js
 function flattenObject(obj, prefix = '', result = {}) {
   for (const key in obj) {
     if (!obj.hasOwnProperty(key)) continue;
@@ -2238,9 +2300,7 @@ function flattenObject(obj, prefix = '', result = {}) {
 
 </details>
 
----
-
-## QUICK REFERENCE: ALL PROBLEMS
+## Quick reference: all problems
 
 | # | Problem | Category |
 |---|---------|----------|
@@ -2257,9 +2317,18 @@ function flattenObject(obj, prefix = '', result = {}) {
 ---
 
 > **Study Strategy:**
+>
 > 1. Attempt EVERY problem in your editor before checking `06-answers.md`
 > 2. Time yourself — aim for 15-20 min per problem
 > 3. If stuck after 20 min, check the hint in the problem description, then try again
 > 4. Only check the full answer after a genuine attempt
 > 5. Revisit problems you couldn't solve after 2-3 days (spaced repetition)
 > 6. For polyfills: write them from memory at least 3 times
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./05-output-puzzles.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

@@ -1,3 +1,11 @@
+---
+title: Company Interview Prep — Index
+description: Notes on Company Interview Prep — Index.
+tags: [company, notes]
+status: active
+updated: 2026-12-15
+---
+
 # Company Interview Prep — Index
 
 > Additive only. Each folder has a `README.md` (self-quiz with collapsible answers) and a `questions.json` (machine-readable for HTML study tracker).
@@ -22,7 +30,7 @@
 | [Infosys](./infosys-l2/README.md) | L2 Engineer | Enterprise | — | [Guide](./infosys-l2/README.md) |
 | [Persistent](./persistent-aws-backend/README.md) | Backend Developer | AWS | — | [Guide](./persistent-aws-backend/README.md) |
 | [TCS](./tcs-l2-hr/README.md) | L2 HR Round | Enterprise | — | [Guide](./tcs-l2-hr/README.md) |
-| [Particle41](./particle41/README.md) | **Full Stack JavaScript & Database Developer** (min 3 yrs, India-Remote; Pune office exists) · 🎯 **assessment received 2026-09-09** | AI & software dev consultancy (Frisco TX + Pune) — embedded engineering teams, "Agentic Software Factory". Node/TS, React (+Next/Angular named), **SQL *and* NoSQL — "Database" is in the job title**, REST **+ GraphQL**, OAuth/JWT, AWS/Azure/GCP, unit+integration tests, ELITE values. **⚠️ 3 repo gaps: CSS (🟢 the one thing actually reported), GraphQL, backend testing** | 50 (evidence-classified bank §42) + Top-50 §43 + 24 output puzzles §9 + 26 DSA §17 + 16 SQL §18 | [Guide](./particle41/README.md) |
+| [Particle41](./particle41/README.md) | **Full Stack JavaScript & Database Developer** (min 3 yrs, India-Remote; Pune office exists) · 🎯 **assessment received 2026-09-09** | AI & software dev consultancy (Frisco TX + Pune) — embedded engineering teams, "Agentic Software Factory". Node/TS, React (+Next/Angular named), **SQL _and_ NoSQL — "Database" is in the job title**, REST **+ GraphQL**, OAuth/JWT, AWS/Azure/GCP, unit+integration tests, ELITE values. **⚠️ 3 repo gaps: CSS (🟢 the one thing actually reported), GraphQL, backend testing** | 50 (evidence-classified bank §42) + Top-50 §43 + 24 output puzzles §9 + 26 DSA §17 + 16 SQL §18 | [Guide](./particle41/README.md) |
 | [Kaiser Permanente](./kaiser-permanente/README.md) | **IT Applications Engineer III / IC3 — Node.js Full Stack** (3–6 yrs, India GCC track) · Engineer IV req parked in §3.10 | US healthcare payer-provider — Epic/HealthConnect ecosystem. **⚠️ No single "KP stack" — 4 reqs, 4 stacks (§0).** Current target: Node + **MongoDB**, React/Angular, **Python/Bash**, **Docker + K8s (exposure)**, **Jenkins + GitLab CI**, Git/Bitbucket, **Next.js**/Express. Parked: Apigee, AKS+KEDA, Cosmos/Postgres, mutation testing | 33 (link-first, no JSON) + HM/behavioral bank §4.5 | [Guide](./kaiser-permanente/README.md) |
 
 ---
@@ -64,3 +72,11 @@
 1. **Self-quiz:** Open `README.md`, read the question, try to answer aloud, expand `<details>` to check.
 2. **HTML tracker:** Feed `questions.json` into your study tracker. Schema: `{ id, company, category, difficulty, question, answer, tags }`.
 3. **Add companies:** Create a new folder, add `README.md` + `questions.json`, add a row to this INDEX.
+
+<!-- nav:start -->
+
+---
+
+[↑ Repository index](../README.md)
+
+<!-- nav:end -->

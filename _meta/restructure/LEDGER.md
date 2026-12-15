@@ -13,3 +13,4 @@ One row per decision. No personal identifiers in this file (public repo).
 | 7 | 3 | Compensation figures redacted on salary-context lines only; bare CTC/LPA terms, payments amounts and Java literals allowlisted by hash with reasons | Part 11; privacy-scan reports 0 unallowlisted hits |
 | 8 | 3 | Allowances for the fingerprint gate are exact per-file token and code-block counts of redacted text | Redaction removes tokens by design; values are not stored |
 | 9 | 3 | Old git history still holds the original values | Needs filter-repo and a force-push by the owner (not done here) |
+| 10 | 4 | Fixed 5 closing fences written as a fence plus a stray quote in the Capgemini file; the baseline applies the same fix | The broken fences swallowed later questions and mis-rendered on GitHub; no tokens change |

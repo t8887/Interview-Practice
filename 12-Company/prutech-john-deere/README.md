@@ -1,8 +1,7 @@
 ---
 title: PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS)
 description: 'Index of the 22-part guide: PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS).'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 vendor: PruTech Solutions (Iselin, NJ)
@@ -17,7 +16,7 @@ sources_verified: 2026-09-19 — company facts limited to the verified context b
 # PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS)
 
 > **Candidate:** Onkar Sawant · ~6 yrs · Pune · immediate joiner · Node/TS/React + AWS serverless
-> **The one-line signal:** the vendor's own requirement line is *"5+ years full stack developer with **strong knowledge on Node JS and AWS**. Optional but desirable: Java, React, C#."* Everything below that in the JD is boilerplate expansion. **Prep AWS first, Node second, everything else to a defensible floor.**
+> **The one-line signal:** the vendor's own requirement line is _"5+ years full stack developer with **strong knowledge on Node JS and AWS**. Optional but desirable: Java, React, C#."_ Everything below that in the JD is boilerplate expansion. **Prep AWS first, Node second, everything else to a defensible floor.**
 > **Deviation from the repo's usual company-file rule:** company files here are normally link-first. This one is deliberately **self-contained**, because it doubles as a NotebookLM source and a Gemini Live drill script — both need sections that stand alone without following links. Prerequisite links are still listed below and are the better place to go deep.
 
 **Prerequisites (the load-bearing repo files — read these, this file assumes them):**
@@ -34,7 +33,7 @@ Three tools, three jobs. Do not try to do all three at once.
 
 | Tool | What it's for here | How |
 |---|---|---|
-| **Claude** (this repo) | Deep reasoning + code. Run the labs in §4.17, get the coding answers in §11 reviewed, pressure-test a system design from §5. | Open a section, attempt it cold, *then* read the answer. |
+| **Claude** (this repo) | Deep reasoning + code. Run the labs in §4.17, get the coding answers in §11 reviewed, pressure-test a system design from §5. | Open a section, attempt it cold, _then_ read the answer. |
 | **Gemini Live** | Spoken practice. You lose rounds on delivery, not knowledge. | Paste the interviewer prompt in §15.4, then run the 50 rapid-fire questions. 20 min/day. |
 | **NotebookLM** | Passive reinforcement while commuting/walking. | Add this file as a source, use the audio-overview instruction in §15.5. Sections are written to be self-contained so the audio doesn't collapse into "as mentioned above". |
 
@@ -48,7 +47,7 @@ Three tools, three jobs. Do not try to do all three at once.
 
 - 🔴 **P0** — near-certain to be asked. 🟠 **P1** — likely. 🟢 **P2** — depth/bonus, answer it and you look senior.
 - 📌 **Verify** — a number, quota or behaviour that AWS changes. Re-check the doc before the round; do not quote it cold from here.
-- **"My hook"** — which of your real projects proves the point. If there's no real story, it says *"No direct story → bridge:"* and gives you an honest bridge. **Never convert a bridge into a claim.**
+- **"My hook"** — which of your real projects proves the point. If there's no real story, it says _"No direct story → bridge:"_ and gives you an honest bridge. **Never convert a bridge into a claim.**
 - `[square brackets]` — a placeholder **you** must fill with a real number. Every one is listed in §18.2 so you can sweep them in one pass.
 - Answers are written **first person, as you'd speak them**. Coaching notes are in second person.
 
@@ -82,4 +81,36 @@ Three tools, three jobs. Do not try to do all three at once.
 ## Parts
 
 <!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [Top 25 must-know to Company & client context](./01-top-25-must-know-to-company-client-context.md) | Part 1 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Top 25 must-know; Role decoder; Company & client context | — |
+| 2 | [3. My positioning](./02-my-positioning.md) | Part 2 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): My positioning | — |
+| 3 | [4. AWS deep dive — the core](./03-aws-deep-dive-the-core-part-1.md) | Part 3 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (IAM, KMS & security…) | — |
+| 4 | [AWS deep dive — the core (continued 2)](./04-aws-deep-dive-the-core-part-2.md) | Part 4 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Lambda…) | — |
+| 5 | [AWS deep dive — the core (continued 3)](./05-aws-deep-dive-the-core-part-3.md) | Part 5 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (API Gateway (+ ALB, AppSync)…) | — |
+| 6 | [AWS deep dive — the core (continued 4)](./06-aws-deep-dive-the-core-part-4.md) | Part 6 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Messaging & events…) | — |
+| 7 | [AWS deep dive — the core (continued 5)](./07-aws-deep-dive-the-core-part-5.md) | Part 7 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (DynamoDB…) | — |
+| 8 | [AWS deep dive — the core (continued 6)](./08-aws-deep-dive-the-core-part-6.md) | Part 8 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (S3 & CloudFront…) | — |
+| 9 | [AWS deep dive — the core (continued 7)](./09-aws-deep-dive-the-core-part-7.md) | Part 9 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Containers on AWS…) | — |
+| 10 | [AWS deep dive — the core (continued 8)](./10-aws-deep-dive-the-core-part-8.md) | Part 10 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Networking…) | — |
+| 11 | [AWS deep dive — the core (continued 9)](./11-aws-deep-dive-the-core-part-9.md) | Part 11 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Infrastructure as Code…) | — |
+| 12 | [AWS deep dive — the core (continued 10)](./12-aws-deep-dive-the-core-part-10.md) | Part 12 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Well-Architected, resilience & cost…) | — |
+| 13 | [AWS deep dive — the core (continued 11)](./13-aws-deep-dive-the-core-part-11.md) | Part 13 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): AWS deep dive — the core (Hands-on mini labs for my gaps…) | — |
+| 14 | [5. System design — AWS-centric](./14-system-design-aws-centric-part-1.md) | Part 14 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): System design — AWS-centric (The framework…) | — |
+| 15 | [System design — AWS-centric (continued 2)](./15-system-design-aws-centric-part-2.md) | Part 15 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): System design — AWS-centric (Design 3 — Machine-fault alerting and de… | — |
+| 16 | [6. Node.js deep dive](./16-node-js-deep-dive.md) | Part 16 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Node.js deep dive | — |
+| 17 | [7. React](./17-react.md) | Part 17 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): React | — |
+| 18 | [Databases to Docker & Kubernetes](./18-databases-to-docker-kubernetes.md) | Part 18 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Databases; Docker & Kubernetes | — |
+| 19 | [Java & C# bridge to Coding round](./19-java-c-bridge-to-coding-round.md) | Part 19 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Java & C# bridge; Coding round | — |
+| 20 | [12. Behavioral — STAR](./20-behavioral-star.md) | Part 20 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Behavioral — STAR | — |
+| 21 | [Vendor / HR round (PruTech) to Cheat sheets](./21-vendor-hr-round-prutec-to-cheat-sheets.md) | Part 21 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Vendor / HR round (PruTech); Questions to ask; Mock interviews & dril… | — |
+| 22 | [Study plan to Sources & further reading](./22-study-plan-to-sources-further-readin.md) | Part 22 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Study plan; Sources & further reading | — |
 <!-- index:end -->
+
+<!-- nav:start -->
+
+---
+
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

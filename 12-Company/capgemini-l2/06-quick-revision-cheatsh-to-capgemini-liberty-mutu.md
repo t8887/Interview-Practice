@@ -2,6 +2,7 @@
 title: 'Quick Revision Cheatsheet to Capgemini – Liberty Mutual Client: Interview Intelligence'
 description: 'Part 6 of 6 of Capgemini L2 Interview – Complete Preparation Guide: Quick Revision Cheatsheet; Capgemini – Liberty Mutual Client: Interview Intelligence'
 tags: [company, prep]
+status: active
 updated: 2026-05-17
 part: 6/6
 ---
@@ -11,6 +12,7 @@ part: 6/6
 ## 18. Quick Revision Cheatsheet
 
 ### Impact Numbers (Memorize These)
+
 | Metric | Value | Context |
 |--------|-------|---------|
 | Processing speed | **50% faster** | BigCommerce→Shopify batch operations |
@@ -24,6 +26,7 @@ part: 6/6
 | Data consistency | **100%** | BigCommerce→Shopify migration |
 
 ### Node.js One-Liners
+
 | Concept | Answer |
 |---------|--------|
 | Event Loop | 6 phases: Timers→Pending→Poll→Check→Close. Microtasks between each. |
@@ -33,6 +36,7 @@ part: 6/6
 | process.nextTick vs setImmediate | nextTick: before event loop continues. setImmediate: check phase |
 
 ### React One-Liners
+
 | Concept | Answer |
 |---------|--------|
 | Virtual DOM | JS tree diffed against previous tree → minimal DOM updates |
@@ -42,6 +46,7 @@ part: 6/6
 | React.memo | HOC that skips re-render when props are shallowly equal |
 
 ### AWS One-Liners
+
 | Service | Purpose |
 |---------|---------|
 | Lambda | Serverless functions, event-driven, auto-scale, pay-per-execution |
@@ -56,6 +61,7 @@ part: 6/6
 | CloudWatch | Monitoring, alerts, log aggregation, custom metrics |
 
 ### Database One-Liners
+
 | Concept | Answer |
 |---------|--------|
 | Composite Index | Multi-column index. Leftmost prefix rule applies. |
@@ -65,7 +71,8 @@ part: 6/6
 | MongoDB Sharding | Distribute data across servers. Choose high-cardinality shard key. |
 
 ### Scenario Response Framework
-```
+
+```text
 1. TRIAGE (0-5 min)  → What's affected? How severe? Recent changes?
 2. DIAGNOSE (5-15 min) → Logs, metrics, DB state, external deps
 3. MITIGATE (15-30 min) → Quick fix: rollback/cache/scale/circuit-break
@@ -112,7 +119,7 @@ Your stack is a **strong match**. Here's what Liberty Mutual uses:
 Based on Glassdoor reviews (April 2026):
 
 - Capgemini acts as a **staffing/services partner** — you're technically employed by Capgemini but work on Liberty Mutual projects
-- One candidate noted: *"Capgemini was only acting as an intermediary for hiring... the role itself was to work for [a US insurance company] — with no real connection to Capgemini in practice"*
+- One candidate noted: _"Capgemini was only acting as an intermediary for hiring... the role itself was to work for [a US insurance company] — with no real connection to Capgemini in practice"_
 - This means: **your day-to-day tools, processes, and codebase will be Liberty Mutual's**, not Capgemini's
 - Expect to work in **US time zone overlap** (IST evenings or night shifts possible)
 - Communication will be with **Liberty Mutual's US-based engineering teams**
@@ -137,29 +144,36 @@ Based on Liberty Mutual's tech footprint and typical Capgemini client interviews
 #### 2. Technical Questions Likely for Liberty Mutual Projects
 
 **API Design for Insurance:**
+
 - "Design an API for submitting an insurance claim"
 - "How would you handle policy endorsement changes mid-term?"
 - "Design a rate calculation engine that factors in multiple risk variables"
 
 **Data Security (Critical for Insurance):**
+
 - "How do you handle PII (Personally Identifiable Information) in APIs?"
   - **Your answer:** "At UTEC, I built eKYC where Aadhaar/PAN numbers were encrypted client-side (RSA), decrypted only server-side in Lambda. Never logged or stored in plain text. Same approach applies to SSN, driver's license in insurance."
 - "How do you ensure HIPAA/SOC2 compliance in your APIs?"
   - **Your answer:** "Input sanitization framework (Joi custom types with `htmlStrip()`), JWT RS256 auth, presigned URL expiry, VAPT audit — all from my UTEC experience."
 
 **Event-Driven Architecture:**
+
 - "How would you design an event-driven claims processing system?"
   - **Your answer:** "Similar to my notification engine — SNS fan-out to SQS queues. Claim submitted → SNS publishes event → SQS queues for: fraud detection, adjuster assignment, document processing, customer notification. Each consumer processes independently."
 
 **Batch Processing / ETL:**
+
 - "How would you migrate legacy insurance data to a new system?"
   - **Your answer:** "My P&G Olay migration is directly applicable — 3-step ETL (extract, transform, insert) with worker thread parallelism, batch tracking, resume/retry, idempotent pipeline. Same pattern for migrating policies from legacy to Guidewire or a new system."
 
 #### 3. Scenario Questions for Insurance Context
 
-**Q: A claims API is timing out under high load after a natural disaster (hurricane). What do you do?**
-**A:**
-```
+#### Q1. A claims API is timing out under high load after a natural disaster (hurricane). What do you do?
+
+<details>
+<summary>Answer</summary>
+
+```text
 1. TRIAGE → Identify: is it DB, downstream API, or compute?
 2. Immediate → Scale Lambda/containers horizontally, add caching for read-heavy lookups (policy details)
 3. Database → Check for N+1 queries, missing indexes on claims table, enable read replicas
@@ -168,12 +182,23 @@ Based on Liberty Mutual's tech footprint and typical Capgemini client interviews
 6. Long-term → Event-driven architecture, CQRS for read/write separation
 ```
 
-**Q: How would you handle a scenario where two agents update the same insurance policy simultaneously?**
-**A:** "Optimistic locking with version column. Each policy row has a `version` field. UPDATE includes `WHERE version = ?`. If version changed (another agent updated first), reject with conflict error and ask the second agent to refresh and retry. MySQL `SELECT ... FOR UPDATE` for pessimistic locking on critical financial operations."
+</details>
 
-**Q: Customer PII data is accidentally logged in CloudWatch. How do you respond?**
-**A:**
-```
+#### Q2. How would you handle a scenario where two agents update the same insurance policy simultaneously?
+
+<details>
+<summary>Answer</summary>
+
+"Optimistic locking with version column. Each policy row has a `version` field. UPDATE includes `WHERE version = ?`. If version changed (another agent updated first), reject with conflict error and ask the second agent to refresh and retry. MySQL `SELECT ... FOR UPDATE` for pessimistic locking on critical financial operations."
+
+</details>
+
+#### Q3. Customer PII data is accidentally logged in CloudWatch. How do you respond?
+
+<details>
+<summary>Answer</summary>
+
+```text
 1. Immediately delete the affected CloudWatch log groups / streams
 2. Audit: which services logged PII? Which fields?
 3. Fix: Add PII masking middleware — redact SSN, DOB, account numbers before logging
@@ -181,6 +206,8 @@ Based on Liberty Mutual's tech footprint and typical Capgemini client interviews
 5. Report: Follow incident response protocol (mandatory in insurance — regulatory notification may be required)
 6. Prevent: Joi validation + response interceptor that strips sensitive fields before any logging
 ```
+
+</details>
 
 #### 4. Questions They May Ask About Client Work Model
 
@@ -220,3 +247,11 @@ Based on Liberty Mutual's tech footprint and typical Capgemini client interviews
 ---
 
 **You've got this, Onkar. Lead with project stories, own your numbers, and show you think like a senior engineer — not just code like one. 🚀**
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./05-project-deep-dive-cros-to-last-2-days-revision-p.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

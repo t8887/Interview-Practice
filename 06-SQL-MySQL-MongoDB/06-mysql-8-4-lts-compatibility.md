@@ -1,7 +1,10 @@
 ---
-topic: MySQL 8.4 LTS Compatibility
+title: MySQL 8.4 LTS — What Changed, and What Bites You
+description: The playground targets MySQL 8.4 LTS.
+tags: [sql-mysql-mongodb, mysql, lts, compatibility]
 level: intermediate
 status: solid
+updated: 2026-09-07
 last_reviewed: 2026-09-07
 next_review: 2026-09-08
 ---
@@ -16,7 +19,7 @@ Everything in the tables below was checked by running it on **MySQL 8.4.11**, no
 
 ## 1. The one that will actually break your app: `mysql_native_password` is gone
 
-This is the top of the list because it breaks *connections*, before any of your SQL runs.
+This is the top of the list because it breaks _connections_, before any of your SQL runs.
 
 | | MySQL 8.0 | MySQL 8.4 |
 |---|---|---|
@@ -26,7 +29,7 @@ This is the top of the list because it breaks *connections*, before any of your 
 
 Verified on 8.4.11:
 
-```
+```js
 mysql> SELECT PLUGIN_NAME, PLUGIN_STATUS FROM information_schema.PLUGINS
     -> WHERE PLUGIN_NAME LIKE '%password%';
 +-----------------------+---------------+
@@ -50,9 +53,9 @@ mysql> SHOW VARIABLES LIKE 'default_authentication_plugin';
 
 - you are pinned to `mysql2` **< 2.0** or an old `mysql` (non-2) driver → upgrade the driver; do not re-enable the old plugin;
 - a connection string carries `authPlugins`/`insecureAuth` options copied from a 5.7-era config → delete them;
-- you connect **without TLS** as a *brand-new* user whose password the server has not cached yet → `caching_sha2_password` needs either TLS or an RSA key exchange for the first auth. Locally, `ssl: { rejectUnauthorized: false }` or `allowPublicKeyRetrieval` on other drivers gets you moving; in production, use real TLS.
+- you connect **without TLS** as a _brand-new_ user whose password the server has not cached yet → `caching_sha2_password` needs either TLS or an RSA key exchange for the first auth. Locally, `ssl: { rejectUnauthorized: false }` or `allowPublicKeyRetrieval` on other drivers gets you moving; in production, use real TLS.
 
-**Interview answer, one sentence:** *"8.4 disabled `mysql_native_password`, so anything still on the pre-2.0 driver or a 5.7-style connection config fails at authentication, not at query time — the fix is upgrading the client, not weakening the server."*
+**Interview answer, one sentence:** _"8.4 disabled `mysql_native_password`, so anything still on the pre-2.0 driver or a 5.7-style connection config fails at authentication, not at query time — the fix is upgrading the client, not weakening the server."_
 
 ---
 
@@ -70,7 +73,7 @@ mysql> SHOW VARIABLES LIKE 'default_authentication_plugin';
 
 Verified `sql_mode` on 8.4.11:
 
-```
+```text
 mysql> SELECT @@sql_mode;
 ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
 ```
@@ -92,7 +95,7 @@ Four statements already in this folder hit exactly this and have never run:
 | `05-mnc-frequently-asked.md` | 249 | `RANK() OVER (...) as rank` |
 | `05-mnc-frequently-asked.md` | 250 | `DENSE_RANK() OVER (...) as dense_rank` |
 
-```
+```text
 mysql> SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS rank FROM employees LIMIT 3;
 ERROR 1064 (42000): You have an error in your SQL syntax ... near 'rank FROM employees LIMIT 3'
 ```
@@ -153,3 +156,11 @@ The expired-key step is not optional — without it `apt-get update` fails with 
 - `MIGRATION_NOTES.md` — how the legacy notes map onto this schema
 - `playground/VERIFICATION.md` — the actual command output behind every claim here
 - `playground/node/` — `mysql2` against 8.4, where §1 stops being theoretical
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./05-mnc-frequently-asked.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

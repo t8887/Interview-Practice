@@ -1,3 +1,10 @@
+---
+title: Master Roadmap — Google-Tier Preparation, Built From YOUR Repository
+description: Notes on Master Roadmap — Google-Tier Preparation, Built From YOUR Repository.
+tags: [meta, master, roadmap]
+updated: 2026-08-19
+---
+
 # Master Roadmap — Google-Tier Preparation, Built From YOUR Repository
 
 > Refines `_meta/imported/03_MASTER_ROADMAP.md` (the Claude.ai baseline, generated from a 10-week-stale GitHub clone with no file-by-file read) using `_meta/KNOWLEDGE_GRAPH.md`, `_meta/SKILL_GAP_ANALYSIS.md`, and `_meta/PRODUCT_COMPANY_READINESS.md` — all built from a full local read of all 100 content files. Per `CLAUDE.md` rule 6, the baseline's structure and phase ordering stand; this version corrects specific claims where local evidence disagreed, and adds one thing the baseline could not have known: **a list of 15 confirmed, reproducible bugs sitting inside content that would otherwise be rehearsed as ready-to-recite.**
@@ -11,7 +18,7 @@
 1. **Two tracks always.** Track A = active pipeline (revise from `*-mnc-frequently-asked.md`, JS puzzles, company files). Track B = this roadmap. **Track A gets the first hour of any day, every day, no exceptions** — this roadmap never pauses a real interview's prep.
 2. **The unit of progress is an artifact, not a reading session.** A solved-problem file, an upgraded note, a design write-up, a mock log. No file change, no progress.
 3. **Every topic runs the loop:** `Learn → Implement → Solve → Explain (aloud) → Review (D1/D3/D7/D21) → Mock`.
-4. **Notes are the revision layer, not the learning layer.** This is no longer a hypothesis — `_meta/PRODUCT_COMPANY_READINESS.md` confirms it directly: DSA notes are independently rated Advanced-to-Expert, and the solving-ability score is *still capped at 2/5* because zero solved-problem artifacts exist. Read that file's DSA row before doubting rule 4 on a tired day.
+4. **Notes are the revision layer, not the learning layer.** This is no longer a hypothesis — `_meta/PRODUCT_COMPANY_READINESS.md` confirms it directly: DSA notes are independently rated Advanced-to-Expert, and the solving-ability score is _still capped at 2/5_ because zero solved-problem artifacts exist. Read that file's DSA row before doubting rule 4 on a tired day.
 5. **NEW — Don't rehearse a bug.** This pass found 15 confirmed, reproducible defects (numeric contradictions, crashing code, silently-wrong algorithms) sitting inside otherwise-strong content across the repo. Every one is fixed in Phase 0 below, before any rail that would reuse that content starts. Building Phase 2–8 on unfixed source material would mean practicing the wrong answer until it's memorized.
 
 ---
@@ -21,6 +28,7 @@
 Full dependency chains with per-node status live in **`_meta/KNOWLEDGE_GRAPH.md`** — this section only lists what changed against the baseline's chain diagrams, plus the exact new-file numbering this roadmap commits to (baseline and `KNOWLEDGE_GRAPH.md` proposed two compatible but differently-numbered splits; this is the reconciled, authoritative version).
 
 **Corrections to the baseline's DSA chain:**
+
 - **Trie does not need to move.** The baseline's chain said `Trie 📦 (01-JavaScript/02 → 08-DSA/16)`. A full read of `08-DSA/07-trees.md` found it **already contains a correct, complete Trie** (insert/search/startsWith/autocomplete/delete) as a "bonus" beyond its promised scope — confirmed the canonical home. Action shrinks from "create a new file" to "delete or link the weaker duplicate in `01-JavaScript/02-advanced-senior-level.md`."
 - **`queue.shift()` is a repo-wide, self-contradicting bug, not just a style nit.** `08-DSA/04-stack-queue.md` explicitly warns against it; `08-DSA/07-trees.md`'s `levelOrder`/`rightSideView` and `08-DSA/11-mnc-frequently-asked.md` Q14 both do it anyway — 3 occurrences of a file breaking its own sibling's stated rule. Bundled into Phase 0.
 
@@ -40,6 +48,7 @@ Full dependency chains with per-node status live in **`_meta/KNOWLEDGE_GRAPH.md`
 **`01-JavaScript/03-pattern-based-must-know.md`'s fate:** don't delete after migration — `KNOWLEDGE_GRAPH.md` independently rates it "best interview-value-to-length ratio found in the repo so far." **Promote it to the `08-DSA/` folder's entry point/index** once its content is split into the files above, rather than discarding it.
 
 **Corrections to the baseline's other chains:**
+
 - **TypeScript's chain needs far less new content than planned.** Baseline assumed a 2.5/5 base and planned a whole new `02-TypeScript/07-advanced-types.md`. Local read found 3.5/5, zero bugs across all 6 existing files, and genuinely Expert-level constructs (recursive `Awaited<T>`, `RequireAtLeastOne<T,K>`, distributive conditional types) already implemented. **Revised scope:** skip building a new file from scratch; add the ~4 specific named gaps (generic variance, `ReturnType`/`Parameters`-on-overloads gotcha, narrowing-lost-in-closures, the `declare module 'express'` cross-link fix) as small additions to the existing files, then spend the freed time on katas.
 - **Redis's chain needs extraction, not authorship.** Baseline assumed 1.5/5 near-absent and planned writing 6 files from research. Local read found 3/5 genuinely Expert-level implementation content already exists — buried in `12-Company/recro-cheq-nodejs-prep.md` §6C (Q15–Q20), not the topic folder. **Revised scope:** the `20-Redis-OpenSearch/redis/` files become an extraction-and-generalization pass on already-written, already-verified-correct content, not new research — materially faster than the baseline assumed.
 - **Networking needs almost nothing.** Baseline scored it a medium gap. `07-System-Design/05-deep-dives/01-networking-basics.md` is independently rated "Expert — one of the best files in the entire repo" on full read. Only gap: HTTP/3 (QUIC) depth to match the existing TLS 1.3 treatment.
@@ -65,11 +74,11 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 | # | File | Bug | Fix | Est. |
 |---|---|---|---|---|
 | 1 | `10-Interview-Prep/01-stories-behavioral.md` + `12-Company/encora-l2-backend/README.md` + `capgemini-L2-interview-prep.md` + `tcs-L2-hr-preparation.md` + `persistent-aws-backend-developer.md` (×2 internally) | **The flagship "OpenSearch 2s→200ms" story is stated with 8+ mutually contradictory values across 6 files** — the single biggest resume-defense risk found (`PRODUCT_COMPANY_READINESS.md` Mismatch §1). | Pick CLAUDE.md's "2s→200ms" (already independently agreed by 4+ files) as canonical; correct every outlier. **Blocks Phase 5's `07-MY-migration.md`.** | 30 min |
-| 2 | `01-JavaScript/06-answers.md` Problem 86 | `deepClone` has no circular-ref guard — a live bug in a self-described *answer key*, regressing the correct WeakMap version in `01-closures-promises-polyfills.md`. | Copy the WeakMap guard across; add the same self-referencing test case. | 5 min |
+| 2 | `01-JavaScript/06-answers.md` Problem 86 | `deepClone` has no circular-ref guard — a live bug in a self-described _answer key_, regressing the correct WeakMap version in `01-closures-promises-polyfills.md`. | Copy the WeakMap guard across; add the same self-referencing test case. | 5 min |
 | 3 | `07-System-Design/01-auth-caching-api.md` | Distributed lock deletes unconditionally in `finally` — the textbook Redlock-unsafe pattern (no owner-check before delete). | Atomic Lua check-and-delete, matching the correct pattern already in `recro-cheq-nodejs-prep.md` §6-Q20. | 15 min |
 | 4 | `07-System-Design/05-deep-dives/05-system-architecture.md` | Payment Kafka consumer reuses the Inventory service's `consumer` variable/group — breaks the section's own "independent services" teaching point. | Give Payment its own `kafka.consumer({ groupId: 'payment-service' })`. | 5 min |
 | 5 | `07-System-Design/05-deep-dives/06-message-queues.md` | DLQ retry counter declared outside the per-message callback — shared across all messages, so one message's success silently resets another's count. | Track retry count per-message via RabbitMQ `x-death` header or a message-id-keyed map. | 10 min |
-| 6 | `07-System-Design/05-deep-dives/07-reliability-and-availability.md` | `ConsistentHash.getServer()` linear-scans a structure built for binary search; `removeServer()`'s filter runs *after* the values it filters on are already deleted, so it removes nothing. | Binary search in `getServer()`; reorder `removeServer()` so the filter runs before deletion. | 20 min |
+| 6 | `07-System-Design/05-deep-dives/07-reliability-and-availability.md` | `ConsistentHash.getServer()` linear-scans a structure built for binary search; `removeServer()`'s filter runs _after_ the values it filters on are already deleted, so it removes nothing. | Binary search in `getServer()`; reorder `removeServer()` so the filter runs before deletion. | 20 min |
 | 7 | `07-System-Design/05-deep-dives/08-classic-design-problems.md` | URL shortener's insert-then-update isn't atomic (orphaned row on crash); "Token Bucket in Redis" is actually a fixed-window counter — code contradicts its own name and the genuinely correct token-bucket class in file `07`. | Make the insert atomic; rename or replace the mislabeled function. | 15 min |
 | 8 | `07-System-Design/03-architecture-scenarios.md` | `crypto.randomBytes(5).toString('base62')` throws `ERR_UNKNOWN_ENCODING` — not a valid Buffer encoding. Will crash on execution. | Convert to a number/BigInt and pass through the file's own already-defined `encode()` function. | 5 min |
 | 9 | `07-System-Design/05-deep-dives/04-caching.md` | Hand-rolled `LRUCache` is O(n) (array `indexOf`+`splice`), contradicting the correct O(1) HashMap+DLL version in `08-DSA/06-linked-list.md` — two files disagree on the complexity of the same canonical structure. | Replace with the O(1) version; cross-link the two files. | 10 min |
@@ -84,10 +93,10 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 
 ### 0c. Scaffolding & tracker (baseline items, unchanged, ~2 hrs)
 
-5. Move misfiled DSA content per §1 above.
-6. Create empty scaffolding: `16-DSA-Practice/`, `17-CS-Fundamentals/{os,networking,database-internals}/`, `18-LLD-Machine-Coding/`, `19-Distributed-Systems/`, `20-Redis-OpenSearch/{redis,opensearch}/`, `21-Mock-Interviews/`, `22-Revision/`.
-7. Rewrite `TRACKING.md` as the rolling tracker (§5 below). Fix the TypeScript "Not Started" lie (6 files exist, all Advanced/Expert per `PRODUCT_COMPANY_READINESS.md`). Renumber `01-JavaScript/06-answers.md` (two files share prefix `05`).
-8. Confirm `/prep-daily` and `/prep-status` both run cleanly against the new state.
+1. Move misfiled DSA content per §1 above.
+2. Create empty scaffolding: `16-DSA-Practice/`, `17-CS-Fundamentals/{os,networking,database-internals}/`, `18-LLD-Machine-Coding/`, `19-Distributed-Systems/`, `20-Redis-OpenSearch/{redis,opensearch}/`, `21-Mock-Interviews/`, `22-Revision/`.
+3. Rewrite `TRACKING.md` as the rolling tracker (§5 below). Fix the TypeScript "Not Started" lie (6 files exist, all Advanced/Expert per `PRODUCT_COMPANY_READINESS.md`). Renumber `01-JavaScript/06-answers.md` (two files share prefix `05`).
+4. Confirm `/prep-daily` and `/prep-status` both run cleanly against the new state.
 
 **Track A hygiene — do in spare cycles, not blocking, but urgent for the live pipeline:** reconcile the "5+ years" vs. CLAUDE.md's "~6 YOE" self-intro line (6 of 8+ `12-Company/` files say "5+"), and pick one consistent private account of the Synechron/Asurion-Japan short stint (5 different framings currently exist across 5 files — `PRODUCT_COMPANY_READINESS.md` Mismatch §3–4). Neither blocks Track B; both are things an interviewer could catch this week.
 
@@ -109,7 +118,8 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 **Objective:** DSA solving ability 2/5 → 4/5 (per `PRODUCT_COMPANY_READINESS.md`'s hard-capped score). ~130–150 logged problems.
 
 **Method, non-negotiable per problem:**
-1. Read the problem. 5 min silent thinking; write the approach in comments *before* code.
+
+1. Read the problem. 5 min silent thinking; write the approach in comments _before_ code.
 2. Attempt 25 min (easy: 15). Talk aloud from week 3 onward.
 3. Stuck → 1 hint max → 10 more minutes → then study the optimal from the matching `08-DSA` note.
 4. Log to `16-DSA-Practice/<pattern>/<problem>.js`: problem ID, date, time taken, hints used, brute force, optimal, edge cases, redo-date.
@@ -117,7 +127,7 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 
 **Sequence & counts:** arrays/strings/hashing 15 → two-pointers/sliding-window/prefix-sum 15 → binary search 8 → stack/queue/monotonic 10 → linked list 8 → recursion/backtracking 12 → trees/BST 15 → heap/trie 10 → graphs (BFS/DFS/topo/UF/Dijkstra) 18 → intervals/greedy 10 → DP 20 → bit manip 6.
 
-**Completion criteria (the honest bar — never "finish chapter"):** 3 *unseen* mediums solved clean in ≤25 min each, narrated, across different patterns, in one sitting. Problem count alone does not close this phase.
+**Completion criteria (the honest bar — never "finish chapter"):** 3 _unseen_ mediums solved clean in ≤25 min each, narrated, across different patterns, in one sitting. Problem count alone does not close this phase.
 
 ---
 
@@ -126,8 +136,9 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 **Existing:** Node event loop ✅ gold standard · JS internals ✅ · **TypeScript ✅ 3.5/5, zero bugs across 6 files (revised up — see §1).**
 
 **Do:**
-- TypeScript: **do not build a new file from scratch.** Add 4 named gaps as small sections to the existing files — generic variance/co-contravariance (`02-TypeScript/01-generics.md`), the `ReturnType`/`Parameters`-on-overloaded-functions gotcha (`02-utility-types.md`), narrowing-lost-in-closures (`03-narrowing.md`), and the cross-link from `04-interfaces-vs-types.md`'s `declare module 'express'` fix into the 3 untyped auth middlewares that need it (`03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, `07-System-Design/05-deep-dives/05-system-architecture.md`). Then 10 type katas in `02-TypeScript/katas/` (DeepPartial, PathsOf<T>, typed EventEmitter, exhaustive reducer, etc.).
-- Node upgrades: streams/backpressure 🔧 (`03-NodeJS/03` — explain *why* `pipeline()` beats chained `.pipe()`, flag the `WorkerPool` reuse/shared-state gotcha), error/shutdown 🔧 (`04` — add jitter to `queryWithRetry`, matching the correctly-jittered version already in sibling file `02`), `AsyncLocalStorage` section added to `01-event-loop.md`, one real memory-leak lab ❌ (`03-NodeJS/07` — write a leaking server, capture 2 heap snapshots, find and fix it, document).
+
+- TypeScript: **do not build a new file from scratch.** Add 4 named gaps as small sections to the existing files — generic variance/co-contravariance (`02-TypeScript/01-generics.md`), the `ReturnType`/`Parameters`-on-overloaded-functions gotcha (`02-utility-types.md`), narrowing-lost-in-closures (`03-narrowing.md`), and the cross-link from `04-interfaces-vs-types.md`'s `declare module 'express'` fix into the 3 untyped auth middlewares that need it (`03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, `07-System-Design/05-deep-dives/05-system-architecture.md`). Then 10 type katas in `02-TypeScript/katas/` (DeepPartial, PathsOf`<T>`, typed EventEmitter, exhaustive reducer, etc.).
+- Node upgrades: streams/backpressure 🔧 (`03-NodeJS/03` — explain _why_ `pipeline()` beats chained `.pipe()`, flag the `WorkerPool` reuse/shared-state gotcha), error/shutdown 🔧 (`04` — add jitter to `queryWithRetry`, matching the correctly-jittered version already in sibling file `02`), `AsyncLocalStorage` section added to `01-event-loop.md`, one real memory-leak lab ❌ (`03-NodeJS/07` — write a leaking server, capture 2 heap snapshots, find and fix it, document).
 - JS additions: generators/iterators ❌, memory/GC ❌ (both still confirmed absent).
 
 **Completion criteria:** all 10 katas compile with no `any`; demo the leak-hunt from your own lab notes; explain backpressure with real `highWaterMark` numbers; explain the sync-throw-vs-async-rejection Express rule using `03-NodeJS/05`'s own `authenticate` vs. `04`'s `asyncHandler`-wrapped routes as the paired contrast (a genuinely teachable moment the repo already has both halves of).
@@ -138,7 +149,7 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 
 **Existing:** rendering/reconciliation ✅ Expert, hooks ✅ Advanced, memoization ✅ Advanced, state management ✅ Expert (8-row decision matrix, correct optimistic-update rollback).
 
-**Do:** consolidate the 3-way `useFetch`/`useDebounce`/`usePrevious` duplication (currently independently re-implemented in `01`, `05`, `06`) into `04-React/08-custom-hooks.md` ❌, converting the other 2 appearances into links. Extend `04-React/02`'s Concurrent Features section with the useTransition-vs-useDeferredValue one-liner that the *cram files* already state more crisply than the deep-dive itself. Add `04-React/07-concurrent-features.md` ❌ (Suspense depth, RSC awareness). Move the RTL/Jest content trapped inside `12-Company/citiustech-l1/README.md` into `04-React/09-testing.md` ❌.
+**Do:** consolidate the 3-way `useFetch`/`useDebounce`/`usePrevious` duplication (currently independently re-implemented in `01`, `05`, `06`) into `04-React/08-custom-hooks.md` ❌, converting the other 2 appearances into links. Extend `04-React/02`'s Concurrent Features section with the useTransition-vs-useDeferredValue one-liner that the _cram files_ already state more crisply than the deep-dive itself. Add `04-React/07-concurrent-features.md` ❌ (Suspense depth, RSC awareness). Move the RTL/Jest content trapped inside `12-Company/citiustech-l1/README.md` into `04-React/09-testing.md` ❌.
 
 **Completion criteria:** whiteboard the render→commit pipeline; explain when `useTransition` helps and when it doesn't; write one RTL test suite for a form component; confirm all 3 hook-duplication sites now link to one canonical file.
 
@@ -158,7 +169,7 @@ Every row is a specific, reproducible defect found during `/prep-analyze`'s full
 
 ## 8. Phase 6 — System Design + LLD + Distributed (Weeks 4–12, parallel rail, ~5 hrs/wk)
 
-**HLD:** 1 design/week aloud (45-min timer, framework from `in-depth/08` — now bug-fixed per Phase 0): Rate limiter (revise, now correctly named) → Notification system (write the UTEC version as a design doc — this is the single highest-leverage *new* HLD content per the baseline's own reasoning, since interviewers spend 20 minutes on "walk me through something you built") → Payment system ❌ → News feed ranking ❌ → Chat deep-dive (revise) → Web crawler ❌ → File storage ❌ (Dropbox-style) → Search autocomplete (revise + explicit OpenSearch tie-in) → Logging/analytics platform ❌. Add a capacity-estimation drill sheet ❌ (`07-System-Design/00-estimation.md`) and practice the 5-minute QPS→storage→bandwidth pass for every design.
+**HLD:** 1 design/week aloud (45-min timer, framework from `in-depth/08` — now bug-fixed per Phase 0): Rate limiter (revise, now correctly named) → Notification system (write the UTEC version as a design doc — this is the single highest-leverage _new_ HLD content per the baseline's own reasoning, since interviewers spend 20 minutes on "walk me through something you built") → Payment system ❌ → News feed ranking ❌ → Chat deep-dive (revise) → Web crawler ❌ → File storage ❌ (Dropbox-style) → Search autocomplete (revise + explicit OpenSearch tie-in) → Logging/analytics platform ❌. Add a capacity-estimation drill sheet ❌ (`07-System-Design/00-estimation.md`) and practice the 5-minute QPS→storage→bandwidth pass for every design.
 
 **LLD — revised priority order:** `fundamentals/solid-principles.md` first, ahead of the structural/behavioral folder build-out — it's well-structured but has **zero code across all 5 principles**, for one of the most reliably-asked "walk me through it" topics at this level (`SKILL_GAP_ANALYSIS.md`'s single highest-leverage LLD fix). Add one TypeScript before/after example per principle. Then complete `14-Design-Patterns/` per its own honest `todo.md` (structural + behavioral, each matching the `creational/factory/README.md` template's depth — 20-section structure, real trick questions, anti-pattern comparisons). Then `18-LLD-Machine-Coding/` ❌, one problem/week: Parking Lot → LRU Cache class (the data structure logic already exists ✅ — this is now the full OO API design) → Rate Limiter class → Splitwise → BookMyShow → Elevator.
 
@@ -194,7 +205,7 @@ Scenario questions into each `15-AWS-Services/*` file ("design X — which servi
 | **P0** | 15-bug correctness pass (Phase 0b) | Zero cost to skip today, maximum cost the day it's rehearsed verbatim in a real round — fixing takes ~3.5 hrs total, cheaper than any other item on this list. |
 | **P0** | Repo privacy + duplicate deletion | Live PII/CTC exposure on a public repo; a `diff -rq`-confirmed dead-weight duplicate folder costs nothing to remove. |
 | **P0** | DSA solving engine (arrays→graphs core, `16-DSA-Practice/`) | Highest interview frequency of any domain × the single largest confirmed gap (0 solved artifacts vs. 100 note files) × every later phase's mock reps depend on it. |
-| **P0** | OpenSearch depth + the 1-file migration write-up | Directly defends CLAUDE.md's named flagship story, which this pass found is *currently indefensible* — the number itself isn't consistent across the candidate's own material. |
+| **P0** | OpenSearch depth + the 1-file migration write-up | Directly defends CLAUDE.md's named flagship story, which this pass found is _currently indefensible_ — the number itself isn't consistent across the candidate's own material. |
 | **P0** | `fundamentals/solid-principles.md` code-per-principle | Highest LLD interview-frequency topic in the folder, currently zero implementation evidence despite strong structure — cheapest LLD fix with the largest defensibility gain. |
 | **P1** | LLD rail (structural/behavioral patterns + machine coding) | Standard dedicated round at this YOE (Flipkart/Swiggy/Razorpay/Atlassian-tier); large gap, but sequenced after the P0 SOLID fix. |
 | **P1** | Redis + OpenSearch folder build-out (post-extraction) | Second-highest resume-defense risk; smaller lift than originally scored since real content already exists and needs promotion, not authorship. |
@@ -229,7 +240,7 @@ next_review: 2026-08-26   # D1/D3/D7/D21 chain
 ## Common Mistakes
 ```
 
-No `/prep-link` command exists yet in `.claude/commands/` to retrofit this automatically (the baseline assumed one would exist by now) — apply the header manually as each file is touched during Phase 0–8, or scope a `/prep-link` command during a future `/prep-restructure` pass. `next_review` powers `/prep-revise` (D1→D3→D7→D21; a topic is *mastered* only after a clean D21 recall).
+No `/prep-link` command exists yet in `.claude/commands/` to retrofit this automatically (the baseline assumed one would exist by now) — apply the header manually as each file is touched during Phase 0–8, or scope a `/prep-link` command during a future `/prep-restructure` pass. `next_review` powers `/prep-revise` (D1→D3→D7→D21; a topic is _mastered_ only after a clean D21 recall).
 
 ## 13. Rolling Tracker (replaces the dead 30-day sprint in `TRACKING.md`)
 
@@ -245,9 +256,10 @@ Next week adjustment: ____
 ```
 
 **Two constraints from your own history, preserved without exception:**
+
 1. **Don't over-systematize.** If maintaining this tracker takes more than 10 minutes a day, simplify it — don't perfect it. The previous 30-day sprint died partly from tracking overhead.
 2. **Notes are your comfort zone; solving is the goal.** When tired, the temptation is to "just improve a note." Rule: no note-writing until the day's 2 problems are logged (once Phase 2 starts).
 
 ---
 
-*Weekly execution tables (12-week and 24-week) → `_meta/WEEKLY_PLANS.md`.*
+_Weekly execution tables (12-week and 24-week) → `_meta/WEEKLY_PLANS.md`._

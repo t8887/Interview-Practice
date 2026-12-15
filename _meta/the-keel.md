@@ -1,3 +1,10 @@
+---
+title: THE KEEL — Training Manual
+description: Software engineering · Mindset · Execution without motivation
+tags: [meta, keel]
+updated: 2026-12-15
+---
+
 # THE KEEL — Training Manual
 
 **Software engineering · Mindset · Execution without motivation**
@@ -83,6 +90,7 @@ Interrupted → write where you were in 5 words → one breath → **"Return."**
 Move up when 80% of blocks are clean (≤ 1 distraction) for a week.
 
 **Rules:**
+
 - Max ~4 hours of true deep work per day.
 - First 3 hours after waking = hardest work.
 - Email, LinkedIn, applications, recruiter replies → batched in the afternoon.
@@ -109,6 +117,7 @@ Score 1–5 (1 = can't · 3 = slowly with notes · 5 = aloud, timed, while chall
 | AWS architecture reasoning | 2 | _ | Explain trade-offs aloud: Lambda vs containers, SQS vs EventBridge, DynamoDB key design. | Check against AWS docs |
 
 **Rules:**
+
 - No feedback = rehearsal, not practice.
 - Study = recall from memory first, check second. Rewatching tutorials is not studying.
 - Score flat for 3 weeks → change the drill, not the hours.
@@ -142,6 +151,7 @@ Score 1–5 (1 = can't · 3 = slowly with notes · 5 = aloud, timed, while chall
 The goal is not "no fear, then perform." It's **perform with fear present.**
 
 For each fear rep:
+
 1. Write the disaster you predict.
 2. Do it.
 3. Write what actually happened.
@@ -195,12 +205,12 @@ One plain file or notebook. **No app. No dashboard.**
 
 Format: `date · category · one factual sentence`
 
-```
+```text
 2026-10-02 · started despite resistance · Began design block within 2 min despite dread.
 2026-10-03 · improvement measured · Event-loop snippets 9/10, up from 5/10.
 ```
 
-**Every Sunday, answer:** *What evidence did I create this week that the person I'm becoming is real?*
+**Every Sunday, answer:** _What evidence did I create this week that the person I'm becoming is real?_
 Use numbers only. End with one line on what you haven't earned yet.
 
 ---
@@ -251,7 +261,7 @@ Healthy obsession = with the practice. Destructive obsession = with your worth.
 
 ## 15. Daily Card (write it the night before)
 
-```
+```text
 MISSION:            ___
 MAIN TASK:          ___   Done means: ___   First action: ___
 SECONDARY:          ___

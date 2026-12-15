@@ -1,8 +1,7 @@
 ---
 title: Study plan to Sources & further reading
 description: 'Part 22 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Study plan; Sources & further reading'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 22/22
@@ -17,6 +16,7 @@ part: 22/22
 > **Use this if the interview is this week.** Ordered by JD weight × your gaps. Skip nothing in **bold**.
 
 **Day 1 — AWS core (6 h)**
+
 - [ ] (30 m) §1 Role decoder + §1.3 self-rating grid — adjust it honestly
 - [ ] (20 m) §3.1 "Tell me about yourself" — write your version, say it aloud 5 times
 - [ ] (2 h) **§4.2 Lambda + §4.4 Messaging** — all P0, out loud
@@ -26,8 +26,9 @@ part: 22/22
 - [ ] (20 m) §15.4 rapid-fire Q1–Q28
 
 **Day 2 — Design + Node (6 h)**
+
 - [ ] (30 m) §5.1 framework — memorise the seven phases
-- [ ] (2 h) **§5.2 Design 1** — do it on paper cold, *then* read. Do the arithmetic yourself
+- [ ] (2 h) **§5.2 Design 1** — do it on paper cold, _then_ read. Do the arithmetic yourself
 - [ ] (1 h) §5.4 Design 3 skim + §5.6 lightning designs
 - [ ] (1 h 30 m) **§6.1 event loop + all 12 puzzles** — write predictions before checking
 - [ ] (30 m) §6.2 CPU-bound + §6.3 async pitfalls
@@ -35,6 +36,7 @@ part: 22/22
 - [ ] (20 m) §15.4 rapid-fire Q29–Q50
 
 **Day 3 — Behavioural, gaps, rehearsal (5 h)**
+
 - [ ] (1 h) **§12.3 — write B12 (the failure story). Do not skip this.** Then B1, B2, B3
 - [ ] (45 m) §12.4 STAR drill in Gemini Live, out loud
 - [ ] (45 m) §3.4 gap bridges — say each one aloud until it's calm, not defensive
@@ -66,7 +68,7 @@ part: 22/22
 - [ ] §3.4 gap bridges rehearsed — Kinesis, ECS, RDS, Terraform, Java
 - [ ] §16 cheat sheets read once; the old-vs-current table read **twice**
 - [ ] Two questions chosen per round (§14)
-- [ ] 📌-tagged facts you plan to *state*: verified against AWS docs, or reworded to "around N, I'd check"
+- [ ] 📌-tagged facts you plan to _state_: verified against AWS docs, or reworded to "around N, I'd check"
 - [ ] **Coding environment ready**: a scratch TS file that runs (`tsx` or `ts-node`), your editor at a readable font size, a browser IDE tested if they use one (CoderPad/HackerRank — **run one problem in it beforehand**)
 - [ ] Clipboard/snippets: nothing you'd be embarrassed to paste. Close anything that autocompletes from a private repo
 - [ ] Camera, mic and **screen-share** tested in the actual meeting tool
@@ -103,13 +105,14 @@ part: 22/22
 | **AWS quotas, limits and behaviour** | §16.1, §16.2 and every 📌 in §4 | ❌ **NOT re-fetched on 2026-09-19.** Verify before stating any of them |
 
 **Official docs to check the 📌 items against:**
+
 - AWS Lambda Developer Guide — quotas, execution environment lifecycle, event source mappings, SnapStart runtime support
 - Amazon DynamoDB Developer Guide — quotas, best practices for partition keys, zero-ETL integrations
 - Amazon S3 User Guide — consistency, request-rate performance, security defaults
 - Amazon API Gateway Developer Guide — quotas (the integration-timeout change in particular)
 - Amazon Kinesis Data Streams Developer Guide — shard quotas, on-demand behaviour
 - **AWS Well-Architected Framework** — the six pillars, for §4.14
-- **Amazon Builders' Library** — *"Timeouts, retries, and backoff with jitter"*, *"Avoiding insurmountable queue backlogs"*, *"Making retries safe with idempotent APIs"*, *"Using load shedding to avoid overload"*. **These four are the best free senior-engineer reading on AWS and directly back §4.14 and §5**
+- **Amazon Builders' Library** — _"Timeouts, retries, and backoff with jitter"_, _"Avoiding insurmountable queue backlogs"_, _"Making retries safe with idempotent APIs"_, _"Using load shedding to avoid overload"_. **These four are the best free senior-engineer reading on AWS and directly back §4.14 and §5**
 - [Node.js docs — The Node.js Event Loop, Timers, and process.nextTick()](https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/) — the authority for §6.1
 - Node.js docs — Backpressuring in Streams (for §6.4)
 - Powertools for AWS Lambda (TypeScript) docs — Logger, Tracer, Metrics, Idempotency, Batch Processing
@@ -165,8 +168,16 @@ part: 22/22
 
 ### 18.3 Related repo files
 
-[15-AWS-Services/](../../15-AWS-Services/README.md) · [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md) · [07-System-Design/in-depth/](../../07-System-Design/05-deep-dives/README.md) · [19-Distributed-Systems/](../../19-Distributed-Systems/README.md) · [20-Redis-OpenSearch/](../../20-Redis-OpenSearch/) · [17-CS-Fundamentals/networking/](../../17-CS-Fundamentals/02-networking/README.md) · [06-SQL-MySQL-MongoDB/playground/](../../06-SQL-MySQL-MongoDB/playground/README.md) · [08-DSA/](../../08-DSA/) · [16-DSA-Practice/](../../16-DSA-Practice/README.md) · [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) · [21-Mock-Interviews/](../../21-Mock-Interviews/README.md) · [22-Revision/](../../22-Revision/README.md)
+[15-AWS-Services/](../../15-AWS-Services/README.md) · [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md) · [07-System-Design/in-depth/](../../07-System-Design/05-deep-dives/README.md) · [19-Distributed-Systems/](../../19-Distributed-Systems/README.md) · [20-Redis-OpenSearch/](../../20-Redis-OpenSearch/README.md) · [17-CS-Fundamentals/networking/](../../17-CS-Fundamentals/02-networking/README.md) · [06-SQL-MySQL-MongoDB/playground/](../../06-SQL-MySQL-MongoDB/playground/README.md) · [08-DSA/](../../08-DSA/README.md) · [16-DSA-Practice/](../../16-DSA-Practice/README.md) · [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) · [21-Mock-Interviews/](../../21-Mock-Interviews/README.md) · [22-Revision/](../../22-Revision/README.md)
 
 ---
 
-*Built 2026-09-19. Company facts limited to the verified sources in §18.1. Every AWS number marked 📌 is unverified as of this build and must be re-checked before you state it. No metrics about Onkar's work were invented — every unknown is a placeholder in §18.2.*
+_Built 2026-09-19. Company facts limited to the verified sources in §18.1. Every AWS number marked 📌 is unverified as of this build and must be re-checked before you state it. No metrics about Onkar's work were invented — every unknown is a placeholder in §18.2._
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./21-vendor-hr-round-prutec-to-cheat-sheets.md) · [Folder index](./README.md)
+
+<!-- nav:end -->

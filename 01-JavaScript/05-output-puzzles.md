@@ -1,3 +1,13 @@
+---
+title: JavaScript Tricky Output Puzzles — The Ultimate Interview List
+description: Notes on JavaScript Tricky Output Puzzles — The Ultimate Interview List.
+tags: [javascript, output, puzzles]
+level: intermediate
+status: draft
+updated: 2026-08-19
+series: {P: Output puzzle}
+---
+
 # JavaScript Tricky Output Puzzles — The Ultimate Interview List
 
 > Sources: Lydia Hallie's JS Questions, GeeksforGeeks, AmbitionBox, Glassdoor, LeetCode Discuss, HackerRank, GreatFrontEnd
@@ -7,10 +17,11 @@
 
 ---
 
-## SECTION 1: HOISTING & TEMPORAL DEAD ZONE (TDZ)
+## Section 1: hoisting & temporal dead zone (TDZ)
 
 ### P1. var hoisting vs let TDZ
-```javascript
+
+```js
 function sayHi() {
   console.log(name);
   console.log(age);
@@ -28,10 +39,9 @@ sayHi();
 
 </details>
 
----
-
 ### P2. Function-scoped var hoisting trap
-```javascript
+
+```js
 var a = 1;
 function foo() {
   console.log(a);
@@ -49,10 +59,9 @@ foo();
 
 </details>
 
----
-
 ### P3. let TDZ inside function with outer const
-```javascript
+
+```js
 const randomValue = 21;
 function getInfo() {
   console.log(typeof randomValue);
@@ -69,10 +78,9 @@ getInfo();
 
 </details>
 
----
-
 ### P4. Function declaration vs expression hoisting
-```javascript
+
+```js
 console.log(foo());
 console.log(bar());
 
@@ -88,12 +96,11 @@ var bar = function() { return 'bar'; };
 
 </details>
 
----
-
-## SECTION 2: CLOSURES & SCOPE
+## Section 2: closures & scope
 
 ### P5. The classic for-loop + var + setTimeout
-```javascript
+
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 1);
 }
@@ -110,10 +117,9 @@ for (let j = 0; j < 3; j++) {
 
 </details>
 
----
-
 ### P6. Closure + catch block scope
-```javascript
+
+```js
 (() => {
   let x, y;
   try {
@@ -135,10 +141,9 @@ for (let j = 0; j < 3; j++) {
 
 </details>
 
----
-
 ### P7. IIFE accidental global
-```javascript
+
+```js
 (() => {
   let x = (y = 10);
 })();
@@ -154,10 +159,9 @@ console.log(typeof y);
 
 </details>
 
----
-
 ### P8. Memoization closure cache
-```javascript
+
+```js
 const add = () => {
   const cache = {};
   return num => {
@@ -185,12 +189,11 @@ console.log(addFunction(5 * 2));
 
 </details>
 
----
-
 ## SECTION 3: `this` KEYWORD TRAPS
 
 ### P9. Arrow function this in object
-```javascript
+
+```js
 const shape = {
   radius: 10,
   diameter() {
@@ -210,10 +213,9 @@ console.log(shape.perimeter());
 
 </details>
 
----
-
 ### P10. this with call() inside setTimeout
-```javascript
+
+```js
 var status = '😎';
 setTimeout(() => {
   const status = '😍';
@@ -236,10 +238,9 @@ setTimeout(() => {
 
 </details>
 
----
-
 ### P11. Arrow function in object method
-```javascript
+
+```js
 const user = {
   email: "my@email.com",
   updateEmail: email => {
@@ -258,10 +259,9 @@ console.log(user.email);
 
 </details>
 
----
-
 ### P12. Constructor returning an object
-```javascript
+
+```js
 function Car() {
   this.make = 'Lamborghini';
   return { make: 'Maserati' };
@@ -278,12 +278,11 @@ console.log(myCar.make);
 
 </details>
 
----
-
-## SECTION 4: TYPE COERCION & OPERATORS
+## Section 4: type coercion & operators
 
 ### P13. String + Number concatenation chain
-```javascript
+
+```js
 console.log(1 + "2" + "2");
 console.log(1 + +"2" + "2");
 console.log("A" - "B" + "2");
@@ -295,6 +294,7 @@ console.log("A" - "B" + 2);
 
 **Output:** `"122"`, `"32"`, `"NaN2"`, `NaN`
 **Why:**
+
 - `1 + "2"` → `"12"` + `"2"` → `"122"` (string concat)
 - `+"2"` is unary plus → `2`, so `1 + 2 = 3`, then `3 + "2"` → `"32"`
 - `"A" - "B"` → `NaN`, then `NaN + "2"` → `"NaN2"` (string concat)
@@ -302,10 +302,9 @@ console.log("A" - "B" + 2);
 
 </details>
 
----
-
 ### P14. Tricky equality and typeof
-```javascript
+
+```js
 console.log(typeof null);
 console.log(typeof undefined);
 console.log(null == undefined);
@@ -320,10 +319,9 @@ console.log(null === undefined);
 
 </details>
 
----
-
 ### P15. Double negation and typeof trap
-```javascript
+
+```js
 console.log(!typeof name === 'object');
 console.log(!typeof name === 'string');
 ```
@@ -336,10 +334,9 @@ console.log(!typeof name === 'string');
 
 </details>
 
----
-
 ### P16. typeof typeof
-```javascript
+
+```js
 console.log(typeof typeof 1);
 ```
 
@@ -351,10 +348,9 @@ console.log(typeof typeof 1);
 
 </details>
 
----
-
 ### P17. Unary plus, negation, and boolean
-```javascript
+
+```js
 console.log(+true);
 console.log(!'Lydia');
 ```
@@ -367,10 +363,9 @@ console.log(!'Lydia');
 
 </details>
 
----
-
 ### P18. new Number() vs primitive
-```javascript
+
+```js
 let a = 3;
 let b = new Number(3);
 let c = 3;
@@ -388,10 +383,9 @@ console.log(b === c);
 
 </details>
 
----
-
 ### P19. Falsy values trap
-```javascript
+
+```js
 console.log(!!0);
 console.log(!!new Number(0));
 console.log(!!'');
@@ -407,12 +401,11 @@ console.log(!!undefined);
 
 </details>
 
----
-
-## SECTION 5: OBJECTS, REFERENCES & MUTATION
+## Section 5: objects, references & mutation
 
 ### P20. Object as key (toString trap)
-```javascript
+
+```js
 const a = {};
 const b = { key: 'b' };
 const c = { key: 'c' };
@@ -431,10 +424,9 @@ console.log(a[b]);
 
 </details>
 
----
-
 ### P21. Reference vs value assignment
-```javascript
+
+```js
 let person = { name: 'Lydia' };
 const members = [person];
 person = null;
@@ -450,10 +442,9 @@ console.log(members);
 
 </details>
 
----
-
 ### P22. Object.freeze shallow freeze
-```javascript
+
+```js
 const person = {
   name: 'Lydia',
   address: { street: '100 Main St' },
@@ -471,10 +462,9 @@ console.log(person.address.street);
 
 </details>
 
----
-
 ### P23. Object.defineProperty hidden property
-```javascript
+
+```js
 const person = { name: 'Lydia' };
 Object.defineProperty(person, 'age', { value: 21 });
 
@@ -490,10 +480,9 @@ console.log(Object.keys(person));
 
 </details>
 
----
-
 ### P24. Duplicate keys in object literal
-```javascript
+
+```js
 const obj = { a: 'one', b: 'two', a: 'three' };
 console.log(obj);
 ```
@@ -506,10 +495,9 @@ console.log(obj);
 
 </details>
 
----
-
 ### P25. Pass by reference vs value
-```javascript
+
+```js
 function getInfo(member, year) {
   member.name = 'Lydia';
   year = '1998';
@@ -530,12 +518,11 @@ console.log(person, birthYear);
 
 </details>
 
----
-
-## SECTION 6: EVENT LOOP, PROMISES & ASYNC
+## Section 6: event loop, promises & async
 
 ### P26. setTimeout order
-```javascript
+
+```js
 const foo = () => console.log('First');
 const bar = () => setTimeout(() => console.log('Second'));
 const baz = () => console.log('Third');
@@ -553,10 +540,9 @@ baz();
 
 </details>
 
----
-
 ### P27. Promise vs setTimeout execution order
-```javascript
+
+```js
 console.log('Start');
 
 setTimeout(() => console.log('Timeout'), 0);
@@ -574,10 +560,9 @@ console.log('End');
 
 </details>
 
----
-
 ### P28. Async function returns a Promise
-```javascript
+
+```js
 async function getData() {
   return await Promise.resolve('I made it!');
 }
@@ -593,10 +578,9 @@ console.log(data);
 
 </details>
 
----
-
 ### P29. Promise.all with rejection
-```javascript
+
+```js
 const promise1 = Promise.resolve('First');
 const promise2 = Promise.resolve('Second');
 const promise3 = Promise.reject('Third');
@@ -621,10 +605,9 @@ runPromises()
 
 </details>
 
----
-
 ### P30. Complex microtask/macrotask ordering
-```javascript
+
+```js
 const myPromise = Promise.resolve(Promise.resolve('Promise'));
 
 function funcOne() {
@@ -649,6 +632,7 @@ funcTwo();
 
 **Output:** `"Last line 1!"`, `"Promise 2!"`, `"Last line 2!"`, `"Promise 1!"`, `"Timeout 1!"`, `"Timeout 2!"`
 **Why:**
+
 1. `funcOne()`: setTimeout → macrotask queue. Promise `.then` → microtask queue. `"Last line 1!"` logs immediately.
 2. `funcTwo()`: hits `await` → pauses, yields to microtask queue.
 3. Microtask: `funcTwo` resumes → `"Promise 2!"`, schedules Timeout 2, `"Last line 2!"`.
@@ -657,12 +641,11 @@ funcTwo();
 
 </details>
 
----
-
-## SECTION 7: ARRAYS & BUILT-IN METHODS
+## Section 7: arrays & built-in methods
 
 ### P31. push() returns length, not array
-```javascript
+
+```js
 let newList = [1, 2, 3].push(4);
 console.log(newList.push(5));
 ```
@@ -675,10 +658,9 @@ console.log(newList.push(5));
 
 </details>
 
----
-
 ### P32. reduce without initial value
-```javascript
+
+```js
 [1, 2, 3, 4].reduce((x, y) => console.log(x, y));
 ```
 
@@ -690,10 +672,9 @@ console.log(newList.push(5));
 
 </details>
 
----
-
 ### P33. map with implicit return
-```javascript
+
+```js
 [1, 2, 3].map(num => {
   if (typeof num === 'number') return;
   return num * 2;
@@ -708,10 +689,9 @@ console.log(newList.push(5));
 
 </details>
 
----
-
 ### P34. indexOf returns 0 (falsy!)
-```javascript
+
+```js
 const groceries = ['banana', 'apple', 'peanuts'];
 
 if (groceries.indexOf('banana')) {
@@ -729,10 +709,9 @@ if (groceries.indexOf('banana')) {
 
 </details>
 
----
-
 ### P35. splice vs slice
-```javascript
+
+```js
 const fruit = ['🍌', '🍊', '🍎'];
 fruit.slice(0, 1);
 fruit.splice(0, 1);
@@ -748,12 +727,11 @@ console.log(fruit);
 
 </details>
 
----
-
-## SECTION 8: PROTOTYPES, CLASSES & MISC
+## Section 8: prototypes, classes & misc
 
 ### P36. Static method not on instance
-```javascript
+
+```js
 class Chameleon {
   static colorChange(newColor) {
     this.newColor = newColor;
@@ -775,10 +753,9 @@ console.log(freddie.colorChange('orange'));
 
 </details>
 
----
-
 ### P37. Arrow function has no prototype
-```javascript
+
+```js
 function giveLydiaPizza() {
   return 'Here is pizza!';
 }
@@ -797,10 +774,9 @@ console.log(giveLydiaChocolate.prototype);
 
 </details>
 
----
-
 ### P38. Symbol uniqueness
-```javascript
+
+```js
 console.log(Number(2) === Number(2));
 console.log(Boolean(false) === Boolean(false));
 console.log(Symbol('foo') === Symbol('foo'));
@@ -814,10 +790,9 @@ console.log(Symbol('foo') === Symbol('foo'));
 
 </details>
 
----
-
 ### P39. hasOwnProperty with number keys & Set
-```javascript
+
+```js
 const obj = { 1: 'a', 2: 'b', 3: 'c' };
 const set = new Set([1, 2, 3, 4, 5]);
 
@@ -835,10 +810,9 @@ console.log(set.has(1));
 
 </details>
 
----
-
 ### P40. Automatic semicolon insertion (ASI)
-```javascript
+
+```js
 function nums(a, b) {
   if (a > b) console.log('a is bigger');
   else console.log('b is bigger');
@@ -857,12 +831,11 @@ console.log(nums(1, 2));
 
 </details>
 
----
-
-## BONUS SECTION: MIND-BENDERS
+## Bonus section: mind-benders
 
 ### P41. Logical operators with truthy/falsy objects
-```javascript
+
+```js
 const one = false || {} || null;
 const two = null || false || '';
 const three = [] || 0 || true;
@@ -875,16 +848,16 @@ console.log(one, two, three);
 
 **Output:** `{}`, `""`, `[]`
 **Why:** `||` returns the first truthy value (or the last value if all falsy).
+
 - `false || {}` → `{}` (truthy, stops here)
 - `null || false || ''` → `''` (all falsy, returns last)
 - `[] || 0` → `[]` (empty array is truthy!)
 
 </details>
 
----
-
 ### P42. Template literal tagged function
-```javascript
+
+```js
 function getPersonInfo(one, two, three) {
   console.log(one);
   console.log(two);
@@ -905,10 +878,9 @@ getPersonInfo`${person} is ${age} years old`;
 
 </details>
 
----
-
 ### P43. for...in vs for...of
-```javascript
+
+```js
 const arr = ['☕', '💻', '🍷', '🍫'];
 
 for (let item in arr) {
@@ -927,10 +899,9 @@ for (let item of arr) {
 
 </details>
 
----
-
 ### P44. Destructuring rename trap
-```javascript
+
+```js
 const { firstName: myName } = { firstName: 'Lydia' };
 console.log(firstName);
 ```
@@ -943,10 +914,9 @@ console.log(firstName);
 
 </details>
 
----
-
 ### P45. setInterval persists after null assignment
-```javascript
+
+```js
 let config = {
   alert: setInterval(() => {
     console.log('Alert!');
@@ -963,10 +933,9 @@ config = null;
 
 </details>
 
----
-
 ### P46. Promise.resolve + then vs async/await order
-```javascript
+
+```js
 const myPromise = () => Promise.resolve('I have resolved!');
 
 function firstFunction() {
@@ -988,16 +957,16 @@ secondFunction();
 
 **Output:** `"second"`, `"I have resolved!"`, `"I have resolved!"`, `"second"`
 **Why:**
+
 - `firstFunction`: `.then()` is async (microtask), `"second"` logs immediately.
 - `secondFunction`: `await` pauses execution, resumes after microtask.
 - Order: sync `"second"` → microtask from firstFunction's `.then` → microtask from secondFunction's `await` → `"second"` from secondFunction.
 
 </details>
 
----
-
 ### P47. Getter returns undefined
-```javascript
+
+```js
 const config = {
   languages: [],
   set language(lang) {
@@ -1015,10 +984,9 @@ console.log(config.language);
 
 </details>
 
----
-
 ### P48. JSON.stringify with replacer array
-```javascript
+
+```js
 const settings = {
   username: 'lydiahallie',
   level: 19,
@@ -1036,9 +1004,7 @@ console.log(data);
 
 </details>
 
----
-
-## QUICK REFERENCE: CONCEPTS COVERED
+## Quick reference: concepts covered
 
 | # | Concept | Puzzles |
 |---|---------|---------|
@@ -1055,8 +1021,17 @@ console.log(data);
 ---
 
 > **Study Strategy:**
+>
 > 1. Cover each puzzle WITHOUT looking at the answer first
 > 2. Run the code in the browser console to verify
 > 3. Understand the WHY — the concept matters more than the answer
 > 4. Revisit the ones you got wrong after 2-3 days (spaced repetition)
 > 5. Once comfortable, these concepts will click in bigger coding problems too
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-mnc-frequently-asked.md) · [Folder index](./README.md) · [Next →](./06-coding-problems.md)
+
+<!-- nav:end -->

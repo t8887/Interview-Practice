@@ -1,8 +1,7 @@
 ---
-title: Node.js deep dive
+title: 6. Node.js deep dive
 description: 'Part 16 of 22 of PruTech Solutions → John Deere — Full Stack Developer (Node.js + AWS): Node.js deep dive'
-tags: [aws, nodejs, typescript, system-design, serverless, dynamodb, kinesis, opensearch, s3, ecs, behavioral-star, staff-aug]
-level: company-prep
+tags: [aws, nodejs, typescript, system-design, serverless, dynamodb]
 status: active
 updated: 2026-12-15
 part: 16/22
@@ -10,18 +9,22 @@ part: 16/22
 
 # 6. Node.js deep dive
 
-> **Why this matters:** "strong knowledge on Node JS" is half the actual requirement, and the JD names "asynchronous programming" explicitly. You flagged event-loop internals as a weak area — it's also the single most common depth probe in a senior Node interview, because it separates people who *use* async from people who *understand* it. **Est. study time: 5 hours, of which 2 on §6.1.**
+> **Why this matters:** "strong knowledge on Node JS" is half the actual requirement, and the JD names "asynchronous programming" explicitly. You flagged event-loop internals as a weak area — it's also the single most common depth probe in a senior Node interview, because it separates people who _use_ async from people who _understand_ it. **Est. study time: 5 hours, of which 2 on §6.1.**
 
 ## 6.1 Event loop internals
 
 **The one-paragraph model you should be able to say from memory:**
 
-> *Node runs my JavaScript on a single thread. Anything that would block — a file read, a network call, DNS, crypto — is handed to libuv, which either uses the operating system's async facilities (that's how sockets work, via epoll/kqueue/IOCP) or, for things the OS has no async API for, a small pool of background threads. When that work finishes, libuv queues a callback. The event loop is a loop over phases, each with its own queue, and between every callback it drains the microtask queues — `process.nextTick` first, then promises. So "non-blocking" doesn't mean things happen in parallel; it means my thread never waits.*
+> _Node runs my JavaScript on a single thread. Anything that would block — a file read, a network call, DNS, crypto — is handed to libuv, which either uses the operating system's async facilities (that's how sockets work, via epoll/kqueue/IOCP) or, for things the OS has no async API for, a small pool of background threads. When that work finishes, libuv queues a callback. The event loop is a loop over phases, each with its own queue, and between every callback it drains the microtask queues — `process.nextTick` first, then promises. So "non-blocking" doesn't mean things happen in parallel; it means my thread never waits._
 
 ### The phases
 
+_Figure: The phases._
+
 ```mermaid
 flowchart TD
+  accTitle: The phases
+  accDescr: Diagram of the phases.
   S(["Loop iteration starts"]) --> T["<b>timers</b><br/>setTimeout / setInterval<br/>callbacks whose threshold elapsed"]
   T --> P["<b>pending callbacks</b><br/>some deferred system/TCP errors"]
   P --> I["<b>idle, prepare</b><br/>internal only"]
@@ -33,7 +36,6 @@ flowchart TD
   E -->|no| X(["Process exits"])
 
   MT["<b>Between EVERY callback:</b><br/>1. drain process.nextTick queue (fully)<br/>2. drain microtask queue — promises (fully)<br/><i>nextTick can starve the loop if it recurses</i>"]
-  style MT fill:#fff3cd,stroke:#856404,color:#000
 ```
 
 **Phase notes that actually get asked:**
@@ -48,7 +50,7 @@ flowchart TD
 
 ### `process.nextTick` vs promise microtasks
 
-Both are **not phases** — they're queues drained *between* callbacks, and after each phase's callbacks.
+Both are **not phases** — they're queues drained _between_ callbacks, and after each phase's callbacks.
 
 - **`process.nextTick` queue drains first, completely**, before any promise microtask.
 - **Then the promise microtask queue drains completely** — including microtasks queued by other microtasks.
@@ -56,7 +58,7 @@ Both are **not phases** — they're queues drained *between* callbacks, and afte
 
 This means **either queue can starve the event loop**: a `process.nextTick` that schedules another `process.nextTick` forever means no timer, no I/O, nothing else ever runs again, and the process pegs a core while appearing to hang. That's the real reason the Node docs recommend `setImmediate` over `nextTick` for deferring work — `setImmediate` yields to the loop, `nextTick` does not.
 
-> **The exam answer:** *"`nextTick` is not part of the event loop — it's drained between phases, before promises, and it can starve the loop. `setImmediate` is the `check` phase and yields."*
+> **The exam answer:** _"`nextTick` is not part of the event loop — it's drained between phases, before promises, and it can starve the loop. `setImmediate` is the `check` phase and yields."_
 
 ### `setImmediate` vs `setTimeout(fn, 0)`
 
@@ -82,7 +84,7 @@ require('fs').readFile(__filename, () => {
 - **Uses the pool:** `fs` operations, `dns.lookup` (**not** `dns.resolve`), `zlib`, and CPU-heavy `crypto` (`pbkdf2`, `scrypt`, `randomBytes`).
 - **Does NOT use the pool:** TCP/UDP sockets and HTTP — those use the OS's async I/O (epoll/kqueue/IOCP) and scale to thousands of connections without any threads.
 
-**Why this matters in an interview:** it explains a real production symptom. If you fire 100 concurrent `crypto.pbkdf2` calls, only 4 run at a time and the rest queue — and because `dns.lookup` shares that pool, your HTTP requests' *hostname resolution* gets stuck behind the crypto work, so "my outbound API calls got slow when we added password hashing" is a genuine and non-obvious bug. Raising `UV_THREADPOOL_SIZE` or moving the work to `worker_threads` are the fixes.
+**Why this matters in an interview:** it explains a real production symptom. If you fire 100 concurrent `crypto.pbkdf2` calls, only 4 run at a time and the rest queue — and because `dns.lookup` shares that pool, your HTTP requests' _hostname resolution_ gets stuck behind the crypto work, so "my outbound API calls got slow when we added password hashing" is a genuine and non-obvious bug. Raising `UV_THREADPOOL_SIZE` or moving the work to `worker_threads` are the fixes.
 
 ### Measuring event-loop lag
 
@@ -111,9 +113,10 @@ setInterval(() => {
 
 ### 12 output-prediction puzzles
 
-> **How to use these:** cover the answer, write down your prediction, *then* check. If you get one wrong, write out the queue state phase by phase — that's the exercise that actually builds the model.
+> **How to use these:** cover the answer, write down your prediction, _then_ check. If you get one wrong, write out the queue state phase by phase — that's the exercise that actually builds the model.
 
 **Puzzle 1 🔴 — the classic**
+
 ```js
 console.log('1');
 setTimeout(() => console.log('2'), 0);
@@ -121,7 +124,9 @@ Promise.resolve().then(() => console.log('3'));
 process.nextTick(() => console.log('4'));
 console.log('5');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`1 5 4 3 2`**
 
@@ -130,6 +135,7 @@ Synchronous code first (`1`, `5`). Then the current operation completes and queu
 </details>
 
 **Puzzle 2 🔴 — nested queues**
+
 ```js
 process.nextTick(() => {
   console.log('tick 1');
@@ -140,26 +146,32 @@ Promise.resolve().then(() => {
   Promise.resolve().then(() => console.log('promise 2'));
 });
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`tick 1, tick 2, promise 1, promise 2`**
 
-The nextTick queue is drained **to exhaustion** — including ticks queued *by* ticks — before promises get a turn at all. Then the microtask queue is likewise drained to exhaustion. This is the mechanism behind starvation.
+The nextTick queue is drained **to exhaustion** — including ticks queued _by_ ticks — before promises get a turn at all. Then the microtask queue is likewise drained to exhaustion. This is the mechanism behind starvation.
 
 </details>
 
 **Puzzle 3 🟠 — main module race**
+
 ```js
 setTimeout(() => console.log('timeout'), 0);
 setImmediate(() => console.log('immediate'));
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **Non-deterministic.** Run it ten times and you may see both orders. The 0 ms timer is clamped to 1 ms, and whether that millisecond has elapsed when the loop first reaches the timers phase depends on process startup timing. **The correct interview answer is "it's non-deterministic, and here's why"** — saying "immediate first" confidently is wrong.
 
 </details>
 
 **Puzzle 4 🔴 — inside I/O**
+
 ```js
 const fs = require('node:fs');
 fs.readFile(__filename, () => {
@@ -167,7 +179,9 @@ fs.readFile(__filename, () => {
   setImmediate(() => console.log('immediate'));
 });
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **Always `immediate, timeout`.**
 
@@ -176,6 +190,7 @@ The callback runs in the **poll** phase. `check` (setImmediate) is the very next
 </details>
 
 **Puzzle 5 🟠 — async/await is microtasks**
+
 ```js
 async function a() {
   console.log('a start');
@@ -188,7 +203,9 @@ console.log('start');
 a();
 console.log('end');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`start, a start, b, end, a end`**
 
@@ -197,6 +214,7 @@ console.log('end');
 </details>
 
 **Puzzle 6 🟠 — await a non-promise**
+
 ```js
 console.log('1');
 (async () => {
@@ -207,15 +225,18 @@ console.log('1');
 Promise.resolve().then(() => console.log('4'));
 console.log('5');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`1 2 5 3 4`**
 
-`await null` still yields to the microtask queue — awaiting *anything* suspends. `3` was queued before `4` (the async function ran to its `await` before the `.then` was registered), so it runs first.
+`await null` still yields to the microtask queue — awaiting _anything_ suspends. `3` was queued before `4` (the async function ran to its `await` before the `.then` was registered), so it runs first.
 
 </details>
 
 **Puzzle 7 🟠 — the loop mistake**
+
 ```js
 const ids = [1, 2, 3];
 async function work(id) {
@@ -233,7 +254,9 @@ async function work(id) {
   console.timeEnd('parallel');         // ?
 })();
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **sequential ≈ 3000 ms, parallel ≈ 1000 ms.**
 
@@ -242,6 +265,7 @@ async function work(id) {
 </details>
 
 **Puzzle 8 🔴 — `forEach` and async**
+
 ```js
 const ids = [1, 2, 3];
 async function save(id) {
@@ -253,7 +277,9 @@ async function save(id) {
   console.log('all done');
 })();
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`all done` prints FIRST**, then `saved 1/2/3` in some order.
 
@@ -262,6 +288,7 @@ async function save(id) {
 </details>
 
 **Puzzle 9 🟠 — starvation**
+
 ```js
 let n = 0;
 function spin() {
@@ -270,7 +297,9 @@ function spin() {
 setTimeout(() => console.log('timer fired'), 0);
 spin();
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`timer fired` is delayed until all one million ticks complete.**
 
@@ -279,21 +308,25 @@ The nextTick queue drains to exhaustion before the loop advances, so the timers 
 </details>
 
 **Puzzle 10 🟠 — the blocked loop**
+
 ```js
 setTimeout(() => console.log('timer'), 100);
 const end = Date.now() + 500;
 while (Date.now() < end) { /* synchronous work */ }
 console.log('sync done');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`sync done` (at ~500 ms), then `timer` (immediately after).**
 
-The timer was *ready* at 100 ms but nothing can run while the thread is busy. `setTimeout(fn, 100)` means "not before 100 ms", never "at 100 ms". In a server, that 500 ms block delays **every** concurrent request — which is precisely what event-loop lag monitoring detects.
+The timer was _ready_ at 100 ms but nothing can run while the thread is busy. `setTimeout(fn, 100)` means "not before 100 ms", never "at 100 ms". In a server, that 500 ms block delays **every** concurrent request — which is precisely what event-loop lag monitoring detects.
 
 </details>
 
 **Puzzle 11 🔴 — unhandled rejection + finally**
+
 ```js
 async function risky() { throw new Error('boom'); }
 
@@ -311,7 +344,9 @@ async function risky() { throw new Error('boom'); }
 risky();   // no await, no catch
 console.log('sync end');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`sync end, caught: boom, finally, after`** — and then an **unhandled rejection** from the second `risky()` call.
 
@@ -320,6 +355,7 @@ On modern Node the default is to **crash the process** on an unhandled rejection
 </details>
 
 **Puzzle 12 🔴 — full ordering**
+
 ```js
 console.log('A');
 
@@ -339,11 +375,14 @@ Promise.resolve().then(() => console.log('H'));
 
 console.log('I');
 ```
-<details><summary>Answer</summary>
+
+<details>
+<summary>Answer</summary>
 
 **`A I G H B C D E F`**
 
 Phase by phase:
+
 1. Synchronous: `A`, `I`.
 2. Current operation ends → drain nextTick: `G`. Drain microtasks: `H`.
 3. **timers** phase → `B`. The callback ends → drain nextTick: `C`; drain microtasks: `D`.
@@ -357,13 +396,13 @@ Phase by phase:
 
 ## 6.2 CPU-bound work
 
-**The problem:** one thread runs your JavaScript. A 500 ms CPU-bound operation blocks *every* concurrent request for 500 ms. Async/await does not help — it's for waiting, not for computing.
+**The problem:** one thread runs your JavaScript. A 500 ms CPU-bound operation blocks _every_ concurrent request for 500 ms. Async/await does not help — it's for waiting, not for computing.
 
 | Option | What it gives you | When to use it | Cost |
 |---|---|---|---|
 | **`worker_threads`** | Real threads in the same process, sharing memory via `SharedArrayBuffer`/transferable objects | CPU work inside one service: parsing, image/data transforms, crypto | Startup cost per worker (use a pool); data must be serialised or shared explicitly |
 | **`child_process`** | A separate process | Running another program; isolating something that may crash | Heavier; IPC serialisation |
-| **`cluster`** | N processes sharing a listening socket, one per core | Scaling a *server* across cores on one machine | Doesn't help a single slow request; state can't be shared |
+| **`cluster`** | N processes sharing a listening socket, one per core | Scaling a _server_ across cores on one machine | Doesn't help a single slow request; state can't be shared |
 | **Offload to a queue** | Work happens elsewhere entirely | Anything slow, bursty, or that shouldn't block a response | Complexity, eventual consistency |
 | **Fargate/ECS task** | A whole container for the job | Minutes-long, memory-heavy processing | Orchestration (§5.3) |
 
@@ -400,7 +439,8 @@ export function runInWorker<T>(payload: unknown): Promise<T> {
 ## 6.3 Async patterns
 
 **Q🔴 What are the common async/await mistakes you look for in a code review?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 Five, and I look for them in this order because that's roughly their frequency:
 
@@ -419,7 +459,7 @@ Five, and I look for them in this order because that's roughly their frequency:
 | `Promise.any` | **First** fulfils | All reject (`AggregateError`) | Racing redundant sources; first good answer wins |
 | `Promise.race` | **First settles** (either way) | First settles as a rejection | Timeouts — though `AbortController` is better |
 
-  The trap with `Promise.all`: a rejection means you stop *waiting*, but the other promises **keep running** — they aren't cancelled. If they have side effects, you now have work happening that nobody is tracking. That's a genuinely good detail to raise.
+  The trap with `Promise.all`: a rejection means you stop _waiting_, but the other promises **keep running** — they aren't cancelled. If they have side effects, you now have work happening that nobody is tracking. That's a genuinely good detail to raise.
 
 **Cancellation with `AbortController`** — the modern answer, and it works with `fetch`, `fs` promises, and anything that accepts a signal:
 
@@ -461,7 +501,8 @@ for await (const reading of allReadings('m-123')) {
 ## 6.4 Streams & backpressure
 
 **Q🔴 What is backpressure and how do streams handle it?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Backpressure is what happens when a producer is faster than a consumer. Without it, data piles up in memory until the process dies. Node streams handle it with the **`highWaterMark`** buffer and the return value of `write()`: when `writable.write()` returns `false`, the buffer is full and the producer should stop and wait for the `'drain'` event. `pipe()` and — better — `pipeline()` do this for you automatically, which is the main reason to use them rather than wiring `data` events by hand.
 - **Deep dive:** Four stream types: **Readable** (source), **Writable** (sink), **Duplex** (both, e.g. a TCP socket), **Transform** (a Duplex where output is derived from input, e.g. gzip). Always use **`pipeline()`** rather than `.pipe()`: `pipe()` does **not** forward errors or clean up the other streams when one fails, so a failed pipe leaks file descriptors and sockets. `stream/promises`'s `pipeline` returns a promise, propagates errors, and destroys every stream in the chain on failure.
@@ -532,11 +573,13 @@ async function flush(records: unknown[]): Promise<void> {
 ## 6.5 Errors, memory & performance
 
 **Q🔴 Operational vs programmer errors — and what do you do with each?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
-- **30-sec answer:** **Operational errors** are expected failures of a correctly-written program: a network timeout, a 429 from a downstream, a validation failure, a record not found. You handle them — retry, return a 4xx/5xx, fail the message to a DLQ. **Programmer errors** are bugs: reading a property of undefined, passing the wrong type. You do *not* handle them — you let the process crash and restart, because the process is in an unknown state and continuing risks corrupting data.
+- **30-sec answer:** **Operational errors** are expected failures of a correctly-written program: a network timeout, a 429 from a downstream, a validation failure, a record not found. You handle them — retry, return a 4xx/5xx, fail the message to a DLQ. **Programmer errors** are bugs: reading a property of undefined, passing the wrong type. You do _not_ handle them — you let the process crash and restart, because the process is in an unknown state and continuing risks corrupting data.
 - **Deep dive:** The practical shape: a custom error hierarchy (`AppError` with `isOperational`, `statusCode`, `code`) so an error-handling middleware can map operational errors to responses and let everything else bubble. Then at the process level: `process.on('uncaughtException')` and `process.on('unhandledRejection')` **log and exit**, not "log and continue" — the whole point is that you can't trust the process any more. In a container, the orchestrator restarts it; in Lambda, the environment is replaced.
 - **Graceful shutdown** (the §4.8 Q72 counterpart):
+
 ```ts
 let shuttingDown = false;
 async function shutdown(signal: string, server: import('node:http').Server) {
@@ -553,17 +596,19 @@ async function shutdown(signal: string, server: import('node:http').Server) {
 process.on('SIGTERM', () => shutdown('SIGTERM', server));
 process.on('SIGINT',  () => shutdown('SIGINT', server));
 ```
+
 - **Trap / red flag:** `process.on('uncaughtException', () => {})` to "keep the service up". That's how you get a service that's alive and silently wrong.
 - **My hook:** UTEC — handling MySQL "server has gone away" is a textbook operational error: expected, retryable, handled with reconnect.
 
 </details>
 
 **Q🟠 How do you find a memory leak in Node?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Confirm it's actually a leak — RSS growing monotonically across restarts-free hours, not just growing to a plateau, since V8 will happily grow the heap until GC pressure makes it collect. Then take **heap snapshots** at two points under steady load and diff them: the objects whose retained size grew are the leak, and the retainer path tells you what's holding them. `--inspect` with Chrome DevTools, or `v8.writeHeapSnapshot()` from inside the process.
 - **Deep dive:** The leak patterns I look for first, because they cover most real cases: (1) **module-scope collections that only grow** — a `Map` used as a cache with no eviction, which in Lambda is especially nasty because the environment persists; (2) **event listeners added per request** and never removed (the "MaxListenersExceededWarning" is the early warning); (3) **closures capturing large objects** — a callback that closes over a whole request body and is stored in a long-lived timer or queue; (4) **un-cleared `setInterval`**; (5) **streams not destroyed** on error, holding buffers and sockets. V8 basics worth knowing: generational GC with a small **new space** (scavenger, cheap, frequent) and a large **old space** (mark-sweep-compact, expensive); objects surviving two scavenges are promoted. So a leak is really "objects being promoted to old space and never becoming unreachable".
-- **Likely follow-ups:** *"Profiling CPU?"* — `node --cpu-prof` produces a `.cpuprofile` you load in DevTools; `clinic doctor`/`clinic flame` gives a guided diagnosis and a flame graph. In Lambda, the equivalent is looking at `@duration` distribution and `@maxMemoryUsed`.
+- **Likely follow-ups:** _"Profiling CPU?"_ — `node --cpu-prof` produces a `.cpuprofile` you load in DevTools; `clinic doctor`/`clinic flame` gives a guided diagnosis and a flame graph. In Lambda, the equivalent is looking at `@duration` distribution and `@maxMemoryUsed`.
 - **Trap / red flag:** "We restart the pods nightly." That's a mitigation, not a diagnosis — say it as a stopgap, never as the answer.
 - **My hook:** `[Fill in: any real memory issue you debugged. If none, say so and describe the method — that's honest and still demonstrates competence.]`
 
@@ -591,7 +636,8 @@ process.on('SIGINT',  () => shutdown('SIGINT', server));
 ## 6.7 API design
 
 **Q🔴 How do you design a REST API that won't embarrass you in two years?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Resources as nouns with plural collections, HTTP verbs doing what they say, status codes used honestly, **cursor pagination** everywhere, filtering and sorting via query parameters with server-side caps, explicit versioning, **idempotency keys** on unsafe operations, `ETag`/`If-None-Match` for conditional requests, and errors in a consistent machine-readable shape — **RFC 9457 problem details** (`application/problem+json`) rather than everyone inventing their own error envelope.
 - **Deep dive:**
@@ -612,15 +658,16 @@ process.on('SIGINT',  () => shutdown('SIGINT', server));
 </details>
 
 **Q🔴 GraphQL: what's the N+1 problem and how do you protect a public GraphQL API?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** N+1 happens because resolvers run per field per object: a query for 100 machines each with their dealer fires 1 query for machines and then 100 for dealers. **DataLoader** fixes it by batching and deduplicating within a request tick — the 100 dealer resolvers become one batched lookup. Protecting a public GraphQL API needs more: **query depth limits**, **complexity/cost analysis** rejecting expensive queries before execution, **persisted queries** so only known queries are accepted, and **per-resolver authorization** because every nested field is its own access path.
 - **Deep dive:** DataLoader works by collecting keys requested during the current microtask tick and calling your batch function once — which is a neat, concrete application of §6.1's microtask model, and saying that connection is a nice touch. On caching: GraphQL is harder to cache than REST because every query is a POST to one URL with a different body, so HTTP caching doesn't apply; you cache at the **resolver/data-source** level or use persisted queries with GET so the CDN can cache by query ID. On pagination, use the **cursor connection** pattern (`edges`/`node`/`pageInfo`) — it's verbose and it's the convention every GraphQL client expects.
 - **Likely follow-ups:**
-  - *"When would you not use GraphQL?"* — A public partner API where you can't control the client (§5.5), or a simple CRUD service where the flexibility buys nothing and costs you a resolver layer.
-  - *"Errors in GraphQL?"* — A 200 with an `errors` array is the default, which fights with every HTTP-level tool you own. Either adopt it consistently or use typed error results in the schema — but decide, don't drift.
-- **Trap / red flag:** Claiming GraphQL removes over-fetching without mentioning that it *adds* the ability for a client to demand something ruinously expensive.
-- **My hook:** ✅ **P&G Olay** — the BigCommerce → Shopify migration moved the data layer to Shopify's GraphQL API. You've dealt with GraphQL as a *client*: pagination cursors, rate limits (Shopify's cost-based throttling is a real-world complexity limiter — a great concrete example), and over-fetching.
+  - _"When would you not use GraphQL?"_ — A public partner API where you can't control the client (§5.5), or a simple CRUD service where the flexibility buys nothing and costs you a resolver layer.
+  - _"Errors in GraphQL?"_ — A 200 with an `errors` array is the default, which fights with every HTTP-level tool you own. Either adopt it consistently or use typed error results in the schema — but decide, don't drift.
+- **Trap / red flag:** Claiming GraphQL removes over-fetching without mentioning that it _adds_ the ability for a client to demand something ruinously expensive.
+- **My hook:** ✅ **P&G Olay** — the BigCommerce → Shopify migration moved the data layer to Shopify's GraphQL API. You've dealt with GraphQL as a _client_: pagination cursors, rate limits (Shopify's cost-based throttling is a real-world complexity limiter — a great concrete example), and over-fetching.
 
 </details>
 
@@ -629,7 +676,8 @@ process.on('SIGINT',  () => shutdown('SIGINT', server));
 ## 6.8 Frameworks & structure
 
 **Q🟠 Express vs Fastify vs NestJS.**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 | | Express | Fastify | NestJS |
 |---|---|---|---|
@@ -650,7 +698,8 @@ process.on('SIGINT',  () => shutdown('SIGINT', server));
 ## 6.9 Security in Node
 
 **Q🔴 What does hardening a Node API actually involve? (the VAPT answer)**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** I've been through this under an external pentest, so I'd answer from the findings rather than from a checklist. The classes that came up: **injection** (fixed with parameterised queries everywhere, no string-built SQL), **missing input validation** (a schema validation layer on every endpoint — nothing reaches a handler unvalidated), **missing security headers and loose CORS** (helmet, CSP, an origin allow-list, secure cookie flags), **no rate limiting**, and **vulnerable dependencies** (`npm audit` gated in CI). We cleared the audit with zero critical and zero high findings.
 - **Deep dive — the Node-specific things beyond the OWASP list:**
@@ -674,7 +723,8 @@ process.on('SIGINT',  () => shutdown('SIGINT', server));
 ## 6.10 Testing
 
 **Q🟠 What do you actually test in a Lambda handler, and how?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** I keep the handler thin and test the logic underneath it. The handler's job is parse → validate → call a service → shape the response, so it gets a few tests for the mapping and the error cases. The business logic is tested as plain functions with no AWS in sight. AWS interactions get tested with **`aws-sdk-client-mock`** for unit tests and **LocalStack or a real deployed stack** for integration tests — because mocks prove your code calls the SDK correctly, not that the IAM policy is right.
 - **Deep dive:**
@@ -715,7 +765,8 @@ it('treats a conditional check failure as already-processed, not an error', asyn
 ## 6.11 TypeScript
 
 **Q🟠 Which TypeScript features do you actually use in backend code?**
-<details><summary>Answer</summary>
+<details>
+<summary>Answer</summary>
 
 - **30-sec answer:** Discriminated unions with exhaustiveness checks, `unknown` at every boundary, generics with constraints for repository interfaces, `satisfies` for config objects, and types inferred from zod schemas so validation and types cannot drift apart. `strict: true` always — `strictNullChecks` alone eliminates a whole class of production bugs.
 - **Deep dive — the patterns that matter, in code:**
@@ -782,3 +833,11 @@ config.region;   // type is 'us-east-1', not string — inference preserved
 </details>
 
 ---
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./15-system-design-aws-centric-part-2.md) · [Folder index](./README.md) · [Next →](./17-react.md)
+
+<!-- nav:end -->

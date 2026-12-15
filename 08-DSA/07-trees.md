@@ -1,7 +1,10 @@
 ---
-topic: Trees
+title: Trees — Deep Dive
+description: Notes on Trees — Deep Dive.
+tags: [dsa, trees]
 level: advanced
 status: solid
+updated: 2026-08-19
 last_reviewed: 2026-08-19
 next_review: 2026-08-20
 ---
@@ -9,6 +12,7 @@ next_review: 2026-08-20
 # Trees — Deep Dive
 
 ## Core Concepts
+
 - **Binary Tree**: each node has at most 2 children
 - **BST**: left < root < right (for all subtrees)
 - **Balanced BST**: height O(log n) — AVL, Red-Black
@@ -16,7 +20,8 @@ next_review: 2026-08-20
 - **Height**: longest path from root to leaf
 
 ## Traversals
-```javascript
+
+```js
 // Inorder: Left → Root → Right (BST gives sorted order)
 function inorder(root, result = []) {
     if (!root) return result;
@@ -66,7 +71,8 @@ function levelOrder(root) {
 ## Key Patterns
 
 ### 1. Maximum Depth
-```javascript
+
+```js
 function maxDepth(root) {
     if (!root) return 0;
     return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
@@ -75,7 +81,8 @@ function maxDepth(root) {
 ```
 
 ### 2. Invert Binary Tree
-```javascript
+
+```js
 function invertTree(root) {
     if (!root) return null;
     [root.left, root.right] = [invertTree(root.right), invertTree(root.left)];
@@ -84,18 +91,20 @@ function invertTree(root) {
 ```
 
 ### 3. Validate BST
-```javascript
+
+```js
 function isValidBST(root, min = -Infinity, max = Infinity) {
     if (!root) return true;
     if (root.val <= min || root.val >= max) return false;
-    return isValidBST(root.left, min, root.val) && 
+    return isValidBST(root.left, min, root.val) &&
            isValidBST(root.right, root.val, max);
 }
 // Pass valid range down — each node must be within (min, max)
 ```
 
 ### 4. Lowest Common Ancestor
-```javascript
+
+```js
 // For general binary tree
 function lowestCommonAncestor(root, p, q) {
     if (!root || root === p || root === q) return root;
@@ -114,10 +123,11 @@ function lcaBST(root, p, q) {
 ```
 
 ### 5. Kth Smallest in BST
-```javascript
+
+```js
 function kthSmallest(root, k) {
     let count = 0, result = null;
-    
+
     function inorder(node) {
         if (!node || result !== null) return;
         inorder(node.left);
@@ -125,7 +135,7 @@ function kthSmallest(root, k) {
         if (count === k) { result = node.val; return; }
         inorder(node.right);
     }
-    
+
     inorder(root);
     return result;
 }
@@ -133,11 +143,12 @@ function kthSmallest(root, k) {
 ```
 
 ### 6. Binary Tree Right Side View
-```javascript
+
+```js
 function rightSideView(root) {
     if (!root) return [];
     const result = [], queue = [root];
-    
+
     while (queue.length) {
         const size = queue.length;
         for (let i = 0; i < size; i++) {
@@ -152,7 +163,8 @@ function rightSideView(root) {
 ```
 
 ### 7. Serialize / Deserialize
-```javascript
+
+```js
 function serialize(root) {
     if (!root) return 'null';
     return `${root.val},${serialize(root.left)},${serialize(root.right)}`;
@@ -161,7 +173,7 @@ function serialize(root) {
 function deserialize(data) {
     const nodes = data.split(',');
     let i = 0;
-    
+
     function build() {
         if (nodes[i] === 'null') { i++; return null; }
         const node = new TreeNode(Number(nodes[i++]));
@@ -169,17 +181,18 @@ function deserialize(data) {
         node.right = build();
         return node;
     }
-    
+
     return build();
 }
 // Preorder serialization — root first, then recursively left and right
 ```
 
 ### 8. Diameter of Binary Tree
-```javascript
+
+```js
 function diameterOfBinaryTree(root) {
     let maxDiameter = 0;
-    
+
     function height(node) {
         if (!node) return 0;
         const left = height(node.left);
@@ -187,7 +200,7 @@ function diameterOfBinaryTree(root) {
         maxDiameter = Math.max(maxDiameter, left + right);
         return 1 + Math.max(left, right);
     }
-    
+
     height(root);
     return maxDiameter;
 }
@@ -196,7 +209,8 @@ function diameterOfBinaryTree(root) {
 ```
 
 ## Trie (Prefix Tree)
-```javascript
+
+```js
 class TrieNode {
     constructor() {
         this.children = {};
@@ -206,7 +220,7 @@ class TrieNode {
 
 class Trie {
     constructor() { this.root = new TrieNode(); }
-    
+
     insert(word) {
         let node = this.root;
         for (const c of word) {
@@ -215,16 +229,16 @@ class Trie {
         }
         node.isEnd = true;
     }
-    
+
     search(word) {
         const node = this._findNode(word);
         return node !== null && node.isEnd;
     }
-    
+
     startsWith(prefix) {
         return this._findNode(prefix) !== null;
     }
-    
+
     _findNode(str) {
         let node = this.root;
         for (const c of str) {
@@ -252,7 +266,8 @@ class Trie {
 | 10 | Implement Trie | Prefix tree | #208 |
 
 ## DFS vs BFS Decision
-```
+
+```text
 Need level-by-level? → BFS (queue)
 Need path from root to leaf? → DFS (recursive/stack)
 Need to find shortest path? → BFS
@@ -261,12 +276,15 @@ BST search? → DFS following BST property
 ```
 
 ## Prerequisites
+
 [`04-stack-queue.md`](./04-stack-queue.md) (this file's efficient O(1) queue class is the correct implementation `levelOrder`/`rightSideView` below should be using — see Common Mistakes).
 
 ## Related
+
 [`08-graphs.md`](./08-graphs.md) (DFS/BFS decision-making generalizes directly from trees to graphs). [`16-DSA-Practice/design/trie.js`](../16-DSA-Practice/design/03-trie.md) (a second Trie implementation with a working `delete()` this file's bonus Trie doesn't have — cross-linked both ways). `08-DSA/16-graph-advanced.md` (❌ not yet created — Fenwick Tree, a natural harder follow-up to this file's static-tree content, given its relevance to the OpenSearch/range-query story anchor per `_meta/KNOWLEDGE_GRAPH.md`).
 
 ## Interview Questions (hardest first)
+
 1. Implement a Fenwick Tree (Binary Indexed Tree) with point-update + prefix-sum-query in O(log n) — connect it explicitly to the static Prefix Sum pattern in `08-DSA/12-prefix-sum.md` (static vs. dynamic range queries).
 2. Write `isBalanced(root)` as a function distinct from `isValidBST` — explain why interviewers conflate the two properties and why they're actually independent.
 3. Diameter of Binary Tree: explain the "compute height bottom-up while tracking max diameter as a side effect" two-birds-one-recursion pattern.
@@ -274,14 +292,25 @@ BST search? → DFS following BST property
 5. Implement Copy List with Random Pointer... (trick question — that's a linked-list problem, not a tree problem; the point is noticing the pattern doesn't apply here).
 
 ## Exercises
+
 1. Rewrite `levelOrder` using an index-pointer queue instead of `shift()`, consistent with `04-stack-queue.md`'s own efficient-queue pattern — this file currently breaks that sibling file's explicitly stated rule.
 2. Implement a Fenwick Tree (Binary Indexed Tree).
 3. Write `isBalanced(root)` as a function distinct from `isValidBST`.
 
 ## My Real-World Usage
+
 BST/tree-traversal reasoning underlies the OpenSearch inverted-index and B-Tree-based MySQL indexing both referenced in the UTEC OpenSearch migration story — the Fenwick Tree exercise above is deliberately linked to that story anchor for exactly this reason.
 
 ## Common Mistakes
+
 - `levelOrder`/`rightSideView` in this very file use `queue.shift()` — the exact O(n) anti-pattern `04-stack-queue.md` explicitly warns against in its own Core Concepts section. Confirmed as a real, repo-internal inconsistency during `/prep-analyze` (the same bug recurs a third time in `08-DSA/11-mnc-frequently-asked.md` Q14).
 - Confusing "balanced" (height property) with "valid BST" (ordering property) — they're different checks, easy to conflate under interview pressure.
 - Asserting Floyd's-style or self-balancing-tree claims ("AVL/Red-Black give O(log n) height") without being able to show the rotation logic if pushed — this file states the claim, doesn't implement rotations, and that's a fine scope boundary as long as you know it's a boundary.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./06-linked-list.md) · [Folder index](./README.md) · [Next →](./08-graphs.md)
+
+<!-- nav:end -->
