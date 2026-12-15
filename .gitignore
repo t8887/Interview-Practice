@@ -27,3 +27,4 @@ _meta/restructure/tmp/
 *.exe
 *.winmd
 *.msi
+_meta/restructure/baseline.json
