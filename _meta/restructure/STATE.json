@@ -1,5 +1,5 @@
 {
- "phase": "2",
+ "phase": "4-next",
  "branch": "restructure-v2",
  "steps": {
   "3": "done: privacy-scan 0 hits",
@@ -23,5 +23,6 @@
   "2.5": "done 6 conversions",
   "2.6": "pending: folder READMEs (generate via index tool), prepverse.yml written",
   "2.7": "pending: gate check (links: folder links + 13 dead TOC anchors remain)"
- }
+ },
+ "next": "Phase 2.6/2.7 + Phase 4: write bin/normalize.mjs codemods (whitespace, frontmatter v2, headings, fences, details, Q-blocks to canonical, inline HTML, hard breaks, links, markdownlint), bin/index.mjs (README index tables + footers), bin/ids.mjs, bin/cards.mjs, bin/check.mjs, then create missing folder READMEs. Known open items: 8 folder links (resolve after READMEs exist: run bin/relink.mjs), 13 dead TOC anchors for sections that do not exist (unlink and log), part file names truncated mid-word (cosmetic), tests only cover core libs."
 }
