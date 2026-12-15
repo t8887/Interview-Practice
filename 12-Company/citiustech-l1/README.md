@@ -91,23 +91,23 @@
 
 | Experience | L1 Salary Range | Notes |
 |------------|-----------------|-------|
-| 3–6 years | ₹15.2L – ₹18.4L/yr | 412 salaries |
-| 6–9 years | ₹16.8L – ₹19.7L/yr | 328 salaries |
-| 9–12 years | ₹18L – ₹21L/yr | 150 salaries |
-| **Typical (3–9 yrs, high confidence)** | **₹16L – ₹19L/yr** | **890 reports, May 2026** |
+| 3–6 years | [figure kept offline] | 412 salaries |
+| 6–9 years | [figure kept offline] | 328 salaries |
+| 9–12 years | [figure kept offline] | 150 salaries |
+| **Typical (3–9 yrs, high confidence)** | **[figure kept offline]** | **890 reports, May 2026** |
 
 **Latest reported (AmbitionBox, live):**
-- ₹18.5L — 5 years exp (2 days ago)
-- ₹17.8L — 5 years exp (5 days ago)
-- ₹18.2L — 6 years exp (1 week ago)
+- [figure kept offline]years exp (2 days ago)
+- [figure kept offline]years exp (5 days ago)
+- [figure kept offline]years exp (1 week ago)
 
-**Glassdoor:** L1 range ₹14L–₹21L (267 salaries)
+**Glassdoor:** L1 range [figure kept offline] (267 salaries)
 
 > CitiusTech L1 is positioned slightly below Deloitte LSA but **above typical IT consulting firms**. The company pays well for SaaS/product engineering — better than TCS/Infosys equivalent levels.
 
-**Your target as L1 (5+ years): ₹18–21 LPA**
+**Your target as L1 (5+ years): [figure kept offline]PA**
 
-> Community validation: CitiusTech employees report L1 offers at ₹18.5L fixed + 10% variable + stock (ESOP). Total comp can reach ₹20.5L with bonus.
+> Community validation: CitiusTech employees report L1 offers at [figure kept offline] fixed + 10% variable + stock (ESOP). Total comp can reach [figure kept offline] with bonus.
 
 **L1 Interview Process (AmbitionBox — 18 interviews, 4.1/5 overall):**
 
@@ -1474,8 +1474,8 @@ This round evaluates your **depth in one area** and how you **explain complex ar
    > "In 5 years, I'd like to be a Tech Lead, owning 2-3 teams and shaping technical direction. But first, I want to deepen my expertise in healthcare systems and microservices architecture. CitiusTech offers both — strong mentorship from architects and exposure to healthcare domain."
 
 7. **What are your salary expectations?**
-   - Research done: ₹18–21 LPA for L1 with 5+ years
-   - Response: "Based on market research and my experience, I'm expecting ₹19-20 LPA base. I'm open to discussion based on final compensation package (bonus, ESOP, benefits)."
+   - Research done: [figure kept offline]PA for L1 with 5+ years
+   - Response: "Based on market research and my experience, I'm expecting [figure kept offline]PA base. I'm open to discussion based on final compensation package (bonus, ESOP, benefits)."
 
 8. **Do you have any questions for us?**
    - Great questions (ask 2-3):
@@ -1597,23 +1597,23 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 
 ## 18. Salary Negotiation Strategy
 
-### Your Target: ₹19–21 LPA
+### Your Target: [figure kept offline]PA
 
 **Breakdown (approximate):**
-- Base: ₹15–16 LPA
-- Annual bonus: 10–15% (₹1.5–2.4 LPA)
+- Base: [figure kept offline]PA
+- Annual bonus: 10–15% ([figure kept offline]PA)
 - ESOP: 0.5–1% per year over 4 years
-- Total comp: ₹19–21 LPA
+- Total comp: [figure kept offline]PA
 
 ### Negotiation Process
 
-1. **When asked:** "Based on market research and my experience with enterprise-scale systems at LTIMindtree, I'm expecting ₹19-20 LPA base salary plus performance bonus and ESOP."
+1. **When asked:** "Based on market research and my experience with enterprise-scale systems at LTIMindtree, I'm expecting [figure kept offline]PA base salary plus performance bonus and ESOP."
 
-2. **If they offer lower (e.g., ₹17 LPA):**
-   - Counter: "I appreciate the offer. However, based on similar roles at CitiusTech (₹18-20L range from AmbitionBox), and my 5+ years of experience managing large-scale systems, I'd be looking for ₹19 LPA base."
+2. **If they offer lower (e.g., [figure kept offline]PA):**
+   - Counter: "I appreciate the offer. However, based on similar roles at CitiusTech ([figure kept offline] range from AmbitionBox), and my 5+ years of experience managing large-scale systems, I'd be looking for [figure kept offline]PA base."
    - If they push back: "Is there room for performance-based bonus or sign-on bonus to bridge the gap?"
 
-3. **If they offer higher (₹21+):**
+3. **If they offer higher ([figure kept offline]+):**
    - Accept graciously: "I'm thrilled with this offer. Thank you for recognizing my experience."
 
 4. **Other considerations:**
@@ -1623,7 +1623,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
    - **Notice period:** LTIMindtree typically 3 months; negotiate to 30 days
 
 ### Red Flags (Don't Accept)
-- Significant pay cut (< ₹17 LPA) without clear growth path
+- Significant pay cut (< [figure kept offline]PA) without clear growth path
 - No ESOP offer or vesting conditions unclear
 - Unclear promotion criteria or timeline
 - Excessive on-call burden without compensation
@@ -1683,7 +1683,7 @@ This round evaluates your **depth in one area** and how you **explain complex ar
 1. Be yourself, authentic answers resonate
 2. Show genuine interest in healthcare/product
 3. Ask about team, career growth, technical challenges
-4. Salary discussion: Know your number (₹19-20), be flexible on bonus/ESOP
+4. Salary discussion: Know your number ([figure kept offline]), be flexible on bonus/ESOP
 
 ### After the Interview
 

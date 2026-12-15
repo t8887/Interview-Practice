@@ -79,7 +79,7 @@ Four of the five are compatible in substance (still onboarding, made a fast call
 
 ### 5. Salary figures — two files invent a ~2× outlier with no basis
 
-`13-Salary-Negotiation/salary-negotiation-mastery.md` establishes current CTC ≈₹12L, target ₹18-22L — independently corroborated by Deloitte (₹21.4-23.6L), CitiusTech (₹18-21L), HealthSystems/Setu (~₹20-25L). Two files break this pattern by roughly **doubling** it with no reconciliation: `tcs-L2-hr-preparation.md` ("current CTC 40 LPA... target 45-50 LPA") and `persistent-aws-backend-developer.md` ("Recommended range: 40-45 LPA"). If either script were internalized and spoken, it would produce an immediate, credibility-destroying mismatch against every other document the candidate has — including a resume an HR interviewer may already have open.
+`13-Salary-Negotiation/salary-negotiation-mastery.md` establishes current CTC ≈[figure kept offline], target [figure kept offline] — independently corroborated by Deloitte ([figure kept offline]), CitiusTech ([figure kept offline]), HealthSystems/Setu (~[figure kept offline]). Two files break this pattern by roughly **doubling** it with no reconciliation: `tcs-L2-hr-preparation.md` ("current CTC [figure kept offline]... target [figure kept offline]") and `persistent-aws-backend-developer.md` ("Recommended range: [figure kept offline]"). If either script were internalized and spoken, it would produce an immediate, credibility-destroying mismatch against every other document the candidate has — including a resume an HR interviewer may already have open.
 
 ### 6. VAPT-hardened APIs — the story is real, its technical backup is disconnected
 

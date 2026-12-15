@@ -2,7 +2,7 @@
 ### Interview Prep & Study File · Pune · 5+ Years
 
 > **Vendor:** TEKsystems (Allegis Group) · **End client:** HSBC · **Location:** Pune
-> **Recruiter:** Suraj Vidap — svidap@teksystems.com · +91 88560 74779
+> **Recruiter:** the recruiter — [kept offline]
 > **Rounds promised:** 2 interviews
 > **My profile fit:** Node.js / TypeScript / Express / Microservices / AWS serverless / MongoDB / Redis / system design — strong. Banking-domain experience is the gap to bridge in framing.
 > **Priority weak areas to weight heavily:** System design depth · Node event-loop internals · Behavioural STAR.

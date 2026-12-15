@@ -1,7 +1,7 @@
 # 🏢 Infosys L2 Interview – Complete Preparation Guide
 
 > **Candidate:** Onkar Mahesh Sawant  
-> **Candidate ID:** 1002894770  
+> **Candidate ID:** [kept offline]  
 > **Interview Date:** 11-04-2026, 10:00 AM IST  
 > **Location:** Hinjewadi Phase 2, Infosys Limited, SDB 6 Ground Floor, Pune, 411057 (Near Grand Tamanna Hotel)  
 > **Role:** Senior Software Engineer (L2)  
@@ -36,7 +36,7 @@
 - [ ] Resume (2-3 printed copies)
 - [ ] Pen and notebook
 - [ ] Water bottle
-- [ ] Candidate ID: **1002894770** (memorize or keep written)
+- [ ] Candidate ID: **[kept offline]** (memorize or keep written)
 
 ### 👔 Dress Code
 - **Business formal attire is MANDATORY** (as per Infosys security guidelines)
@@ -47,7 +47,7 @@
 - **NO personal laptops allowed** on premises
 - Arrive **30 minutes early** (by 9:30 AM)
 - Carry your phone but keep it on silent during interview
-- If any issues on interview day, call: **1800 419 5477** (toll-free) or email: Talent-Acquisition@infosys.com
+- If any issues on interview day, call: **[kept offline]** (toll-free) or email: [kept offline]
 
 ### 🛣️ Location Tips
 - Hinjewadi Phase 2, SDB 6 Ground Floor (Near Grand Tamanna Hotel)

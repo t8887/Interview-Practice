@@ -1603,9 +1603,9 @@ TCS aligns with these goals. The role offers exposure to diverse clients, larger
 
 **Strategic answer:**
 
-"My current CTC is 40 LPA (base + bonus + benefits).
+"My current CTC is [figure kept offline] (base + bonus + benefits).
 
-For TCS, based on market research (Glassdoor, AmbitionBox) and my experience, I'm looking at 45-50 LPA range.
+For TCS, based on market research (Glassdoor, AmbitionBox) and my experience, I'm looking at [figure kept offline] range.
 
 However, I'm open to discussion based on:
 - Role clarity and responsibilities
@@ -1620,11 +1620,11 @@ I value meaningful work and growth over maximum salary."
 - Shows you value more than just money
 - Remains professional
 
-**Typical TCS offer for your profile:** 42-48 LPA
+**Typical TCS offer for your profile:** [figure kept offline]
 
 ---
 
-**Q4: "What if we can only offer 40 LPA (current salary)? Would you accept?"**
+**Q4: "What if we can only offer [figure kept offline] (current salary)? Would you accept?"**
 
 **Graceful negotiation:**
 
@@ -1636,7 +1636,7 @@ I value meaningful work and growth over maximum salary."
 
 If the base is fixed at 40, can we explore:
 - Higher bonus (15% → 20%)?
-- Signing bonus (₹2-3 LPA to offset switching)?
+- Signing bonus ([figure kept offline]PA to offset switching)?
 - Stock options (if available)?
 - Faster promotion track?
 
@@ -1679,34 +1679,34 @@ How TCS fits:
 
 | Experience | Base | Bonus | Benefits | Total |
 |------------|------|-------|----------|-------|
-| 3-4 years | 28-32 | 12-15% | 2 LPA | 35-40 |
-| 4-6 years (Your range) | 35-42 | 15-20% | 2-3 LPA | 42-50 |
-| 6-8 years | 45-55 | 20-25% | 3-4 LPA | 55-65 |
+| 3-4 years | 28-32 | 12-15% | [figure kept offline] | 35-40 |
+| 4-6 years (Your range) | 35-42 | 15-20% | [figure kept offline] | 42-50 |
+| 6-8 years | 45-55 | 20-25% | [figure kept offline] | 55-65 |
 
 **Your positioning:** 4-6 years (lower end due to startup background, but strong projects)
-**Target range:** 43-48 LPA
+**Target range:** [figure kept offline]
 
 **Negotiation Script:**
 
-**If offered 40 LPA:**
+**If offered [figure kept offline]:**
 
 "Thank you for the offer. I'm excited about the role. I did some market research, and for my experience level and background, market rate is 43-46. Can we explore:
 - Base 42, bonus 18% (instead of 15%)?
-- Or base 40, signing bonus ₹3 LPA?
+- Or base 40, signing bonus [figure kept offline]PA?
 
 Let's find something that works for both of us."
 
-**If offered 42 LPA:**
+**If offered [figure kept offline]:**
 
 "Great! This is close to expectations. Can we add one of:
-- Signing bonus (₹1-2 LPA)?
+- Signing bonus ([figure kept offline]PA)?
 - Extended PTO (25 days instead of 20)?
-- Learning budget (₹1.5 LPA instead of 1)?
+- Learning budget ([figure kept offline]PA instead of 1)?
 - Fast-track to promotion (L3 in 18 months)?
 
-If not, I'm happy to proceed at 42 LPA for a strong team and growth opportunity."
+If not, I'm happy to proceed at [figure kept offline] for a strong team and growth opportunity."
 
-**If offered 45 LPA:**
+**If offered [figure kept offline]:**
 
 "Perfect! Thank you. I'm ready to sign."
 

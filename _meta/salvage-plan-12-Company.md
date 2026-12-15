@@ -36,7 +36,7 @@
 
 ## 2. Strip list (applied to every migrated/routed block)
 
-**Personal identifiers** — phone (+91 8805529687, any spacing), onkarsawant87@gmail.com, "Candidate ID" + adjacent number, any ₹ figure, any "N LPA"/CTC figure, recruiter/interviewer names, portal/application links (DoSelect, HackerRank, Zoom/Teams), interview dates/rounds tied to the pipeline, home locality names.
+**Personal identifiers** — phone (the phone number in _meta/private-local/identifiers.md, any spacing), the email in _meta/private-local/identifiers.md, "Candidate ID" + adjacent number, any ₹ figure, any "N LPA"/CTC figure, recruiter/interviewer names, portal/application links (DoSelect, HackerRank, Zoom/Teams), interview dates/rounds tied to the pipeline, home locality names.
 
 **Company names → generic replacement**, derived from the folder + the command's known set:
 
@@ -153,7 +153,7 @@ Legend: **KEEP** = KEEP-MIGRATE (technical, reusable) · **ROUTE** = ROUTE-PRIVA
 | §10 Leadership & Delivery Scenarios (code-review philosophy, sprint estimation, first-30-days) | ROUTE (low priority) | `10-Interview-Prep/salvaged-behavioral.md` | Reusable EM-track talking points, genuinely company-agnostic |
 | §11 AI Differentiator | DROP (dedupe) | — | Check `09-Agentic-AI/` |
 | §12 Behavioral + Sensitive Framings (why-leaving-EY, **Synechron 3-month tenure explanation**, why-services-company) | ROUTE | `10-Interview-Prep/salvaged-behavioral.md` | The Synechron-gap explanation recurs across multiple files (also in Infosys) — consolidate into ONE canonical answer |
-| §12 Salary script (25 LPA anchor) | DROP | — | ₹ figure, out of scope for this run (belongs to the future `13-Salary-Negotiation` salvage) |
+| §12 Salary script ([figure kept offline] anchor) | DROP | — | ₹ figure, out of scope for this run (belongs to the future `13-Salary-Negotiation` salvage) |
 | §13–15 (questions to ask, 5-day plan, 50 rapid-fire) | DROP | — | Rapid-fire answers already captured above |
 
 ### 3.7 `EY-HDFC-Ergo-Apigee/interview-prep.md`
@@ -202,7 +202,7 @@ Legend: **KEEP** = KEEP-MIGRATE (technical, reusable) · **ROUTE** = ROUTE-PRIVA
 | §12 DSA & Coding | DROP (dedupe) | — | |
 | §13 Round 2 Deep Dive & Architecture | KEEP (dedupe) | `07-System-Design/` | |
 | §14–17 (HR, questions to ask, revision plan, cheatsheet) | DROP | — | |
-| §18 Salary Negotiation Strategy (₹19–21 LPA) | DROP | — | ₹ figures |
+| §18 Salary Negotiation Strategy ([figure kept offline]PA) | DROP | — | ₹ figures |
 | §19 "How to Crack CitiusTech" | DROP | — | Company-specific strategy |
 
 ### 3.10 `deloitte-cyber-1hour-cram.md`

@@ -80,7 +80,7 @@ This is the highest-stakes section in the file. The two Greensboro reqs let you 
 
 **You are ~6 YOE against a band whose floor is 2 years and whose stated range tops out at 6.** You are not a marginal IC3 candidate — you are at or past the ceiling of the band. That creates three real risks and one lever:
 
-- **Down-level risk.** IC3 comp is ~**14% below IC4** at the US midpoint. If the India bands track that ratio, the reported IC4 offer of ₹34 LPA implies IC3 ≈ **₹27–30 LPA** (⚠️ inference from the US ratio, not a reported India number — §8).
+- **Down-level risk.** IC3 comp is ~**14% below IC4** at the US midpoint. If the India bands track that ratio, the reported IC4 offer of [figure kept offline]PA implies IC3 ≈ **[figure kept offline]PA** (⚠️ inference from the US ratio, not a reported India number — §8).
 - **Ceiling risk.** Joining at the top of a band means your first raise is a promotion case, not a raise. Ask §7.4 Q5 about IC3→IC4 timing *before* you accept.
 - **Over-qualification read.** Enterprise panels do reject "too senior for the band" on retention grounds. Counter it by leading with *build* stories, not *leadership* stories — at IC3 they are buying hands-on throughput.
 - **The lever:** the Engineer IV min quals (6 yrs + 1 yr technical leadership) are ones **you already meet** — your 245-Lambda migration ownership plus mentoring is exactly the "technical leadership with or without direct reports" clause. So the recruiter-screen ask is legitimate and cheap: *"I map to the Engineer IV minimums on paper — is IC4 open on this team, or is this role fixed at III?"* Ask it in round 0, **before** you invest in the loop. Level is far easier to move before an offer exists than after.
@@ -90,7 +90,7 @@ This is the highest-stakes section in the file. The two Greensboro reqs let you 
 KP is standing up an India GCC — **Pune (Balewadi, moving to Hinjewadi Phase 2)** and **Hyderabad**, levelled **IC3/IC4/IC5**. The pasted JD's explicit "IC3" and "3–6 Yrs, IC Role" phrasing matches that leveling scheme and reads as India-track, which is consistent with (but not proof of) an India req. Reported specifics:
 
 - **3-round pipeline with an outsourced first round:** InCruiter or **RiseBird** (interview-as-a-service) → **KP India** panel → **KP US** team round. Separately, vendor **FloCareer** reports **2,914 structured interviews** for KP with **64% pass-through** and 22-hour feedback turnaround. §4.2 is why this changes your prep.
-- Reported IC4 offer: **₹34 LPA (32 fixed + 2 variable)**, React developer, 6.8 YOE, Pune. Pune reported ~₹6.5L higher fixed than Hyderabad.
+- Reported IC4 offer: **[figure kept offline]PA (32 fixed + 2 variable)**, React developer, 6.8 YOE, Pune. Pune reported ~[figure kept offline] higher fixed than Hyderabad.
 - Reported **3 days/week WFO**; one report of a **2pm–11pm** US-overlap shift. **Ask about shift explicitly** — it is the most common unpleasant surprise at US-healthcare GCCs.
 
 ⚠️ All of §1.3 is candidate-reported from forums that were blocked on re-fetch. Confirm every number with the recruiter.
@@ -593,15 +593,15 @@ Ladder: **Engineer III → IV → V → Principal Applications Engineer**, then 
 | **US band, Engineer III** (req 1428465, Greensboro) | **$98,800 – $127,820/yr** | ✅ verified from the JD |
 | US band, Engineer IV (req 1428450, Greensboro) | $114,900 – $148,610/yr | ✅ verified from the JD |
 | **III vs IV gap** | **~14% at midpoint** ($113.3K vs $131.8K) | ✅ arithmetic on verified bands |
-| India IC4 reported offer | ₹34 LPA (32 fixed + 2 variable), React dev, 6.8 YOE, Pune | ⚠️ single candidate report |
-| **India IC3 implied** | **≈ ₹27–30 LPA** | ⚠️⚠️ **inference** — the US III/IV ratio applied to one reported IC4 number. Not a reported figure. Treat as a *sanity range*, never quote it to them |
-| Pune vs Hyderabad | Pune ~₹6.5L higher fixed for a comparable role | ⚠️ single report |
+| India IC4 reported offer | [figure kept offline]PA (32 fixed + 2 variable), React dev, 6.8 YOE, Pune | ⚠️ single candidate report |
+| **India IC3 implied** | **≈ [figure kept offline]PA** | ⚠️⚠️ **inference** — the US III/IV ratio applied to one reported IC4 number. Not a reported figure. Treat as a *sanity range*, never quote it to them |
+| Pune vs Hyderabad | Pune ~[figure kept offline] higher fixed for a comparable role | ⚠️ single report |
 | Process length | 29–35 days | ✅ multi-source |
 
 **Notes:**
 - **Negotiate level before money.** A ~14% band gap dwarfs anything you'll win negotiating inside the IC3 band. §1.2, §7.4 Q4.
 - **Negotiate on fixed** — the reported variable component is small (~6%).
-- ⚠️ **Public India salary aggregates for KP are unusable** — a "median total pay ₹5.5L" figure surfaces for KP India Software Engineer, which is a low-sample artifact, not a band. Don't anchor on it and don't let anyone else anchor you on it.
+- ⚠️ **Public India salary aggregates for KP are unusable** — a "median total pay [figure kept offline]" figure surfaces for KP India Software Engineer, which is a low-sample artifact, not a band. Don't anchor on it and don't let anyone else anchor you on it.
 - Verbal offer precedes the written letter; employment is contingent on background check and drug screening. **Don't resign on a verbal.**
 - General tactics: [12-Company/tcs-L2-hr-preparation.md §9 "Salary Negotiation Strategy"](../tcs-l2-hr/README.md). *(Note: the old `13-Salary-Negotiation/` folder no longer exists — this file's previous link to it was dead.)*
 
@@ -655,7 +655,7 @@ Ladder: **Engineer III → IV → V → Principal Applications Engineer**, then 
 **Blocked on 2026-09-07 (403/429) — via search snippets only, lower confidence**
 
 - [KP Software Engineer Interview Questions — Glassdoor](https://www.glassdoor.com/Interview/Kaiser-Permanente-Software-Engineer-Interview-Questions-EI_IE19466.0,17_KO18,35.htm) — 60–67% positive, difficulty 2.88–3.0, 29–35 days, "conflicting priorities"
-- [KP India bowl — Glassdoor Community](https://www.glassdoor.com/Community/kaiser-permanente-india) · [KP India — Fishbowl](https://www.fishbowlapp.com/bowl/kaiser-permanente-india) — Balewadi→Hinjewadi, **IC3/IC4/IC5 leveling corroborated** (incl. an IC3 comp thread), IC4 ₹34 LPA, 3-day WFO, RiseBird/InCruiter rounds
+- [KP India bowl — Glassdoor Community](https://www.glassdoor.com/Community/kaiser-permanente-india) · [KP India — Fishbowl](https://www.fishbowlapp.com/bowl/kaiser-permanente-india) — Balewadi→Hinjewadi, **IC3/IC4/IC5 leveling corroborated** (incl. an IC3 comp thread), IC4 [figure kept offline]PA, 3-day WFO, RiseBird/InCruiter rounds
 - [KP IT Applications Engineer salaries — Glassdoor](https://www.glassdoor.com/Salary/Kaiser-Permanente-IT-Applications-Engineer-Salaries-E19466_D_KO18,42.htm) — US aggregate only
 - AmbitionBox — **no KP-specific India page surfaced.** ⚠️ The India round-structure and comp claims in §1.3 rest on Fishbowl/Glassdoor-forum reports only
 - A LinkedIn "IT Applications Engineer III" listing was attempted and returned unrelated content — **discarded, not cited**

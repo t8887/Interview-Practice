@@ -486,7 +486,7 @@ CMD ["node", "dist/server.js"]
 
 ## 8. HR round quick notes
 - Notice period: have your answer ready (buyout option if asked).
-- CTC: anchor to your ~25 LPA target; let them state budget first if possible.
+- CTC: anchor to your ~[figure kept offline] target; let them state budget first if possible.
 - Location/hybrid: confirm which HCL office (Pune has multiple campuses) and days-in-office.
 - Documents: they move fast on doc collection — keep payslips/relieving letters ready, but remember reports of post-documentation silence; keep other pipeline (Deloitte, HSBC, TCS) warm regardless.
 

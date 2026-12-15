@@ -512,7 +512,7 @@ function circuitBreaker<T>(
 > "I've had a strong run at LTIMindtree — P&G Olay and EY Risk.ai have both been complex, high-ownership work. The switch isn't about dissatisfaction; it's about moving into a security-focused consulting practice where my VAPT and secure-coding background is the **core** of the role, not a side skill. Deloitte Cyber is exactly that environment."
 
 ### Expected CTC anchor
-> "Based on 5+ years across P&G, EY, and UltraTech delivery, my AWS / Node.js / React specialization plus the Gen AI and VAPT layer, I'm targeting **₹24–26 LPA**, which aligns with the LSA band based on current market data. Open to discussing the full package including variable and joining support."
+> "Based on 5+ years across P&G, EY, and UltraTech delivery, my AWS / Node.js / React specialization plus the Gen AI and VAPT layer, I'm targeting **[figure kept offline]PA**, which aligns with the LSA band based on current market data. Open to discussing the full package including variable and joining support."
 
 ### Biggest weakness
 > "Early in my career I'd jump to coding before fully scoping a problem — I'd build a clean solution to the wrong question. I now force a 'requirements checklist' on myself before any sprint: write down the business outcome, assumptions, and success metric, then validate with the stakeholder. On EY Risk.ai it caught a misread requirement that would have cost us two days of rework. It's a real weakness — but one I've systematized around."
@@ -534,7 +534,7 @@ function circuitBreaker<T>(
 - [ ] **EY Risk.ai numbers cold**: 20% accuracy, 35% cost cut, GPT-4 → 5.1
 - [ ] **P&G numbers cold**: 50% faster batch, 40% lower API time, 100% consistency, 340 mismatches caught, 2 weeks early
 - [ ] **UTEC numbers cold**: 30% query time cut, 25% latency cut, 110-member team, Best Team award
-- [ ] **CTC anchor** ready: ₹24–26 LPA, LSA band
+- [ ] **CTC anchor** ready: [figure kept offline]PA, LSA band
 - [ ] **🔶 honest bridges** mentally tagged: Docker/K8s, Neo4j, Cassandra/DynamoDB, JUnit/Mockito, PyTorch — don't fake
 - [ ] **3 questions** to ask, written on a sticky note
 - [ ] Breathe. You're ready.

@@ -101,7 +101,7 @@ Email bounces → SNS → handleEmailBounce Lambda
 - **Template management** — Templates stored in MySQL, fetched via stored procedure. Variable substitution: `$(userName)`, `$(otp)`, etc.
 - **WhatsApp via Yellow.ai** — Template-based messages with params, media attachments, scheduling
 - **SMS via mTalkz** — Indian SMS gateway with unicode support, shortlinks, separate OTP API key
-- **Email SES** — Source: `utec.care@utecbuild.com`, bounce handling via SNS topic
+- **Email SES** — Source: `[kept offline]`, bounce handling via SNS topic
 - **FCM token lifecycle** — Invalid tokens auto-deactivated, preventing wasted push calls
 - **MongoDB for logs** — DocumentDB for delivery audit trail (separate from main MySQL DB)
 

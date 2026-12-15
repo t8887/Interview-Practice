@@ -3,5 +3,101 @@
   "path": "01-JavaScript/05-tricky-output-puzzles.md",
   "tokens": 1060,
   "reason": "merge with 06-answers: answers file duplicate headings and SPOILER banner dropped (773 tokens), Puzzle/Problem words in converted P/C headings (102), Asked at -> Where asked (54), pointer lines"
+ },
+ {
+  "path": "01-JavaScript/02-advanced-senior-level.md",
+  "tokens": 2,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/citiustech-l1/README.md",
+  "tokens": 68,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/coforge-tech-lead/README.md",
+  "tokens": 6,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/deloitte/README.md",
+  "tokens": 150,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/deloitte/cyber-1-hour-cram.md",
+  "tokens": 6,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/hcltech-mern/README.md",
+  "tokens": 2,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/healthsystems/README.md",
+  "tokens": 2,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/kaiser-permanente/README.md",
+  "tokens": 20,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/particle41/08-team-lead-manager-roun-to-reported-versus-predic.md",
+  "tokens": 2,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/persistent-aws-backend/README.md",
+  "tokens": 60,
+  "codeBlocks": 1,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/setu-health/README.md",
+  "tokens": 7,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "12-Company/tcs-l2-hr/README.md",
+  "tokens": 40,
+  "codeBlocks": 1,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "_meta/MASTER_ROADMAP.md",
+  "tokens": 3,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "_meta/PRODUCT_COMPANY_READINESS.md",
+  "tokens": 19,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "_meta/REPOSITORY_ANALYSIS.md",
+  "tokens": 75,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
+ },
+ {
+  "path": "_meta/salvage-plan-12-Company.md",
+  "tokens": 5,
+  "codeBlocks": 0,
+  "reason": "privacy redaction (Part 11): tokens of removed compensation figures"
  }
 ]

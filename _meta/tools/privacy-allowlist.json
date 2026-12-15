@@ -1,0 +1,392 @@
+{
+ "paths": [
+  "^06-SQL-MySQL-MongoDB/playground/(seed\\.sql|generate_seed\\.ts)$"
+ ],
+ "hits": [
+  {
+   "path": "_meta/tools/bin/privacy-fix.mjs",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/tools/bin/privacy-scan.mjs",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/tools/bin/privacy-scan.mjs",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/tools/bin/privacy-scan.mjs",
+   "h": "030db761b756",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/tools/bin/privacy-scan.mjs",
+   "h": "557031cad0f1",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/tools/bin/privacy-scan.mjs",
+   "h": "25971c619dc1",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/tools/oneoff/make-allowlist.mjs",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/tools/oneoff/make-allowlist.mjs",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/tools/oneoff/make-allowlist.mjs",
+   "h": "25971c619dc1",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/tools/oneoff/scrub-identifiers.mjs",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": ".claude/commands/prep-inventory.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": ".claude/commands/prep-salvage.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": ".claude/commands/prep-salvage.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": ".claude/commands/prep-salvage.md",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "12-Company/bolttech-multivision/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/capgemini-l2/05-project-deep-dive-cros-to-last-2-days-revision-p.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/capgemini-l2/05-project-deep-dive-cros-to-last-2-days-revision-p.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/citiustech-l1/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/coforge-tech-lead/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/deloitte/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/deloitte/cyber-1-hour-cram.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/ey-hdfc-ergo-apigee/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/ey-hdfc-ergo-apigee/README.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/guardian-india/README.md",
+   "h": "165218823c3e",
+   "reason": "Java long literal"
+  },
+  {
+   "path": "12-Company/hcltech-mern/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/healthsystems/README.md",
+   "h": "84bf86a25df5",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/healthsystems/README.md",
+   "h": "aeba8488f97a",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/infosys-l2/README.md",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "12-Company/kaiser-permanente/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/kaiser-permanente/README.md",
+   "h": "458c3ad9bb45",
+   "reason": "name of a public video-interview platform"
+  },
+  {
+   "path": "12-Company/particle41/08-team-lead-manager-roun-to-reported-versus-predic.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/recro-cheq/01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "2293c5ffacc8",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "aceb33b48253",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "358a15317b3a",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "8c476af1c742",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "4b68da10c837",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "6812d84c6848",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "h": "34343e925a0d",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "h": "b8f814e0ddd7",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "h": "a50f61ab2401",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "h": "b85e931025fb",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "h": "8f7884400de4",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "358a15317b3a",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "ac292057caae",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "e03a12ae5723",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "490db20075a0",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "20a924a38988",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "bc57fde40aa7",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/setu-health/README.md",
+   "h": "031144841383",
+   "reason": "domain amount in a payments/regulatory example, not compensation"
+  },
+  {
+   "path": "12-Company/tcs-l2-hr/README.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "12-Company/teksystems-hsbc/nodejs-backend-guide.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/INVENTORY.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/MASTER_ROADMAP.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/PRODUCT_COMPANY_READINESS.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/REPOSITORY_ANALYSIS.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "030db761b756",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "557031cad0f1",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "456e9e7135cb",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "63b2ffdb222b",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "2a53f6a65d0f",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "22a6f1fe28d8",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "836a435c9789",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "d48352cb7de1",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/restructure/PROMPT.md",
+   "h": "25971c619dc1",
+   "reason": "tooling or rule documentation, patterns not data"
+  },
+  {
+   "path": "_meta/salvage-plan-12-Company.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/salvage-plan-12-Company.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/salvage-plan-12-Company.md",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/restructure/privacy-ledger.md",
+   "h": "3ae7c1e99ebb",
+   "reason": "bare field label in prep text, no number"
+  },
+  {
+   "path": "_meta/restructure/privacy-ledger.md",
+   "h": "4bd41746ccf6",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "_meta/restructure/privacy-ledger.md",
+   "h": "1849838b5f18",
+   "reason": "bare term in interview-question text, no figure"
+  },
+  {
+   "path": "CLAUDE.md",
+   "h": "a6bbb050e3bc",
+   "reason": "project cost rule or regulatory fine amount, not compensation"
+  },
+  {
+   "path": "_meta/REPOSITORY_ANALYSIS.md",
+   "h": "84bf86a25df5",
+   "reason": "project cost rule or regulatory fine amount, not compensation"
+  },
+  {
+   "path": "_meta/REPOSITORY_ANALYSIS.md",
+   "h": "aeba8488f97a",
+   "reason": "project cost rule or regulatory fine amount, not compensation"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # HealthSystems — Senior Full-Stack Engineer Interview Prep
 
-> **Candidate:** Onkar Mahesh Sawant | **Target:** Senior Full-Stack / Backend Engineer | **Comp target:** ~25 LPA
+> **Candidate:** Onkar Mahesh Sawant | **Target:** Senior Full-Stack / Backend Engineer | **Comp target:** ~[figure kept offline]
 > **Stack match:** Node.js · TypeScript · React · AWS Serverless · MongoDB/PostgreSQL · Agentic AI
 
 ---

@@ -86,22 +86,22 @@
 
 | Experience | LSA Salary Range | Notes |
 |------------|-----------------|-------|
-| 3–6 years | ₹20.9L – ₹23.1L/yr | 530 salaries |
-| 6–9 years | ₹21.7L – ₹23.9L/yr | 613 salaries |
-| 9–12 years | ₹22L – ₹25L/yr | 67 salaries |
-| **Typical (3–9 yrs, high confidence)** | **₹21.4L – ₹23.6L/yr** | **1,200+ reports, May 2026** |
+| 3–6 years | [figure kept offline] | 530 salaries |
+| 6–9 years | [figure kept offline] | 613 salaries |
+| 9–12 years | [figure kept offline] | 67 salaries |
+| **Typical (3–9 yrs, high confidence)** | **[figure kept offline]** | **1,200+ reports, May 2026** |
 
 **Latest reported (AmbitionBox, live):**
-- ₹23.5L — 5 years exp (3 days ago)
-- ₹23.0L — 5 years exp (6 days ago)
+- [figure kept offline]years exp (3 days ago)
+- [figure kept offline]years exp (6 days ago)
 
-**Glassdoor:** LSA range ₹15L–₹22L (194 salaries — older dataset, AmbitionBox is more current)
+**Glassdoor:** LSA range [figure kept offline] (194 salaries — older dataset, AmbitionBox is more current)
 
 > LSA pay is **14% above the avg Management Consulting industry** — Deloitte pays premium for this role vs peers at EY/KPMG.
 
-**Your target as LSA (5+ years): ₹23–26 LPA**
+**Your target as LSA (5+ years): [figure kept offline]PA**
 
-> Community validation: Deloitte employee (5 yrs) received EY GDS offer of ₹24L fixed + 10% variable. This confirms ₹24L+ is achievable for 5 years experience at this level.
+> Community validation: Deloitte employee (5 yrs) received EY GDS offer of [figure kept offline] fixed + 10% variable. This confirms [figure kept offline]+ is achievable for 5 years experience at this level.
 
 **LSA Interview Process (AmbitionBox — 9 interviews, 4.5/5 overall):**
 
@@ -1004,32 +1004,32 @@ function deepClone(obj) {
 
 | Experience | Deloitte SSE Range | Notes |
 |------------|-------------------|-------|
-| 3–6 years | ₹13.7L – ₹15.1L/yr | Base band (1,100+ reports) |
-| 6–9 years | ₹17.2L – ₹19.0L/yr | Mid-senior band (717 reports) |
-| 9–12 years | ₹20.6L – ₹22.7L/yr | Senior band (180 reports) |
-| **Typical (3-10 yrs)** | **₹15.6L – ₹17.2L/yr** | **High confidence, 2,000+ reports** |
+| 3–6 years | [figure kept offline] | Base band (1,100+ reports) |
+| 6–9 years | [figure kept offline] | Mid-senior band (717 reports) |
+| 9–12 years | [figure kept offline] | Senior band (180 reports) |
+| **Typical (3-10 yrs)** | **[figure kept offline]** | **High confidence, 2,000+ reports** |
 
 **Salary Structure:** 93% fixed + 7% variable (AmbitionBox 2026 — variable is very low compared to IT firms)
 
 **Real community data points:**
-- 3-4 yrs exp → ₹14.4L offer (₹12L fixed) — AmbitionBox community thread
-- 4.5 yrs Python full-stack contractor at Deloitte → ₹20L fixed — community post
-- 8 yrs exp → ₹25.6L reported (latest, 1 day ago on AmbitionBox)
+- 3-4 yrs exp → [figure kept offline] offer ([figure kept offline] fixed) — AmbitionBox community thread
+- 4.5 yrs Python full-stack contractor at Deloitte → [figure kept offline] fixed — community post
+- 8 yrs exp → [figure kept offline] reported (latest, 1 day ago on AmbitionBox)
 
 **Comparison: Similar companies' SSE pay:**
 | Company | Vs Deloitte | Range |
 |---------|------------|-------|
-| PwC | +33% more | ₹18.2L – ₹20.1L |
-| ZS | +52% more | ₹20.8L – ₹22.9L |
-| EY | -5% less | ₹12.9L – ₹14.3L |
-| KPMG | Similar | ₹13.6L – ₹16.6L |
+| PwC | +33% more | [figure kept offline] |
+| ZS | +52% more | [figure kept offline] |
+| EY | -5% less | [figure kept offline] |
+| KPMG | Similar | [figure kept offline] |
 
-**Your target (5+ years, LSA role, Node.js/AWS/React specialist): ₹23–26 LPA**
+**Your target (5+ years, LSA role, Node.js/AWS/React specialist): [figure kept offline]PA**
 
-> This is the LSA band, not SSE. AmbitionBox confirms LSA typical range ₹21.4–23.6L for 3-9 years (1,200+ reports, May 2026). Latest reported: ₹23.5L for 5 years. You should anchor at ₹24–26L.
+> This is the LSA band, not SSE. AmbitionBox confirms LSA typical range [figure kept offline] for 3-9 years (1,200+ reports, May 2026). Latest reported: [figure kept offline] for 5 years. You should anchor at [figure kept offline].
 
 **Salary answer script:**
-> "Based on my 5+ years of experience delivering for large enterprises like P&G, EY, and UltraTech Cement — and my specialization in Node.js cloud architecture, React, and AWS — I'm targeting ₹24 to 26 LPA. I've reviewed the Lead Solution Advisor salary band at Deloitte and this aligns with the market data for my experience level. I'm open to discussing the variable component and any joining support for the notice period transition."
+> "Based on my 5+ years of experience delivering for large enterprises like P&G, EY, and UltraTech Cement — and my specialization in Node.js cloud architecture, React, and AWS — I'm targeting [figure kept offline]PA. I've reviewed the Lead Solution Advisor salary band at Deloitte and this aligns with the market data for my experience level. I'm open to discussing the variable component and any joining support for the notice period transition."
 
 - Only share current CTC if directly asked — do not volunteer it
 - If pressed: "My current CTC is [X]. I'm looking at this as both a career step into consulting and a compensation step-up."
@@ -1068,7 +1068,7 @@ function deepClone(obj) {
 > "Four reasons. **One** — the USI delivery model: deep US client exposure while being based in India, on Fortune 500 projects. **Two** — Big Four stability and brand; that matters for long-term career compounding. **Three** — a clear consulting career path: Consultant → Senior Consultant → Manager, not a vague 'senior engineer' ceiling. **Four** — Deloitte's AI and cloud modernization practice is genuinely well-funded; the Greenhouse learning platform and initiatives like WorldClimate show this is a firm that invests in its people, not just billable hours. That combination is hard to find."
 
 **Q. "What's your expected CTC?"**
-> "Based on my 5+ years across P&G, EY, and UltraTech delivery, my specialization in Node.js/AWS/React, plus the Gen AI work on EY Risk.ai, I'm targeting **₹24–26 LPA** — which aligns with the Lead Solution Advisor band at Deloitte based on current market data. I'm open to discussing the full package including variable and any joining support."
+> "Based on my 5+ years across P&G, EY, and UltraTech delivery, my specialization in Node.js/AWS/React, plus the Gen AI work on EY Risk.ai, I'm targeting **[figure kept offline]PA** — which aligns with the Lead Solution Advisor band at Deloitte based on current market data. I'm open to discussing the full package including variable and any joining support."
 >
 > *If pushed early (before they've shared the role band):* "I'd rather understand the role scope first — happy to share my number, but I want to make sure my expectations match the level you're hiring for. Could you share the band you're considering?"
 
@@ -1226,35 +1226,35 @@ function deepClone(obj) {
 
 | Experience Band | LSA Salary Range |
 |----------------|-----------------|
-| 3–6 years | ₹20.9L – ₹23.1L/yr |
-| 6–9 years | ₹21.7L – ₹23.9L/yr |
-| 9–12 years | ₹22L – ₹25L/yr |
-| **Typical (3–9 yrs, high confidence)** | **₹21.4L – ₹23.6L/yr** |
+| 3–6 years | [figure kept offline] |
+| 6–9 years | [figure kept offline] |
+| 9–12 years | [figure kept offline] |
+| **Typical (3–9 yrs, high confidence)** | **[figure kept offline]** |
 
 **SSE band (for reference only):**
 
 | Experience Band | SSE Salary Range |
 |----------------|-----------------|
-| 3–6 years | ₹13.7L – ₹15.1L/yr |
-| 6–9 years | ₹17.2L – ₹19.0L/yr |
-| 9–12 years | ₹20.6L – ₹22.7L/yr |
+| 3–6 years | [figure kept offline] |
+| 6–9 years | [figure kept offline] |
+| 9–12 years | [figure kept offline] |
 
 **Real data points from community (2026):**
-- LSA 5 yrs → ₹23.5L (3 days ago, AmbitionBox live)
-- LSA 5 yrs → ₹23.0L (6 days ago, AmbitionBox live)
-- Deloitte employee (5 yrs) got EY GDS offer: ₹24L fixed + 10% variable — confirms market rate
-- SSE 8 yrs exp → ₹25.6L — latest SSE report (for reference)
+- LSA 5 yrs → [figure kept offline] (3 days ago, AmbitionBox live)
+- LSA 5 yrs → [figure kept offline] (6 days ago, AmbitionBox live)
+- Deloitte employee (5 yrs) got EY GDS offer: [figure kept offline] fixed + 10% variable — confirms market rate
+- SSE 8 yrs exp → [figure kept offline] — latest SSE report (for reference)
 
 **Market comparison (LSA level):**
 - LSA pays **14% more** than avg management consulting industry
-- EY GDS comparable: ₹24L fixed + 10% variable for 5 yrs experience
+- EY GDS comparable: [figure kept offline] fixed + 10% variable for 5 yrs experience
 
-**Onkar's Target: ₹24–26 LPA** (5+ years, LSA role, AWS/Node.js/React specialist)
+**Onkar's Target: [figure kept offline]PA** (5+ years, LSA role, AWS/Node.js/React specialist)
 
 ### Negotiation Rules
 
 1. **Let them anchor first** — never give a number before they do; if forced, give a wide range
-2. **State a range where your minimum = their maximum** — e.g., ₹18–22L means you won't accept below ₹18L
+2. **State a range where your minimum = their maximum** — e.g., [figure kept offline] means you won't accept below [figure kept offline]
 3. **Justify your number** with market data, not just "I want more"
 4. **Negotiate the joining bonus separately** — it won't affect your baseline for future increments
 5. **After stating your number: stop talking** — silence creates pressure on them, not you
@@ -1263,16 +1263,16 @@ function deepClone(obj) {
 ### Negotiation Scripts
 
 **When asked "What are your salary expectations?"**
-> "Based on my 5+ years delivering for large enterprises like P&G, EY, and UltraTech — and my specialization in Node.js, AWS cloud architecture, and React — I'm targeting ₹24 to 26 LPA. I've reviewed the Lead Solution Advisor salary band at Deloitte and the current market data for this experience level confirms this range. I'm open to discussing the full package including variable and any joining support."
+> "Based on my 5+ years delivering for large enterprises like P&G, EY, and UltraTech — and my specialization in Node.js, AWS cloud architecture, and React — I'm targeting [figure kept offline]PA. I've reviewed the Lead Solution Advisor salary band at Deloitte and the current market data for this experience level confirms this range. I'm open to discussing the full package including variable and any joining support."
 
-**When the offer comes in below expectations (e.g., ₹21L):**
-> "I genuinely appreciate the offer, and I'm excited about this opportunity. That said, ₹21L is below the range I was targeting. Given my 5+ years of enterprise delivery experience, my specialized stack — Node.js, AWS, React — and the LSA band market data I've reviewed, I was expecting something closer to ₹24–25L. Is there flexibility to move toward that range?"
+**When the offer comes in below expectations (e.g., [figure kept offline]):**
+> "I genuinely appreciate the offer, and I'm excited about this opportunity. That said, [figure kept offline] is below the range I was targeting. Given my 5+ years of enterprise delivery experience, my specialized stack — Node.js, AWS, React — and the LSA band market data I've reviewed, I was expecting something closer to [figure kept offline]. Is there flexibility to move toward that range?"
 
 **When pressed for current CTC:**
-> "My current CTC is [X]. I'm looking at this move as both a career step into consulting and a meaningful compensation step-up, which is why I'm targeting ₹24–26L for the LSA role."
+> "My current CTC is [X]. I'm looking at this move as both a career step into consulting and a meaningful compensation step-up, which is why I'm targeting [figure kept offline] for the LSA role."
 
 **Negotiating joining bonus:**
-> "I have a [60/90]-day notice period. Would Deloitte be able to offer a joining bonus to offset the income gap during the transition? Even ₹1–2L one-time would help with planning."
+> "I have a [60/90]-day notice period. Would Deloitte be able to offer a joining bonus to offset the income gap during the transition? Even [figure kept offline] one-time would help with planning."
 
 **If they say "this is our best offer":**
 > "I understand. Could we revisit the compensation at the 6-month mark, once I've demonstrated delivery value on my first engagement? I'm confident in my ability to contribute quickly — I just want to ensure there's a clear path to market-rate compensation."

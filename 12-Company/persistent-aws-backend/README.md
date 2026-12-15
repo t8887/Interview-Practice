@@ -2140,28 +2140,28 @@ Impact: Code quality improved, junior developers leveled up faster, fewer produc
 
 | Company                | Level   | Salary (Bangalore) | Bonus  | Stock  |
 | ---------------------- | ------- | ------------------ | ------ | ------ |
-| Persistent L2          | 4-6 YOE | 30-40 LPA          | 15-20% | 0-5%   |
-| Tier-1 MNC             | 4-6 YOE | 35-50 LPA          | 20-30% | 5-15%  |
-| Startup Series-B       | 4-6 YOE | 40-60 LPA          | 20-25% | 10-20% |
-| Big Tech (AWS, Google) | 4-6 YOE | 50-70 LPA          | 20%    | 15-25% |
+| Persistent L2          | 4-6 YOE | [figure kept offline]          | 15-20% | 0-5%   |
+| Tier-1 MNC             | 4-6 YOE | [figure kept offline]          | 20-30% | 5-15%  |
+| Startup Series-B       | 4-6 YOE | [figure kept offline]          | 20-25% | 10-20% |
+| Big Tech (AWS, Google) | 4-6 YOE | [figure kept offline]          | 20%    | 15-25% |
 
 **Persistent Systems typical offer:**
 
-- Base: 35-42 LPA (L1/L2 boundary)
+- Base: [figure kept offline] (L1/L2 boundary)
 - Bonus: 15% (annual)
 - Benefits: Health insurance, 15 days PTO, learning budget
 - Notice: 0-30 days negotiable
 
 **Negotiation Strategy:**
 
-1. **If offer is 35 LPA:**
+1. **If offer is [figure kept offline]:**
     - "I was expecting 40-42 based on my experience and market research"
     - Provide data (Glassdoor, AmbitionBox)
 
 2. **If company says "no adjustment in salary":**
     - Negotiate on:
         - Bonus percentage (15% → 20%)
-        - Joining bonus (₹5-10 LPA)
+        - Joining bonus ([figure kept offline]PA)
         - Stock options (if available)
         - Rapid review (6-month promotion opportunity)
         - Learning budget increase
@@ -2180,7 +2180,7 @@ Impact: Code quality improved, junior developers leveled up faster, fewer produc
 - Leadership/mentoring (junior developers)
 - AWS hands-on experience
 
-**Recommended range:** 40-45 LPA (L1 upper or L2 entry)
+**Recommended range:** [figure kept offline] (L1 upper or L2 entry)
 
 ---
 
@@ -2190,30 +2190,30 @@ Impact: Code quality improved, junior developers leveled up faster, fewer produc
 
 Based on Glassdoor, AmbitionBox, and LinkedIn data:
 
-**Entry-Level (0-2 YOE):** 15-20 LPA **Mid-Level (2-4 YOE):** 22-30 LPA **Senior (4-7 YOE):** 35-50 LPA **Lead (7-10 YOE):** 50-70 LPA
+**Entry-Level (0-2 YOE):** [figure kept offline] **Mid-Level (2-4 YOE):** [figure kept offline] **Senior (4-7 YOE):** [figure kept offline] **Lead (7-10 YOE):** [figure kept offline]
 
-**Your bracket:** Senior (4-7 YOE) → Target: 40-45 LPA
+**Your bracket:** Senior (4-7 YOE) → Target: [figure kept offline]
 
 **Typical Persistent package breakdown:**
 
 ```
-Gross Salary: 40 LPA
-├─ Base salary: 28 LPA (70%)
-├─ Performance bonus: 6 LPA (15%)
-├─ Incentive: 6 LPA (15%)
+Gross Salary: [figure kept offline]
+├─ Base salary: [figure kept offline] (70%)
+├─ Performance bonus: [figure kept offline] (15%)
+├─ Incentive: [figure kept offline] (15%)
 ├─ HRA/Housing: Included in gross
 └─ Benefits: Health, LTA, Provident Fund
 
-Take-home (approx): 30-32 LPA after taxes
+Take-home (approx): [figure kept offline] after taxes
 ```
 
 **Negotiation scenarios:**
 
 | Scenario        | Strategy                                                             |
 | --------------- | -------------------------------------------------------------------- |
-| Offer < 38 LPA  | Negotiate: "Based on my background and market rates, I expect 40-42" |
-| Offer 38-40 LPA | Negotiate: "Can we revisit based on first 3-month performance?"      |
-| Offer 40-45 LPA | Accept or negotiate joining bonus (₹3-5 LPA)                         |
+| Offer < [figure kept offline]  | Negotiate: "Based on my background and market rates, I expect 40-42" |
+| Offer [figure kept offline] | Negotiate: "Can we revisit based on first 3-month performance?"      |
+| Offer [figure kept offline] | Accept or negotiate joining bonus ([figure kept offline]PA)                         |
 
 **Notice period impact:**
 

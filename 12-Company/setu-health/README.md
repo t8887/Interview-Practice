@@ -1,6 +1,6 @@
 # Setu — Senior Software Engineer / SDE 2 Interview Prep
 
-> **Candidate:** Onkar Mahesh Sawant | **Target:** SDE 2 / Senior Engineer | **Comp target:** ~20–25 LPA
+> **Candidate:** Onkar Mahesh Sawant | **Target:** SDE 2 / Senior Engineer | **Comp target:** ~[figure kept offline]
 > **Stack match:** Node.js · TypeScript · API design · Distributed systems · Fintech/healthtech APIs
 
 ---
@@ -18,7 +18,7 @@
 - Likely Go / Python / TypeScript backend with microservices architecture
 - System design rounds are heavy — expect to design payment flows, idempotency, and distributed consistency
 - Interview format: 5 rounds — HackerEarth OA (2 medium DSA) → Exploratory call → Deep Dive → Offline coding project → Founders call
-- SDE 2 compensation: ~20 LPA base + ~1 LPA joining bonus (Glassdoor, Jan 2026)
+- SDE 2 compensation: ~[figure kept offline] base + ~[figure kept offline] joining bonus (Glassdoor, Jan 2026)
 - Culture: merit-based hiring; values ownership, craftsmanship, clear communication
 
 *Sources: setu.co, Glassdoor (glassdoor.co.in/Interview/Setu-Interview-Questions-E4280387), LeetCode Discuss (Setu | Pine Labs | SDE 2), AmbitionBox*

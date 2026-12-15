@@ -2,7 +2,7 @@
  "phase": "2",
  "branch": "restructure-v2",
  "steps": {
-  "3": "pending privacy-scan + scrub",
+  "3": "done: privacy-scan 0 hits",
   "4": "pending normalize codemods (not yet written)",
   "5": "pending enrich",
   "6": "pending docs/CI",

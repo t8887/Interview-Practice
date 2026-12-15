@@ -6,7 +6,7 @@ last_reviewed: 2026-08-19
 next_review: 2026-08-20
 ---
 
-# Advanced / Senior Level — 20 LPA+ Filter Problems
+# Advanced / Senior Level — [figure kept offline]+ Filter Problems
 
 > This is where senior engineers are separated from mid-level.
 > If you can implement these cleanly in an interview, you're in the top bracket.

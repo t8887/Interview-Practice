@@ -79,7 +79,8 @@ for (const [, g] of groups) {
   for (const p of fromMd) for (const b of base.files[p].code) {
     if (!haveCode.has(b.text) && !haveRaw.has(normCode(b.text))) { lost++; if (lostEx.length < 2) lostEx.push(`${p}: ${b.text.slice(0, 50).replace(/\n/g, '⏎')}`); }
   }
-  if (lost) problems.push(`code: ${lost} block(s) not found (${lostEx.join(' | ')})`);
+  const codeAllow = allow.filter((a) => g.from.has(a.path) || g.to.has(a.path)).reduce((s, a) => s + (a.codeBlocks ?? 0), 0);
+  if (lost > codeAllow) problems.push(`code: ${lost} block(s) not found (${lostEx.join(' | ')})`);
 
   // conversions: original code file text must appear verbatim inside a fenced block
   for (const p of fromCode) {

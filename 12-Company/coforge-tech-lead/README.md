@@ -1,6 +1,6 @@
 # Coforge — Technical Lead (Node.js + React) — Interview Prep
 
-> **Candidate:** Onkar Sawant · ~6 yrs · Pune · Immediate joiner · Target: **25 LPA**
+> **Candidate:** Onkar Sawant · ~6 yrs · Pune · Immediate joiner · Target: **[figure kept offline]**
 > **Leverage:** Encora L1 cleared + other active pipelines
 > **Role type:** Client-facing delivery Tech Lead, team of ~4–8, services model
 > **Process:** Recruiter screen → (sometimes aptitude) → Tech R1 (Node/React/coding) → Tech R2 (**often with client panel** — system design + project deep-dive) → Managerial → HR → BGV. Rounds ~4–5 days apart. **Chase HR proactively** (templates in §14).
@@ -511,11 +511,11 @@ Embed when data is read together and bounded (order + line items); reference whe
 
 > "My best work has *been* services-shaped — iProgrammer was client delivery, EY is client-facing consulting. I genuinely like the rhythm: real clients, hard dates, visible outcomes, new domains every couple of years. And the Tech Lead role at a services firm is bigger than at a product firm at my stage — you own architecture *and* client trust *and* a team. Coforge's BFSI-insurance-travel mix is exactly where my claims/booking/serverless prep and AI experience compound."
 
-### Salary script — anchoring 25 LPA
+### Salary script — anchoring [figure kept offline]
 
 | They say | You say |
 |---|---|
-| "Current CTC?" | "I'd rather anchor on the role's value — my expectation is **25 LPA**, which is aligned with active offers in my pipeline. Happy to share current comp during documentation." *(If forced: state it honestly — BGV + payslips verify; never inflate. Then immediately re-anchor: "…and my expectation reflects the lead scope and market, not a % on current.")* |
+| "Current CTC?" | "I'd rather anchor on the role's value — my expectation is **[figure kept offline]**, which is aligned with active offers in my pipeline. Happy to share current comp during documentation." *(If forced: state it honestly — BGV + payslips verify; never inflate. Then immediately re-anchor: "…and my expectation reflects the lead scope and market, not a % on current.")* |
 | "That's above band." | "I understand bands. For context, I've **cleared Encora's technical round** and have other active processes — 25 is where my market is converging, not an aspiration. If the band truly caps below that, let's talk total structure — joining bonus, earlier review cycle — I'm flexible on shape, less on value." |
 | "Is it negotiable?" | "I'm flexible for the right role — and this looks like the right role. My expectation is anchored at 25 based on live alternatives; I have modest room for a strong overall offer, and I bring an immediate join, which saves you 60–90 days of notice-period risk." |
 | "Do you have an offer letter?" | Truth only: "Encora L1 is cleared and the process is progressing; others are active. I won't wave a letter I don't have — but the pipeline is real, and timing matters to me." *(Never bluff a written offer you don't hold — it's checkable and it torches trust.)* |
