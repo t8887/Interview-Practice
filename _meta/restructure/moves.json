@@ -468,5 +468,16 @@
   ],
   "to": [],
   "reason": "web PrepVerse removed"
+ },
+ {
+  "kind": "merge",
+  "from": [
+   "01-JavaScript/05-tricky-output-puzzles.md",
+   "01-JavaScript/06-answers.md"
+  ],
+  "to": [
+   "01-JavaScript/05-output-puzzles.md",
+   "01-JavaScript/06-coding-problems.md"
+  ]
  }
 ]
