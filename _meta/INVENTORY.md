@@ -1,10 +1,17 @@
+---
+title: Repository Inventory
+description: Structural audit only — no content-quality judgments here (that's /prep-analyze).
+tags: [meta, inventory]
+updated: 2026-08-19
+---
+
 # Repository Inventory
 
 Structural audit only — no content-quality judgments here (that's `/prep-analyze`). Generated 2026-08-19.
 
 ## Tree
 
-```
+```text
 Interview-Practice/
 ├── 01-JavaScript/              8 files · 19,890w  Closures, promises, polyfills, patterns, puzzles+answers, MNC Qs
 │   └── Practice/                2 code files       Scratch JS (1.js, debounce-throttle.js)
@@ -59,7 +66,7 @@ No empty or near-empty (<30 words) markdown files found.
 | # | Items | Evidence | Action |
 |---|---|---|---|
 | 1 | `design-patterns/` ≡ `14-Design-Patterns/` | `diff -rq` → **identical**, all 9 file pairs byte-for-byte, confirmed by matching word counts | Delete `design-patterns/` (root copy) |
-| 2 | `07-System-Design/in-depth/01-system-design-interview-prep.md` (6,980w / 704 lines) vs. `in-depth/` files 01–08 | Same topic ground as the other 8 in-depth files combined (4,885 lines across them); not re-diffed line-by-line here — confirm scope in `/prep-analyze` before converting | Likely convert to a linked index (verify first) |
+| 2 | `07-System-Design/05-deep-dives/README.md` (6,980w / 704 lines) vs. `in-depth/` files 01–08 | Same topic ground as the other 8 in-depth files combined (4,885 lines across them); not re-diffed line-by-line here — confirm scope in `/prep-analyze` before converting | Likely convert to a linked index (verify first) |
 | 3 | `01-JavaScript/02-advanced-senior-level.md` (LRU Cache, ~line 8+) vs. System-Design "classic problems" (LRU/Trie/URL-shortener territory) | Grep confirms LRU Cache section in `01-JavaScript/02` | Move to `16-DSA-Practice/` as machine-coding exercise |
 | 4 | `12-Company/{healthsystems,setu-health,teksystems-hsbc}/questions.json` — all exactly 407 lines | Diffed pairwise: **all three differ** (per-company content, not a duplicate) — flagged only because the identical line count looked suspicious | No action; false alarm, same template different content |
 
@@ -69,7 +76,7 @@ No empty or near-empty (<30 words) markdown files found.
 |---|---|---|---|
 | Kadane's, Floyd's cycle, binary-search variants, prefix sum, monotonic stack, backtracking template | `01-JavaScript/03-pattern-based-must-know.md` (2,260w) | `08-DSA/` (split into pattern files) | Pure DSA content — this is why 08-DSA "looks thinner than it is" per baseline analysis |
 | LRU Cache (doubly-linked-list + hashmap) | `01-JavaScript/02-advanced-senior-level.md` | `16-DSA-Practice/` (machine-coding exercise) | Confirmed via grep — LRU section present |
-| React Testing Library / Jest examples (`render`, `screen`, `fireEvent`, `@testing-library/react`) | `12-Company/citiustech-L1-interview-prep.md` (lines ~886–930+) | `04-React/08-testing.md` (new file) | Confirmed via grep |
+| React Testing Library / Jest examples (`render`, `screen`, `fireEvent`, `@testing-library/react`) | `12-Company/citiustech-l1/README.md` (lines ~886–930+) | `04-React/07-testing.md` (new file) | Confirmed via grep |
 | Company-specific negotiation numbers | `13-Salary-Negotiation/salary-negotiation-mastery.md` | Stays, but should not be git-tracked (see Privacy) | — |
 
 ## Markers (TODO/FIXME/WIP)
@@ -89,7 +96,7 @@ Paths and labels only — values themselves are not reproduced here.
 | `OnkarSawant-FullStack-Developer-5+Years.pdf` | Resume PDF at repo root | 🔴 **Yes** — `git ls-files` confirms it's tracked |
 | `13-Salary-Negotiation/salary-negotiation-mastery.md` | Personal negotiation playbook/figures | 🔴 **Yes** (not in untracked list) |
 | `12-Company/recro-cheq-nodejs-prep.md:1557` | Phone-number-shaped pattern | Yes (file is untracked, but staged for commit eventually) |
-| `12-Company/infosys-L2-interview-prep.md:4,39` | "candidate/applicant ID"-shaped text | Yes (untracked) |
+| `12-Company/infosys-l2/README.md:4,39` | "candidate/applicant ID"-shaped text | Yes (untracked) |
 | ~15 files across `06-SQL-MySQL-MongoDB/`, `12-Company/*` | ₹ / LPA / "salary" token hits | Mixed — mostly false positives (SQL salary-column examples in `06-SQL-MySQL-MongoDB/01,05`); the `12-Company/*` hits need a manual look |
 | 21 files repo-wide | Email-address-shaped strings | Mostly placeholder/example addresses in code snippets (`user@example.com`-style) — spot-check `12-Company/*` hits specifically |
 
@@ -99,7 +106,7 @@ Paths and labels only — values themselves are not reproduced here.
 
 Last commit: `02987bf` — 2026-06-08 ("added-redme-file"). Everything below is local-only, ~10.5 weeks of drift:
 
-```
+```text
  M 01-JavaScript/Practice/1.js
 ?? .claude/                                    (new — the 12 /prep-* command files + CLAUDE.md)
 ?? 01-JavaScript/Practice/debounce-throttle.js
@@ -124,9 +131,9 @@ That's **9 of 23** `12-Company` files/folders (EY-HDFC-Ergo-Apigee, HCLTech, IND
 ## Other structural findings
 
 - **Number-prefix collision:** `01-JavaScript/` has two files prefixed `05-` (`05-answers.md`, `05-tricky-output-puzzles.md`). Needs renumbering.
-- **`12-Company/INDEX.md` is stale:** references 15 files/paths but 4 real files aren't listed at all (`HCLTech_MERN_Interview_Prep.md`, `deloitte-cyber-1hour-cram.md`, `metron-security-doselect-prep.md`, `recro-cheq-nodejs-prep.md`), and one listed path is wrong (`teksystems-hsbc-nodejs-backend.md` should be `teksystems-hsbc/teksystems-hsbc-nodejs-backend.md`).
+- **`12-Company/README.md` is stale:** references 15 files/paths but 4 real files aren't listed at all (`HCLTech_MERN_Interview_Prep.md`, `deloitte-cyber-1hour-cram.md`, `metron-security-doselect-prep.md`, `recro-cheq-nodejs-prep.md`), and one listed path is wrong (`teksystems-hsbc-nodejs-backend.md` should be `teksystems-hsbc/teksystems-hsbc-nodejs-backend.md`).
 - **README.md structure diagram is accurate** — all 15 numbered top-level folders it lists exist and match; it does not (and should not) mention `design-patterns/` or the not-yet-created 16–22 scaffolding folders.
-- **`08-DSA/` "75 problems" claim** (README.md, TRACKING.md): no `16-DSA-Practice/LOG.md` exists yet to substantiate this — it describes topics *listed* in notes, not problems *solved*. Flagged for correction once a real solve-log exists.
+- **`08-DSA/` "75 problems" claim** (README.md, TRACKING.md): no `16-DSA-Practice/LOG.md` exists yet to substantiate this — it describes topics _listed_ in notes, not problems _solved_. Flagged for correction once a real solve-log exists.
 - **`TRACKING.md`** (4,034w): per baseline analysis, describes a 30-day sprint that has since expired and references folder names that have since been renumbered. Candidate for the `/prep-restructure` rewrite into a rolling weekly template.
 - **`11-AI-Risk-Assistant-Project/`** is README-only — no code artifact backing the EY Risk.ai story anchor named in `CLAUDE.md`.
 
@@ -135,10 +142,11 @@ That's **9 of 23** `12-Company` files/folders (EY-HDFC-Ergo-Apigee, HCLTech, IND
 **Stats:** 100 markdown content files queued for analysis · 3 code scratch files · 3 company `questions.json` files · 1 tracked PDF · 2 folders are exact duplicates of each other.
 
 **Top 5 structural problems:**
+
 1. `design-patterns/` is a byte-identical duplicate of `14-Design-Patterns/` — pure dead weight.
 2. Resume PDF and the salary-negotiation file are tracked in git with no `.gitignore` protection.
 3. `12-Company/` (205K words, 23 files) is 37%+ of the repo and 9 of those entries only exist locally — GitHub is stale specifically where churn is highest.
 4. Real DSA content (patterns, LRU cache) is misfiled under `01-JavaScript/`, making `08-DSA/` look thinner than it is.
-5. `12-Company/INDEX.md` and the "75 problems" claim are both out of sync with what actually exists in the repo.
+5. `12-Company/README.md` and the "75 problems" claim are both out of sync with what actually exists in the repo.
 
 **Next command:** `/prep-analyze 8` (starts with `08-DSA/`, 11 files queued first).

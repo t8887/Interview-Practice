@@ -1,9 +1,22 @@
+---
+title: MySQL & MongoDB — EXPLAIN Plans, Query Optimization & Performance Tuning
+description: 'EXPLAIN (below) only makes sense once you know what it''s showing you a snapshot of — the path your query actually takes before a single row comes back:'
+tags: [sql-mysql-mongodb, explain, performance, tuning]
+level: intermediate
+status: draft
+updated: 2026-12-15
+---
+
 # MySQL & MongoDB — EXPLAIN Plans, Query Optimization & Performance Tuning
 
 `EXPLAIN` (below) only makes sense once you know what it's showing you a snapshot of — the path your query actually takes before a single row comes back:
 
+_Figure: MySQL & MongoDB — EXPLAIN Plans, Query Optimization & Performance Tuni._
+
 ```mermaid
 flowchart LR
+    accTitle: MySQL & MongoDB — EXPLAIN Plans, Query Optimization & Performance Tuni
+    accDescr: Diagram of mysql & mongodb — explain plans, query optimization & performance tuni.
     C["Client sends SQL"] --> P["Parser — syntax + validity"]
     P --> O["Optimizer — chooses an execution plan"]
     O --> EP["Execution Plan — this is what EXPLAIN shows you"]
@@ -14,6 +27,7 @@ flowchart LR
 `EXPLAIN` doesn't run your query differently — it asks the optimizer to show its homework: which indexes it considered, which one it picked, and in what order it plans to touch the tables. Reading the table below is reading that decision.
 
 ## MySQL EXPLAIN Deep Dive
+
 ```sql
 EXPLAIN SELECT u.name, COUNT(o.id) AS order_count
 FROM users u
@@ -40,7 +54,8 @@ LIMIT 10;
 | `Extra` | Additional info | Watch for filesort/temporary |
 
 ### Access Types (Best to Worst)
-```
+
+```text
 const      → Primary key lookup: WHERE id = 1
 eq_ref     → JOIN with unique/PK index: JOIN ON users.id = orders.user_id
 ref        → Non-unique index lookup: WHERE status = 'active'
@@ -50,7 +65,8 @@ ALL        → Full table scan (worst — no useful index)
 ```
 
 ### Dangerous `Extra` Values
-```
+
+```text
 Using filesort      → Sorting without index — add index on ORDER BY columns
 Using temporary     → GROUP BY/DISTINCT needs temp table — restructure or index
 Using where         → Filtering after fetch (normal, but check 'rows')
@@ -84,6 +100,7 @@ CREATE INDEX idx_orders_status_userid ON orders(status, user_id);
 ```
 
 ## MySQL Query Optimization Tips
+
 ```sql
 -- 1. Avoid SELECT * — fetch only needed columns
 SELECT name, email FROM users WHERE id = 5;
@@ -113,7 +130,8 @@ SELECT * FROM huge_table WHERE status = 'active' ORDER BY id DESC LIMIT 100;
 ```
 
 ## MongoDB explain()
-```javascript
+
+```js
 db.orders.find({ userId: "u1", status: "pending" }).explain("executionStats");
 
 // Key metrics:
@@ -128,7 +146,8 @@ db.orders.find({ userId: "u1", status: "pending" }).explain("executionStats");
 ```
 
 ### MongoDB Profiler
-```javascript
+
+```js
 // Enable slow query logging
 db.setProfilingLevel(1, { slowms: 100 }); // Log queries >100ms
 
@@ -142,7 +161,8 @@ db.setProfilingLevel(0);
 ## Connection Pooling (Node.js)
 
 ### MySQL
-```javascript
+
+```js
 const mysql = require('mysql2/promise');
 const pool = mysql.createPool({
     host: 'localhost',
@@ -160,7 +180,8 @@ const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [userId]);
 ```
 
 ### MongoDB (Mongoose)
-```javascript
+
+```js
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost/app', {
     maxPoolSize: 10,         // default: 100
@@ -171,27 +192,28 @@ mongoose.connect('mongodb://localhost/app', {
 ```
 
 ## Redis Caching Layer
-```javascript
+
+```js
 const Redis = require('ioredis');
 const redis = new Redis();
 
 // Cache-aside pattern
 async function getUser(userId) {
     const cacheKey = `user:${userId}`;
-    
+
     // Check cache first
     const cached = await redis.get(cacheKey);
     if (cached) return JSON.parse(cached);
-    
+
     // Cache miss — query DB
     const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [userId]);
     const user = rows[0];
-    
+
     // Store in cache with TTL (1 hour)
     if (user) {
         await redis.setex(cacheKey, 3600, JSON.stringify(user));
     }
-    
+
     return user;
 }
 
@@ -204,14 +226,45 @@ async function updateUser(userId, data) {
 
 ## Interview Questions
 
-**Q: How do you optimize a slow SQL query?**
-> 1. Run EXPLAIN to identify the bottleneck. 2. Check for full table scans (type=ALL) → add index. 3. Look for filesort/temporary → add covering index. 4. Rewrite subqueries as JOINs. 5. Avoid functions on indexed columns. 6. Reduce SELECT * to specific columns. 7. Consider pagination.
+### Q1. How do you optimize a slow SQL query?
 
-**Q: What's a covering index?**
-> An index that contains all columns needed by the query — the DB can answer from the index alone without looking up the table row. EXPLAIN shows "Using index" in Extra. Fastest possible query execution.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you handle slow MongoDB queries?**
-> 1. Use explain("executionStats") to check COLLSCAN vs IXSCAN. 2. Create appropriate indexes (compound for multi-field queries). 3. Use projection to limit returned fields. 4. Switch from skip() to cursor pagination. 5. Check document size — large embedded arrays slow reads.
+1. Run EXPLAIN to identify the bottleneck. 2. Check for full table scans (type=ALL) → add index. 3. Look for filesort/temporary → add covering index. 4. Rewrite subqueries as JOINs. 5. Avoid functions on indexed columns. 6. Reduce SELECT * to specific columns. 7. Consider pagination.
 
-**Q: What is connection pooling and why is it important?**
-> Reusing a pool of database connections instead of creating/destroying per request. Creating a TCP+handshake+auth connection is expensive (~50-100ms). Pool maintains open connections, lends them to requests, and reclaims after use. Essential for Node.js apps handling hundreds of concurrent requests.
+</details>
+
+### Q2. What's a covering index?
+
+<details>
+<summary>Answer</summary>
+
+An index that contains all columns needed by the query — the DB can answer from the index alone without looking up the table row. EXPLAIN shows "Using index" in Extra. Fastest possible query execution.
+
+</details>
+
+### Q3. How do you handle slow MongoDB queries?
+
+<details>
+<summary>Answer</summary>
+
+1. Use explain("executionStats") to check COLLSCAN vs IXSCAN. 2. Create appropriate indexes (compound for multi-field queries). 3. Use projection to limit returned fields. 4. Switch from skip() to cursor pagination. 5. Check document size — large embedded arrays slow reads.
+
+</details>
+
+### Q4. What is connection pooling and why is it important?
+
+<details>
+<summary>Answer</summary>
+
+Reusing a pool of database connections instead of creating/destroying per request. Creating a TCP+handshake+auth connection is expensive (~50-100ms). Pool maintains open connections, lends them to requests, and reclaims after use. Essential for Node.js apps handling hundreds of concurrent requests.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./03-mongodb-schema-aggregation.md) · [Folder index](./README.md) · [Next →](./05-mnc-frequently-asked.md)
+
+<!-- nav:end -->

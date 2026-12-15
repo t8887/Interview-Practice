@@ -1,10 +1,19 @@
+---
+title: Backtracking
+description: 'Pattern: Choose → Explore → Un-choose.'
+tags: [dsa, backtracking]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Backtracking
 
 > Migrated from `01-JavaScript/03-pattern-based-must-know.md` §6 during `/prep-restructure` (2026-08-19) — pure DSA content misfiled under `01-JavaScript/`. Content unchanged from the source.
 
 **Pattern: Choose → Explore → Un-choose.**
 
-```javascript
+```js
 // TEMPLATE
 function backtrack(result, current, choices, startIndex) {
     // Base case: valid solution found
@@ -117,6 +126,7 @@ function exist(board, word) {
 ```
 
 **Backtracking applies to:**
+
 - Subsets / Combinations / Permutations
 - N-Queens
 - Sudoku Solver
@@ -125,9 +135,19 @@ function exist(board, word) {
 - Generate Parentheses
 
 ## Related
-[`08-graphs.md`](./08-graphs.md) (DFS is backtracking's graph-shaped cousin) · [`18-greedy.md`](./18-greedy.md) — backtracking is often the "exhaustive" fallback greedy is trying to avoid; a useful contrast once both files exist.
+
+[`08-graphs.md`](./08-graphs.md) (DFS is backtracking's graph-shaped cousin) · `18-greedy.md` (planned) — backtracking is often the "exhaustive" fallback greedy is trying to avoid; a useful contrast once both files exist.
 
 ## Exercises
+
 1. Solve N-Queens (LC 51) using this file's own template shape — named in the "applies to" list, not yet worked here.
 2. Solve Palindrome Partitioning (LC 131), then explain in one sentence why it's a backtracking problem and not a DP-only one (hint: the two aren't mutually exclusive — memoize the palindrome-check sub-problem).
 3. Rewrite `permute` to avoid the `slice()`-based array copying on every call (an easy-to-miss O(n) cost per recursive step) using a swap-based in-place approach instead.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./13-monotonic-stack.md) · [Folder index](./README.md) · [Next →](./15-binary-search-variants.md)
+
+<!-- nav:end -->

@@ -1,17 +1,27 @@
+---
+title: React Patterns & Interview Questions — Comprehensive
+description: Notes on React Patterns & Interview Questions — Comprehensive.
+tags: [react, patterns, questions]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # React Patterns & Interview Questions — Comprehensive
 
 ## Controlled vs Uncontrolled Components
+
 ```jsx
 // CONTROLLED — React state is the source of truth
 function ControlledForm() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    
+
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log({ email, password }); // Values always available
     };
-    
+
     return (
         <form onSubmit={handleSubmit}>
             <input value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -25,7 +35,7 @@ function ControlledForm() {
 function UncontrolledForm() {
     const emailRef = useRef();
     const passwordRef = useRef();
-    
+
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log({
@@ -33,7 +43,7 @@ function UncontrolledForm() {
             password: passwordRef.current.value
         });
     };
-    
+
     return (
         <form onSubmit={handleSubmit}>
             <input ref={emailRef} defaultValue="" />
@@ -54,6 +64,7 @@ function UncontrolledForm() {
 | When to use | Most cases | File inputs, simple forms, performance-critical |
 
 ## Higher-Order Components (HOC)
+
 ```jsx
 // Legacy pattern — still appears in interviews
 function withAuth(WrappedComponent) {
@@ -68,17 +79,18 @@ const ProtectedDashboard = withAuth(Dashboard);
 ```
 
 ## Render Props Pattern
+
 ```jsx
 // Sharing logic via a prop that is a function
 function MouseTracker({ render }) {
     const [pos, setPos] = useState({ x: 0, y: 0 });
-    
+
     useEffect(() => {
         const handleMove = (e) => setPos({ x: e.clientX, y: e.clientY });
         window.addEventListener('mousemove', handleMove);
         return () => window.removeEventListener('mousemove', handleMove);
     }, []);
-    
+
     return render(pos);
 }
 
@@ -98,6 +110,7 @@ function useMousePosition() {
 ```
 
 ## Compound Components Pattern
+
 ```jsx
 // Parent manages shared state, children consume via context
 const TabsContext = createContext();
@@ -135,19 +148,20 @@ Tabs.Panel = function Panel({ id, children }) {
 ```
 
 ## Error Boundaries
+
 ```jsx
 class ErrorBoundary extends React.Component {
     state = { hasError: false, error: null };
-    
+
     static getDerivedStateFromError(error) {
         return { hasError: true, error };
     }
-    
+
     componentDidCatch(error, info) {
         console.error('Error caught:', error, info.componentStack);
         // Send to error tracking service
     }
-    
+
     render() {
         if (this.state.hasError) {
             return this.props.fallback || <h1>Something went wrong.</h1>;
@@ -169,6 +183,7 @@ class ErrorBoundary extends React.Component {
 ```
 
 ## Portals
+
 ```jsx
 import { createPortal } from 'react-dom';
 
@@ -186,6 +201,7 @@ function Modal({ children, onClose }) {
 ```
 
 ## Custom Hooks (Common Patterns)
+
 ```jsx
 // useDebounce
 function useDebounce(value, delay = 300) {
@@ -205,11 +221,11 @@ function useLocalStorage(key, initialValue) {
             return item ? JSON.parse(item) : initialValue;
         } catch { return initialValue; }
     });
-    
+
     useEffect(() => {
         localStorage.setItem(key, JSON.stringify(value));
     }, [key, value]);
-    
+
     return [value, setValue];
 }
 
@@ -230,20 +246,20 @@ function useFetch(url) {
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
-    
+
     useEffect(() => {
         const controller = new AbortController();
         setLoading(true);
-        
+
         fetch(url, { signal: controller.signal })
             .then(r => r.json())
             .then(setData)
             .catch(e => { if (e.name !== 'AbortError') setError(e); })
             .finally(() => setLoading(false));
-        
+
         return () => controller.abort();
     }, [url]);
-    
+
     return { data, error, loading };
 }
 ```
@@ -261,42 +277,117 @@ function useFetch(url) {
 
 ## Top Interview Questions & Answers
 
-**Q: What is the Virtual DOM and why does React use it?**
-> A JS object tree mirroring the real DOM. React diffs the new VDOM against the previous, computes minimal changes, and batch-applies them to the real DOM. This is faster than directly manipulating the DOM for complex UIs.
+### Q1. What is the Virtual DOM and why does React use it?
 
-**Q: Explain React's reconciliation algorithm.**
-> (1) Different element types → unmount old tree, mount new. (2) Same element type → update props, recurse children. (3) Lists use `key` to match old/new items — stable keys prevent unnecessary unmounts.
+<details>
+<summary>Answer</summary>
 
-**Q: What happens when you call setState?**
-> React enqueues a state update, schedules a re-render. In React 18, updates are batched (even in async/timeouts). On re-render, component function runs again with new state, new VDOM is diffed, and real DOM is patched.
+A JS object tree mirroring the real DOM. React diffs the new VDOM against the previous, computes minimal changes, and batch-applies them to the real DOM. This is faster than directly manipulating the DOM for complex UIs.
 
-**Q: Explain useEffect cleanup.**
-> The function returned from useEffect runs: (1) before the effect re-runs (when deps change), and (2) when the component unmounts. Used for: removing event listeners, clearing timers, aborting fetch requests, unsubscribing.
+</details>
 
-**Q: What are React keys and why are they important?**
-> Keys help React identify which list items changed/moved/removed. Without keys (or with index keys), React may re-use DOM nodes incorrectly — causing state bugs (e.g., input values appearing in wrong items). Use stable unique IDs.
+### Q2. Explain React's reconciliation algorithm
 
-**Q: How to prevent unnecessary re-renders?**
-> (1) React.memo for pure components. (2) useMemo/useCallback to stabilize props. (3) Split contexts to reduce consumer re-renders. (4) Move state closer to where it's used. (5) Virtualize long lists. (6) Code-split heavy routes.
+<details>
+<summary>Answer</summary>
 
-**Q: What is a React Portal? Use case?**
-> Renders children into a different DOM node outside the parent hierarchy, but events still bubble through the React tree. Used for: modals, tooltips, dropdowns that need to escape overflow:hidden or z-index stacking.
+(1) Different element types → unmount old tree, mount new. (2) Same element type → update props, recurse children. (3) Lists use `key` to match old/new items — stable keys prevent unnecessary unmounts.
 
-**Q: Controlled vs Uncontrolled — which is better?**
-> Controlled is the React way — state is predictable, enables validation, conditional rendering. Uncontrolled is simpler for file inputs or when you only need value on submit. Most forms should be controlled (or use React Hook Form which uses uncontrolled internally for performance).
+</details>
 
-**Q: How do you handle errors in React?**
-> (1) Error Boundaries (class components with getDerivedStateFromError) for rendering errors. (2) try/catch in event handlers and async code. (3) Global error handler for uncaught promises. Error boundaries don't catch event handler or async errors.
+### Q3. What happens when you call setState?
 
-**Q: What's the difference between useEffect and useLayoutEffect?**
-> useEffect fires asynchronously after paint — good for data fetching, subscriptions. useLayoutEffect fires synchronously after DOM mutations but before paint — good for measuring DOM (tooltips, animations) or preventing visual flicker.
+<details>
+<summary>Answer</summary>
 
-**Q: How does React handle forms at scale?**
-> React Hook Form (useForm) — uncontrolled internally for performance, validates on blur/submit, minimal re-renders. Alternative: Formik (controlled). For very complex forms, combine with Zod/Yup for schema validation.
+React enqueues a state update, schedules a re-render. In React 18, updates are batched (even in async/timeouts). On re-render, component function runs again with new state, new VDOM is diffed, and real DOM is patched.
+
+</details>
+
+### Q4. Explain useEffect cleanup
+
+<details>
+<summary>Answer</summary>
+
+The function returned from useEffect runs: (1) before the effect re-runs (when deps change), and (2) when the component unmounts. Used for: removing event listeners, clearing timers, aborting fetch requests, unsubscribing.
+
+</details>
+
+### Q5. What are React keys and why are they important?
+
+<details>
+<summary>Answer</summary>
+
+Keys help React identify which list items changed/moved/removed. Without keys (or with index keys), React may re-use DOM nodes incorrectly — causing state bugs (e.g., input values appearing in wrong items). Use stable unique IDs.
+
+</details>
+
+### Q6. How to prevent unnecessary re-renders?
+
+<details>
+<summary>Answer</summary>
+
+(1) React.memo for pure components. (2) useMemo/useCallback to stabilize props. (3) Split contexts to reduce consumer re-renders. (4) Move state closer to where it's used. (5) Virtualize long lists. (6) Code-split heavy routes.
+
+</details>
+
+### Q7. What is a React Portal? Use case?
+
+<details>
+<summary>Answer</summary>
+
+Renders children into a different DOM node outside the parent hierarchy, but events still bubble through the React tree. Used for: modals, tooltips, dropdowns that need to escape overflow:hidden or z-index stacking.
+
+</details>
+
+### Q8. Controlled vs Uncontrolled — which is better?
+
+<details>
+<summary>Answer</summary>
+
+Controlled is the React way — state is predictable, enables validation, conditional rendering. Uncontrolled is simpler for file inputs or when you only need value on submit. Most forms should be controlled (or use React Hook Form which uses uncontrolled internally for performance).
+
+</details>
+
+### Q9. How do you handle errors in React?
+
+<details>
+<summary>Answer</summary>
+
+(1) Error Boundaries (class components with getDerivedStateFromError) for rendering errors. (2) try/catch in event handlers and async code. (3) Global error handler for uncaught promises. Error boundaries don't catch event handler or async errors.
+
+</details>
+
+### Q10. What's the difference between useEffect and useLayoutEffect?
+
+<details>
+<summary>Answer</summary>
+
+useEffect fires asynchronously after paint — good for data fetching, subscriptions. useLayoutEffect fires synchronously after DOM mutations but before paint — good for measuring DOM (tooltips, animations) or preventing visual flicker.
+
+</details>
+
+### Q11. How does React handle forms at scale?
+
+<details>
+<summary>Answer</summary>
+
+React Hook Form (useForm) — uncontrolled internally for performance, validates on blur/submit, minimal re-renders. Alternative: Formik (controlled). For very complex forms, combine with Zod/Yup for schema validation.
+
+</details>
 
 ## Practice Problems
+
 1. Build a custom `useForm` hook that handles validation
 2. Create a reusable Modal component using Portals
 3. Implement infinite scroll using Intersection Observer + React Query
 4. Build a compound Tab component with keyboard navigation
 5. Create a theme switcher with Context + localStorage persistence
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-state-management.md) · [Folder index](./README.md) · [Next →](./06-mnc-frequently-asked.md)
+
+<!-- nav:end -->

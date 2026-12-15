@@ -1,0 +1,12 @@
+{
+  // VS Code offers to install these when the folder is opened.
+  // IMPORTANT: install them in the *WSL* window (Remote-WSL), not the
+  // Windows one — SQLTools connects from wherever it runs, and MySQL
+  // lives inside WSL. See 06-SQL-MySQL-MongoDB/playground/README.md §9.
+  "recommendations": [
+    "ms-vscode-remote.remote-wsl",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-mysql",
+    "inferrinizzard.prettier-sql-vscode"
+  ]
+}

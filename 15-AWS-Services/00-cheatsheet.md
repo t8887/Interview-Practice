@@ -1,3 +1,12 @@
+---
+title: AWS Services — Rapid-Fire Cheatsheet
+description: Notes on AWS Services — Rapid-Fire Cheatsheet.
+tags: [aws-services, cheatsheet]
+level: intermediate
+status: draft
+updated: 2026-06-08
+---
+
 # AWS Services — Rapid-Fire Cheatsheet
 
 | Service | One-liner | Reach for it when… |
@@ -37,3 +46,11 @@
 | **Athena** | Serverless SQL queries over S3 data | Ad-hoc analytics on data lake without loading into a DB |
 | **OpenSearch** | Managed Elasticsearch/OpenSearch cluster | Full-text search, log analytics |
 | **Glue** | Serverless ETL + data catalog | Transforming and cataloging data for analytics pipelines |
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./01-compute.md)
+
+<!-- nav:end -->

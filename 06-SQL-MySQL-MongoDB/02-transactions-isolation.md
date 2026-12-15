@@ -1,6 +1,16 @@
+---
+title: SQL — Transactions, Isolation Levels & Locking
+description: Notes on SQL — Transactions, Isolation Levels & Locking.
+tags: [sql-mysql-mongodb, transactions, isolation]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # SQL — Transactions, Isolation Levels & Locking
 
 ## ACID Properties
+
 | Property | Meaning | Example |
 |---|---|---|
 | **Atomicity** | All or nothing | Transfer: debit + credit both succeed or both rollback |
@@ -9,6 +19,7 @@
 | **Durability** | Committed data survives crashes | Written to disk / WAL before confirming |
 
 ## Transaction Basics
+
 ```sql
 START TRANSACTION;
 
@@ -24,6 +35,7 @@ COMMIT;
 ```
 
 ### Savepoints
+
 ```sql
 START TRANSACTION;
 
@@ -42,7 +54,8 @@ COMMIT;
 ## Isolation Levels (MySQL InnoDB)
 
 ### Read Phenomena
-```
+
+```text
 Dirty Read:        Reading uncommitted data from another transaction
 Non-Repeatable Read: Same query returns different values (row updated between reads)
 Phantom Read:      Same query returns different set of rows (rows added/deleted)
@@ -58,6 +71,7 @@ Phantom Read:      Same query returns different set of rows (rows added/deleted)
 *InnoDB's REPEATABLE READ prevents phantoms via gap locking in most cases.
 
 ### Setting Isolation Level
+
 ```sql
 -- Session level
 SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
@@ -72,6 +86,7 @@ SELECT @@transaction_isolation;
 ## Locking in MySQL
 
 ### Row-Level Locks
+
 ```sql
 -- Shared lock (SELECT ... FOR SHARE) — others can read, can't write
 SELECT * FROM products WHERE id = 1 FOR SHARE;
@@ -105,6 +120,7 @@ WHERE id = 1 AND version = 5;
 ```
 
 ### Deadlock Example & Prevention
+
 ```sql
 -- Transaction 1:
 UPDATE accounts SET balance = balance - 100 WHERE id = 1; -- Locks row 1
@@ -124,28 +140,29 @@ COMMIT;
 ```
 
 ## Node.js Transaction Pattern
-```javascript
+
+```js
 const mysql = require('mysql2/promise');
 
 async function transferFunds(fromId, toId, amount) {
     const conn = await pool.getConnection();
     try {
         await conn.beginTransaction();
-        
+
         // Lock both rows in consistent order
         const [rows] = await conn.query(
             'SELECT id, balance FROM accounts WHERE id IN (?, ?) ORDER BY id FOR UPDATE',
             [Math.min(fromId, toId), Math.max(fromId, toId)]
         );
-        
+
         const from = rows.find(r => r.id === fromId);
         if (from.balance < amount) {
             throw new Error('Insufficient funds');
         }
-        
+
         await conn.query('UPDATE accounts SET balance = balance - ? WHERE id = ?', [amount, fromId]);
         await conn.query('UPDATE accounts SET balance = balance + ? WHERE id = ?', [amount, toId]);
-        
+
         await conn.commit();
         return { success: true };
     } catch (err) {
@@ -167,6 +184,7 @@ async function transferFunds(fromId, toId, amount) {
 | BCNF | Every determinant is a candidate key | Rare edge cases of 3NF violations |
 
 ### When to Denormalize
+
 - Read-heavy dashboards / reports (pre-computed aggregates)
 - High-traffic queries joining many tables
 - Caching layer (materialized view, summary table)
@@ -174,14 +192,45 @@ async function transferFunds(fromId, toId, amount) {
 
 ## Interview Questions
 
-**Q: Explain ACID with a real-world example.**
-> Bank transfer: Debit $500 from A, credit $500 to B. Atomicity — both happen or neither. Consistency — total money unchanged. Isolation — concurrent transfer on A doesn't cause race condition. Durability — committed transfer survives server crash.
+### Q1. Explain ACID with a real-world example
 
-**Q: READ COMMITTED vs REPEATABLE READ?**
-> READ COMMITTED sees latest committed data on each query (non-repeatable reads possible). REPEATABLE READ sees a snapshot from the transaction start (consistent reads throughout). MySQL defaults to REPEATABLE READ.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you prevent lost updates?**
-> Pessimistic locking (SELECT FOR UPDATE) or optimistic locking (version column). Pessimistic is safer but reduces concurrency. Optimistic is better for low-contention scenarios.
+Bank transfer: Debit $500 from A, credit $500 to B. Atomicity — both happen or neither. Consistency — total money unchanged. Isolation — concurrent transfer on A doesn't cause race condition. Durability — committed transfer survives server crash.
 
-**Q: What is a deadlock and how to avoid it?**
-> Two transactions each holding a lock the other needs. Avoid by: (1) accessing rows in consistent order, (2) keeping transactions short, (3) using lower isolation levels when safe, (4) indexing to reduce lock scope.
+</details>
+
+### Q2. READ COMMITTED vs REPEATABLE READ?
+
+<details>
+<summary>Answer</summary>
+
+READ COMMITTED sees latest committed data on each query (non-repeatable reads possible). REPEATABLE READ sees a snapshot from the transaction start (consistent reads throughout). MySQL defaults to REPEATABLE READ.
+
+</details>
+
+### Q3. How do you prevent lost updates?
+
+<details>
+<summary>Answer</summary>
+
+Pessimistic locking (SELECT FOR UPDATE) or optimistic locking (version column). Pessimistic is safer but reduces concurrency. Optimistic is better for low-contention scenarios.
+
+</details>
+
+### Q4. What is a deadlock and how to avoid it?
+
+<details>
+<summary>Answer</summary>
+
+Two transactions each holding a lock the other needs. Avoid by: (1) accessing rows in consistent order, (2) keeping transactions short, (3) using lower isolation levels when safe, (4) indexing to reduce lock scope.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-joins-indexing.md) · [Folder index](./README.md) · [Next →](./03-mongodb-schema-aggregation.md)
+
+<!-- nav:end -->

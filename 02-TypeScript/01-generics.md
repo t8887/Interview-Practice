@@ -1,9 +1,19 @@
+---
+title: TypeScript Generics — Deep Dive
+description: Notes on TypeScript Generics — Deep Dive.
+tags: [typescript, generics]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # TypeScript Generics — Deep Dive
 
 ## What Are Generics?
+
 Generics let you write reusable code that works with any type while keeping type safety.
 
-```typescript
+```ts
 // Without generics — loses type information
 function identity(arg: any): any { return arg; }
 
@@ -17,7 +27,8 @@ const str = identity("hello");        // T inferred as string
 ## Generic Functions
 
 ### Basic Examples
-```typescript
+
+```ts
 function firstElement<T>(arr: T[]): T | undefined {
     return arr[0];
 }
@@ -35,7 +46,8 @@ const p = pair("hello", 42); // [string, number]
 ```
 
 ### Constrained Generics
-```typescript
+
+```ts
 // T must have a .length property
 function longest<T extends { length: number }>(a: T, b: T): T {
     return a.length >= b.length ? a : b;
@@ -56,7 +68,8 @@ getProperty(user, "foo");  // Error! "foo" is not a key of user
 ```
 
 ## Generic Interfaces & Types
-```typescript
+
+```ts
 // Generic interface
 interface ApiResponse<T> {
     data: T;
@@ -69,7 +82,7 @@ type UserResponse = ApiResponse<User>;
 type UsersResponse = ApiResponse<User[]>;
 
 // Generic type alias
-type Result<T, E = Error> = 
+type Result<T, E = Error> =
     | { success: true; data: T }
     | { success: false; error: E };
 
@@ -80,10 +93,11 @@ function divide(a: number, b: number): Result<number, string> {
 ```
 
 ## Generic Classes
-```typescript
+
+```ts
 class Stack<T> {
     private items: T[] = [];
-    
+
     push(item: T): void { this.items.push(item); }
     pop(): T | undefined { return this.items.pop(); }
     peek(): T | undefined { return this.items[this.items.length - 1]; }
@@ -97,20 +111,20 @@ numStack.push("hello"); // Error! Expected number
 // Generic repository pattern
 class Repository<T extends { id: string }> {
     private items = new Map<string, T>();
-    
+
     create(item: T): T {
         this.items.set(item.id, item);
         return item;
     }
-    
+
     findById(id: string): T | undefined {
         return this.items.get(id);
     }
-    
+
     findAll(): T[] {
         return [...this.items.values()];
     }
-    
+
     delete(id: string): boolean {
         return this.items.delete(id);
     }
@@ -120,7 +134,8 @@ class Repository<T extends { id: string }> {
 ## Advanced Generic Patterns
 
 ### Conditional Types with Generics
-```typescript
+
+```ts
 type IsArray<T> = T extends any[] ? "array" : "not array";
 
 type A = IsArray<string[]>;  // "array"
@@ -133,7 +148,8 @@ type X = Awaited<Promise<Promise<string>>>; // string
 ```
 
 ### Generic Constraints with keyof
-```typescript
+
+```ts
 function pick<T, K extends keyof T>(obj: T, keys: K[]): Pick<T, K> {
     const result = {} as Pick<T, K>;
     for (const key of keys) {
@@ -147,7 +163,8 @@ const picked = pick(user, ["name", "email"]); // { name: string; email: string }
 ```
 
 ### Mapped Types with Generics
-```typescript
+
+```ts
 type Readonly<T> = { readonly [K in keyof T]: T[K] };
 type Partial<T> = { [K in keyof T]?: T[K] };
 type Required<T> = { [K in keyof T]-?: T[K] };
@@ -160,7 +177,8 @@ type CreateUserDTO = PartialBy<User, 'id'>; // id becomes optional
 ```
 
 ### Generic Factory Pattern
-```typescript
+
+```ts
 function createFactory<T>(constructor: new (...args: any[]) => T) {
     return (...args: ConstructorParameters<typeof constructor>) => new constructor(...args);
 }
@@ -175,11 +193,36 @@ const user = createUser("Tyson", 25); // UserEntity
 
 ## Interview Questions
 
-**Q: What's the difference between `any` and generics?**
-> `any` disables type checking entirely — you lose all safety. Generics preserve type information through the function call. `identity<number>(42)` returns `number`, not `any`.
+### Q1. What's the difference between `any` and generics?
 
-**Q: When would you use a generic constraint?**
-> When your generic function needs to access specific properties of the type parameter. Example: `<T extends { id: string }>` ensures T has an id field you can safely access.
+<details>
+<summary>Answer</summary>
 
-**Q: How are generics implemented at runtime?**
-> They aren't — generics are erased during compilation. They exist only at the type level. At runtime, `Array<number>` is just `Array`. This is called type erasure.
+`any` disables type checking entirely — you lose all safety. Generics preserve type information through the function call. `identity<number>(42)` returns `number`, not `any`.
+
+</details>
+
+### Q2. When would you use a generic constraint?
+
+<details>
+<summary>Answer</summary>
+
+When your generic function needs to access specific properties of the type parameter. Example: `<T extends { id: string }>` ensures T has an id field you can safely access.
+
+</details>
+
+### Q3. How are generics implemented at runtime?
+
+<details>
+<summary>Answer</summary>
+
+They aren't — generics are erased during compilation. They exist only at the type level. At runtime, `Array<number>` is just `Array`. This is called type erasure.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-utility-types.md)
+
+<!-- nav:end -->

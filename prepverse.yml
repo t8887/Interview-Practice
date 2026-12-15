@@ -1,0 +1,39 @@
+# PrepVerse content manifest, read by the PrepVerse Android app on every sync.
+# Order here = order in the app. "private: true" hides a folder from widgets and notifications
+# and lets the app's Private switch hide it. Content rules: _meta/STYLE-GUIDE.md
+version: 2
+standard: _meta/STYLE-GUIDE.md
+home: README.md
+folders:
+  - { path: 01-JavaScript, title: "JavaScript" }
+  - { path: 02-TypeScript, title: "TypeScript" }
+  - { path: 03-NodeJS, title: "Node.js" }
+  - { path: 04-React, title: "React" }
+  - { path: 05-Redux, title: "Redux" }
+  - { path: 06-SQL-MySQL-MongoDB, title: "Databases", private: true }
+  - { path: 07-System-Design, title: "System Design" }
+  - { path: 08-DSA, title: "DSA" }
+  - { path: 09-Agentic-AI, title: "Agentic AI" }
+  - { path: 10-Interview-Prep, title: "Behavioral & Managerial" }
+  - { path: 11-AI-Risk-Assistant-Project, title: "AI Risk Project" }
+  - { path: 12-Company, title: "Company Prep", private: true }
+  - { path: 14-Design-Patterns, title: "Design Patterns" }
+  - { path: 15-AWS-Services, title: "AWS" }
+  - { path: 16-DSA-Practice, title: "DSA Practice", private: true }
+  - { path: 17-CS-Fundamentals, title: "CS Fundamentals" }
+  - { path: 18-LLD-Machine-Coding, title: "LLD & Machine Coding" }
+  - { path: 19-Distributed-Systems, title: "Distributed Systems" }
+  - { path: 20-Redis-OpenSearch, title: "Redis & OpenSearch" }
+  - { path: 21-Mock-Interviews, title: "Mock Interviews", private: true }
+  - { path: 22-Revision, title: "Revision", private: true }
+meta: ["README.md", "TRACKING.md", "_meta/*.md"]
+exclude:
+  - ".claude/**"
+  - "CLAUDE.md"
+  - "_meta/tools/**"
+  - "_meta/templates/**"
+  - "_meta/restructure/**"
+  - "_meta/private-local/**"
+  - "_meta/imported/**"
+  - "**/node_modules/**"
+assets: ["**/assets/*.svg", "**/assets/*.png", "**/assets/*.webp"]

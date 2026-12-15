@@ -1,10 +1,20 @@
+---
+title: AI Risk Assessment Assistant — Project Scaffold
+description: Notes on AI Risk Assessment Assistant — Project Scaffold.
+tags: [ai-risk-assistant-project, ai, risk, assistant]
+status: draft
+updated: 2026-04-15
+---
+
 # AI Risk Assessment Assistant — Project Scaffold
 
 ## Overview
+
 A full-stack AI-powered compliance and risk assessment tool — your portfolio project demonstrating React, Node.js, TypeScript, MySQL, MongoDB, AWS, and Agentic AI.
 
 ## Architecture
-```
+
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                        Frontend (React + TS)                │
 │  Dashboard │ Client View │ Risk Report │ Chat Interface     │
@@ -23,6 +33,7 @@ A full-stack AI-powered compliance and risk assessment tool — your portfolio p
 ```
 
 ## Tech Stack
+
 - **Frontend**: React 18, TypeScript, TailwindCSS, TanStack Query, React Router
 - **Backend**: Node.js, Express, TypeScript
 - **Databases**: MySQL (relational), MongoDB (documents/chat), Redis (cache)
@@ -31,7 +42,8 @@ A full-stack AI-powered compliance and risk assessment tool — your portfolio p
 - **Auth**: JWT + refresh tokens, RBAC
 
 ## Project Structure
-```
+
+```text
 ai-risk-assistant/
 ├── client/                    # React frontend
 │   ├── src/
@@ -114,6 +126,7 @@ ai-risk-assistant/
 ## Key Database Schemas
 
 ### MySQL (Relational Data)
+
 ```sql
 -- Users & RBAC
 CREATE TABLE users (
@@ -154,7 +167,8 @@ CREATE TABLE audit_logs (
 ```
 
 ### MongoDB (Documents & Chat)
-```javascript
+
+```js
 // Risk Report
 const ReportSchema = new mongoose.Schema({
     clientId: { type: Number, required: true, index: true },
@@ -194,7 +208,8 @@ const ConversationSchema = new mongoose.Schema({
 ```
 
 ## Key API Endpoints
-```
+
+```text
 Auth:
 POST   /api/auth/login           Login → JWT
 POST   /api/auth/refresh         Refresh access token
@@ -223,7 +238,8 @@ GET    /api/search?q=...         Full-text search across reports/findings
 ```
 
 ## Agent Implementation Highlights
-```typescript
+
+```ts
 // server/src/modules/agent/agent.service.ts
 const SYSTEM_PROMPT = `You are a risk assessment AI assistant for compliance analysts.
 You have access to tools to:
@@ -299,6 +315,7 @@ const tools = [
 ```
 
 ## Features to Implement (Priority Order)
+
 1. **Auth + RBAC** — Login, JWT, role-based access
 2. **Client CRUD** — List, create, detail pages
 3. **AI Chat Interface** — Chat with agent, streaming responses
@@ -309,6 +326,7 @@ const tools = [
 8. **Pagination** — Cursor-based for all list endpoints
 
 ## Getting Started
+
 ```bash
 # 1. Clone and install
 cd ai-risk-assistant
@@ -330,8 +348,9 @@ npm run dev                # Starts both client (3000) and server (4000)
 ```
 
 ## Interview Talking Points
-```
-"I built an AI Risk Assessment Assistant as a portfolio project that 
+
+```ts
+"I built an AI Risk Assessment Assistant as a portfolio project that
 demonstrates my full-stack and AI capabilities:
 
 - React dashboard with TypeScript for risk analysts
@@ -343,6 +362,14 @@ demonstrates my full-stack and AI capabilities:
 - Streaming responses via SSE for real-time chat UX
 - Comprehensive audit logging for regulatory compliance
 
-This mirrors the real-world compliance AI system I built at EY, but 
+This mirrors the real-world compliance AI system I built at EY, but
 as an end-to-end project I own completely."
 ```
+
+<!-- nav:start -->
+
+---
+
+[↑ Repository index](../README.md)
+
+<!-- nav:end -->

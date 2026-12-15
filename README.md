@@ -1,7 +1,7 @@
 # Senior Full-Stack & Cloud Engineer — Interview Preparation Hub
 
-> **Owner:** Onkar Sawant · Full-Stack + Backend + Cloud + Agentic AI Engineer  
-> **Goal:** Senior/L2 Full-Stack readiness at MNCs (active pipeline) building toward a Google-tier SDE-2/Senior bar (Track B) — see `_meta/MASTER_ROADMAP.md` for the phased plan  
+> **Owner:** Onkar Sawant · Full-Stack + Backend + Cloud + Agentic AI Engineer
+> **Goal:** Senior/L2 Full-Stack readiness at MNCs (active pipeline) building toward a Google-tier SDE-2/Senior bar (Track B) — see `_meta/MASTER_ROADMAP.md` for the phased plan
 > **Stack:** JavaScript · TypeScript · Node.js · React · Redux · SQL/MongoDB · System Design · AWS · Agentic AI · DSA
 
 ---
@@ -173,7 +173,7 @@ The hardest filter at Razorpay, Swiggy, Flipkart, and Cred — companies that li
 
 ### 08 — DSA
 
-**Files:** 15 (10 original + 4 split out of `01-JavaScript/03-pattern-based-must-know.md` during `/prep-restructure`) · Note in every one of these files: solutions are *shown*, not yet *solved-by-you* — see `16-DSA-Practice/LOG.md` for the actual count that matters.
+**Files:** 15 (10 original + 4 split out of `01-JavaScript/03-pattern-based-must-know.md` during `/prep-restructure`) · Note in every one of these files: solutions are _shown_, not yet _solved-by-you_ — see `16-DSA-Practice/LOG.md` for the actual count that matters.
 
 | File                          | Pattern                                                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------------- |
@@ -232,14 +232,14 @@ React + TypeScript (Dashboard)
  RBAC   Reports  Cache  Agent   Documents
 ```
 
-**Tech Stack:** React 18, TypeScript, TailwindCSS, TanStack Query, Node.js/Express, MySQL, MongoDB, Redis, OpenAI function calling, RAG pipeline, JWT + RBAC, SSE streaming, AWS S3  
+**Tech Stack:** React 18, TypeScript, TailwindCSS, TanStack Query, Node.js/Express, MySQL, MongoDB, Redis, OpenAI function calling, RAG pipeline, JWT + RBAC, SSE streaming, AWS S3
 **Key selling point:** AI agent that uses tool calling to search compliance databases, calculate risk scores, and generate structured reports — with full audit logging for regulatory compliance.
 
 ---
 
 ### 12 — Company-Specific Prep
 
-**Files:** 20+ (this table lists a representative subset — the folder grew past 8 without this table being kept current; a full, accurate listing needs a fresh `12-Company/INDEX.md` pass, out of scope for this restructure) · **Coverage:** Tailored guides per company
+**Files:** 20+ (this table lists a representative subset — the folder grew past 8 without this table being kept current; a full, accurate listing needs a fresh `12-Company/README.md` pass, out of scope for this restructure) · **Coverage:** Tailored guides per company
 
 | File                                  | Company            | Round Level                             |
 | ------------------------------------- | ------------------ | --------------------------------------- |
@@ -293,7 +293,7 @@ A complete AWS interview-prep reference for Senior Full-Stack / Node + AWS roles
 
 Each service is documented using a fixed template: What it is → Interviewers probe → When to use vs alternatives → Rapid Q&A → Gotchas/limits → Recency.
 
-**Tier 1 must-know (come up in nearly every AWS interview):**  
+**Tier 1 must-know (come up in nearly every AWS interview):**
 Lambda · API Gateway · DynamoDB · S3 · IAM · SQS · RDS/Aurora · VPC · CloudWatch · ECS/Fargate
 
 ---

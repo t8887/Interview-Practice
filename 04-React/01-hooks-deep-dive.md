@@ -1,6 +1,16 @@
+---
+title: React Hooks — Deep Dive
+description: Notes on React Hooks — Deep Dive.
+tags: [react, hooks, deep, dive]
+level: intermediate
+status: draft
+updated: 2026-12-15
+---
+
 # React Hooks — Deep Dive
 
 ## useState
+
 ```jsx
 const [count, setCount] = useState(0);
 
@@ -17,6 +27,7 @@ setUser(prev => ({ ...prev, name: 'Tyson' })); // must spread manually
 ```
 
 ## useEffect
+
 ```jsx
 // Runs after every render
 useEffect(() => { console.log('render'); });
@@ -40,14 +51,19 @@ useEffect(() => {
 ```
 
 ### useEffect vs useLayoutEffect
+
 - `useEffect`: runs asynchronously AFTER paint (browser has updated the screen)
 - `useLayoutEffect`: runs synchronously BEFORE paint (blocks visual update)
 - Use `useLayoutEffect` for: DOM measurements, preventing visual flicker
 
 The cleanup-then-rerun cycle, which is where the "infinite loop" pitfall above actually comes from:
 
+_Figure: useEffect vs useLayoutEffect._
+
 ```mermaid
 flowchart LR
+    accTitle: useEffect vs useLayoutEffect
+    accDescr: Diagram of useeffect vs uselayouteffect.
     R["Render"] --> C["Commit + Paint"]
     C --> Eff["Effect runs"]
     Eff --> Dep{"Dependency changes?"}
@@ -56,16 +72,17 @@ flowchart LR
     Dep -->|"component unmounts"| Clean2["Cleanup runs, nothing after"]
 ```
 
-### 🎥 Recommended Video — useEffect, End to End
+### Recommended Video — useEffect, End to End
 
 [![Watch: Learn useEffect In 13 Minutes](https://img.youtube.com/vi/0ZJgIjIuY7U/hqdefault.jpg)](https://youtu.be/0ZJgIjIuY7U)
 
 **Learn useEffect In 13 Minutes** — Web Dev Simplified
 **Level:** 🟢 Beginner–🟡 Intermediate · **Duration:** ~13 min · **Watch after:** the code block above · **Key topics:** `dependency array` · `cleanup function` · `effect timing`
 
-**Why watch:** Covers exactly the cases above — the dependency array, why cleanup runs before the *next* effect and on unmount, and the infinite-loop trap — with more worked examples than fit in this file. Web Dev Simplified is a consistently accurate, no-filler channel for this kind of hook mechanics.
+**Why watch:** Covers exactly the cases above — the dependency array, why cleanup runs before the _next_ effect and on unmount, and the infinite-loop trap — with more worked examples than fit in this file. Web Dev Simplified is a consistently accurate, no-filler channel for this kind of hook mechanics.
 
 ## useRef
+
 ```jsx
 // 1. Accessing DOM elements
 function TextInput() {
@@ -77,7 +94,7 @@ function TextInput() {
 // 2. Persisting values across renders WITHOUT causing re-render
 function Timer() {
     const intervalRef = useRef<number | null>(null);
-    
+
     useEffect(() => {
         intervalRef.current = window.setInterval(() => { /* tick */ }, 1000);
         return () => {
@@ -95,6 +112,7 @@ function usePrevious<T>(value: T): T | undefined {
 ```
 
 ## useMemo & useCallback
+
 ```jsx
 // useMemo — memoize expensive computation result
 const sortedUsers = useMemo(() => {
@@ -115,9 +133,10 @@ const handleClick = useCallback((id: number) => {
 ```
 
 ## useReducer
+
 ```jsx
 type State = { count: number; step: number };
-type Action = 
+type Action =
     | { type: 'increment' }
     | { type: 'decrement' }
     | { type: 'setStep'; payload: number }
@@ -145,6 +164,7 @@ function Counter() {
 ```
 
 ## useContext
+
 ```jsx
 interface AuthContextType {
     user: User | null;
@@ -156,14 +176,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
-    
+
     const login = async (credentials: Credentials) => {
         const user = await authService.login(credentials);
         setUser(user);
     };
-    
+
     const logout = () => { setUser(null); };
-    
+
     return (
         <AuthContext.Provider value={{ user, login, logout }}>
             {children}
@@ -182,15 +202,16 @@ function useAuth(): AuthContextType {
 ## Custom Hooks
 
 ### useFetch
+
 ```jsx
 function useFetch<T>(url: string) {
     const [data, setData] = useState<T | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    
+
     useEffect(() => {
         const abortController = new AbortController();
-        
+
         async function fetchData() {
             try {
                 setLoading(true);
@@ -206,25 +227,26 @@ function useFetch<T>(url: string) {
                 setLoading(false);
             }
         }
-        
+
         fetchData();
         return () => abortController.abort();
     }, [url]);
-    
+
     return { data, loading, error };
 }
 ```
 
 ### useDebounce
+
 ```jsx
 function useDebounce<T>(value: T, delay: number): T {
     const [debouncedValue, setDebouncedValue] = useState(value);
-    
+
     useEffect(() => {
         const timer = setTimeout(() => setDebouncedValue(value), delay);
         return () => clearTimeout(timer);
     }, [value, delay]);
-    
+
     return debouncedValue;
 }
 
@@ -232,7 +254,7 @@ function useDebounce<T>(value: T, delay: number): T {
 function SearchInput() {
     const [query, setQuery] = useState('');
     const debouncedQuery = useDebounce(query, 300);
-    
+
     useEffect(() => {
         if (debouncedQuery) searchAPI(debouncedQuery);
     }, [debouncedQuery]);
@@ -240,17 +262,43 @@ function SearchInput() {
 ```
 
 ## Rules of Hooks
+
 1. **Only call at top level** — never inside conditions, loops, or nested functions
 2. **Only call from React functions** — components or custom hooks
 3. **Custom hooks must start with `use`**
 
 ## Interview Questions
 
-**Q: Why can't we call hooks conditionally?**
-> React relies on the ORDER of hook calls to match hook state between renders. If hooks are called conditionally, the order might change between renders, corrupting state mapping.
+### Q1. Why can't we call hooks conditionally?
 
-**Q: useState vs useReducer?**
-> useState for simple, independent state values. useReducer for complex state with multiple sub-values, when next state depends on previous, or when you want to centralize state logic. useReducer also helps avoid stale closures.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you avoid stale closures in useEffect?**
-> Include all dependencies in the dependency array. Use functional updates for setState. Use refs for values that should be current without triggering re-renders.
+React relies on the ORDER of hook calls to match hook state between renders. If hooks are called conditionally, the order might change between renders, corrupting state mapping.
+
+</details>
+
+### Q2. useState vs useReducer?
+
+<details>
+<summary>Answer</summary>
+
+useState for simple, independent state values. useReducer for complex state with multiple sub-values, when next state depends on previous, or when you want to centralize state logic. useReducer also helps avoid stale closures.
+
+</details>
+
+### Q3. How do you avoid stale closures in useEffect?
+
+<details>
+<summary>Answer</summary>
+
+Include all dependencies in the dependency array. Use functional updates for setState. Use refs for values that should be current without triggering re-renders.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-rendering-reconciliation.md)
+
+<!-- nav:end -->

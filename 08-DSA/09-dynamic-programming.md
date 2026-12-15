@@ -1,12 +1,23 @@
+---
+title: Dynamic Programming — Deep Dive
+description: Notes on Dynamic Programming — Deep Dive.
+tags: [dsa, dynamic, programming]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Dynamic Programming — Deep Dive
 
 ## Core Concepts
+
 - **Overlapping subproblems** — same subproblems solved multiple times
 - **Optimal substructure** — optimal solution built from optimal sub-solutions
 - **Two approaches**: Top-down (memoization) vs Bottom-up (tabulation)
 - **Key**: find the recurrence relation first, then implement
 
 ## Framework
+
 1. Define the **state** — what variables describe a subproblem?
 2. Find the **recurrence** — how does current state depend on previous states?
 3. Define **base cases**
@@ -16,7 +27,8 @@
 ## Key Patterns
 
 ### 1. Climbing Stairs (1D DP)
-```javascript
+
+```js
 function climbStairs(n) {
     if (n <= 2) return n;
     let prev2 = 1, prev1 = 2;
@@ -32,11 +44,12 @@ function climbStairs(n) {
 ```
 
 ### 2. House Robber
-```javascript
+
+```js
 function rob(nums) {
     if (nums.length === 0) return 0;
     if (nums.length === 1) return nums[0];
-    
+
     let prev2 = 0, prev1 = 0;
     for (const num of nums) {
         const curr = Math.max(prev1, prev2 + num);
@@ -59,11 +72,12 @@ function robII(nums) {
 ```
 
 ### 3. Coin Change
-```javascript
+
+```js
 function coinChange(coins, amount) {
     const dp = new Array(amount + 1).fill(Infinity);
     dp[0] = 0;
-    
+
     for (let i = 1; i <= amount; i++) {
         for (const coin of coins) {
             if (coin <= i && dp[i - coin] !== Infinity) {
@@ -78,12 +92,13 @@ function coinChange(coins, amount) {
 ```
 
 ### 4. Longest Increasing Subsequence (LIS)
-```javascript
+
+```js
 // O(n²) DP
 function lengthOfLIS(nums) {
     const dp = new Array(nums.length).fill(1);
     let maxLen = 1;
-    
+
     for (let i = 1; i < nums.length; i++) {
         for (let j = 0; j < i; j++) {
             if (nums[j] < nums[i]) {
@@ -98,7 +113,7 @@ function lengthOfLIS(nums) {
 // O(n log n) with patience sorting
 function lengthOfLIS_optimal(nums) {
     const tails = []; // tails[i] = smallest tail of increasing subsequence of length i+1
-    
+
     for (const num of nums) {
         let lo = 0, hi = tails.length;
         while (lo < hi) {
@@ -113,12 +128,13 @@ function lengthOfLIS_optimal(nums) {
 ```
 
 ### 5. Word Break
-```javascript
+
+```js
 function wordBreak(s, wordDict) {
     const wordSet = new Set(wordDict);
     const dp = new Array(s.length + 1).fill(false);
     dp[0] = true;
-    
+
     for (let i = 1; i <= s.length; i++) {
         for (let j = 0; j < i; j++) {
             if (dp[j] && wordSet.has(s.substring(j, i))) {
@@ -134,11 +150,12 @@ function wordBreak(s, wordDict) {
 ```
 
 ### 6. Longest Common Subsequence (2D DP)
-```javascript
+
+```js
 function longestCommonSubsequence(text1, text2) {
     const m = text1.length, n = text2.length;
     const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-    
+
     for (let i = 1; i <= m; i++) {
         for (let j = 1; j <= n; j++) {
             if (text1[i - 1] === text2[j - 1]) {
@@ -155,10 +172,11 @@ function longestCommonSubsequence(text1, text2) {
 ```
 
 ### 7. Unique Paths
-```javascript
+
+```js
 function uniquePaths(m, n) {
     const dp = new Array(n).fill(1);
-    
+
     for (let i = 1; i < m; i++) {
         for (let j = 1; j < n; j++) {
             dp[j] += dp[j - 1]; // dp[j] = from above + from left
@@ -171,10 +189,11 @@ function uniquePaths(m, n) {
 ```
 
 ### 8. Decode Ways
-```javascript
+
+```js
 function numDecodings(s) {
     if (s[0] === '0') return 0;
-    
+
     let prev2 = 1, prev1 = 1;
     for (let i = 1; i < s.length; i++) {
         let curr = 0;
@@ -190,11 +209,12 @@ function numDecodings(s) {
 ```
 
 ### 9. 0/1 Knapsack Pattern
-```javascript
+
+```js
 function knapsack(weights, values, capacity) {
     const n = weights.length;
     const dp = new Array(capacity + 1).fill(0);
-    
+
     for (let i = 0; i < n; i++) {
         // Traverse backwards to avoid using same item twice
         for (let w = capacity; w >= weights[i]; w--) {
@@ -207,10 +227,11 @@ function knapsack(weights, values, capacity) {
 ```
 
 ### 10. Longest Palindromic Substring
-```javascript
+
+```js
 function longestPalindrome(s) {
     let start = 0, maxLen = 1;
-    
+
     function expand(left, right) {
         while (left >= 0 && right < s.length && s[left] === s[right]) {
             if (right - left + 1 > maxLen) {
@@ -221,7 +242,7 @@ function longestPalindrome(s) {
             right++;
         }
     }
-    
+
     for (let i = 0; i < s.length; i++) {
         expand(i, i);     // odd length
         expand(i, i + 1); // even length
@@ -247,10 +268,19 @@ function longestPalindrome(s) {
 | 10 | Longest Palindromic Substring | Expand center / 2D DP | #5 |
 
 ## DP Identification Checklist
-```
+
+```text
 ✓ "Find minimum/maximum/count" of something
 ✓ "How many ways" to reach a state
 ✓ Decision at each step (take or skip)
 ✓ Overlapping subproblems (same computation repeated)
 ✓ Keywords: "optimal", "minimum cost", "number of ways"
 ```
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./08-graphs.md) · [Folder index](./README.md) · [Next →](./10-binary-search.md)
+
+<!-- nav:end -->

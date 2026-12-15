@@ -1,8 +1,16 @@
+---
+title: Tracker
+description: 'Two constraints, from your own history — don''t relitigate these: 1.'
+tags: [meta, tracking]
+updated: 2026-08-19
+---
+
 # Tracker
 
 > **Rewritten 2026-08-19** — this used to be a fixed 30-day sprint dated from March 24, 2026, which had expired, plus it referenced a folder name (`11-JS-Puzzles`) that no longer exists and marked TypeScript "Not Started" despite 6 Advanced/Expert-rated files existing (`_meta/PRODUCT_COMPANY_READINESS.md`). Replaced with the rolling weekly template from `_meta/MASTER_ROADMAP.md` §13. See `_meta/MASTER_ROADMAP.md` for the full phase plan and `_meta/WEEKLY_PLANS.md` for the week-by-week table this tracker logs progress against.
 
 **Two constraints, from your own history — don't relitigate these:**
+
 1. **Don't over-systematize.** If this file takes more than 10 minutes a day, simplify it, don't perfect it. The old 30-day sprint died partly from tracking overhead.
 2. **Notes are the comfort zone; solving is the goal.** No note-writing until the day's DSA problems are logged (once Phase 2 starts).
 
@@ -39,7 +47,7 @@ Struggled with: ____ → added to redo queue
 
 ## Log (append one line per day, oldest at bottom is fine — this is a log, not a dashboard)
 
-```
+```text
 2026-08-19 | Phase 0 started | restructure branch, 15-bug pass underway
 ```
 

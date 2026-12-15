@@ -1,12 +1,21 @@
+---
+title: Monotonic Stack
+description: 'Pattern: Stack that maintains increasing or decreasing order.'
+tags: [dsa, monotonic, stack]
+level: intermediate
+status: draft
+updated: 2026-08-19
+---
+
 # Monotonic Stack
 
 > Migrated from `01-JavaScript/03-pattern-based-must-know.md` §5 during `/prep-restructure` (2026-08-19) — pure DSA content misfiled under `01-JavaScript/`. Content unchanged from the source.
 >
-> **Known overlap, left as-is intentionally:** `08-DSA/04-stack-queue.md` already covers Daily Temperatures and Largest Rectangle in Histogram as part of its own monotonic-stack section — this migration surfaces that overlap rather than resolving it. Deciding which file stays canonical (or merging them) is a content judgment better suited to a future `/prep-curriculum dsa` pass than a mechanical restructure move; treat `04-stack-queue.md` as the more complete treatment (it also derives *why* the O(n) bound holds) until that pass happens.
+> **Known overlap, left as-is intentionally:** `08-DSA/04-stack-queue.md` already covers Daily Temperatures and Largest Rectangle in Histogram as part of its own monotonic-stack section — this migration surfaces that overlap rather than resolving it. Deciding which file stays canonical (or merging them) is a content judgment better suited to a future `/prep-curriculum dsa` pass than a mechanical restructure move; treat `04-stack-queue.md` as the more complete treatment (it also derives _why_ the O(n) bound holds) until that pass happens.
 
 **Pattern: Stack that maintains increasing or decreasing order.**
 
-```javascript
+```js
 // LeetCode 739 — Daily Temperatures
 // "For each day, how many days until a warmer temperature?"
 function dailyTemperatures(temperatures) {
@@ -64,6 +73,7 @@ function nextGreaterElement(nums1, nums2) {
 ```
 
 **Monotonic stack pattern:**
+
 - "Next greater/smaller element"
 - "Stock span"
 - "Daily temperatures"
@@ -71,9 +81,19 @@ function nextGreaterElement(nums1, nums2) {
 - "Trapping rain water" (also two-pointer solution — see [`03-two-pointers.md`](./03-two-pointers.md))
 
 ## Related
-[`04-stack-queue.md`](./04-stack-queue.md) (overlapping content — see note above) · [`05-sliding-window.md`](./05-sliding-window.md) (Sliding Window Maximum needs a monotonic *deque*, not a stack — the deque generalization is a distinct, still-unimplemented follow-up per `_meta/KNOWLEDGE_GRAPH.md` §1).
+
+[`04-stack-queue.md`](./04-stack-queue.md) (overlapping content — see note above) · [`05-sliding-window.md`](./05-sliding-window.md) (Sliding Window Maximum needs a monotonic _deque_, not a stack — the deque generalization is a distinct, still-unimplemented follow-up per `_meta/KNOWLEDGE_GRAPH.md` §1).
 
 ## Exercises
-1. Solve LC 239 (Sliding Window Maximum) with an actual monotonic *deque* — this file's pattern list names it, no file in the repo currently implements it.
+
+1. Solve LC 239 (Sliding Window Maximum) with an actual monotonic _deque_ — this file's pattern list names it, no file in the repo currently implements it.
 2. Prove the O(n) bound for `largestRectangleArea`: each index is pushed and popped at most once — write the argument in your own words.
 3. Extend `nextGreaterElement` to a circular array (LC 503 — Next Greater Element II) by conceptually doubling the array without actually allocating it twice.
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./12-prefix-sum.md) · [Folder index](./README.md) · [Next →](./14-backtracking.md)
+
+<!-- nav:end -->

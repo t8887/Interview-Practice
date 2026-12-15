@@ -1,7 +1,17 @@
+---
+title: Express Production Design — Deep Dive
+description: Notes on Express Production Design — Deep Dive.
+tags: [nodejs, express, design]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Express Production Design — Deep Dive
 
 ## Project Structure (Feature-Based)
-```
+
+```text
 src/
 ├── config/
 │   ├── database.js
@@ -37,7 +47,8 @@ src/
 ```
 
 ## Separation: app.js vs server.js
-```javascript
+
+```js
 // app.js — Express configuration
 const express = require('express');
 const helmet = require('helmet');
@@ -76,17 +87,17 @@ const PORT = process.env.PORT || 3000;
 
 async function start() {
     await connectDB();
-    
+
     const server = app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
     });
-    
+
     // Graceful shutdown
     const shutdown = () => {
         server.close(() => process.exit(0));
         setTimeout(() => process.exit(1), 15000);
     };
-    
+
     process.on('SIGTERM', shutdown);
     process.on('SIGINT', shutdown);
 }
@@ -97,13 +108,14 @@ start();
 ## Middleware Design Patterns
 
 ### Authentication Middleware
-```javascript
+
+```js
 const jwt = require('jsonwebtoken');
 
 function authenticate(req, res, next) {
     const token = req.headers.authorization?.replace('Bearer ', '');
     if (!token) throw new AppError('Authentication required', 401);
-    
+
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded;
@@ -127,7 +139,8 @@ router.delete('/users/:id', authenticate, authorize('admin'), deleteUser);
 ```
 
 ### Rate Limiting
-```javascript
+
+```js
 const rateLimit = require('express-rate-limit');
 
 const apiLimiter = rateLimit({
@@ -150,7 +163,8 @@ app.use('/api/v1/auth/', authLimiter);
 ```
 
 ### Request Logging with Correlation IDs
-```javascript
+
+```js
 const { v4: uuidv4 } = require('uuid');
 
 function correlationId(req, res, next) {
@@ -161,7 +175,7 @@ function correlationId(req, res, next) {
 
 function requestLogger(req, res, next) {
     const start = Date.now();
-    
+
     res.on('finish', () => {
         console.log(JSON.stringify({
             correlationId: req.correlationId,
@@ -173,7 +187,7 @@ function requestLogger(req, res, next) {
             ip: req.ip,
         }));
     });
-    
+
     next();
 }
 ```
@@ -181,7 +195,8 @@ function requestLogger(req, res, next) {
 ## API Design Best Practices
 
 ### Response Format
-```javascript
+
+```js
 // Success
 {
     "status": "success",
@@ -209,27 +224,28 @@ function requestLogger(req, res, next) {
 ```
 
 ### Pagination (Cursor-Based)
-```javascript
+
+```js
 async function getUsers(req, res) {
     const { cursor, limit = 20 } = req.query;
     const parsedLimit = Math.min(parseInt(limit), 100);
-    
+
     let query = 'SELECT * FROM users';
     const params = [];
-    
+
     if (cursor) {
         query += ' WHERE id > $1';
         params.push(cursor);
     }
-    
+
     query += ' ORDER BY id ASC LIMIT $' + (params.length + 1);
     params.push(parsedLimit + 1); // fetch one extra to check hasMore
-    
+
     const rows = await db.query(query, params);
     const hasMore = rows.length > parsedLimit;
     const data = hasMore ? rows.slice(0, parsedLimit) : rows;
     const nextCursor = hasMore ? data[data.length - 1].id : null;
-    
+
     res.json({
         data,
         meta: { nextCursor, hasMore }
@@ -238,7 +254,8 @@ async function getUsers(req, res) {
 ```
 
 ### API Versioning
-```javascript
+
+```js
 // URI-based (most common, clearest)
 app.use('/api/v1', v1Routes);
 app.use('/api/v2', v2Routes);
@@ -252,7 +269,8 @@ app.use('/api/v2/users', v2UserRouter);
 ```
 
 ## Security Checklist
-```javascript
+
+```js
 const helmet = require('helmet');
 const cors = require('cors');
 const mongoSanitize = require('express-mongo-sanitize');
@@ -272,11 +290,36 @@ app.use(mongoSanitize());                     // NoSQL injection prevention
 
 ## Interview Questions
 
-**Q: How do you structure a production Express app?**
-> Feature-based modules (users/, orders/), each with routes → controller → service → model layers. Separate app.js (Express config) from server.js (HTTP + shutdown). Centralized middleware for auth, validation, error handling, and logging.
+### Q1. How do you structure a production Express app?
 
-**Q: How do you handle API versioning?**
-> URI-based (`/api/v1/`, `/api/v2/`) for clarity. Each version has its own router. Shared service layer underneath — controllers differ per version. This gives clear, debuggable URLs and easy proxy/load balancer routing.
+<details>
+<summary>Answer</summary>
 
-**Q: What security measures do you implement?**
-> Helmet for headers, CORS whitelist, request body size limits, input validation (Joi/Zod), rate limiting, SQL/NoSQL injection prevention, JWT with short expiry + refresh tokens, and never leaking error internals in production.
+Feature-based modules (users/, orders/), each with routes → controller → service → model layers. Separate app.js (Express config) from server.js (HTTP + shutdown). Centralized middleware for auth, validation, error handling, and logging.
+
+</details>
+
+### Q2. How do you handle API versioning?
+
+<details>
+<summary>Answer</summary>
+
+URI-based (`/api/v1/`, `/api/v2/`) for clarity. Each version has its own router. Shared service layer underneath — controllers differ per version. This gives clear, debuggable URLs and easy proxy/load balancer routing.
+
+</details>
+
+### Q3. What security measures do you implement?
+
+<details>
+<summary>Answer</summary>
+
+Helmet for headers, CORS whitelist, request body size limits, input validation (Joi/Zod), rate limiting, SQL/NoSQL injection prevention, JWT with short expiry + refresh tokens, and never leaking error internals in production.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./04-error-handling.md) · [Folder index](./README.md) · [Next →](./06-mnc-frequently-asked.md)
+
+<!-- nav:end -->

@@ -1,6 +1,15 @@
+---
+title: MongoDB — Schema Design, Aggregation & Performance
+description: Notes on MongoDB — Schema Design, Aggregation & Performance.
+tags: [sql-mysql-mongodb, mongodb, schema, aggregation]
+level: intermediate
+status: draft
+updated: 2026-12-15
+---
+
 # MongoDB — Schema Design, Aggregation & Performance
 
-### 🎥 60-Second Refresher (if MongoDB is rusty)
+## 60-Second Refresher (if MongoDB is rusty)
 
 [![Watch: MongoDB in 100 Seconds](https://img.youtube.com/vi/-bt_y4Loofg/hqdefault.jpg)](https://www.youtube.com/watch?v=-bt_y4Loofg)
 
@@ -10,7 +19,8 @@
 **Why watch:** Not a substitute for anything below — it's a fast visual reset (database → collection → document → fields) if you're context-switching from SQL and want the shape back in your head before reading the comparison right underneath.
 
 ## Document Model vs Relational
-```
+
+```text
 Relational (MySQL):
 users → orders → order_items → products
 4 JOINs for one order page
@@ -37,8 +47,12 @@ Document (MongoDB):
 
 The containment hierarchy behind that single document:
 
+_Figure: Document Model vs Relational._
+
 ```mermaid
 flowchart TD
+    accTitle: Document Model vs Relational
+    accDescr: Diagram of document model vs relational.
     DB[("Database")] --> Coll["Collection — e.g. 'users'"]
     Coll --> Doc["Document — one user"]
     Doc --> F1["Fields — name, email"]
@@ -56,7 +70,8 @@ flowchart TD
 | Document size | < 16MB limit | No concern |
 
 ### When to Embed
-```javascript
+
+```js
 // 1:FEW — User → Addresses (max 3-5)
 {
     _id: ObjectId("..."),
@@ -78,7 +93,8 @@ flowchart TD
 ```
 
 ### When to Reference
-```javascript
+
+```js
 // 1:MANY — Author → Books (could be hundreds)
 // Author document
 { _id: "author1", name: "Onkar", bookIds: ["book1", "book2", ...] }
@@ -104,7 +120,8 @@ db.books.aggregate([
 ```
 
 ### Hybrid: Embed + Reference (Subset Pattern)
-```javascript
+
+```js
 // Product listing needs just name + image + price (not full details)
 // Review collection (separate)
 { _id: "r1", productId: "p1", rating: 5, text: "Amazing!", author: "Tyson" }
@@ -125,10 +142,14 @@ db.books.aggregate([
 
 ## Aggregation Pipeline
 
-The mental model before the code: each stage takes the *previous* stage's output as its own input — a pipe, not a single query with clauses in a fixed order like SQL:
+The mental model before the code: each stage takes the _previous_ stage's output as its own input — a pipe, not a single query with clauses in a fixed order like SQL:
+
+_Figure: Aggregation Pipeline._
 
 ```mermaid
 flowchart LR
+    accTitle: Aggregation Pipeline
+    accDescr: Diagram of aggregation pipeline.
     Coll[("orders collection")] --> M["$match — filter documents"]
     M --> U["$unwind — flatten the items array"]
     U --> G["$group — aggregate by category"]
@@ -138,7 +159,7 @@ flowchart LR
     Pr --> Out["Result"]
 ```
 
-### 🎥 Recommended Video — Aggregation Pipeline
+### Recommended Video — Aggregation Pipeline
 
 [![Watch: Master MongoDB Aggregation Pipelines](https://img.youtube.com/vi/Mpl-dpGitNo/hqdefault.jpg)](https://www.youtube.com/watch?v=Mpl-dpGitNo)
 
@@ -147,7 +168,7 @@ flowchart LR
 
 **Why watch:** From MongoDB's own developer-relations channel, so the stage semantics and performance guidance are authoritative rather than a third party's interpretation — worth preferring over a generic tutorial for exactly this reason.
 
-```javascript
+```js
 // Pipeline: data flows through stages, each transforms the data
 // $match → $group → $sort → $project → $limit
 
@@ -174,7 +195,8 @@ db.orders.aggregate([
 ```
 
 ### Common Aggregation Stages
-```javascript
+
+```js
 // $lookup (JOIN equivalent)
 { $lookup: {
     from: "users",
@@ -223,7 +245,8 @@ db.orders.aggregate([
 ```
 
 ### Aggregation with Node.js (Mongoose)
-```javascript
+
+```js
 const results = await Order.aggregate([
     { $match: { userId: new mongoose.Types.ObjectId(userId) } },
     { $group: {
@@ -239,8 +262,12 @@ const results = await Order.aggregate([
 
 What `explain("executionStats")` (below) is actually telling you apart:
 
+_Figure: Indexing in MongoDB._
+
 ```mermaid
 flowchart TD
+    accTitle: Indexing in MongoDB
+    accDescr: Diagram of indexing in mongodb.
     Q["db.collection.find(query)"] --> Idx{"Usable index exists for this query shape?"}
     Idx -->|"yes"| IX["IXSCAN — walk the index, fetch only matching docs"]
     Idx -->|"no"| CS["COLLSCAN — read every document in the collection"]
@@ -250,16 +277,16 @@ flowchart TD
 
 **The number to actually check:** `nReturned` vs. `totalDocsExamined`. Close together means the index (or the absence of one, if scanning is genuinely appropriate) is doing its job; a huge gap means MongoDB is examining far more documents than it's returning — the same "index isn't covering this query" problem as MySQL's leftmost-prefix rule, just phrased with different vocabulary.
 
-### 🎥 Recommended Video — MongoDB Indexing
+### Recommended Video — MongoDB Indexing
 
 [![Watch: Master MongoDB Indexing in One Video](https://img.youtube.com/vi/yo6ZXsgsyBA/hqdefault.jpg)](https://www.youtube.com/watch?v=yo6ZXsgsyBA)
 
 **Master MongoDB Indexing in One Video** — Engineering Digest
 **Level:** 🟡 Intermediate · **Watch after:** the code block below · **Key topics:** `single-field indexes` · `compound indexes` · `IXSCAN vs COLLSCAN` · `query performance`
 
-**Why watch:** This section covers a lot of index *types* (single, compound, unique, TTL, text, partial) with one line of code each — the video is useful specifically for seeing `explain()` output change in real time as an index is added, which is the part a static code block can't show.
+**Why watch:** This section covers a lot of index _types_ (single, compound, unique, TTL, text, partial) with one line of code each — the video is useful specifically for seeing `explain()` output change in real time as an index is added, which is the part a static code block can't show.
 
-```javascript
+```js
 // Single field
 db.users.createIndex({ email: 1 });        // ascending
 db.users.createIndex({ createdAt: -1 });    // descending
@@ -292,7 +319,8 @@ db.orders.find({ userId: "u1" }).explain("executionStats");
 ```
 
 ## Performance Patterns
-```javascript
+
+```js
 // 1. Projection — only return needed fields
 db.users.find({ status: "active" }, { name: 1, email: 1, _id: 0 });
 
@@ -320,7 +348,8 @@ await bulk.execute();
 ## Schema Design Patterns
 
 ### Bucket Pattern (Time-series data)
-```javascript
+
+```js
 // Instead of one doc per reading → bucket by hour
 {
     sensorId: "temp-01",
@@ -337,7 +366,8 @@ await bulk.execute();
 ```
 
 ### Computed Pattern (Pre-aggregate)
-```javascript
+
+```js
 // Maintain running stats on write
 db.products.updateOne(
     { _id: productId },
@@ -349,34 +379,73 @@ db.products.updateOne(
 // Read: avgRating = ratingSum / reviewCount (no aggregation needed)
 ```
 
-### 🎥 Optional — Rapid-Fire Interview Q&A Companion
+### Optional — Rapid-Fire Interview Q&A Companion
 
 [![Watch: Top 30 MongoDB Interview Questions and Answers](https://img.youtube.com/vi/EKEpVhi-29Q/hqdefault.jpg)](https://www.youtube.com/watch?v=EKEpVhi-29Q)
 
 **Top 30 MongoDB Interview Questions and Answers** — SimpliCode
 **Level:** 🟢 Beginner–🟡 Intermediate
 
-**Why watch (with a caveat):** covers a broad Q&A sweep — CRUD, indexing, replication basics — as a spoken-answer companion to the written questions below. Included because it's genuinely a different format (rapid Q&A vs. this file's worked examples), not because the channel is a top-tier source; the two videos above (Fireship, MongoDB for Developers) are the ones to trust for technical depth. Use this one to rehearse *saying* answers out loud, not to learn new material.
+**Why watch (with a caveat):** covers a broad Q&A sweep — CRUD, indexing, replication basics — as a spoken-answer companion to the written questions below. Included because it's genuinely a different format (rapid Q&A vs. this file's worked examples), not because the channel is a top-tier source; the two videos above (Fireship, MongoDB for Developers) are the ones to trust for technical depth. Use this one to rehearse _saying_ answers out loud, not to learn new material.
 
 ## Interview Questions
 
-**Q: When would you embed vs reference in MongoDB?**
-> Embed when data is always read together, bounded in size, and rarely updated independently (e.g., user addresses). Reference when data is large/unbounded, accessed independently, or shared across documents (e.g., products in orders).
+### Q1. When would you embed vs reference in MongoDB?
 
-**Q: How does MongoDB handle transactions?**
-> Since 4.0: multi-document ACID transactions across replica sets. Since 4.2: across sharded clusters. Use them for operations that must be atomic across multiple documents. Keep transactions short — long transactions increase lock contention.
+<details>
+<summary>Answer</summary>
 
-**Q: Explain the aggregation pipeline.**
-> A series of stages that transform documents. Data flows through $match (filter), $group (aggregate), $sort, $project (reshape), $lookup (join), etc. The pipeline optimizer reorders stages when possible (e.g., moves $match before $sort). Think of it as SQL SELECT/GROUP BY/JOIN expressed as a pipeline.
+Embed when data is always read together, bounded in size, and rarely updated independently (e.g., user addresses). Reference when data is large/unbounded, accessed independently, or shared across documents (e.g., products in orders).
 
-**Q: How do you handle pagination in MongoDB for millions of records?**
-> Cursor-based pagination using the last seen `_id` or a sorted field: `find({ _id: { $gt: lastId } }).limit(pageSize)`. Avoid `skip()` for large offsets — it scans and discards skipped documents.
+</details>
 
-**Q: How do you design a MongoDB schema for an e-commerce platform?**
-> Products: standalone collection. Users: embed addresses, reference orders. Orders: reference user + embed order items (snapshot of product at purchase time — name, price, qty). Reviews: separate collection referencing product. Use the subset pattern to embed top reviews in product docs.
+### Q2. How does MongoDB handle transactions?
+
+<details>
+<summary>Answer</summary>
+
+Since 4.0: multi-document ACID transactions across replica sets. Since 4.2: across sharded clusters. Use them for operations that must be atomic across multiple documents. Keep transactions short — long transactions increase lock contention.
+
+</details>
+
+### Q3. Explain the aggregation pipeline
+
+<details>
+<summary>Answer</summary>
+
+A series of stages that transform documents. Data flows through $match (filter), $group (aggregate), $sort, $project (reshape), $lookup (join), etc. The pipeline optimizer reorders stages when possible (e.g., moves $match before $sort). Think of it as SQL SELECT/GROUP BY/JOIN expressed as a pipeline.
+
+</details>
+
+### Q4. How do you handle pagination in MongoDB for millions of records?
+
+<details>
+<summary>Answer</summary>
+
+Cursor-based pagination using the last seen `_id` or a sorted field: `find({ _id: { $gt: lastId } }).limit(pageSize)`. Avoid `skip()` for large offsets — it scans and discards skipped documents.
+
+</details>
+
+### Q5. How do you design a MongoDB schema for an e-commerce platform?
+
+<details>
+<summary>Answer</summary>
+
+Products: standalone collection. Users: embed addresses, reference orders. Orders: reference user + embed order items (snapshot of product at purchase time — name, price, qty). Reviews: separate collection referencing product. Use the subset pattern to embed top reviews in product docs.
+
+</details>
 
 ## Practice
+
 1. Design a schema for a social media app (users, posts, comments, likes, follows)
 2. Write an aggregation to find the most active users (by post count) per month
 3. Implement cursor-based pagination with sorting by date
 4. Write a pipeline to find products where avg rating dropped in the last 30 days
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-transactions-isolation.md) · [Folder index](./README.md) · [Next →](./04-explain-performance-tuning.md)
+
+<!-- nav:end -->

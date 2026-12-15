@@ -1,14 +1,25 @@
+---
+title: Arrays & Strings — Deep Dive
+description: Notes on Arrays & Strings — Deep Dive.
+tags: [dsa, arrays, strings]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Arrays & Strings — Deep Dive
 
 ## Core Concepts
 
 ### Arrays
+
 - **Contiguous memory** — elements stored next to each other in memory
 - **O(1) access by index** — direct memory address calculation
 - **O(n) insert/delete** — shifting elements required
 - **Dynamic arrays** (JS arrays) — auto-resize with amortized O(1) push
 
 ### Strings in JavaScript
+
 - **Immutable** — every operation creates a new string
 - **UTF-16 encoded** — each char is 2 bytes, surrogate pairs for emoji/unicode
 - **String concatenation** in loops is O(n²) — use array.join() instead
@@ -16,8 +27,10 @@
 ## Key Patterns
 
 ### 1. Frequency Counter
+
 Use a hash map to count occurrences. Avoids nested loops.
-```javascript
+
+```js
 function isAnagram(s, t) {
     if (s.length !== t.length) return false;
     const freq = {};
@@ -31,8 +44,10 @@ function isAnagram(s, t) {
 ```
 
 ### 2. Prefix Sum
+
 Precompute cumulative sums for range queries in O(1).
-```javascript
+
+```js
 function prefixSum(nums) {
     const prefix = [0];
     for (let i = 0; i < nums.length; i++) {
@@ -48,8 +63,10 @@ function prefixSum(nums) {
 ```
 
 ### 3. In-place Modification
+
 Modify array without extra space using pointer/swap techniques.
-```javascript
+
+```js
 // Remove duplicates in-place from sorted array
 function removeDuplicates(nums) {
     if (nums.length === 0) return 0;
@@ -65,7 +82,8 @@ function removeDuplicates(nums) {
 ```
 
 ### 4. Kadane's Algorithm (Maximum Subarray)
-```javascript
+
+```js
 function maxSubArray(nums) {
     let maxSum = nums[0];
     let currentSum = nums[0];
@@ -79,7 +97,8 @@ function maxSubArray(nums) {
 ```
 
 ### 5. Sorting Tricks
-```javascript
+
+```js
 // Sort by custom criteria
 arr.sort((a, b) => a - b); // ascending numeric
 arr.sort((a, b) => b - a); // descending numeric
@@ -91,6 +110,7 @@ arr.sort((a, b) => a.length - b.length || a.localeCompare(b));
 ## Problems to Solve
 
 ### Easy (Start Here)
+
 | # | Problem | Key Insight | LeetCode |
 |---|---------|-------------|----------|
 | 1 | Two Sum | HashMap lookup for complement | #1 |
@@ -100,6 +120,7 @@ arr.sort((a, b) => a.length - b.length || a.localeCompare(b));
 | 5 | Merge Sorted Array | Three pointers from end | #88 |
 
 ### Medium (Core)
+
 | # | Problem | Key Insight | LeetCode |
 |---|---------|-------------|----------|
 | 6 | Product of Array Except Self | Prefix & suffix products | #238 |
@@ -109,34 +130,37 @@ arr.sort((a, b) => a.length - b.length || a.localeCompare(b));
 | 10 | Longest Palindromic Substring | Expand from center | #5 |
 
 ## Code Template: Array Problems
-```javascript
+
+```js
 // Template for most array problems
 function solve(nums) {
     // 1. Edge cases
     if (!nums || nums.length === 0) return /* base case */;
-    
+
     // 2. Initialize data structures
     const map = new Map();
     let result = /* initial value */;
-    
+
     // 3. Single pass or two passes
     for (let i = 0; i < nums.length; i++) {
         // Process current element
         // Update result
         // Update data structure
     }
-    
+
     return result;
 }
 ```
 
 ## Interview Talking Points
+
 - "I chose an array because the data is ordered/indexed and we need O(1) access"
 - "Using a hash map here trades O(n) space for O(n²) → O(n) time"
 - "Kadane's works because at each position we decide: extend current subarray or start new"
 - "Prefix sums let us answer any range query in O(1) after O(n) preprocessing"
 
 ## Complexity Cheat Sheet
+
 | Operation | Array | String |
 |-----------|-------|--------|
 | Access | O(1) | O(1) |
@@ -145,3 +169,11 @@ function solve(nums) {
 | Insert (middle) | O(n) | O(n) |
 | Concatenation | O(n) | O(n+m) |
 | Slice | O(k) | O(k) |
+
+<!-- nav:start -->
+
+---
+
+[Folder index](./README.md) · [Next →](./02-hash-maps.md)
+
+<!-- nav:end -->

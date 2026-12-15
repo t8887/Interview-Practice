@@ -22,7 +22,7 @@ deleting before verification is failure. Work in small, checkpointed steps.
 
 # The strip list (build it, then apply it everywhere)
 Seed identifiers — always strip:
-  Onkar's phone (+91 8805529687 in any spacing), onkarsawant87@gmail.com,
+  Onkar's phone (the phone number in _meta/private-local/identifiers.md in any spacing), the email in _meta/private-local/identifiers.md,
   "Candidate ID" + any adjacent number, any ₹ figure, any "N LPA"/"CTC" figure,
   recruiter/interviewer person names, application/portal IDs and links
   (DoSelect, HackerRank invites, Zoom/Teams links), interview dates & rounds

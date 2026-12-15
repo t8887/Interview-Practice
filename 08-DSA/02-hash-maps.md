@@ -1,15 +1,26 @@
+---
+title: Hash Maps — Deep Dive
+description: Notes on Hash Maps — Deep Dive.
+tags: [dsa, hash, maps]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # Hash Maps — Deep Dive
 
 ## Core Concepts
 
 ### How Hash Maps Work
+
 - **Hash function** converts key → index in internal array
 - **Collision handling**: chaining (linked lists) or open addressing (probing)
 - **Load factor** = n/capacity → when too high, rehash (resize + reinsert)
 - **Average O(1)** for get/set/delete; O(n) worst case with bad hash function
 
 ### JavaScript Map vs Object
-```javascript
+
+```js
 // Object: keys must be strings/symbols
 const obj = {};
 obj[1] = 'a';       // key becomes "1" (string)
@@ -23,6 +34,7 @@ map.size;             // 2
 ```
 
 ### When to Use What
+
 | Feature | Object | Map | Set |
 |---------|--------|-----|-----|
 | Key types | string/symbol | any | N/A (values) |
@@ -34,7 +46,8 @@ map.size;             // 2
 ## Key Patterns
 
 ### 1. Two Sum Pattern (Complement Lookup)
-```javascript
+
+```js
 function twoSum(nums, target) {
     const map = new Map();
     for (let i = 0; i < nums.length; i++) {
@@ -50,19 +63,20 @@ function twoSum(nums, target) {
 ```
 
 ### 2. Frequency Map Pattern
-```javascript
+
+```js
 function topKFrequent(nums, k) {
     const freq = new Map();
     for (const num of nums) {
         freq.set(num, (freq.get(num) || 0) + 1);
     }
-    
+
     // Bucket sort approach — O(n) instead of O(n log n)
     const buckets = Array.from({ length: nums.length + 1 }, () => []);
     for (const [num, count] of freq) {
         buckets[count].push(num);
     }
-    
+
     const result = [];
     for (let i = buckets.length - 1; i >= 0 && result.length < k; i--) {
         result.push(...buckets[i]);
@@ -72,7 +86,8 @@ function topKFrequent(nums, k) {
 ```
 
 ### 3. Group By Pattern
-```javascript
+
+```js
 function groupAnagrams(strs) {
     const map = new Map();
     for (const str of strs) {
@@ -98,11 +113,12 @@ function groupAnagramsOptimal(strs) {
 ```
 
 ### 4. Longest Consecutive Sequence
-```javascript
+
+```js
 function longestConsecutive(nums) {
     const set = new Set(nums);
     let maxLen = 0;
-    
+
     for (const num of set) {
         // Only start counting from sequence start
         if (!set.has(num - 1)) {
@@ -122,11 +138,12 @@ function longestConsecutive(nums) {
 ```
 
 ### 5. Subarray Sum Equals K (Prefix Sum + HashMap)
-```javascript
+
+```js
 function subarraySum(nums, k) {
     const prefixCount = new Map([[0, 1]]);
     let sum = 0, count = 0;
-    
+
     for (const num of nums) {
         sum += num;
         if (prefixCount.has(sum - k)) {
@@ -153,7 +170,16 @@ function subarraySum(nums, k) {
 | 8 | Isomorphic Strings | Two-way mapping | #205 |
 
 ## Interview Talking Points
+
 - "HashMap gives O(1) average lookup — perfect for finding complements/matches"
 - "I'm using the frequency counter pattern to avoid O(n²) nested loops"
 - "The key insight is using prefix sums stored in a hashmap — if sum[j] - sum[i] = k, we found a valid subarray"
 - "I chose Set over Array for O(1) .has() instead of O(n) .includes()"
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./01-arrays-strings.md) · [Folder index](./README.md) · [Next →](./03-two-pointers.md)
+
+<!-- nav:end -->

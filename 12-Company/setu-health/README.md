@@ -1,6 +1,14 @@
+---
+title: Setu — Senior Software Engineer / SDE 2 Interview Prep
+description: Notes on Setu — Senior Software Engineer / SDE 2 Interview Prep.
+tags: [company, setu, health]
+status: active
+updated: 2026-08-19
+---
+
 # Setu — Senior Software Engineer / SDE 2 Interview Prep
 
-> **Candidate:** Onkar Mahesh Sawant | **Target:** SDE 2 / Senior Engineer | **Comp target:** ~20–25 LPA
+> **Candidate:** Onkar Mahesh Sawant | **Target:** SDE 2 / Senior Engineer | **Comp target:** ~[figure kept offline]
 > **Stack match:** Node.js · TypeScript · API design · Distributed systems · Fintech/healthtech APIs
 
 ---
@@ -14,14 +22,15 @@
 **Why it's relevant for a healthtech candidate:** Many Indian health platforms (insurance TPAs, diagnostic chains, pharmacy networks) use Setu's AA gateway for consent-based financial data access and their BBPS layer for insurance premium payments. The domain overlap is real.
 
 **Engineering signals:**
+
 - Clean API design is a core value — they publish developer docs as a product
 - Likely Go / Python / TypeScript backend with microservices architecture
 - System design rounds are heavy — expect to design payment flows, idempotency, and distributed consistency
 - Interview format: 5 rounds — HackerEarth OA (2 medium DSA) → Exploratory call → Deep Dive → Offline coding project → Founders call
-- SDE 2 compensation: ~20 LPA base + ~1 LPA joining bonus (Glassdoor, Jan 2026)
+- SDE 2 compensation: ~[figure kept offline] base + ~[figure kept offline] joining bonus (Glassdoor, Jan 2026)
 - Culture: merit-based hiring; values ownership, craftsmanship, clear communication
 
-*Sources: setu.co, Glassdoor (glassdoor.co.in/Interview/Setu-Interview-Questions-E4280387), LeetCode Discuss (Setu | Pine Labs | SDE 2), AmbitionBox*
+_Sources: setu.co, Glassdoor (glassdoor.co.in/Interview/Setu-Interview-Questions-E4280387), LeetCode Discuss (Setu | Pine Labs | SDE 2), AmbitionBox_
 
 ---
 
@@ -40,7 +49,7 @@
 
 ## 1. Core JavaScript / TypeScript
 
-### Q1 — What is the difference between `var`, `let`, and `const`? Why does `var` cause bugs? `Easy`
+### Q1. What is the difference between `var`, `let`, and `const`? Why does `var` cause bugs? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -53,6 +62,7 @@
 | Re-assignment | Allowed | Allowed | Not allowed |
 
 **Classic `var` bug:**
+
 ```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 0);
@@ -71,9 +81,7 @@ In payment processing code, a `var` loop counter inside an async function is a s
 
 </details>
 
----
-
-### Q2 — Explain how async/await works under the hood. `Medium`
+### Q2. Explain how async/await works under the hood. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -96,6 +104,7 @@ function fetchUser(id: string): Promise<Profile> {
 ```
 
 **Key behaviour:**
+
 - `await` yields control back to the event loop while the Promise is pending
 - Errors in `await` throw synchronously (catchable with `try/catch`) — equivalent to `.catch()` on the Promise
 - `await Promise.all([...])` — concurrent; `await p1; await p2` — sequential (don't do sequential if the calls are independent)
@@ -106,9 +115,7 @@ function fetchUser(id: string): Promise<Profile> {
 
 </details>
 
----
-
-### Q3 — What are generators and when would you use them in a backend service? `Hard`
+### Q3. What are generators and when would you use them in a backend service? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -134,6 +141,7 @@ for await (const page of paginator(fetchTransactions)) {
 ```
 
 **Use cases in a fintech/healthtech backend:**
+
 - Lazy pagination over large datasets (transaction history, patient records) — don't load everything into memory
 - State machines for multi-step flows (payment → confirmation → settlement) where each step yields status
 - Infinite streams of events from an SQS/Kafka consumer
@@ -144,9 +152,7 @@ Generators shine when you need to decouple production from consumption of data w
 
 </details>
 
----
-
-### Q4 — What is the Proxy object in JavaScript and give a practical use case? `Hard`
+### Q4. What is the Proxy object in JavaScript and give a practical use case? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -181,9 +187,7 @@ Other use cases: reactive state (Vue 3 uses Proxy for reactivity), memoisation, 
 
 </details>
 
----
-
-### Q5 — What is TypeScript's `satisfies` operator and when is it useful? `Medium`
+### Q5. What is TypeScript's `satisfies` operator and when is it useful? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -215,9 +219,7 @@ Useful for configuration objects, route maps, and any record where you want both
 
 </details>
 
----
-
-### Q6 — What is tail call optimisation and does Node.js support it? `Hard`
+### Q6. What is tail call optimisation and does Node.js support it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -246,9 +248,7 @@ function factorialTCO(n: number, acc = 1): number {
 
 </details>
 
----
-
-### Q7 — Explain WeakMap and WeakSet. When would you use them? `Medium`
+### Q7. Explain WeakMap and WeakSet. When would you use them? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -284,9 +284,7 @@ In long-running Node.js servers processing millions of API requests, WeakMap cac
 
 </details>
 
----
-
-### Q8 — What is type narrowing in TypeScript? Give three ways to narrow. `Easy`
+### Q8. What is type narrowing in TypeScript? Give three ways to narrow. `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -294,7 +292,7 @@ In long-running Node.js servers processing millions of API requests, WeakMap cac
 Type narrowing is TypeScript's ability to refine a union type to a more specific type within a conditional block.
 
 ```ts
-type PaymentResult = 
+type PaymentResult =
   | { status: 'success'; transactionId: string }
   | { status: 'failed'; errorCode: string }
   | { status: 'pending'; estimatedTime: number };
@@ -332,11 +330,9 @@ function handleResult(result: PaymentResult) {
 
 </details>
 
----
-
 ## 2. Node.js Internals & Backend
 
-### Q9 — How does Node.js libuv thread pool work and what operations use it? `Hard`
+### Q9. How does Node.js libuv thread pool work and what operations use it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -344,6 +340,7 @@ function handleResult(result: PaymentResult) {
 libuv maintains a thread pool (default size: 4, configurable via `UV_THREADPOOL_SIZE`) for operations the OS can't make non-blocking natively.
 
 **Operations that use the thread pool:**
+
 - `fs.*` calls (file I/O — except on Linux with io_uring in recent Node)
 - `dns.lookup()` (not `dns.resolve()` which uses OS async)
 - `crypto` heavy operations (hashing, key generation, randomBytes)
@@ -351,6 +348,7 @@ libuv maintains a thread pool (default size: 4, configurable via `UV_THREADPOOL_
 - User-initiated `worker_threads`
 
 **Operations that do NOT use the thread pool** (use OS async I/O):
+
 - `net` / HTTP / TCP sockets
 - `timers` (setTimeout, setInterval)
 - `dns.resolve()`
@@ -361,9 +359,7 @@ libuv maintains a thread pool (default size: 4, configurable via `UV_THREADPOOL_
 
 </details>
 
----
-
-### Q10 — What is backpressure in Node.js streams and how do you handle it? `Hard`
+### Q10. What is backpressure in Node.js streams and how do you handle it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -397,9 +393,7 @@ await pipeline(readableStream, transformStream, writableStream);
 
 </details>
 
----
-
-### Q11 — How do you design a robust retry mechanism with exponential backoff? `Medium`
+### Q11. How do you design a robust retry mechanism with exponential backoff? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -457,9 +451,7 @@ const result = await withRetry(
 
 </details>
 
----
-
-### Q12 — Explain the difference between a message queue and a pub/sub system. When do you use each? `Medium`
+### Q12. Explain the difference between a message queue and a pub/sub system. When do you use each? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -472,29 +464,31 @@ const result = await withRetry(
 | Use case | Task queues, work distribution | Event broadcast, audit streams |
 
 **When to use queue (SQS):**
+
 - Payment processing jobs — one Lambda should process each transaction, not all of them
 - Email sending — distribute load across multiple workers
 
 **When to use pub/sub (SNS):**
+
 - `PaymentCompleted` event — needs to trigger: billing update + audit log + user notification + analytics. Fan-out to multiple queues.
 
 **Combined pattern (SNS→SQS fan-out):**
-```
+
+```text
 PaymentService → SNS (PaymentEvents)
                     ↓             ↓            ↓
                SQS-Billing   SQS-Audit   SQS-Notify
                     ↓             ↓            ↓
               BillingLambda AuditLambda NotifyLambda
 ```
+
 Each consumer gets its own queue — independent failure domains, independent scaling.
 
 **What they're really testing →** Distributed messaging architecture — the backbone of Setu's event-driven payment platform.
 
 </details>
 
----
-
-### Q13 — How do you implement rate limiting in a Node.js API? `Medium`
+### Q13. How do you implement rate limiting in a Node.js API? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -540,9 +534,7 @@ export function rateLimiter(limitPerMin: number) {
 
 </details>
 
----
-
-### Q14 — What is the difference between `require` and `import`? How does ESM affect Node.js? `Easy`
+### Q14. What is the difference between `require` and `import`? How does ESM affect Node.js? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -551,6 +543,7 @@ export function rateLimiter(limitPerMin: number) {
 `import` — ES Modules (ESM). Static, asynchronous. Resolved at parse time. `.mjs` or `.js` in packages with `"type": "module"`.
 
 **Key differences:**
+
 ```ts
 // CJS — dynamic, can be conditional
 const lib = require(process.env.NODE_ENV === 'test' ? './mock' : './real');
@@ -561,6 +554,7 @@ const lib = await import(condition ? './mock' : './real'); // dynamic import
 ```
 
 **ESM in Node.js (since Node 12+):**
+
 - Better tree-shaking in bundlers
 - Top-level `await` supported
 - Named exports are live bindings (CJS exports are copies)
@@ -572,9 +566,7 @@ In a TypeScript project: compile to CJS (`"module": "commonjs"` in tsconfig) for
 
 </details>
 
----
-
-### Q15 — How do you prevent memory leaks in a long-running Node.js service? `Hard`
+### Q15. How do you prevent memory leaks in a long-running Node.js service? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -582,6 +574,7 @@ In a TypeScript project: compile to CJS (`"module": "commonjs"` in tsconfig) for
 Common sources and fixes:
 
 1. **Event listener accumulation** — every `emitter.on()` without a corresponding `off()`:
+
 ```ts
 // BAD — adds a new listener on every request
 server.on('request', (req, res) => {
@@ -592,7 +585,8 @@ server.on('request', (req, res) => {
 db.on('error', handleError); // outside request handler
 ```
 
-2. **Uncleared timers/intervals:**
+1. **Uncleared timers/intervals:**
+
 ```ts
 // BAD
 setInterval(() => pollExternalAPI(), 5000); // never cleared
@@ -602,7 +596,8 @@ const timer = setInterval(() => pollExternalAPI(), 5000);
 process.on('SIGTERM', () => clearInterval(timer));
 ```
 
-3. **Growing caches without eviction:**
+1. **Growing caches without eviction:**
+
 ```ts
 // BAD
 const cache = new Map(); // grows forever
@@ -611,7 +606,7 @@ import { LRUCache } from 'lru-cache';
 const cache = new LRUCache<string, Result>({ max: 1000, ttl: 60_000 });
 ```
 
-4. **Closures holding references** — large objects captured in closures that live longer than expected (callbacks stored in arrays, event handlers)
+1. **Closures holding references** — large objects captured in closures that live longer than expected (callbacks stored in arrays, event handlers)
 
 **Detection:** Use `--inspect` flag + Chrome DevTools heap snapshots. Take two snapshots 10 minutes apart; anything growing is a leak candidate. In production, use Clinic.js or Datadog's Node.js profiler.
 
@@ -619,16 +614,14 @@ const cache = new LRUCache<string, Result>({ max: 1000, ttl: 60_000 });
 
 </details>
 
----
-
-### Q16 — How do you structure a Node.js / TypeScript monorepo for multiple API services? `Medium`
+### Q16. How do you structure a Node.js / TypeScript monorepo for multiple API services? `Medium`
 
 <details>
 <summary>Answer</summary>
 
 Use **pnpm workspaces** + **Turborepo** for build orchestration:
 
-```
+```js
 packages/
   shared/           # DTOs, validation schemas, utility functions
     src/
@@ -647,6 +640,7 @@ pnpm-workspace.yaml
 ```
 
 **Key benefits:**
+
 - Shared types between services — no copy-paste of `TransactionSchema`
 - `turbo build` only rebuilds packages affected by a change (dependency graph aware)
 - Single `node_modules` at root (hoisted) — faster installs, consistent versions
@@ -659,11 +653,9 @@ At UTEC we ran a similar structure across 245+ Lambda functions — shared valid
 
 </details>
 
----
-
 ## 3. System Design & Architecture
 
-### Q17 — Design a UPI payment collection API for a B2B SaaS platform. `Hard`
+### Q17. Design a UPI payment collection API for a B2B SaaS platform. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -672,7 +664,7 @@ At UTEC we ran a similar structure across 245+ Lambda functions — shared valid
 
 **Architecture:**
 
-```
+```text
 Merchant API  →  [POST /payment-links]  →  Payment Service Lambda
                                                    ↓
                                          Generate UPI Intent / QR
@@ -713,9 +705,7 @@ Customer → UPI App → Bank → NPCI → Bank Partner → [POST /webhooks/upi]
 
 </details>
 
----
-
-### Q18 — How would you design the Account Aggregator consent flow? `Hard`
+### Q18. How would you design the Account Aggregator consent flow? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -723,13 +713,14 @@ Customer → UPI App → Bank → NPCI → Bank Partner → [POST /webhooks/upi]
 The **Account Aggregator (AA)** framework (RBI-regulated) lets users share their financial data (bank statements, mutual fund holdings) with consent.
 
 **Actors:**
+
 - **FIU (Financial Information User)** — Setu's customer (e.g., a lender wanting bank statements)
 - **AA (Account Aggregator)** — Setu acts as the technology layer between FIU and FIP
 - **FIP (Financial Information Provider)** — the user's bank
 
 **Consent flow:**
 
-```
+```text
 1. FIU → POST /Consent to AA
    Body: { customerId, fiTypes: ['DEPOSIT'], dateRange, purpose: 'LOAN_UNDERWRITING' }
 
@@ -752,6 +743,7 @@ The **Account Aggregator (AA)** framework (RBI-regulated) lets users share their
 ```
 
 **Node.js implementation:**
+
 ```ts
 // ECDH key pair generation for each FI request
 const ecdh = crypto.createECDH('prime256v1');
@@ -769,9 +761,7 @@ await secretsManager.putSecretValue({
 
 </details>
 
----
-
-### Q19 — Design a system to handle 10,000 UPI webhook callbacks per second. `Hard`
+### Q19. Design a system to handle 10,000 UPI webhook callbacks per second. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -779,17 +769,20 @@ await secretsManager.putSecretValue({
 At 10K RPS, a single Lambda or server won't cut it without thoughtful design.
 
 **Ingestion layer (must be ultra-fast):**
-```
+
+```text
 NPCI/Bank → ALB (sticky disabled) → Webhook Receiver Lambda
                                           ↓
                                   1. Verify HMAC (nanoseconds)
                                   2. Write to Kinesis Data Stream
                                   3. Return 200 ACK immediately
 ```
+
 The receiver does the minimum — verify and enqueue. 200ms timeout budget.
 
 **Processing layer (decoupled):**
-```
+
+```text
 Kinesis (10 shards × 1000 records/s/shard = 10K/s capacity)
     ↓
 Payment Processor Lambda (parallelism = shard count)
@@ -800,6 +793,7 @@ SNS → SQS per merchant → Merchant Notification Lambda
 ```
 
 **Key decisions:**
+
 - **Kinesis over SQS for ingestion** — ordered within a shard (by transactionId), exactly-once via sequence numbers, replay capability for debugging
 - **DynamoDB on-demand** — no pre-provisioning; handles traffic spikes without throttling
 - **Partial batch responses** — Lambda Kinesis processor returns `batchItemFailures` to avoid reprocessing successful messages on partial failure
@@ -811,9 +805,7 @@ SNS → SQS per merchant → Merchant Notification Lambda
 
 </details>
 
----
-
-### Q20 — How do you design for zero-downtime deployments in a payment service? `Hard`
+### Q20. How do you design for zero-downtime deployments in a payment service? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -823,12 +815,14 @@ A payment service has two hard constraints: no in-flight transactions should be 
 **Strategy: Blue-Green + DB migration decoupling**
 
 **Step 1 — DB migrations first (expand phase):**
+
 - Add new columns as nullable (old code still works)
 - Deploy old code reading new column with fallback to old column
 - Never drop columns in the same deploy that removes references
 
 **Step 2 — Blue-Green deployment:**
-```
+
+```text
 ALB Target Group Blue (current prod, 100% traffic)
 ALB Target Group Green (new version, 0% traffic)
 
@@ -841,6 +835,7 @@ ALB Target Group Green (new version, 0% traffic)
 ```
 
 **Step 3 — DB migration cleanup (contract phase):**
+
 - Deploy again to remove old column references
 - Then run migration to drop old columns
 
@@ -850,9 +845,7 @@ ALB Target Group Green (new version, 0% traffic)
 
 </details>
 
----
-
-### Q21 — How do you handle distributed tracing across multiple microservices? `Medium`
+### Q21. How do you handle distributed tracing across multiple microservices? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -900,11 +893,9 @@ async function processPayment(req: Request) {
 
 </details>
 
----
-
 ## 4. AWS / Cloud
 
-### Q22 — How would you architect a multi-region active-active setup for a payment API? `Hard`
+### Q22. How would you architect a multi-region active-active setup for a payment API? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -912,12 +903,13 @@ async function processPayment(req: Request) {
 For RBI compliance, primary region must be `ap-south-1` (Mumbai). DR in `ap-southeast-1` (Singapore).
 
 **Active-Active vs Active-Passive:**
+
 - Active-Passive: simpler, but failover takes minutes. RTO ~5 minutes.
 - Active-Active: both regions serve traffic simultaneously. RTO near-zero but complex data consistency.
 
 For payment APIs, I'd use **Active-Active with global tables:**
 
-```
+```text
 Route53 (latency-based routing)
     ↓           ↓
 ap-south-1   ap-southeast-1
@@ -935,9 +927,7 @@ DynamoDB Global Tables (multi-region replication, ~1s lag)
 
 </details>
 
----
-
-### Q23 — Explain AWS Lambda cold starts and how you mitigate them. `Medium`
+### Q23. Explain AWS Lambda cold starts and how you mitigate them. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -953,6 +943,7 @@ A cold start happens when Lambda has no warm execution environment — it must d
 2. **Minimize package size** — only bundle what you use. Use esbuild (tree-shakes dead code). Lambda with a 1MB ZIP cold-starts faster than one with a 50MB ZIP.
 
 3. **Move heavy init outside the handler:**
+
 ```ts
 // Cold start — runs once per container lifecycle
 const dbPool = new Pool({ connectionString: process.env.DB_URL });
@@ -965,22 +956,20 @@ export const handler = async (event: APIGatewayEvent) => {
 };
 ```
 
-4. **Ping/keep-warm** — EventBridge rule fires every 5 minutes to keep Lambdas warm (hacky but free; not needed if using provisioned concurrency)
+1. **Ping/keep-warm** — EventBridge rule fires every 5 minutes to keep Lambdas warm (hacky but free; not needed if using provisioned concurrency)
 
-5. **SnapStart (Java only)** — not relevant for Node.js
+2. **SnapStart (Java only)** — not relevant for Node.js
 
 **What they're really testing →** Lambda performance tuning — at Setu's API throughput, cold starts affect P99 latency.
 
 </details>
 
----
-
-### Q24 — How do you implement a dead letter queue strategy for a payment event pipeline? `Medium`
+### Q24. How do you implement a dead letter queue strategy for a payment event pipeline? `Medium`
 
 <details>
 <summary>Answer</summary>
 
-```
+```text
 SQS Main Queue (payment-events)
     ↓  (maxReceiveCount: 3)
 SQS Dead Letter Queue (payment-events-dlq)
@@ -993,6 +982,7 @@ Investigation + replay or write to audit DB
 ```
 
 **Configuration:**
+
 ```yaml
 PaymentQueue:
   Type: AWS::SQS::Queue
@@ -1009,6 +999,7 @@ PaymentDLQ:
 ```
 
 **DLQ handling discipline:**
+
 - Never silently swallow DLQ messages — every one represents a failed transaction
 - DLQ alarm is P1 for a payment team
 - Replay script: after fixing the bug, move messages back to main queue using `aws sqs send-message` from the DLQ
@@ -1019,9 +1010,7 @@ At UTEC, our DLQ depth alarm saved us from a silent 2-hour notification failure 
 
 </details>
 
----
-
-### Q25 — How do you manage secrets and API keys in a serverless AWS architecture? `Medium`
+### Q25. How do you manage secrets and API keys in a serverless AWS architecture? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1061,9 +1050,7 @@ async function getSecrets(): Promise<Secrets> {
 
 </details>
 
----
-
-### Q26 — How do you observe and debug a Lambda that is silently failing? `Medium`
+### Q26. How do you observe and debug a Lambda that is silently failing? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1071,6 +1058,7 @@ async function getSecrets(): Promise<Secrets> {
 Silent failures in Lambda (no error thrown, but wrong output) are the hardest to debug.
 
 **Structured logging first:**
+
 ```ts
 // Every Lambda invocation should emit a structured log with outcome
 export const handler = async (event: SQSEvent) => {
@@ -1090,6 +1078,7 @@ export const handler = async (event: SQSEvent) => {
 ```
 
 **CloudWatch Logs Insights query for silent failures:**
+
 ```sql
 fields @timestamp, traceId, event, recordId
 | filter event = 'record_processed' and result != 'success'
@@ -1105,11 +1094,9 @@ fields @timestamp, traceId, event, recordId
 
 </details>
 
----
-
 ## 5. React / React Native
 
-### Q27 — How does React reconciliation (diffing) work? `Medium`
+### Q27. How does React reconciliation (diffing) work? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1117,6 +1104,7 @@ fields @timestamp, traceId, event, recordId
 React's reconciler (Fiber in React 16+) diffs the new virtual DOM tree against the previous one to compute the minimal set of DOM mutations.
 
 **Heuristics:**
+
 1. **Different element types** → destroy old subtree, create new one (don't try to diff across types)
 2. **Same element type** → update existing DOM node in place (change attributes)
 3. **Lists** → use `key` prop to match elements across renders; without keys, React uses index (causes bugs on reorder)
@@ -1135,9 +1123,7 @@ React's reconciler (Fiber in React 16+) diffs the new virtual DOM tree against t
 
 </details>
 
----
-
-### Q28 — How do you test React components effectively? `Medium`
+### Q28. How do you test React components effectively? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1179,9 +1165,7 @@ describe('PaymentForm', () => {
 
 </details>
 
----
-
-### Q29 — How do you handle deep linking and navigation in React Native? `Medium`
+### Q29. How do you handle deep linking and navigation in React Native? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1219,9 +1203,7 @@ const PaymentStatusScreen = () => {
 
 </details>
 
----
-
-### Q30 — What is the Virtual DOM and why does React Native not use it? `Easy`
+### Q30. What is the Virtual DOM and why does React Native not use it? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1230,7 +1212,7 @@ The **Virtual DOM** is a JavaScript representation of the UI tree. React diffs i
 
 **React Native** doesn't have a browser DOM — it renders to native platform views (UIKit on iOS, Android Views). Instead of a Virtual DOM → browser DOM pipeline, React Native has:
 
-```
+```text
 JSX → React reconciler → Shadow tree (JS thread)
                               ↓
                      Yoga layout engine (cross-platform C++ layout)
@@ -1244,11 +1226,9 @@ JSX → React reconciler → Shadow tree (JS thread)
 
 </details>
 
----
-
 ## 6. Fintech Domain & Compliance (India-specific)
 
-### Q31 — What is the Account Aggregator framework and how does it differ from screen-scraping? `Medium`
+### Q31. What is the Account Aggregator framework and how does it differ from screen-scraping? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1256,13 +1236,15 @@ JSX → React reconciler → Shadow tree (JS thread)
 **Screen-scraping:** a third party takes the user's bank username/password and logs in on their behalf to fetch data. Illegal under RBI guidelines (sharing credentials violates bank T&Cs), insecure, breaks on UI changes.
 
 **Account Aggregator (AA):** RBI-regulated framework where:
+
 - User grants consent to a specific FIU (lender, insurer, etc.) for specific data, time period, and purpose
 - FIP (bank) shares data directly with the AA/FIU without the user sharing credentials
 - Consent is digitally signed, auditable, revocable
 - Data is encrypted in transit (ECDH key exchange per session)
 
 **Technical difference:**
-```
+
+```text
 Screen scraping: FIU → user's bank login (credential theft risk)
 AA:              User → Consent Manager → signs artefact
                  FIU presents artefact → FIP validates → shares encrypted data
@@ -1274,9 +1256,7 @@ AA:              User → Consent Manager → signs artefact
 
 </details>
 
----
-
-### Q32 — What are the key RBI guidelines for payment data storage that affect your API design? `Hard`
+### Q32. What are the key RBI guidelines for payment data storage that affect your API design? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1294,6 +1274,7 @@ AA:              User → Consent Manager → signs artefact
 5. **Breach notification** — notify RBI within 6 hours of a payment data breach (stricter than DPDP's 72h for general PHI).
 
 **Engineering implications:**
+
 ```ts
 // Payment records: ap-south-1 DynamoDB, no global tables with foreign regions
 // Card tokens: never log, mask in all log outputs
@@ -1305,9 +1286,7 @@ const maskedCard = `****${cardNumber.slice(-4)}`; // log this, never the full nu
 
 </details>
 
----
-
-### Q33 — Explain UPI and NPCI's role in the payment stack. What are UPI's transaction limits? `Easy`
+### Q33. Explain UPI and NPCI's role in the payment stack. What are UPI's transaction limits? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1317,7 +1296,8 @@ const maskedCard = `****${cardNumber.slice(-4)}`; // log this, never the full nu
 **NPCI (National Payments Corporation of India)** — the umbrella organisation for retail payments in India. Operates UPI, IMPS, RuPay, NACH, AePS, BBPS, FASTag.
 
 **UPI payment flow:**
-```
+
+```text
 Payer App → PSP (Payment Service Provider) → NPCI switch → Beneficiary PSP → Bank
                                                       ↓
                                               Real-time debit/credit
@@ -1325,12 +1305,14 @@ Payer App → PSP (Payment Service Provider) → NPCI switch → Beneficiary PSP
 ```
 
 **Transaction limits (as of 2024):**
+
 - Regular UPI: ₹1 lakh per transaction
 - UPI Lite (offline, wallet-based): ₹500 per transaction, ₹2,000 wallet limit
 - UPI One World (international): varies
 - IPO, insurance, medical: higher limits (₹2–5 lakh in specific categories)
 
 **Failure codes** every Setu engineer knows:
+
 - `ZM` — transaction declined by remitter bank
 - `AM` — amount not available
 - `XB` — UPI transaction not permitted (limits/risk)
@@ -1340,9 +1322,7 @@ Payer App → PSP (Payment Service Provider) → NPCI switch → Beneficiary PSP
 
 </details>
 
----
-
-### Q34 — What is BBPS and how would you integrate a biller into it? `Medium`
+### Q34. What is BBPS and how would you integrate a biller into it? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1350,13 +1330,14 @@ Payer App → PSP (Payment Service Provider) → NPCI switch → Beneficiary PSP
 **BBPS (Bharat Bill Payment System)** — NPCI's interoperable bill payment platform. Covers electricity, water, gas, broadband, insurance, education, FASTag, municipal taxes. ~10,000+ billers registered.
 
 **Actors:**
+
 - **Customer Ou (COU)** — the customer-facing app (Paytm, CRED, Setu-powered app)
 - **Operating Unit (OU)** — an NPCI-licensed entity that connects billers and agents (Setu is an OU)
 - **Biller** — the utility company wanting to receive payments
 
 **Biller integration steps:**
 
-```
+```text
 1. Biller registers on BBPS portal → gets Biller ID
 2. Biller exposes two APIs to Setu/OU:
    a. fetchBill: POST { billerId, customerIdentifier } → { billAmount, dueDate }
@@ -1367,6 +1348,7 @@ Payer App → PSP (Payment Service Provider) → NPCI switch → Beneficiary PSP
 ```
 
 **Node.js integration:**
+
 ```ts
 async function fetchBill(billerId: string, identifier: string) {
   const response = await billerClient.post('/fetchBill', {
@@ -1382,9 +1364,7 @@ async function fetchBill(billerId: string, identifier: string) {
 
 </details>
 
----
-
-### Q35 — How does NACH (National Automated Clearing House) work and what are the failure modes? `Medium`
+### Q35. How does NACH (National Automated Clearing House) work and what are the failure modes? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1392,7 +1372,8 @@ async function fetchBill(billerId: string, identifier: string) {
 **NACH** — RBI/NPCI's bulk recurring debit system. Used for EMI collection, SIP mandates, insurance premiums, utility standing instructions.
 
 **NACH mandate flow:**
-```
+
+```text
 1. Mandate Registration:
    Customer → signs e-NACH mandate (Aadhaar/netbanking OTP)
    Sponsor bank → presents mandate to NPCI
@@ -1406,6 +1387,7 @@ async function fetchBill(billerId: string, identifier: string) {
 ```
 
 **Common failure modes:**
+
 | Code | Meaning | Handling |
 |---|---|---|
 | `01` | Account closed | Mark mandate inactive; notify customer |
@@ -1420,11 +1402,9 @@ async function fetchBill(billerId: string, identifier: string) {
 
 </details>
 
----
-
 ## 7. Setu-Specific
 
-### Q36 — How would you improve Setu's developer experience for an API that handles both sync and async callbacks? `Hard`
+### Q36. How would you improve Setu's developer experience for an API that handles both sync and async callbacks? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1432,6 +1412,7 @@ async function fetchBill(billerId: string, identifier: string) {
 A payment API that returns immediately but delivers the final result via webhook creates friction for developers. My approach to improve DX:
 
 **1. Webhooks + polling fallback:**
+
 ```ts
 // Client doesn't need to set up a webhook for testing
 // GET /payment-links/{id}/status returns current state
@@ -1439,6 +1420,7 @@ A payment API that returns immediately but delivers the final result via webhook
 ```
 
 **2. Sandbox with instant resolution:**
+
 ```ts
 // POST /payment-links (sandbox environment)
 // Add a test header: X-Setu-Simulate: success | failure | timeout
@@ -1446,10 +1428,12 @@ A payment API that returns immediately but delivers the final result via webhook
 ```
 
 **3. Webhook inspector (like Stripe's dashboard):**
+
 - Show every webhook delivery attempt, payload, response code, and retry history
 - "Resend webhook" button for manual replay during debugging
 
 **4. SDK design:**
+
 ```ts
 // Don't make devs poll — SDK handles it
 const setu = new Setu({ clientId, clientSecret, mode: 'sandbox' });
@@ -1461,6 +1445,7 @@ const result = await setu.payments.waitForCompletion(paymentLinkId, {
 ```
 
 **5. Error messages that explain what to do:**
+
 ```json
 { "error": "MANDATE_NOT_ACTIVE", "message": "The NACH mandate for this customer is not active.", "action": "Re-register mandate via /mandates endpoint" }
 ```
@@ -1469,9 +1454,7 @@ const result = await setu.payments.waitForCompletion(paymentLinkId, {
 
 </details>
 
----
-
-### Q37 — A merchant reports payments going through on their side but not reflecting in your system. How do you debug it? `Hard`
+### Q37. A merchant reports payments going through on their side but not reflecting in your system. How do you debug it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1479,31 +1462,38 @@ const result = await setu.payments.waitForCompletion(paymentLinkId, {
 This is a webhook delivery failure or idempotency issue. I'd work through layers:
 
 **Step 1 — Get identifiers:**
+
 - Merchant's transaction reference, timestamp, amount
 - Their UPI transaction ID (from their bank statement)
 
 **Step 2 — Check NPCI logs:**
+
 - Did NPCI confirm the transaction? Check the UPI transaction ID in our NPCI reconciliation feed
 - If NPCI shows success → our ingestion layer missed it
 
 **Step 3 — Check webhook receipt:**
+
 ```sql
 SELECT * FROM webhook_events
 WHERE source_transaction_id = 'TXN-XYZ'
 ORDER BY received_at DESC;
 ```
+
 - If row exists → check processing status. Was it a processing failure?
 - If no row → we never received the webhook. Check with bank/NPCI.
 
 **Step 4 — Check idempotency table:**
+
 - Did we receive the webhook but dedup it incorrectly?
 - Did we process it but fail to update the merchant-facing status?
 
 **Step 5 — Manual reconciliation:**
+
 - Compare NPCI settlement file (received T+1) against our DB
 - Any transaction in NPCI file not in our DB = missed webhook → needs manual credit
 
 **Step 6 — Fix and prevent:**
+
 - If webhook was missed: trigger manual reprocessing from DLQ or NPCI file
 - Root cause: likely a Lambda timeout or HMAC verification bug on a specific bank's payload format
 - Add contract test to catch format divergence from this bank
@@ -1512,9 +1502,7 @@ ORDER BY received_at DESC;
 
 </details>
 
----
-
-### Q38 — How would you design Setu's SDK for Node.js? What would the ideal API surface look like? `Medium`
+### Q38. How would you design Setu's SDK for Node.js? What would the ideal API surface look like? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1558,6 +1546,7 @@ try {
 ```
 
 **Design principles:**
+
 - Paise over rupees (eliminates float bugs)
 - All timestamps as `Date` objects (not strings)
 - Typed discriminated unions for event types
@@ -1568,9 +1557,7 @@ try {
 
 </details>
 
----
-
-### Q39 — Setu processes billions of rupees in transactions. How would you approach a performance regression? `Hard`
+### Q39. Setu processes billions of rupees in transactions. How would you approach a performance regression? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1582,14 +1569,16 @@ try {
 1. **Identify the metric that degraded** — CloudWatch dashboard: Lambda duration P99, DynamoDB consumed RCU/WCU, external API latency
 
 2. **Correlate with deploy timeline:**
+
 ```bash
 # When did P99 start climbing?
 # Did it coincide with a deploy? A traffic spike? An upstream (NPCI) degradation?
 ```
 
-3. **Flame graph / profiling** — use `clinic flame` or `0x` on a Lambda with representative traffic replay to find hot functions
+1. **Flame graph / profiling** — use `clinic flame` or `0x` on a Lambda with representative traffic replay to find hot functions
 
-4. **Database query analysis:**
+2. **Database query analysis:**
+
 ```sql
 -- PostgreSQL: find slow queries since last deploy
 SELECT query, mean_exec_time, calls
@@ -1597,11 +1586,12 @@ FROM pg_stat_statements
 WHERE mean_exec_time > 100
 ORDER BY mean_exec_time DESC;
 ```
+
 Missing index after schema change is the #1 cause of post-deploy regressions in DB-backed services.
 
-5. **N+1 check** — did a recent feature add a loop that queries inside a loop?
+1. **N+1 check** — did a recent feature add a loop that queries inside a loop?
 
-6. **Memory pressure** — heap usage growing? GC pauses increasing? Check `process.memoryUsage()` metrics.
+2. **Memory pressure** — heap usage growing? GC pauses increasing? Check `process.memoryUsage()` metrics.
 
 **After finding the cause:** deploy fix to staging, run load test (Artillery/k6) to confirm regression is gone before promoting to prod.
 
@@ -1609,9 +1599,7 @@ Missing index after schema change is the #1 cause of post-deploy regressions in 
 
 </details>
 
----
-
-### Q40 — Why do you want to join Setu specifically? `Easy`
+### Q40. Why do you want to join Setu specifically? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1626,11 +1614,9 @@ The AA gateway specifically is interesting to me because I see how it intersects
 
 </details>
 
----
-
 ## 8. Behavioral / STAR
 
-### Q41 — Tell me about a time you improved the reliability of a critical system. `Medium`
+### Q41. Tell me about a time you improved the reliability of a critical system. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1640,6 +1626,7 @@ The AA gateway specifically is interesting to me because I see how it intersects
 **Task:** Find the root cause and fix it without a full rewrite, since the pipeline was live and processing thousands of events daily.
 
 **Action:**
+
 - Instrumented every Lambda consumer with structured logging and a `processed/failed` metric
 - Found the issue: Lambda concurrency was hitting its reserved limit (20), causing SQS messages to timeout and re-queue, then eventually expire without being delivered
 - Short-term: raised concurrency limit to 100 for that specific Lambda
@@ -1652,9 +1639,7 @@ The AA gateway specifically is interesting to me because I see how it intersects
 
 </details>
 
----
-
-### Q42 — Describe a time you had to learn something quickly to meet a deadline. `Easy`
+### Q42. Describe a time you had to learn something quickly to meet a deadline. `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1664,6 +1649,7 @@ The AA gateway specifically is interesting to me because I see how it intersects
 **Task:** Build a multi-step document analysis agent that could read 50-page risk assessment PDFs, extract structured findings, and generate a risk score — in 3 weeks before a client demo.
 
 **Action:**
+
 - Spent the first 3 days reading the OpenAI function-calling docs, LangChain source code, and published papers on ReAct (Reasoning + Acting) agents
 - Built a minimal agent loop in TypeScript without LangChain to understand the primitives — tool calling, context window management, multi-turn conversation state
 - Identified the hardest problem early: PDFs exceeded the context window. Solved with a chunking + RAG approach using OpenSearch for vector search
@@ -1675,9 +1661,7 @@ The AA gateway specifically is interesting to me because I see how it intersects
 
 </details>
 
----
-
-### Q43 — How do you approach code reviews? Give an example of a difficult feedback you gave or received. `Medium`
+### Q43. How do you approach code reviews? Give an example of a difficult feedback you gave or received. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -1687,6 +1671,7 @@ My code review philosophy: correctness first, then performance, then readability
 **Difficult feedback I gave:** At UTEC, a junior engineer submitted a PR that added a feature flag by reading SSM Parameter Store on every request — a 50ms cold I/O hit on every API call in a hot path. Telling someone their code is fundamentally wrong (not just stylistically off) requires care.
 
 How I handled it:
+
 1. Started with what was right: "The feature flag approach is exactly right for this use case — it allows us to roll back without a deploy."
 2. Explained the problem specifically: "The issue is calling SSM on every request — that's ~50ms latency added to every API call, and at our traffic volume that's significant."
 3. Suggested the fix: "Cache the SSM value in a module-level variable, refresh every 5 minutes. Here's a pattern we use elsewhere: [link to existing code]."
@@ -1698,9 +1683,7 @@ The engineer implemented it well, and it became a teaching moment he referenced 
 
 </details>
 
----
-
-### Q44 — Tell me about a time you pushed back on a product requirement and were right. `Hard`
+### Q44. Tell me about a time you pushed back on a product requirement and were right. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1710,6 +1693,7 @@ The engineer implemented it well, and it became a teaching moment he referenced 
 **Task:** I needed to flag a serious risk before we built this.
 
 **Action:**
+
 - Flagged the idempotency concern immediately: "If the first payment actually succeeded but the webhook failed to reach us, clicking 'retry' would charge the contractor twice."
 - Backed it up with data: showed 3 historical cases where our webhook receiver had a 30-second outage and payments succeeded at the bank but were marked as failed in our system
 - Proposed an alternative: before allowing a retry, call the bank's transaction status API to confirm the original payment actually failed. Show the confirmed status to the user before the retry button is active.
@@ -1721,9 +1705,7 @@ The engineer implemented it well, and it became a teaching moment he referenced 
 
 </details>
 
----
-
-### Q45 — Where do you see yourself in 3 years? `Easy`
+### Q45. Where do you see yourself in 3 years? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -1738,8 +1720,170 @@ I'm not in a rush for a management track — I want to stay technical and go dee
 
 **What they're really testing →** Ambition calibration and alignment with the company's trajectory.
 
+---
+
+_Generated for interview prep — covers Setu's fintech API infrastructure domain with Node.js/TypeScript/AWS depth and India-specific payment/regulatory context._
+
 </details>
+
+## More questions (from questions.json)
+
+### Q1. What are generators and when would you use them in a backend service? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Generators (function*) can pause execution and yield values one at a time. Use async generators for lazy pagination over large datasets (transaction history) without loading everything into memory. Example: async function* paginator(fetchPage) — yields each page, stops when nextCursor is null. Use in fintech for streaming large settlement files, state machines for multi-step payment flows, or infinite event streams from SQS consumers.
+
+</details>
+
+### Q2. What is the Proxy object in JavaScript and give a practical use case? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Proxy wraps an object and intercepts operations via handler traps (get, set, delete, apply). Practical use: validation proxy for transaction objects — set trap throws RangeError for negative amounts, TypeError for unsupported currencies. Other uses: Vue 3 reactivity system, memoisation, access logging, mock objects in tests. Important for a company like Setu that values deep language understanding.
+
+</details>
+
+### Q3. Explain WeakMap and WeakSet. When would you use them? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+WeakMap: keys must be objects, held weakly (GC-able when no other ref). No .size, no iteration. WeakSet: same for sets of objects. Use case: per-request cache without preventing GC — when the request object is GC'd, the cache entry is automatically removed. A regular Map would retain the request indefinitely — memory leak. In long-running Node.js payment servers processing millions of requests, WeakMap caches avoid memory leaks that would require restarts.
+
+</details>
+
+### Q4. How do you design a robust retry mechanism with exponential backoff? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+withRetry function: for each attempt up to maxAttempts, catch error, check retryOn predicate (don't retry 400s), compute delay = min(baseDelay * 2^(attempt-1) + random jitter, maxDelay). Jitter is critical at scale — without it, all failed requests retry simultaneously creating a thundering herd that takes down the upstream again. At NPCI's transaction volume, thundering herd from simultaneous retries after a timeout is a real risk.
+
+</details>
+
+### Q5. How do you implement rate limiting in a Node.js API? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Sliding window counter in Redis: key = rl:{clientId}:{minuteWindow}; INCR + EXPIRE 60s in a pipeline. Return 429 when count exceeds limit. Set X-RateLimit-Remaining header. For distributed Lambda deployments, Redis is shared across all instances — limits are cluster-wide. Use INCR+EXPIRE pipeline for near-atomic operations; Lua script for strict atomicity. Setu must enforce per-client throttles for NPCI/RBI compliance.
+
+</details>
+
+### Q6. How do you prevent memory leaks in a long-running Node.js service? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Common causes: (1) Event listener accumulation — db.on('error', handler) inside request handler adds listener per request; register once outside. (2) Uncleared timers — always clearInterval on SIGTERM. (3) Growing Map/object caches without eviction — use LRUCache with size limit and TTL. (4) Closures holding large objects longer than expected. Detection: --inspect + Chrome DevTools heap snapshots; compare two snapshots 10 min apart. In production: Clinic.js or Datadog Node profiler.
+
+</details>
+
+### Q7. Design a UPI payment collection API for a B2B SaaS platform. `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Merchant POST /payment-links → Payment Lambda → generate UPI intent via bank partner → store in DynamoDB (status: CREATED). Customer pays → Bank → NPCI → Webhook Receiver Lambda (verify HMAC, enqueue to Kinesis/SQS, ACK immediately). Processor Lambda: idempotency check (DynamoDB conditional write on transactionRef), update status, trigger merchant webhook with retry. State machine: CREATED→PENDING→SUCCESS|FAILED|EXPIRED, forward transitions only. All data in ap-south-1 (RBI localisation).
+
+</details>
+
+### Q8. How would you design the system to handle 10,000 UPI webhook callbacks per second? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Ingestion (fast): ALB → Webhook Receiver Lambda (verify HMAC + write to Kinesis + return 200 ACK). Processing: Kinesis (10 shards × 1000/s = 10K/s) → Processor Lambda (one per shard) → DynamoDB on-demand → SNS → per-merchant SQS queue → Merchant Notification Lambda. Key decisions: Kinesis for ordered-per-shard delivery + replay capability; DynamoDB on-demand auto-scales; partial batch responses for Kinesis to avoid reprocessing successful messages; DLQ after 3 retries → S3 for manual investigation.
+
+</details>
+
+### Q9. Explain AWS Lambda cold starts and how you mitigate them. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Cold start = Lambda downloads package + starts runtime + runs init code before first request. Typically 200-800ms for Node.js. Mitigation: (1) Provisioned Concurrency for latency-sensitive paths (payment initiation); (2) Minimize package size with esbuild tree-shaking; (3) Move heavy init outside handler (DB pool, secrets cache at cold start, not per-invocation); (4) EventBridge ping every 5 min to keep warm (free alternative to provisioned concurrency). Not every Lambda needs provisioned concurrency — only the critical P99 paths.
+
+</details>
+
+### Q10. How do you observe and debug a Lambda that is silently failing? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Structured logging: every record processed emits {event:'record_processed', recordId, result} or {event:'record_failed', error}. Never swallow errors — re-throw to trigger DLQ. CloudWatch Logs Insights query for silent failures (processed with non-success result). Custom metrics via aws-embedded-metrics: payment.processed, payment.failed, payment.duration; alarm on success rate drop. X-Ray tracing shows which downstream call returned unexpected response even when Lambda didn't throw.
+
+</details>
+
+### Q11. How do you test React components effectively? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+React Testing Library (RTL): test behaviour not implementation. Query by accessible role/label (not className or testId) — if a screen reader can't find it, the test shouldn't either. Use userEvent over fireEvent (simulates real user interactions). Test: form submission (correct payload, success state), validation errors, loading states, error boundaries. Avoid testing internal state or implementation details — they should be refactorable without breaking tests.
+
+</details>
+
+### Q12. How do you handle deep linking and navigation in React Native? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+React Navigation with Linking config: define prefixes (setu://, <https://app.setu.co>) and screen patterns (payment/:transactionId, consent/:consentId). Android: Intent filter in AndroidManifest. iOS: URL scheme in Info.plist + Universal Links entitlement. UPI deep links: upi://pay?pa=merchant@upi&pn=Name&am=500&tn=OrderRef — standard format, not custom. After UPI app completes payment, returns to your app via callbackUri. Handle the return link to show payment result.
+
+</details>
+
+### Q13. Explain UPI and NPCI's role in the payment stack. What are UPI's transaction limits? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+UPI = NPCI's real-time interbank payment protocol on IMPS rails with VPA, instant settlement, 24x7. NPCI operates UPI, IMPS, RuPay, NACH, AePS, BBPS, FASTag. Payment flow: Payer App → PSP → NPCI switch → Beneficiary PSP → Bank. Settlement: NPCI net-settles banks T+1. Limits: regular UPI ₹1 lakh/txn; UPI Lite ₹500/txn ₹2K wallet; specific categories (IPO, medical) higher. Key error codes: ZM (declined by remitter), AM (insufficient funds), XB (not permitted), TS (timeout — retry with same TXNID).
+
+</details>
+
+### Q14. How would you improve Setu's developer experience for an API that handles both sync and async callbacks? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Four improvements: (1) Webhook + polling fallback — GET /payment-links/{id}/status for developers without tunnel setup; (2) Sandbox instant resolution — X-Setu-Simulate: success|failure|timeout header fires webhook synchronously in sandbox; (3) Webhook inspector dashboard — every delivery attempt, payload, response code, retry history, resend button; (4) SDK-level waitForCompletion() that polls internally and resolves when terminal state, hiding the async complexity. Error messages should include action: 'Re-register mandate via /mandates endpoint'.
+
+</details>
+
+### Q15. How would you design Setu's SDK for Node.js? What would the ideal API surface look like? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+SDK design principles: amounts in paise (no float bugs), all timestamps as Date objects, typed discriminated unions for event types (SetuPaymentEvent | SetuRefundEvent), idempotency keys built-in (merchantOrderId = natural idempotency key), auto-retry for network errors but not business logic errors. Include: setu.webhooks.parse(body, signature) for built-in signature verification; setu.payments.waitForCompletion(id, {timeout, pollInterval}) to hide async complexity. Structured errors with code + action fields.
+
+</details>
+
+### Q16. How do you approach code reviews? Give an example of difficult feedback you gave or received. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Philosophy: correctness first, performance second, readability third. Don't nitpick style (linters handle that). Difficult feedback given at UTEC: junior engineer added feature flag by calling SSM Parameter Store on every request (50ms I/O per API call). Handled it in 4 steps: (1) acknowledged what was right (feature flag approach is correct); (2) explained the specific problem (latency + scale impact); (3) suggested the fix with a link to existing pattern (5-minute cache in module-level variable); (4) offered to pair. Engineer implemented it well; became a team teaching moment.
+
+</details>
+
+### Q17. Where do you see yourself in 3 years? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+The engineer junior engineers come to for hard distributed systems and API design problems — grounded in production experience, not theory. Deep working knowledge of the full India financial stack (UPI, AA, NACH, BBPS) and where it intersects with health data (consent-based sharing, insurance underwriting with health context). Staying technical, going deeper not broader. Concretely: contributing to the core Setu platform — shipping the next SDK version, solving the AA consent edge case blocking enterprise clients. Not rushing toward management; I want to keep doing hard engineering.
+</details>
+
+<!-- nav:start -->
 
 ---
 
-*Generated for interview prep — covers Setu's fintech API infrastructure domain with Node.js/TypeScript/AWS depth and India-specific payment/regulatory context.*
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

@@ -1,20 +1,28 @@
+---
+title: TEKsystems → HSBC — Node.js Backend Developer / Architect Interview Prep
+description: Notes on TEKsystems → HSBC — Node.js Backend Developer / Architect Interview Prep.
+tags: [company, teksystems, hsbc]
+status: active
+updated: 2026-08-19
+---
+
 # TEKsystems → HSBC — Node.js Backend Developer / Architect Interview Prep
 
 > **Vendor:** TEKsystems (Allegis Group) | **End client:** HSBC | **Target:** Node.js Backend Developer / Architect, 5+ yrs, Pune
 > **Stack match:** Node.js · TypeScript · Express · Microservices · AWS serverless · MongoDB · Redis · System design
-> **Domain to bridge:** Banking / fintech — frame every answer through *security, idempotency/correctness, auditability, reliability*.
+> **Domain to bridge:** Banking / fintech — frame every answer through _security, idempotency/correctness, auditability, reliability_.
 
 ---
 
 ## Company Brief
 
-**TEKsystems** is a staffing / managed-services firm (Allegis Group) that places contractors into client teams. **Interview difficulty and content depend almost entirely on the *client* — here, HSBC — not on TEKsystems.** Expect a recruiter screen, a possible **KARAT** live technical assessment (third-party, recorded, with a real engineer + auto follow-ups), then HSBC's own panel.
+**TEKsystems** is a staffing / managed-services firm (Allegis Group) that places contractors into client teams. **Interview difficulty and content depend almost entirely on the _client_ — here, HSBC — not on TEKsystems.** Expect a recruiter screen, a possible **KARAT** live technical assessment (third-party, recorded, with a real engineer + auto follow-ups), then HSBC's own panel.
 
-**HSBC** manages ~$3.2T in assets across ~60+ markets — its engineering culture is **risk-disciplined, security-first, reliability-obsessed**. They probe CS fundamentals hard (even at senior level), go deep on project architecture, and align behavioural questions to **four core values**: *We value difference · We succeed together · We take responsibility · We get it done.* Difficulty ~3/5, thorough not brutal — depth + clarity wins.
+**HSBC** manages ~$3.2T in assets across ~60+ markets — its engineering culture is **risk-disciplined, security-first, reliability-obsessed**. They probe CS fundamentals hard (even at senior level), go deep on project architecture, and align behavioural questions to **four core values**: _We value difference · We succeed together · We take responsibility · We get it done._ Difficulty ~3/5, thorough not brutal — depth + clarity wins.
 
 **Likely 2-round split** (confirm with the recruiter): Round 1 = technical deep-dive (Node internals, REST API, SQL+NoSQL, possible KARAT coding); Round 2 = system design / architecture + project walkthrough + behavioural.
 
-*Sources: Glassdoor (TEKsystems & HSBC, incl. Pune/KARAT reports), Naukri/Code360, LeetCode Discuss, GeeksforGeeks, HSBC published values. See the full guide: [`../teksystems-hsbc-nodejs-backend.md`](../teksystems-hsbc-nodejs-backend.md).*
+_Sources: Glassdoor (TEKsystems & HSBC, incl. Pune/KARAT reports), Naukri/Code360, LeetCode Discuss, GeeksforGeeks, HSBC published values. See the full guide: [`nodejs-backend-guide.md`](./nodejs-backend-guide.md)._
 
 ---
 
@@ -35,7 +43,7 @@
 
 ## 1. Core JavaScript / TypeScript
 
-### Q1 — Predict the output: ordering of `setTimeout`, `setImmediate`, `process.nextTick`, and a Promise. `Hard`
+### Q1. Predict the output: ordering of `setTimeout`, `setImmediate`, `process.nextTick`, and a Promise. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -50,7 +58,8 @@ console.log('end');
 ```
 
 **Output:**
-```
+
+```text
 start
 end
 nextTick     // microtask: nextTick queue drains first
@@ -60,17 +69,16 @@ immediate
 ```
 
 **The rules that matter:**
+
 - Synchronous code runs first (`start`, `end`).
-- Between phases, Node drains microtasks: **`process.nextTick` queue first, then the Promise queue.** `nextTick` has *higher* priority — overusing it can starve the loop.
+- Between phases, Node drains microtasks: **`process.nextTick` queue first, then the Promise queue.** `nextTick` has _higher_ priority — overusing it can starve the loop.
 - `setTimeout(fn, 0)` (timers phase, ~1ms clamp) vs `setImmediate` (check phase) order is **non-deterministic at the top level**. Inside an I/O callback, `setImmediate` reliably fires first.
 
-**What they're really testing →** Event-loop fluency via output prediction — the highest-frequency Mettl/KARAT JS topic. Don't just memorise the answer; explain *why*.
+**What they're really testing →** Event-loop fluency via output prediction — the highest-frequency Mettl/KARAT JS topic. Don't just memorise the answer; explain _why_.
 
 </details>
 
----
-
-### Q2 — Why does a `var` loop counter inside an async callback print the wrong value? `Easy`
+### Q2. Why does a `var` loop counter inside an async callback print the wrong value? `Easy`
 
 <details>
 <summary>Answer</summary>
@@ -93,9 +101,7 @@ for (let i = 0; i < 3; i++) {
 
 </details>
 
----
-
-### Q3 — `Promise.all` vs `allSettled` vs `race` vs `any` — when do you use each? `Medium`
+### Q3. `Promise.all` vs `allSettled` vs `race` vs `any` — when do you use each? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -108,7 +114,8 @@ for (let i = 0; i < 3; i++) {
 | `Promise.any` | first **fulfils** (or all reject) | first value, or `AggregateError` |
 
 **Banking framing:**
-- `all` — fan-out to several services where you need *all* to succeed (fail-fast on any error).
+
+- `all` — fan-out to several services where you need _all_ to succeed (fail-fast on any error).
 - `allSettled` — batch of independent operations (e.g. notify 100 recipients); you want every result, partial failure is acceptable.
 - `race` — implement a **timeout** (`Promise.race([work, timeout])`).
 - `any` — first healthy replica/provider wins.
@@ -119,9 +126,7 @@ Also: `await p1; await p2` is **sequential** (double the latency if independent)
 
 </details>
 
----
-
-### Q4 — Implement `debounce` and explain how it differs from `throttle`. `Medium`
+### Q4. Implement `debounce` and explain how it differs from `throttle`. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -148,15 +153,13 @@ function throttle(fn, limit) {
 }
 ```
 
-**Difference:** *debounce* waits for a quiet period and fires once (search-as-you-type, autosave, resize-end). *throttle* guarantees a steady max rate (scroll handlers, rate-limited API calls, telemetry). Debounce = "fire after it stops"; throttle = "fire at most every N ms".
+**Difference:** _debounce_ waits for a quiet period and fires once (search-as-you-type, autosave, resize-end). _throttle_ guarantees a steady max rate (scroll handlers, rate-limited API calls, telemetry). Debounce = "fire after it stops"; throttle = "fire at most every N ms".
 
 **What they're really testing →** A classic KARAT/Mettl JS-mechanics question — closures + timers in practice.
 
 </details>
 
----
-
-### Q5 — Write a deep clone. What are the pitfalls of `JSON.parse(JSON.stringify(x))`? `Medium`
+### Q5. Write a deep clone. What are the pitfalls of `JSON.parse(JSON.stringify(x))`? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -183,9 +186,7 @@ function deepClone(obj, seen = new WeakMap()) {
 
 </details>
 
----
-
-### Q6 — What is `satisfies` in TypeScript and when is it useful? `Medium`
+### Q6. What is `satisfies` in TypeScript and when is it useful? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -210,11 +211,9 @@ With a plain `: RouteConfig` annotation you'd validate the shape but lose the li
 
 </details>
 
----
-
 ## 2. Node.js Internals & Backend
 
-### Q7 — Explain the Node.js event loop and its phases. `Hard`
+### Q7. Explain the Node.js event loop and its phases. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -228,7 +227,7 @@ Node runs JS on a single main thread with a non-blocking, event-driven model bui
 5. **check** — `setImmediate` callbacks
 6. **close callbacks** — e.g. `socket.on('close')`
 
-Between **every** phase Node drains the **microtask queues**: `process.nextTick` queue first, then the Promise queue. A long synchronous task blocks the *entire* loop — so offload CPU-bound work (Q10).
+Between **every** phase Node drains the **microtask queues**: `process.nextTick` queue first, then the Promise queue. A long synchronous task blocks the _entire_ loop — so offload CPU-bound work (Q10).
 
 **Banking framing:** a blocked event loop = every concurrent request stalls = breached latency SLOs. Keep handlers async and non-blocking.
 
@@ -236,31 +235,27 @@ Between **every** phase Node drains the **microtask queues**: `process.nextTick`
 
 </details>
 
----
-
-### Q8 — `setTimeout(fn,0)` vs `setImmediate(fn)` vs `process.nextTick(fn)`. `Medium`
+### Q8. `setTimeout(fn,0)` vs `setImmediate(fn)` vs `process.nextTick(fn)`. `Medium`
 
 <details>
 <summary>Answer</summary>
 
-- **`process.nextTick(fn)`** — runs *before* the loop proceeds to the next phase. Soonest. Highest priority; overuse starves I/O.
+- **`process.nextTick(fn)`** — runs _before_ the loop proceeds to the next phase. Soonest. Highest priority; overuse starves I/O.
 - **`setImmediate(fn)`** — runs in the **check** phase, right after **poll**.
 - **`setTimeout(fn, 0)`** — runs in the **timers** phase with a minimum ~1ms clamp.
 
-Inside an **I/O callback**, `setImmediate` *reliably* fires before `setTimeout(0)` (you're already past poll → check is next). At the **top level**, the order between the two is non-deterministic (depends on how long the loop took to start). `nextTick` and Promise microtasks always run before either.
+Inside an **I/O callback**, `setImmediate` _reliably_ fires before `setTimeout(0)` (you're already past poll → check is next). At the **top level**, the order between the two is non-deterministic (depends on how long the loop took to start). `nextTick` and Promise microtasks always run before either.
 
 **What they're really testing →** Precise understanding of phase ordering, not just memorised trivia.
 
 </details>
 
----
-
-### Q9 — Node is "single-threaded" — how does it do work in parallel? `Hard`
+### Q9. Node is "single-threaded" — how does it do work in parallel? `Hard`
 
 <details>
 <summary>Answer</summary>
 
-JS *execution* is single-threaded, but Node isn't single-threaded overall:
+JS _execution_ is single-threaded, but Node isn't single-threaded overall:
 
 - **libuv thread pool** (default 4, `UV_THREADPOOL_SIZE`) handles work the OS can't do async natively: `fs.*`, `dns.lookup()`, some `crypto` (`pbkdf2`, `randomBytes`, bcrypt), and `zlib`.
 - **Network I/O does NOT use the thread pool** — it uses OS async primitives (epoll/kqueue/IOCP). That's why thousands of concurrent sockets scale without a thread per connection.
@@ -271,32 +266,28 @@ JS *execution* is single-threaded, but Node isn't single-threaded overall:
 
 </details>
 
----
-
-### Q10 — How do you scale Node across CPU cores? `cluster` vs `worker_threads`. `Medium`
+### Q10. How do you scale Node across CPU cores? `cluster` vs `worker_threads`. `Medium`
 
 <details>
 <summary>Answer</summary>
 
-- **`cluster`** — forks multiple *processes*, each with its own event loop and memory, sharing a port via the primary (round-robin). Best for scaling **request handling / I/O** across cores; a dead worker can be auto-restarted.
-- **`worker_threads`** — multiple *threads* in one process with **shared memory** (`SharedArrayBuffer`). Best for **CPU-bound work** (parsing, crypto, data crunching) that would otherwise block the main loop.
+- **`cluster`** — forks multiple _processes_, each with its own event loop and memory, sharing a port via the primary (round-robin). Best for scaling **request handling / I/O** across cores; a dead worker can be auto-restarted.
+- **`worker_threads`** — multiple _threads_ in one process with **shared memory** (`SharedArrayBuffer`). Best for **CPU-bound work** (parsing, crypto, data crunching) that would otherwise block the main loop.
 - **Production:** prefer **PM2** (cluster + zero-downtime reload) or, better, **horizontal scaling behind a load balancer / Kubernetes**, one Node process per container.
 
-**One-liner:** *"cluster = scale I/O across cores via processes; worker_threads = move CPU work off the main loop via threads; containers + LB = scale across machines."*
+**One-liner:** _"cluster = scale I/O across cores via processes; worker_threads = move CPU work off the main loop via threads; containers + LB = scale across machines."_
 
 **What they're really testing →** Knowing the right tool for I/O-bound vs CPU-bound scaling.
 
 </details>
 
----
-
-### Q11 — How do you handle errors correctly in async Node code? `Medium`
+### Q11. How do you handle errors correctly in async Node code? `Medium`
 
 <details>
 <summary>Answer</summary>
 
 - **`async/await`:** wrap awaited calls in `try/catch`. An unhandled rejection in a route otherwise crashes or hangs the request.
-- **Express:** route async errors to **error-handling middleware** `(err, req, res, next)` registered *last*. Use an async wrapper (`(req,res,next) => fn(req,res,next).catch(next)`) so rejected promises reach it.
+- **Express:** route async errors to **error-handling middleware** `(err, req, res, next)` registered _last_. Use an async wrapper (`(req,res,next) => fn(req,res,next).catch(next)`) so rejected promises reach it.
 - **Process-level:** attach `process.on('unhandledRejection')` and `process.on('uncaughtException')` to **log + gracefully shut down**. After an uncaught exception the process is in an unknown state — drain connections and exit; let the orchestrator restart it. **Don't keep serving.**
 - **Distinguish** operational errors (bad input, downstream timeout — handle/retry) from programmer errors (bugs — fail fast).
 
@@ -304,9 +295,7 @@ JS *execution* is single-threaded, but Node isn't single-threaded overall:
 
 </details>
 
----
-
-### Q12 — What is backpressure in streams and how do you handle it? `Hard`
+### Q12. What is backpressure in streams and how do you handle it? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -336,9 +325,7 @@ await pipeline(readable, transform, writable);
 
 </details>
 
----
-
-### Q13 — How do you find and prevent memory leaks in a long-running Node service? `Hard`
+### Q13. How do you find and prevent memory leaks in a long-running Node service? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -346,11 +333,13 @@ await pipeline(readable, transform, writable);
 **Common causes:** unbounded in-memory caches/Maps, accumulating event listeners (no `removeListener`), uncleared timers/intervals, closures holding large references, module-scope state growing per request, leaked DB connections.
 
 **Detect:**
+
 - Trend `process.memoryUsage()` (`heapUsed`, `rss`).
 - **Heap snapshots** via `--inspect` + Chrome DevTools — take two snapshots minutes apart; objects that keep growing are leak candidates.
 - `clinic.js` / `0x` flame graphs; `node --prof` for V8 profiling; Datadog/CloudWatch in prod.
 
 **Fix:**
+
 ```js
 import { LRUCache } from 'lru-cache';
 const cache = new LRUCache({ max: 1000, ttl: 60_000 }); // bounded, not a raw Map
@@ -367,9 +356,7 @@ db.on('error', handleError);                              // register listeners 
 
 </details>
 
----
-
-### Q14 — Design a robust retry mechanism with exponential backoff. Why jitter? `Medium`
+### Q14. Design a robust retry mechanism with exponential backoff. Why jitter? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -391,18 +378,16 @@ async function withRetry(fn, { maxAttempts, baseMs, maxMs, retryOn }) {
 ```
 
 - **Exponential backoff** spaces out retries so you don't hammer a struggling downstream.
-- **Jitter** (randomness) is critical at scale: without it, thousands of clients that failed at the same instant retry *simultaneously* → a thundering herd that takes the upstream down again.
+- **Jitter** (randomness) is critical at scale: without it, thousands of clients that failed at the same instant retry _simultaneously_ → a thundering herd that takes the upstream down again.
 - **Only retry idempotent / transient failures** (timeouts, 503). Never blindly retry a money debit without an **idempotency key**, or a 400 validation error (it will keep failing).
 
 **What they're really testing →** Resilience engineering — essential when calling regulated third-party banking systems.
 
 </details>
 
----
-
 ## 3. REST API & Express Design
 
-### Q15 — Design a secure REST API from scratch. `Hard`
+### Q15. Design a secure REST API from scratch. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -411,7 +396,7 @@ Walk it end to end:
 
 - **Resources & verbs:** nouns for resources; correct methods. **Idempotency:** GET/PUT/DELETE idempotent, POST not — for money operations require an **idempotency key** so a retried request doesn't double-process.
 - **Status codes:** 200/201/204; 400/401/403/404/409/422; **429** (rate limit); 5xx.
-- **Validation:** schema-validate *every* input (Zod/Joi/celebrate) — never trust the client (injection defence).
+- **Validation:** schema-validate _every_ input (Zod/Joi/celebrate) — never trust the client (injection defence).
 - **AuthN/AuthZ:** OAuth2/JWT, least-privilege scopes, RBAC.
 - **Hardening:** `helmet` security headers, CORS allow-list, rate limiting, request-size limits, `npm audit`/Snyk on deps, secrets in a secrets manager (never in code).
 - **Versioning:** `/v1/...` or header-based.
@@ -423,14 +408,12 @@ Walk it end to end:
 
 </details>
 
----
-
-### Q16 — What's the correct Express middleware order, and why does it matter? `Easy`
+### Q16. What's the correct Express middleware order, and why does it matter? `Easy`
 
 <details>
 <summary>Answer</summary>
 
-```
+```text
 request
   → global middleware: request logging, body parser, helmet, cors, rate limiter
   → route middleware: authentication, authorization, input validation
@@ -444,9 +427,7 @@ Order matters because middleware runs top-to-bottom. Body parsing must precede h
 
 </details>
 
----
-
-### Q17 — How do idempotency keys prevent double-processing of payments? `Hard`
+### Q17. How do idempotency keys prevent double-processing of payments? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -454,8 +435,9 @@ Order matters because middleware runs top-to-bottom. Body parsing must precede h
 A network timeout doesn't tell the client whether the server processed the request — so clients retry. Without protection, a retried "transfer ₹X" debits twice.
 
 **Mechanism:**
+
 1. Client generates a unique **idempotency key** (UUID) per logical operation and sends it (e.g. `Idempotency-Key` header).
-2. Server stores the key with a uniqueness constraint *in the same transaction* as the effect (e.g. `INSERT ... ON CONFLICT DO NOTHING`, or DynamoDB `ConditionExpression: attribute_not_exists`).
+2. Server stores the key with a uniqueness constraint _in the same transaction_ as the effect (e.g. `INSERT ... ON CONFLICT DO NOTHING`, or DynamoDB `ConditionExpression: attribute_not_exists`).
 3. First request: process + persist key + cache the response.
 4. Retry with the same key: detect the existing record → return the **stored original response** without re-executing.
 
@@ -465,9 +447,7 @@ Keys should expire (e.g. 24h). Combine with a **state machine** (`CREATED → PE
 
 </details>
 
----
-
-### Q18 — How would you implement API rate limiting in a distributed Node deployment? `Medium`
+### Q18. How would you implement API rate limiting in a distributed Node deployment? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -489,9 +469,7 @@ Discuss **algorithm trade-offs:** fixed-window (simple, allows bursts at boundar
 
 </details>
 
----
-
-### Q19 — REST vs gRPC for inter-service communication — when each? `Medium`
+### Q19. REST vs gRPC for inter-service communication — when each? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -506,11 +484,9 @@ Discuss **algorithm trade-offs:** fixed-window (simple, allows bursts at boundar
 
 </details>
 
----
-
 ## 4. Security & Auth
 
-### Q20 — Explain JWT structure and its trade-offs vs server-side sessions. `Medium`
+### Q20. Explain JWT structure and its trade-offs vs server-side sessions. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -529,9 +505,7 @@ Discuss **algorithm trade-offs:** fixed-window (simple, allows bursts at boundar
 
 </details>
 
----
-
-### Q21 — Walk through OAuth2 Authorization Code + PKCE vs Client Credentials. `Hard`
+### Q21. Walk through OAuth2 Authorization Code + PKCE vs Client Credentials. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -539,15 +513,13 @@ Discuss **algorithm trade-offs:** fixed-window (simple, allows bursts at boundar
 - **Authorization Code + PKCE** — for user-facing apps (SPA/mobile). User authenticates at the auth server; an authorization **code** is returned and exchanged for tokens. **PKCE** (`code_verifier`/`code_challenge`) stops a stolen code from being redeemed by an attacker — essential for public clients that can't keep a secret.
 - **Client Credentials** — for **service-to-service** (no user). The service authenticates with its own client ID/secret and gets an access token for its own scopes.
 
-Also clarify **authentication vs authorization**: AuthN = *who you are* (OIDC sits on top of OAuth2 for identity); AuthZ = *what you're allowed to do* (scopes/roles). Use least-privilege scopes; validate `aud`/`iss`/`exp` on every token.
+Also clarify **authentication vs authorization**: AuthN = _who you are_ (OIDC sits on top of OAuth2 for identity); AuthZ = _what you're allowed to do_ (scopes/roles). Use least-privilege scopes; validate `aud`/`iss`/`exp` on every token.
 
 **What they're really testing →** Whether you understand OAuth2 flows beyond "we use JWTs".
 
 </details>
 
----
-
-### Q22 — How do you protect a Node API against the OWASP Top 10 risks? `Hard`
+### Q22. How do you protect a Node API against the OWASP Top 10 risks? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -565,9 +537,7 @@ Also clarify **authentication vs authorization**: AuthN = *who you are* (OIDC si
 
 </details>
 
----
-
-### Q23 — How do you manage secrets and credentials in a Node service? `Medium`
+### Q23. How do you manage secrets and credentials in a Node service? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -591,9 +561,7 @@ Principles: **least-privilege IAM** (the service can read only its own secret AR
 
 </details>
 
----
-
-### Q24 — How do you ensure auditability and data protection in a banking backend? `Medium`
+### Q24. How do you ensure auditability and data protection in a banking backend? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -609,11 +577,9 @@ Principles: **least-privilege IAM** (the service can read only its own secret AR
 
 </details>
 
----
-
 ## 5. Databases & Caching
 
-### Q25 — Explain ACID and SQL isolation levels. Which anomalies do they prevent? `Hard`
+### Q25. Explain ACID and SQL isolation levels. Which anomalies do they prevent? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -635,9 +601,7 @@ Principles: **least-privilege IAM** (the service can read only its own secret AR
 
 </details>
 
----
-
-### Q26 — How do database indexes work, and how do you diagnose a slow query? `Medium`
+### Q26. How do database indexes work, and how do you diagnose a slow query? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -652,9 +616,7 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 
 </details>
 
----
-
-### Q27 — SQL vs NoSQL — when do you choose each for a banking system? `Medium`
+### Q27. SQL vs NoSQL — when do you choose each for a banking system? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -669,14 +631,13 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 
 </details>
 
----
-
-### Q28 — Explain caching strategies and Redis use cases. `Medium`
+### Q28. Explain caching strategies and Redis use cases. `Medium`
 
 <details>
 <summary>Answer</summary>
 
 **Patterns:**
+
 - **Cache-aside (lazy):** app checks cache; on miss, load from DB and populate. Most common.
 - **Write-through:** write cache + DB together (fresh cache, slower writes).
 - **Write-behind:** write cache now, flush to DB async (fast, risk of loss on crash).
@@ -689,9 +650,7 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 
 </details>
 
----
-
-### Q29 — What is a cache stampede (and a hot key), and how do you mitigate them? `Hard`
+### Q29. What is a cache stampede (and a hot key), and how do you mitigate them? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -699,6 +658,7 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 **Cache stampede / thundering herd:** a popular key expires and thousands of concurrent requests miss simultaneously, all hammering the DB to recompute the same value — the DB buckles.
 
 **Mitigations:**
+
 - **Locking / single-flight:** first miss acquires a lock and recomputes; others wait and read the fresh value (request coalescing).
 - **Jittered TTLs:** randomise expiry so keys don't all die at once.
 - **Early/probabilistic recompute:** refresh slightly before expiry.
@@ -710,9 +670,7 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 
 </details>
 
----
-
-### Q30 — What's the difference between a message queue and pub/sub, and when do you use each? `Medium`
+### Q30. What's the difference between a message queue and pub/sub, and when do you use each? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -732,11 +690,9 @@ An **index** (usually a B-tree) keeps column values sorted so lookups are O(log 
 
 </details>
 
----
-
 ## 6. System Design & Architecture
 
-### Q31 — Walk me through your system-design framework. `Medium`
+### Q31. Walk me through your system-design framework. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -758,9 +714,7 @@ Using a repeatable framework stops you freezing and signals architect-level stru
 
 </details>
 
----
-
-### Q32 — Design a money / fund transfer service. `Hard`
+### Q32. Design a money / fund transfer service. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -768,6 +722,7 @@ Using a repeatable framework stops you freezing and signals architect-level stru
 **Requirements:** transfer X from account A → B; never lose or double-apply money; auditable; highly available.
 
 **Design:**
+
 - **Double-entry ledger** in a **strongly consistent SQL store** — model each transfer as **immutable** debit + credit records; never mutate a balance in place (balance = sum/materialised view of ledger entries).
 - **Idempotency key** per request → dedupe retries (store result keyed by it; see Q17).
 - **Atomic debit+credit** in one DB transaction within a single DB; across services/DBs use a **saga** with compensating transactions (reserve → debit → credit → confirm; reverse on failure).
@@ -781,9 +736,7 @@ Using a repeatable framework stops you freezing and signals architect-level stru
 
 </details>
 
----
-
-### Q33 — Microservices vs monolith — when do you choose each? `Medium`
+### Q33. Microservices vs monolith — when do you choose each? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -791,7 +744,7 @@ Using a repeatable framework stops you freezing and signals architect-level stru
 - **Monolith:** simpler to build/deploy/debug early; one codebase; strong consistency is easy. Hurts at scale — deploy coupling, scale-everything-together, large blast radius.
 - **Microservices:** independent deploy/scale, team autonomy, fault isolation, polyglot. Costs: distributed-systems complexity, network failures, **distributed transactions** (saga/eventual consistency), observability overhead, ops burden.
 
-**Mature take (reads as architect, not buzzword):** *"Start with a modular monolith; extract services along bounded contexts when scaling, team, or deploy pressure justifies it. Don't pay the distributed-systems tax before you need to."*
+**Mature take (reads as architect, not buzzword):** _"Start with a modular monolith; extract services along bounded contexts when scaling, team, or deploy pressure justifies it. Don't pay the distributed-systems tax before you need to."_
 
 Add: communicate sync (REST/gRPC) vs async (events); use an **API gateway**, **service discovery**, and **circuit breakers**.
 
@@ -799,14 +752,12 @@ Add: communicate sync (REST/gRPC) vs async (events); use an **API gateway**, **s
 
 </details>
 
----
-
-### Q34 — Kafka vs RabbitMQ — how do you choose? `Medium`
+### Q34. Kafka vs RabbitMQ — how do you choose? `Medium`
 
 <details>
 <summary>Answer</summary>
 
-- **Kafka:** distributed **commit log**; very high throughput; **partitions + consumer groups**; ordering *per partition*; **replayable** (retain and re-consume). Best for event streaming, event sourcing, analytics pipelines, audit streams.
+- **Kafka:** distributed **commit log**; very high throughput; **partitions + consumer groups**; ordering _per partition_; **replayable** (retain and re-consume). Best for event streaming, event sourcing, analytics pipelines, audit streams.
 - **RabbitMQ:** traditional **broker** (AMQP); rich **routing** via exchanges, per-message **ack**, **DLQ**, priority; lower latency for task/work queues; messages typically gone after consumption.
 
 **Pick:** Kafka for high-volume event streams + replay/audit; RabbitMQ for complex routing and reliable task/work distribution. For a bank, Kafka's replayable, ordered log doubles as an auditable event source.
@@ -815,9 +766,7 @@ Add: communicate sync (REST/gRPC) vs async (events); use an **API gateway**, **s
 
 </details>
 
----
-
-### Q35 — How do you design resilience into a distributed system? `Hard`
+### Q35. How do you design resilience into a distributed system? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -838,9 +787,7 @@ Name the patterns and where each applies:
 
 </details>
 
----
-
-### Q36 — How would you design zero-downtime deployments for a payment service? `Hard`
+### Q36. How would you design zero-downtime deployments for a payment service? `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -856,9 +803,7 @@ Two hard constraints: no in-flight transaction lost, no consumer sees errors.
 
 </details>
 
----
-
-### Q37 — How do you do observability across microservices? `Medium`
+### Q37. How do you do observability across microservices? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -875,11 +820,9 @@ The **three pillars**, tied together by a correlation/trace ID:
 
 </details>
 
----
-
 ## 7. DevOps / CI-CD / Containers
 
-### Q38 — How do you build a production-grade Docker image for a Node service? `Medium`
+### Q38. How do you build a production-grade Docker image for a Node service? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -895,14 +838,12 @@ The **three pillars**, tied together by a correlation/trace ID:
 
 </details>
 
----
-
-### Q39 — Design a CI/CD pipeline for a microservices app at a bank. `Hard`
+### Q39. Design a CI/CD pipeline for a microservices app at a bank. `Hard`
 
 <details>
 <summary>Answer</summary>
 
-```
+```text
 commit → lint + unit tests
        → build image
        → SAST + dependency/secret scan        ← security gate (fail the build)
@@ -914,6 +855,7 @@ commit → lint + unit tests
 ```
 
 Emphasise the bank-specific parts:
+
 - **Security gates as blocking steps:** SAST (SonarQube/CodeQL), dependency scan (Snyk/`npm audit`), secret scanning, container image scan — a failing gate stops promotion.
 - **Zero-downtime release:** canary/blue-green with automated rollback (Q36).
 - **Separation of duties & approvals:** prod deploys gated by review; immutable, signed artefacts; full audit trail of who deployed what.
@@ -923,9 +865,7 @@ Emphasise the bank-specific parts:
 
 </details>
 
----
-
-### Q40 — How do you do a zero-data-loss database migration during a cutover? `Medium`
+### Q40. How do you do a zero-data-loss database migration during a cutover? `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -944,13 +884,11 @@ Emphasise the bank-specific parts:
 
 </details>
 
----
-
 ## 8. Behavioral / STAR (HSBC values)
 
 > HSBC's four values drive this round: **We value difference · We succeed together · We take responsibility · We get it done.** Use S→T→A→R, ~90 seconds each, and insert real metrics where bracketed.
 
-### Q41 — "We get it done": tell me about delivering at scale under pressure. `Medium`
+### Q41. "We get it done": tell me about delivering at scale under pressure. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -960,15 +898,13 @@ Emphasise the bank-specific parts:
 **Action:** I [introduced caching / queues / serverless autoscaling], [specific actions — e.g. moved hot reads to Redis, added SQS batching, tuned Lambda concurrency].
 **Result:** [reduced p95 latency by X% / handled Y concurrent users / shipped on date with zero rollbacks].
 
-**Tip:** end on a measurable outcome and tie it to "steady progress, clear choices" — the essence of *We get it done*.
+**Tip:** end on a measurable outcome and tie it to "steady progress, clear choices" — the essence of _We get it done_.
 
 **What they're really testing →** Delivery ownership and bias for shipping.
 
 </details>
 
----
-
-### Q42 — "We take responsibility": a production or security issue you owned end-to-end. `Hard`
+### Q42. "We take responsibility": a production or security issue you owned end-to-end. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -978,15 +914,13 @@ Emphasise the bank-specific parts:
 **Action:** I [root-caused it, fixed the vulnerability, added regression tests + monitoring/alerting, and documented the fix to prevent recurrence].
 **Result:** [closed all findings / zero recurrence / passed the re-audit].
 
-**Banking hook:** owning a *security* issue is the strongest possible story for HSBC — it shows accountability + the security-first mindset. Lead with how you took responsibility without being asked.
+**Banking hook:** owning a _security_ issue is the strongest possible story for HSBC — it shows accountability + the security-first mindset. Lead with how you took responsibility without being asked.
 
 **What they're really testing →** High standards, accountability, sound judgement under pressure.
 
 </details>
 
----
-
-### Q43 — "We succeed together": a cross-functional delivery story. `Medium`
+### Q43. "We succeed together": a cross-functional delivery story. `Medium`
 
 <details>
 <summary>Answer</summary>
@@ -996,15 +930,13 @@ Emphasise the bank-specific parts:
 **Action:** I [set up sync points, mapped dependencies, unblocked others, communicated cutover risks early].
 **Result:** [migrated with zero data loss / on-time cutover / X minutes downtime].
 
-**Tip:** emphasise *connecting across boundaries* — that's the literal definition of *We succeed together*. Credit the team, not just yourself.
+**Tip:** emphasise _connecting across boundaries_ — that's the literal definition of _We succeed together_. Credit the team, not just yourself.
 
 **What they're really testing →** Collaboration and trust across functions.
 
 </details>
 
----
-
-### Q44 — "We value difference": a time you incorporated a view unlike your own. `Hard`
+### Q44. "We value difference": a time you incorporated a view unlike your own. `Hard`
 
 <details>
 <summary>Answer</summary>
@@ -1014,27 +946,70 @@ Emphasise the bank-specific parts:
 **Action:** I [heard them out fully, tested both approaches with data, and combined the best of each / changed my mind on the evidence].
 **Result:** [better outcome + stronger team trust].
 
-**Tip:** the value is about *seeking views unlike your own with empathy*. The best version of this story is one where the other person was partly right and you adapted.
+**Tip:** the value is about _seeking views unlike your own with empathy_. The best version of this story is one where the other person was partly right and you adapted.
 
 **What they're really testing →** Openness to diverse perspectives and ego-free decision-making.
 
 </details>
 
----
-
-### Q45 — Why HSBC, and how do you handle joining a domain (banking) that's new to you? `Easy`
+### Q45. Why HSBC, and how do you handle joining a domain (banking) that's new to you? `Easy`
 
 <details>
 <summary>Answer</summary>
 
 **Why HSBC:** global scale + engineering rigour + real impact ("opening up a world of opportunity"), and a strong fit with my background on security-sensitive, high-scale backends. (Avoid generic "big brand" answers.)
 
-**On the domain gap:** "Most of my work has been on large-scale, security-sensitive platforms — UTEC served ~6M users and went through full VAPT hardening; EY Risk.ai was an enterprise risk product. So while the *banking* label is new, the *engineering concerns* banking cares about — data security, auditability, high availability, correctness under load — are exactly what I've been building for. I ramp on domain fast." Then give a concrete example of quickly learning a new domain (e.g. agentic AI at EY in 3 weeks).
+**On the domain gap:** "Most of my work has been on large-scale, security-sensitive platforms — UTEC served ~6M users and went through full VAPT hardening; EY Risk.ai was an enterprise risk product. So while the _banking_ label is new, the _engineering concerns_ banking cares about — data security, auditability, high availability, correctness under load — are exactly what I've been building for. I ramp on domain fast." Then give a concrete example of quickly learning a new domain (e.g. agentic AI at EY in 3 weeks).
 
 **What they're really testing →** Genuine motivation + whether you neutralise the domain gap with confidence rather than apology.
 
+---
+
+_Generated for interview prep — TEKsystems vendor model + HSBC's security-first banking bar, with Node.js/TypeScript backend and system-design depth. Frame every answer through security, idempotency/correctness, auditability, and reliability. Full long-form guide: [`nodejs-backend-guide.md`](./nodejs-backend-guide.md)._
+
 </details>
+
+## More questions (from questions.json)
+
+### Q1. Predict the output: ordering of setTimeout(0), setImmediate, process.nextTick, and a resolved Promise. `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Sync code runs first (start, end). Then microtasks drain: process.nextTick queue first, then the Promise queue (nextTick, promise). Then macrotasks: setTimeout(0) (timers phase, ~1ms clamp) vs setImmediate (check phase) order is non-deterministic at the top level, but inside an I/O callback setImmediate reliably fires first. Output: start, end, nextTick, promise, then timeout/immediate. nextTick has higher priority than Promise microtasks; overusing it starves the loop.
+
+</details>
+
+### Q2. Implement debounce and explain how it differs from throttle. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+debounce(fn,delay): clearTimeout then setTimeout on each call — runs fn only after a quiet period (search-as-you-type, autosave, resize-end). throttle(fn,limit): run immediately then ignore calls until limit ms elapses — guarantees a steady max rate (scroll, telemetry, rate-limited API calls). Debounce = 'fire after it stops'; throttle = 'fire at most every N ms'. Both are closures over a timer. Classic KARAT/Mettl JS-mechanics question.
+
+</details>
+
+### Q3. What is the satisfies operator in TypeScript and when is it useful? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+satisfies (TS 4.9+) checks a value conforms to a type while keeping the most specific inferred type, instead of widening to the annotation. e.g. const routes = {...} satisfies RouteConfig — validates the shape AND retains literal keys/values so you keep autocomplete and catch unknown keys at compile time. A plain : RouteConfig annotation validates shape but loses the literal keys. Useful for config objects, route maps, enum-like records. Signals you keep current with the language.
+
+</details>
+
+## Notes
+
+<!-- index:start -->
+| # | Note | What it covers | Level |
+| --- | --- | --- | --- |
+| 1 | [TEKsystems → HSBC — Node.js Backend Developer / Architect](./nodejs-backend-guide.md) | Notes on TEKsystems → HSBC — Node.js Backend Developer / Architect. | — |
+<!-- index:end -->
+
+<!-- nav:start -->
 
 ---
 
-*Generated for interview prep — TEKsystems vendor model + HSBC's security-first banking bar, with Node.js/TypeScript backend and system-design depth. Frame every answer through security, idempotency/correctness, auditability, and reliability. Full long-form guide: [`../teksystems-hsbc-nodejs-backend.md`](../teksystems-hsbc-nodejs-backend.md).*
+[↑ Parent index](../README.md)
+
+<!-- nav:end -->

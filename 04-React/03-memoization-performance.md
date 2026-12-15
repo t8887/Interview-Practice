@@ -1,6 +1,16 @@
+---
+title: React Memoization & Performance — Deep Dive
+description: Notes on React Memoization & Performance — Deep Dive.
+tags: [react, memoization, performance]
+level: intermediate
+status: draft
+updated: 2026-04-15
+---
+
 # React Memoization & Performance — Deep Dive
 
 ## React.memo
+
 ```jsx
 // Wraps component — only re-renders if props change (shallow comparison)
 const UserCard = React.memo(function UserCard({ user, onDelete }) {
@@ -25,13 +35,14 @@ const UserCard = React.memo(
 ```
 
 ### Common Pitfall: Object/Function Props Break Memo
+
 ```jsx
 function Parent() {
     const [count, setCount] = useState(0);
-    
+
     // ❌ New object reference every render → memo useless
     return <Child style={{ color: 'red' }} onClick={() => doSomething()} />;
-    
+
     // ✅ Memoize the values
     const style = useMemo(() => ({ color: 'red' }), []);
     const handleClick = useCallback(() => doSomething(), []);
@@ -44,6 +55,7 @@ const Child = React.memo(function Child({ style, onClick }) {
 ```
 
 ## useMemo
+
 ```jsx
 // Memoize expensive computation
 function ProductList({ products, filter }) {
@@ -51,7 +63,7 @@ function ProductList({ products, filter }) {
         return products.filter(p => p.category === filter)
             .sort((a, b) => a.price - b.price);
     }, [products, filter]);
-    
+
     return filteredProducts.map(p => <Product key={p.id} item={p} />);
 }
 
@@ -67,6 +79,7 @@ function Parent() {
 ```
 
 ## useCallback
+
 ```jsx
 function TodoList({ todos, onToggle }) {
     // Without useCallback: new function reference every render
@@ -74,7 +87,7 @@ function TodoList({ todos, onToggle }) {
     const handleToggle = useCallback((id) => {
         onToggle(id);
     }, [onToggle]);
-    
+
     return todos.map(todo => (
         <TodoItem key={todo.id} todo={todo} onToggle={handleToggle} />
     ));
@@ -90,7 +103,8 @@ const TodoItem = React.memo(function TodoItem({ todo, onToggle }) {
 ```
 
 ## When to Optimize (Decision Framework)
-```
+
+```text
 Is the component re-rendering too often? → Profile first!
 │
 ├── Is there an expensive computation?
@@ -110,6 +124,7 @@ Is the component re-rendering too often? → Profile first!
 ```
 
 ## Virtualization (Long Lists)
+
 ```jsx
 import { FixedSizeList } from 'react-window';
 
@@ -119,7 +134,7 @@ function VirtualList({ items }) {
             {items[index].name}
         </div>
     );
-    
+
     return (
         <FixedSizeList
             height={600}
@@ -135,6 +150,7 @@ function VirtualList({ items }) {
 ```
 
 ## Code Splitting
+
 ```jsx
 // Route-based splitting
 const Dashboard = React.lazy(() => import('./pages/Dashboard'));
@@ -153,6 +169,7 @@ function App() {
 ```
 
 ## Context Performance
+
 ```jsx
 // Problem: ANY change to context re-renders ALL consumers
 const AppContext = createContext({ user: null, theme: 'light', notifications: [] });
@@ -166,9 +183,9 @@ const NotificationContext = createContext([]);
 function AppProvider({ children }) {
     const [user, setUser] = useState(null);
     const [theme, setTheme] = useState('light');
-    
+
     const value = useMemo(() => ({ user, theme, setUser, setTheme }), [user, theme]);
-    
+
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
@@ -176,7 +193,8 @@ function AppProvider({ children }) {
 ```
 
 ## Profiling (React DevTools)
-```
+
+```text
 1. Open React DevTools → Profiler tab
 2. Click "Record" → interact with app → "Stop"
 3. Look for:
@@ -188,11 +206,36 @@ function AppProvider({ children }) {
 
 ## Interview Questions
 
-**Q: When should you use React.memo?**
-> When a component re-renders often with the same props (e.g., child of a frequently updating parent), and the render is expensive or has many children. Always profile first — React.memo adds shallow comparison overhead.
+### Q1. When should you use React.memo?
 
-**Q: Can you have too much memoization?**
-> Yes. useMemo/useCallback have overhead: storing previous values, comparing dependencies. For cheap computations, the memoization cost exceeds the computation cost. Memoize only when profiling shows a bottleneck.
+<details>
+<summary>Answer</summary>
 
-**Q: How do you optimize a list with 10,000 items?**
-> Virtualization (react-window or react-virtual) to render only visible items. Use React.memo on list items with stable keys. Memoize filtered/sorted lists with useMemo. Consider pagination as an alternative.
+When a component re-renders often with the same props (e.g., child of a frequently updating parent), and the render is expensive or has many children. Always profile first — React.memo adds shallow comparison overhead.
+
+</details>
+
+### Q2. Can you have too much memoization?
+
+<details>
+<summary>Answer</summary>
+
+Yes. useMemo/useCallback have overhead: storing previous values, comparing dependencies. For cheap computations, the memoization cost exceeds the computation cost. Memoize only when profiling shows a bottleneck.
+
+</details>
+
+### Q3. How do you optimize a list with 10,000 items?
+
+<details>
+<summary>Answer</summary>
+
+Virtualization (react-window or react-virtual) to render only visible items. Use React.memo on list items with stable keys. Memoize filtered/sorted lists with useMemo. Consider pagination as an alternative.
+</details>
+
+<!-- nav:start -->
+
+---
+
+[← Previous](./02-rendering-reconciliation.md) · [Folder index](./README.md) · [Next →](./04-state-management.md)
+
+<!-- nav:end -->

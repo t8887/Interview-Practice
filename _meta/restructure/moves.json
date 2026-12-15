@@ -1,0 +1,652 @@
+[
+ {
+  "kind": "move",
+  "from": [
+   "the-keel.md"
+  ],
+  "to": [
+   "_meta/the-keel.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "04-React/08-testing.md"
+  ],
+  "to": [
+   "04-React/07-testing.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "06-SQL-MySQL-MongoDB/COMPATIBILITY.md"
+  ],
+  "to": [
+   "06-SQL-MySQL-MongoDB/06-mysql-8-4-lts-compatibility.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "06-SQL-MySQL-MongoDB/MIGRATION_NOTES.md"
+  ],
+  "to": [
+   "06-SQL-MySQL-MongoDB/playground/migration-notes.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/01-system-design-interview-prep.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/01-networking-basics.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/01-networking-basics.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/02-scalability.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/02-scalability.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/03-databases.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/03-databases.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/04-caching.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/04-caching.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/05-system-architecture.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/05-system-architecture.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/06-message-queues.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/06-message-queues.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/07-reliability-and-availability.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/07-reliability-and-availability.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "07-System-Design/in-depth/08-classic-design-problems.md"
+  ],
+  "to": [
+   "07-System-Design/05-deep-dives/08-classic-design-problems.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/INDEX.md"
+  ],
+  "to": [
+   "12-Company/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/bolttech-multivision-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/bolttech-multivision/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/citiustech-L1-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/citiustech-l1/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/coforge-tech-lead/coforge-prep.md"
+  ],
+  "to": [
+   "12-Company/coforge-tech-lead/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/deloitte-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/deloitte/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/deloitte-cyber-1hour-cram.md"
+  ],
+  "to": [
+   "12-Company/deloitte/cyber-1-hour-cram.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/encora-L2-backend-engineer.md"
+  ],
+  "to": [
+   "12-Company/encora-l2-backend/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/EY-HDFC-Ergo-Apigee/interview-prep.md"
+  ],
+  "to": [
+   "12-Company/ey-hdfc-ergo-apigee/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/guardian-india/guardian-prep.md"
+  ],
+  "to": [
+   "12-Company/guardian-india/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/HCLTech_MERN_Interview_Prep.md"
+  ],
+  "to": [
+   "12-Company/hcltech-mern/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/infosys-L2-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/infosys-l2/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/kaiser-permanente-node-fullstack.md"
+  ],
+  "to": [
+   "12-Company/kaiser-permanente/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/metron-security-doselect-prep.md"
+  ],
+  "to": [
+   "12-Company/metron-security/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/particle41/P41.md"
+  ],
+  "to": [
+   "12-Company/particle41/technical-interview-prep.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/persistent-aws-backend-developer.md"
+  ],
+  "to": [
+   "12-Company/persistent-aws-backend/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/tcs-L2-hr-preparation.md"
+  ],
+  "to": [
+   "12-Company/tcs-l2-hr/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/teksystems-hsbc/teksystems-hsbc-nodejs-backend.md"
+  ],
+  "to": [
+   "12-Company/teksystems-hsbc/nodejs-backend-guide.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "12-Company/voyatek/voyatek-senior-node-developer-prep.md"
+  ],
+  "to": [
+   "12-Company/voyatek/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/fundamentals/solid-principles.md"
+  ],
+  "to": [
+   "14-Design-Patterns/01-fundamentals/01-solid-principles.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/fundamentals/dry-kiss-yagni.md"
+  ],
+  "to": [
+   "14-Design-Patterns/01-fundamentals/02-dry-kiss-yagni.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/fundamentals/coupling-vs-cohesion.md"
+  ],
+  "to": [
+   "14-Design-Patterns/01-fundamentals/03-coupling-vs-cohesion.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/fundamentals/composition-vs-inheritance.md"
+  ],
+  "to": [
+   "14-Design-Patterns/01-fundamentals/04-composition-vs-inheritance.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/fundamentals/anti-patterns.md"
+  ],
+  "to": [
+   "14-Design-Patterns/01-fundamentals/05-anti-patterns.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/creational/singleton/README.md"
+  ],
+  "to": [
+   "14-Design-Patterns/02-creational/01-singleton.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "14-Design-Patterns/creational/factory/README.md"
+  ],
+  "to": [
+   "14-Design-Patterns/02-creational/02-factory.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/compute.md"
+  ],
+  "to": [
+   "15-AWS-Services/01-compute.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/storage.md"
+  ],
+  "to": [
+   "15-AWS-Services/02-storage.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/databases.md"
+  ],
+  "to": [
+   "15-AWS-Services/03-databases.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/networking.md"
+  ],
+  "to": [
+   "15-AWS-Services/04-networking.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/messaging-integration.md"
+  ],
+  "to": [
+   "15-AWS-Services/05-messaging-integration.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/iac-devops.md"
+  ],
+  "to": [
+   "15-AWS-Services/06-iac-devops.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/security.md"
+  ],
+  "to": [
+   "15-AWS-Services/07-security.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "15-AWS-Services/analytics-search.md"
+  ],
+  "to": [
+   "15-AWS-Services/08-analytics-search.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "17-CS-Fundamentals/os/README.md"
+  ],
+  "to": [
+   "17-CS-Fundamentals/01-os/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "17-CS-Fundamentals/networking/README.md"
+  ],
+  "to": [
+   "17-CS-Fundamentals/02-networking/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "17-CS-Fundamentals/database-internals/README.md"
+  ],
+  "to": [
+   "17-CS-Fundamentals/03-database-internals/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "20-Redis-OpenSearch/redis/README.md"
+  ],
+  "to": [
+   "20-Redis-OpenSearch/01-redis/README.md"
+  ]
+ },
+ {
+  "kind": "move",
+  "from": [
+   "20-Redis-OpenSearch/opensearch/README.md"
+  ],
+  "to": [
+   "20-Redis-OpenSearch/02-opensearch/README.md"
+  ]
+ },
+ {
+  "kind": "delete",
+  "from": [
+   ".claude/commands/pv-next.md",
+   ".claude/commands/pv-review.md",
+   ".claude/commands/pv-ship.md",
+   ".claude/commands/pv-task.md"
+  ],
+  "to": [],
+  "reason": "web PrepVerse removed"
+ },
+ {
+  "kind": "merge",
+  "from": [
+   "01-JavaScript/05-tricky-output-puzzles.md",
+   "01-JavaScript/06-answers.md"
+  ],
+  "to": [
+   "01-JavaScript/05-output-puzzles.md",
+   "01-JavaScript/06-coding-problems.md"
+  ]
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/healthsystems/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/setu-health/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/teksystems-hsbc/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "01-JavaScript/Practice/1.js"
+  ],
+  "to": [
+   "01-JavaScript/practice/01-scratchpad.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "01-JavaScript/Practice/debounce-throttle.js"
+  ],
+  "to": [
+   "01-JavaScript/practice/02-debounce-throttle.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "02-TypeScript/Practice/Test.ts"
+  ],
+  "to": [
+   "02-TypeScript/practice/01-scratchpad.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/lru-cache.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/01-lru-cache.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/lfu-cache.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/02-lfu-cache.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/trie.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/03-trie.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "10-Interview-Prep/02-managerial-technical-round-prep.md"
+  ],
+  "to": [
+   "10-Interview-Prep/02-managerial-technical-round/01-the-five-finalised-ans-to-technical-deep-dive.md",
+   "10-Interview-Prep/02-managerial-technical-round/02-system-design.md",
+   "10-Interview-Prep/02-managerial-technical-round/03-behavioral-managerial.md",
+   "10-Interview-Prep/02-managerial-technical-round/04-ownership-delivery.md",
+   "10-Interview-Prep/02-managerial-technical-round/05-weak-areas-to-shore-up-before-interviews.md",
+   "10-Interview-Prep/02-managerial-technical-round/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/capgemini-L2-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/capgemini-l2/01-l2-interview-breakdown-to-self-introduction.md",
+   "12-Company/capgemini-l2/02-resume-project-defense-critical-part-1.md",
+   "12-Company/capgemini-l2/03-resume-project-defense-critical-part-2.md",
+   "12-Company/capgemini-l2/04-resume-project-defense-critical-part-3.md",
+   "12-Company/capgemini-l2/05-project-deep-dive-cros-to-last-2-days-revision-p.md",
+   "12-Company/capgemini-l2/06-quick-revision-cheatsh-to-capgemini-liberty-mutu.md",
+   "12-Company/capgemini-l2/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/recro-cheq-nodejs-prep.md"
+  ],
+  "to": [
+   "12-Company/recro-cheq/01-role-snapshot-strategy-to-node-js-deep-dive-30-q.md",
+   "12-Company/recro-cheq/02-python-shell-crash-cou-to-fintech-domain-primer.md",
+   "12-Company/recro-cheq/03-databases-20-q-a-6-sql-to-cloud-devops-aws-nativ.md",
+   "12-Company/recro-cheq/04-coding-practice-set-15-to-final-word.md",
+   "12-Company/recro-cheq/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/particle41/particle41-interview-prep.md"
+  ],
+  "to": [
+   "12-Company/particle41/01-do-not-enter-the-asses-to-javascript.md",
+   "12-Company/particle41/02-javascript-output-quiz-to-node-js-memory-leaks.md",
+   "12-Company/particle41/03-worker-threads-vs-clus-to-html-css-the-reported.md",
+   "12-Company/particle41/04-dsa-live-coding-26-pro-to-sql.md",
+   "12-Company/particle41/05-database-performance-t-to-authentication-securit.md",
+   "12-Company/particle41/06-testing-jd-required-re-to-aws-cloud.md",
+   "12-Company/particle41/07-system-design-to-behavioral-the-elite-v.md",
+   "12-Company/particle41/08-team-lead-manager-roun-to-reported-versus-predic.md",
+   "12-Company/particle41/09-top-50-questions-to-pr-to-post-interview-close-t.md",
+   "12-Company/particle41/README.md"
+  ]
+ },
+ {
+  "kind": "split",
+  "from": [
+   "12-Company/prutech-john-deere/prutech-john-deere-nodejs-aws-prep.md"
+  ],
+  "to": [
+   "12-Company/prutech-john-deere/01-top-25-must-know-to-company-client-context.md",
+   "12-Company/prutech-john-deere/02-my-positioning.md",
+   "12-Company/prutech-john-deere/03-aws-deep-dive-the-core-part-1.md",
+   "12-Company/prutech-john-deere/04-aws-deep-dive-the-core-part-2.md",
+   "12-Company/prutech-john-deere/05-aws-deep-dive-the-core-part-3.md",
+   "12-Company/prutech-john-deere/06-aws-deep-dive-the-core-part-4.md",
+   "12-Company/prutech-john-deere/07-aws-deep-dive-the-core-part-5.md",
+   "12-Company/prutech-john-deere/08-aws-deep-dive-the-core-part-6.md",
+   "12-Company/prutech-john-deere/09-aws-deep-dive-the-core-part-7.md",
+   "12-Company/prutech-john-deere/10-aws-deep-dive-the-core-part-8.md",
+   "12-Company/prutech-john-deere/11-aws-deep-dive-the-core-part-9.md",
+   "12-Company/prutech-john-deere/12-aws-deep-dive-the-core-part-10.md",
+   "12-Company/prutech-john-deere/13-aws-deep-dive-the-core-part-11.md",
+   "12-Company/prutech-john-deere/14-system-design-aws-centric-part-1.md",
+   "12-Company/prutech-john-deere/15-system-design-aws-centric-part-2.md",
+   "12-Company/prutech-john-deere/16-node-js-deep-dive.md",
+   "12-Company/prutech-john-deere/17-react.md",
+   "12-Company/prutech-john-deere/18-databases-to-docker-kubernetes.md",
+   "12-Company/prutech-john-deere/19-java-c-bridge-to-coding-round.md",
+   "12-Company/prutech-john-deere/20-behavioral-star.md",
+   "12-Company/prutech-john-deere/21-vendor-hr-round-prutec-to-cheat-sheets.md",
+   "12-Company/prutech-john-deere/22-study-plan-to-sources-further-readin.md",
+   "12-Company/prutech-john-deere/README.md"
+  ]
+ }
+]

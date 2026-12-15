@@ -1,0 +1,37 @@
+{
+  "name": "interview-practice-tools",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "audit": "node bin/audit.mjs",
+    "baseline": "node bin/baseline.mjs",
+    "fingerprint": "node bin/fingerprint.mjs",
+    "outline": "node bin/outline.mjs",
+    "move": "node bin/move.mjs",
+    "split": "node bin/split.mjs",
+    "normalize": "node bin/normalize.mjs",
+    "fix": "node bin/normalize.mjs && node bin/index.mjs",
+    "index": "node bin/index.mjs",
+    "ids": "node bin/ids.mjs",
+    "cards": "node bin/cards.mjs",
+    "mermaid-check": "node bin/mermaid-check.mjs",
+    "svg-check": "node bin/svg-check.mjs",
+    "privacy-scan": "node bin/privacy-scan.mjs",
+    "preview": "node bin/preview.mjs",
+    "check": "node bin/check.mjs"
+  },
+  "dependencies": {
+    "github-slugger": "^2.0.0",
+    "js-yaml": "^5.6.0",
+    "fast-xml-parser": "^5.12.1",
+    "markdown-it": "^15.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-github-alerts": "^1.0.1",
+    "markdownlint-cli2": "^0.24.2",
+    "github-markdown-css": "^5.9.0",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

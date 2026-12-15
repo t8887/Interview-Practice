@@ -1,3 +1,10 @@
+---
+title: Weekly Execution Plans
+description: Notes on Weekly Execution Plans.
+tags: [meta, weekly, plans]
+updated: 2026-08-19
+---
+
 # Weekly Execution Plans
 
 > Refines `_meta/imported/04_WEEKLY_PLANS.md` against `_meta/MASTER_ROADMAP.md`'s revised phases. Both plans assume **Track A (live interview pipeline) continues in parallel — it gets the first hour of every day, no exceptions.**
@@ -20,7 +27,7 @@ Daily shape: **90 min DSA (2 problems)** + **60–90 min rail-of-the-week** + **
 | 5 | Linked List finish (4) + Backtracking (12): Merge K Lists, Copy List Random Pointer, Subsets I/II, Permutations, Combination Sum I/II, Word Search, Palindrome Partitioning, N-Queens (attempt) | `20-.../redis/04-06` (distributed locks, pub/sub, stampede) + **HLD #2: Notification system = write YOUR UTEC design doc** | `20-.../redis/04-06`, `07-System-Design/own-systems/notification-engine.md` | DSA mock #2 |
 | 6 | Trees + BST (15): Invert, Max Depth, Diameter, LCA, Level Order (index-pointer queue, not `shift()`), Right Side View, Validate BST, Kth Smallest, Build from Pre+In, Serialize/Deserialize | OpenSearch 01–03 (inverted index, analyzers, query DSL) + OS: memory/paging | `20-.../opensearch/01-03`, `17-CS/os/03` | DSA mock #3 |
 | 7 | Heap + Intervals (12): Kth Largest, Merge K Lists (heap version), Find Median from Stream, Task Scheduler, Merge Intervals, Non-overlapping Intervals, Meeting Rooms II | OpenSearch 04–07 incl. **`07-MY-migration.md` — the 2s→200ms internals rewrite. Depends on Phase 0 bug #1 being fixed in Week 1.** + **HLD #3: Search autocomplete (ties to OpenSearch)** | `08-DSA/15,17`, `20-.../opensearch/04-07` | **Design mock #1** |
-| 8 | Graphs I: BFS/DFS/grids (12): Number of Islands, Clone Graph, Rotting Oranges, Pacific Atlantic, Surrounded Regions, Walls and Gates | LLD kickoff: **`solid-principles.md` — 1 TS before/after per principle first (highest-leverage LLD fix)**, then Strategy/Observer/Decorator + **machine coding #1: Parking Lot (TS)** | `14-Design-Patterns/fundamentals/solid-principles.md`, `14-Design-Patterns/behavioral/*`, `18-LLD-Machine-Coding/parking-lot/` | DSA mock #4 |
+| 8 | Graphs I: BFS/DFS/grids (12): Number of Islands, Clone Graph, Rotting Oranges, Pacific Atlantic, Surrounded Regions, Walls and Gates | LLD kickoff: **`solid-principles.md` — 1 TS before/after per principle first (highest-leverage LLD fix)**, then Strategy/Observer/Decorator + **machine coding #1: Parking Lot (TS)** | `14-Design-Patterns/01-fundamentals/01-solid-principles.md`, `14-Design-Patterns/behavioral/*`, `18-LLD-Machine-Coding/parking-lot/` | DSA mock #4 |
 | 9 | Graphs II: topo/UF/Dijkstra (12): Course Schedule I/II, Number of Connected Components, Redundant Connection, Graph Valid Tree, Network Delay Time, Cheapest Flights (attempt) | Distributed extraction (01–04): CAP, consistency, **idempotency — your SQS story, extracted from `recro-cheq`/`setu-health`/`healthsystems`** delivery semantics + **HLD #4: Payment system** | `08-DSA/16`, `19-Distributed-Systems/01-04` | Design mock #2 |
 | 10 | DP I: 1D + knapsack (12): Climbing Stairs→House Robber I/II (redo from ✅ notes, unaided), Coin Change, Word Break, Partition Equal Subset, Decode Ways | Distributed 05–07 (outbox/saga — extracted from `teksystems-hsbc-nodejs-backend.md` Q32, mapped to your EventBridge flows; locks — depends on Phase 0 bug #3 fix; clocks) + **machine coding #2: BookMyShow** | `19-Distributed-Systems/05-07`, `18-LLD-Machine-Coding/bookmyshow/` | DSA mock #5 |
 | 11 | DP II: 2D/strings/LIS (12): LCS, Edit Distance, LIS (n²→n log n), Unique Paths, Longest Palindromic Substring, Interleaving String (attempt) | DB internals: B+Tree, **MVCC subsection (mechanism, not just behavior)**, deadlock repro lab + **HLD #5: News feed** + Node leak lab | `17-CS/database-internals/`, `03-NodeJS/07-leak-lab.md` | Design mock #3 |
@@ -44,7 +51,7 @@ Same dependency order, halved daily load, deeper coverage, more mocks. One rail 
 | 7–8 | Linked list, recursion (~10) | **Redis extraction (fast — content already exists in `recro-cheq-nodejs-prep.md` §6C)**: 6 files | `20-Redis-OpenSearch/redis/01-06` | Katas compile, zero `any`; **mock #1** |
 | 9–10 | Backtracking (~12) | OpenSearch 6 files incl. **`07-MY-migration.md`** (blocked on Phase 0 bug #1, fixed weeks 1–2) | `20-Redis-OpenSearch/opensearch/01-07` | Redlock trade-offs from memory |
 | 11–12 | Trees, BST (~15) | HLD reps: rate limiter, notification (yours), autocomplete | `07-System-Design/own-systems/`, `21-Mock-Interviews/` | 10-min migration defense recorded; **design mock #1** |
-| 13–14 | Heap, intervals (~12) | LLD: **SOLID code-per-principle first**, then 4 more patterns + Parking Lot | `14-Design-Patterns/fundamentals/solid-principles.md`, `structural/`, `18-LLD-Machine-Coding/parking-lot/` | 3 design docs |
+| 13–14 | Heap, intervals (~12) | LLD: **SOLID code-per-principle first**, then 4 more patterns + Parking Lot | `14-Design-Patterns/01-fundamentals/01-solid-principles.md`, `structural/`, `18-LLD-Machine-Coding/parking-lot/` | 3 design docs |
 | 15–16 | Graphs I (BFS/DFS) (~12) | Distributed 01–04 (extraction from company files) | `19-Distributed-Systems/01-04` | Parking Lot runs in TS; **mock #3** |
 | 17–18 | Graphs II (topo, UF, Dijkstra) (~12) | Distributed 05–07 + HLD: payment system | `19-Distributed-Systems/05-07` | Idempotency narrative uses your own SQS consumers |
 | 19–20 | DP I (~12) | DB internals (+ MVCC mechanism) + deadlock lab + Node leak lab | `17-CS/database-internals/`, `03-NodeJS/07-leak-lab.md` | Outbox explained via your EventBridge flows; **mock #5** |
@@ -57,7 +64,7 @@ Same dependency order, halved daily load, deeper coverage, more mocks. One rail 
 
 ## Daily Template (put in `TRACKING.md`; `/prep-daily` fills it)
 
-```
+```text
 ## 2026-08-19 · Phase 0 · Energy: __/5
 □ [Track A, if interview this week] 45 min targeted revision: ____
 □ Phase 0 item: ____ (bug # or hygiene task) → fixed, diff committed
@@ -68,20 +75,21 @@ Struggled with: ____ → added to redo queue
 ```
 
 Once Phase 2 starts (Week 1's second half onward), replace the "Phase 0 item" line with:
-```
+
+```text
 □ DSA #1: ____ (timer 25:00, talk aloud) → logged
 □ DSA #2: ____ → logged
 ```
 
 ## Spaced-Repetition Rules (mechanical, no willpower needed — unchanged from baseline)
 
-- Every solved problem / finished note gets `next_review: +1d`. Clean recall → +3d → +7d → +21d → *mastered*. Any failure → back to +1d.
+- Every solved problem / finished note gets `next_review: +1d`. Clean recall → +3d → +7d → +21d → _mastered_. Any failure → back to +1d.
 - Friday clears the whole due queue before new material.
 - Weekly exit review asks exactly four questions: problems done vs. planned? unaided-medium streak? due-queue cleared? single biggest struggle → what changes next week?
 
 ## Two Warnings (from your own history — unchanged, still true)
 
-1. **Don't over-systematize.** The tracker exists to record work, not to *be* the work. If maintaining it takes >10 min/day, simplify it, don't perfect it.
+1. **Don't over-systematize.** The tracker exists to record work, not to _be_ the work. If maintaining it takes >10 min/day, simplify it, don't perfect it.
 2. **Notes are your comfort zone; solving is the goal.** When tired, the temptation will be to "just improve a note." The rule: no note-writing until the day's 2 problems are logged (once Phase 2 is running).
 
 ## What changed vs. the baseline plan, and why

@@ -1,3 +1,10 @@
+---
+title: Knowledge Graph
+description: Dependency chains across the six domains that gate a Google-tier SDE-2/Senior offer, built from what meta/REPOSITORY_ANALYSIS.md actually found inside each…
+tags: [meta, knowledge, graph]
+updated: 2026-08-19
+---
+
 # Knowledge Graph
 
 Dependency chains across the six domains that gate a Google-tier SDE-2/Senior offer, built from what `_meta/REPOSITORY_ANALYSIS.md` actually found inside each file — not from folder/file titles. Every node is one of:
@@ -13,7 +20,7 @@ Where a node's status is disputed between what the baseline `_meta/imported/` an
 
 ## 1. DSA
 
-```
+```text
 Arrays/Strings → Hash Maps → Two Pointers → Sliding Window
                                     ↓
                               Stack/Queue → Monotonic Stack/Deque
@@ -45,7 +52,7 @@ Linked List → Trees → Tries → Graphs → Union-Find/Topo-Sort
 | Binary Search | 🔧 (minor) | `08-DSA/10-binary-search.md` — Advanced/Expert (Median of Two Sorted Arrays done correctly, rare at this depth). Missing a generalized Binary-Search-on-Answer template despite having only one instance (Koko). |
 | Dynamic Programming | 🔧 | `08-DSA/09-dynamic-programming.md` — only file in the folder showing two optimization levels of the same problem (LIS: O(n²) then O(n log n)). Names "top-down (memoization) vs bottom-up" as the two core approaches, then shows only bottom-up in all 10 patterns. No interval or bitmask DP. |
 | Heap / Priority Queue | ❌ | No file anywhere implements a heap. Blocks: Two Heaps (streaming median — named in `01-JavaScript/03-pattern-based-must-know.md`'s own cheat sheet, never coded), Dijkstra (blocked above), an O(N log k) Merge-K-Lists via heap (currently divide-and-conquer only). **Create `08-DSA/12-heaps.md`.** |
-| Intervals | ❌ | Merge Intervals exists once, well-solved, inside `12-Company/metron-security-doselect-prep.md` — not in `08-DSA/`. **Create `08-DSA/13-intervals.md`**, migrating that solution as the seed. |
+| Intervals | ❌ | Merge Intervals exists once, well-solved, inside `12-Company/metron-security/README.md` — not in `08-DSA/`. **Create `08-DSA/13-intervals.md`**, migrating that solution as the seed. |
 | Greedy | ❌ | No dedicated pattern file anywhere. **Create `08-DSA/14-greedy.md`.** |
 | Bit Manipulation | ❌ | No dedicated pattern file anywhere. **Create `08-DSA/15-bit-manipulation.md`.** |
 | MNC cram (`08-DSA/11`) | 🔧 | Q14's `levelOrder` repeats the `shift()` bug a **third** time in the repo with no fix anywhere. Nearly every one of its 22 code blocks re-pastes canonical-file code verbatim rather than linking — the single largest redundancy source found in `08-DSA/`. |
@@ -55,7 +62,7 @@ Linked List → Trees → Tries → Graphs → Union-Find/Topo-Sort
 
 ## 2. JavaScript → TypeScript → Node.js
 
-```
+```text
 JS Fundamentals (closures/promises/polyfills)
         ↓
 JS Senior Patterns (LRU/LFU/Trie/rate-limiter) ←→ JS Puzzles + Answer Key
@@ -75,7 +82,7 @@ AsyncLocalStorage · memory-leak lab · profiling
 | JS MNC cram (`04`) | 🔧 | At least 6 of 40 questions are exact-logic duplicates of JS Fundamentals content (bind, map/reduce polyfills, debounce/throttle, curry, memoize, pipe) — convert to links, keep the unique trivia/output-puzzle content and company attribution. |
 | `03-pattern-based-must-know.md` | 📦 | See DSA §1 — pure DSA content, misfiled under JavaScript. |
 | TypeScript (`02-TypeScript/01–05`) | ✅ | Advanced/Expert throughout — recursive `Awaited<T>`, `RequireAtLeastOne<T,K>`, exhaustiveness-checking `assertNever`, distributive-vs-non-distributive conditional types, `TypedEmitter`. Zero bugs found across all 5 files. This is materially stronger than the baseline's "2.5⚠️, tracker says Not Started" score assumed — see §PRODUCT_COMPANY_READINESS for the corrected score. |
-| `02-TypeScript/04-interfaces-vs-types.md` | 🔧 P0 | Its `declare module 'express'` pattern for typing `req.user` is the exact fix needed by **3 separate untyped JWT auth-middleware implementations** elsewhere in the repo (`03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, `07-System-Design/in-depth/05-system-architecture.md`) — currently no cross-link connects them. |
+| `02-TypeScript/04-interfaces-vs-types.md` | 🔧 P0 | Its `declare module 'express'` pattern for typing `req.user` is the exact fix needed by **3 separate untyped JWT auth-middleware implementations** elsewhere in the repo (`03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, `07-System-Design/05-deep-dives/05-system-architecture.md`) — currently no cross-link connects them. |
 | TypeScript MNC cram (`06`) | 🔧 | Q25–Q28 (React+TypeScript) is genuinely unique content not duplicated anywhere else in `02-TypeScript/` — flag as the folder's only React+TS material, cross-check against `04-React/` once consolidated. |
 | Node.js Event Loop (`03-NodeJS/01`) | ✅ (gold standard) | Expert — correctly states the ordering nuance most prep resources get wrong (`setTimeout`-vs-`setImmediate` non-determinism at the top level, deterministic inside I/O callbacks). Use as the template file when upgrading siblings. |
 | Node Async Patterns (`02`) | 🔧 | All 4 Promise combinators correctly covered (rare — most resources miss `allSettled`/`any`). `AbortController` used once, never explained generally. |
@@ -90,7 +97,7 @@ AsyncLocalStorage · memory-leak lab · profiling
 
 ## 3. React (+ Redux)
 
-```
+```text
 Hooks Deep-Dive → Rendering/Reconciliation → Memoization/Performance
         ↓
 State Management (local → Context → Redux Toolkit → Zustand → TanStack Query)
@@ -105,12 +112,12 @@ Redux Toolkit Fundamentals → RTK Query Advanced
 | Node | Status | Evidence / Gap |
 |---|---|---|
 | Hooks Deep-Dive (`04-React/01`) | 🔧 P0 | Advanced (`useFetch`'s correct `AbortController` cleanup, correctly-stated "state is NOT merged" distinction). **`useFetch`/`useDebounce`/`usePrevious` are each independently re-implemented, near-unchanged, in `01`, `05`, and `06`** — the largest single redundancy footprint in `04-React/`. |
-| Rendering/Reconciliation (`02`) | 🔧 (minor) | Expert — correct React-18-automatic-batching-extends-beyond-event-handlers explanation, real keys-diffing trace. Ironically, its own Concurrent Features section omits the useTransition-vs-useDeferredValue one-liner that the *lighter* cram files (`05`, `06`) state more crisply — backport it. |
+| Rendering/Reconciliation (`02`) | 🔧 (minor) | Expert — correct React-18-automatic-batching-extends-beyond-event-handlers explanation, real keys-diffing trace. Ironically, its own Concurrent Features section omits the useTransition-vs-useDeferredValue one-liner that the _lighter_ cram files (`05`, `06`) state more crisply — backport it. |
 | Memoization/Performance (`03`) | 🔧 (minor) | Advanced — "profile first" framing correctly leads. No mention of React Compiler as the emerging alternative to manual `useMemo`/`useCallback`. |
 | State Management (`04`) | 🔧 (minor) | Expert-level spread across `useState`→Context→RTK→Zustand→TanStack Query with a genuinely useful 8-row decision matrix. Correct optimistic-update rollback. Missing a cross-link from Context's stated limitations to `03`'s own mitigation section it already implements. |
 | Patterns/Interview Qs (`05`) | 🔧 P0 | Second leg of the 3-way hooks duplication (see `01`). Otherwise Advanced/Expert — render-props-vs-custom-hook side-by-side comparison is genuinely excellent pedagogy. |
 | MNC cram (`06`) | 🔧 P0 | Completes and confirms the 3-way hooks duplication. |
-| `04-React/08-testing.md` (RTL/Jest) | 📦 | Content exists but lives inside `12-Company/citiustech-L1-interview-prep.md` (lines ~886–930), not in `04-React/`. **Move.** |
+| `04-React/07-testing.md` (RTL/Jest) | 📦 | Content exists but lives inside `12-Company/citiustech-l1/README.md` (lines ~886–930), not in `04-React/`. **Move.** |
 | `04-React/07-custom-hooks.md` (consolidation target) | ❌ | **Create** as the single canonical home for `useFetch`/`useDebounce`/`usePrevious`; convert the 2 other appearances into links. |
 | Redux Toolkit Fundamentals (`05-Redux/01`) | ✅ (canonical) | Advanced — current RTK v2 APIs, non-trivial Entity Adapter section. The earlier "todosSlice duplicated with `01-JavaScript/02`" flag was checked directly and **does not hold** (that file has no Redux content at all) — the real, smaller overlap is with `04-React/04-state-management.md`'s own `createAsyncThunk` boilerplate, which should trim to a link here. |
 | RTK Query Advanced (`02`) | ✅ | Advanced, genuinely distinct from `01` — no code-level overlap found. Missing `refetchOnFocus`/`refetchOnReconnect` explanation. |
@@ -122,7 +129,7 @@ Redux Toolkit Fundamentals → RTK Query Advanced
 
 ### 4a. HLD
 
-```
+```text
 Networking Basics → Scalability → Databases → Caching
         ↓
 System Architecture (monolith/microservices/event-driven/CQRS)
@@ -142,7 +149,7 @@ Payment System · News Feed Ranking · Web Crawler · File Storage · Own-System
 | Caching (`in-depth/04`) | 🔧 P0 | Expert — 3 complete, runnable cache-stampede mitigations (rare). Its own hand-rolled `LRUCache` is **O(n)** (array `indexOf`+`splice`), directly contradicting the correct O(1) HashMap+DLL version in `08-DSA/06-linked-list.md` — two files disagree on the complexity of the same canonical structure. |
 | System Architecture (`in-depth/05`) | 🔧 P0 | Expert — two independent Kafka consumer services shown in real code. The "independent" Payment worker **reuses the Inventory service's `consumer` variable/group** — a concrete copy-paste bug that breaks the section's own teaching point. No outbox pattern despite every `db.insert()`+`producer.send()` pair being exposed to the dual-write problem. |
 | Message Queues (`in-depth/06`) | 🔧 P0 | Expert — correct, complete RabbitMQ DLQ retry-then-nack logic. The retry counter is declared **outside** the per-message callback — a shared-state bug where one message's success silently resets another's retry count. Kafka's DLQ presented as if it were a native mechanic (it isn't — manual retry-topics required). |
-| Reliability & Availability (`in-depth/07`) | 🔧 P0 | Arguably the most code-complete file in the repo (only file with a from-scratch consistent-hashing ring). **Two distinct bugs in the same `ConsistentHash` class:** `getServer()` linear-scans a structure built for binary search; `removeServer()`'s array filter runs *after* the values it's filtering on have already been deleted, so it removes nothing. No Redlock (multi-node) algorithm shown, despite being the natural place to fix the single-node lock bug in `01-auth-caching-api.md`. |
+| Reliability & Availability (`in-depth/07`) | 🔧 P0 | Arguably the most code-complete file in the repo (only file with a from-scratch consistent-hashing ring). **Two distinct bugs in the same `ConsistentHash` class:** `getServer()` linear-scans a structure built for binary search; `removeServer()`'s array filter runs _after_ the values it's filtering on have already been deleted, so it removes nothing. No Redlock (multi-node) algorithm shown, despite being the natural place to fix the single-node lock bug in `01-auth-caching-api.md`. |
 | Classic Design Problems (`in-depth/08`) | 🔧 P0 | 5 fully worked (Expert), 3 honestly-abbreviated. URL shortener's insert-then-update is non-atomic (orphaned-row risk on crash). "Token Bucket in Redis" is actually a **fixed-window counter** — the code contradicts its own name and the genuinely correct token-bucket class sitting in sibling file `07`. |
 | Top-level `01-auth-caching-api.md` | 🔧 P0 | Advanced — hashed refresh tokens, atomic sliding-window rate limiter (real distributed rate-limiting, not a toy). Its distributed lock deletes unconditionally in `finally` — the textbook Redlock-unsafe pattern (no owner-check before delete). No JWT `alg:none`/algorithm-confusion coverage despite being the direct technical backup for the VAPT project-story anchor. |
 | Top-level `02-queues-scaling-observability.md` | 🔧 P0 | Advanced — production-grade graceful shutdown, independent DB+Redis health checks. DLQ named, never configured in either Bull or SQS code. **No SNS or EventBridge coverage at all**, despite both being named verbatim in `CLAUDE.md`'s stack line — only SQS is covered. |
@@ -155,7 +162,7 @@ Payment System · News Feed Ranking · Web Crawler · File Storage · Own-System
 
 ### 4b. LLD / Design Patterns
 
-```
+```text
 SOLID/DRY-KISS-YAGNI/Anti-Patterns/Composition-vs-Inheritance/Coupling-Cohesion (fundamentals/)
         ↓
 Creational (Factory ✅, Singleton ✅, Abstract Factory ❌, Builder ❌, Prototype ❌)
@@ -190,11 +197,11 @@ No dedicated folder exists; the discipline is real but scattered across System-D
 
 | Node | Status | Evidence / Gap |
 |---|---|---|
-| CAP / PACELC | ✅ (embedded) | `07-System-Design/in-depth/07-reliability-and-availability.md`'s CP/AP decision matrix (5 system types incl. a genuinely sophisticated Hybrid row) is Expert-level — just not extracted into a standalone reference. |
+| CAP / PACELC | ✅ (embedded) | `07-System-Design/05-deep-dives/07-reliability-and-availability.md`'s CP/AP decision matrix (5 system types incl. a genuinely sophisticated Hybrid row) is Expert-level — just not extracted into a standalone reference. |
 | Idempotency patterns | 🔧 | Deeply and correctly covered inside `12-Company/recro-cheq-nodejs-prep.md` §5.2 (client key → atomic server claim → PSP key, end-to-end) and echoed correctly in `teksystems-hsbc-nodejs-backend.md`, `setu-health/README.md`, `healthsystems/README.md` — genuinely strong content, but it lives in 4 different company files with no canonical topic-file home. |
 | Delivery semantics (at-least-once, exactly-once myth) | ✅ (embedded) | `07-System-Design/04-mnc-frequently-asked.md` Q11 correctly states true exactly-once is nearly impossible — accurate, but one line, not a deep treatment. |
 | Saga / outbox pattern | 🔧 | Named correctly in prose (`03-architecture-scenarios.md`, `coforge-tech-lead/coforge-prep.md`'s pattern-judgment table with an explicit "NOT when/cost" column) and even implemented in full for the money-transfer domain in `teksystems-hsbc-nodejs-backend.md` (Q32: saga + outbox + CP-under-CAP reasoning, "genuinely sophisticated, correct distributed-systems design"). But the one file that actually shows the vulnerable dual-write code (`05-system-architecture.md`) never applies the fix. |
-| Distributed locks (Redlock) | 🔧 P0 | The one implementation in the topic folder (`01-auth-caching-api.md`) is unsafe (see 4a). No file anywhere implements the real multi-node Redlock algorithm — `recro-cheq-nodejs-prep.md` §6-Q20 is the closest, and it correctly self-limits to "Redis locks avoid duplicate *work*, not correctness — put the invariant in the database." |
+| Distributed locks (Redlock) | 🔧 P0 | The one implementation in the topic folder (`01-auth-caching-api.md`) is unsafe (see 4a). No file anywhere implements the real multi-node Redlock algorithm — `recro-cheq-nodejs-prep.md` §6-Q20 is the closest, and it correctly self-limits to "Redis locks avoid duplicate _work_, not correctness — put the invariant in the database." |
 | Consistent hashing | 🔧 P0 | See 4a — two confirmed bugs in the only implementation. |
 | Clock/time issues (logical clocks, vector clocks, NTP drift) | ❌ | Entirely absent anywhere in the repo. |
 | `19-Distributed-Systems/` (top-level folder) | ❌ | **Create**, consolidating and fixing the scattered-but-good company-file content above into 5–7 canonical files (idempotency, delivery-semantics, saga/outbox, distributed locks, consistent hashing, CAP/PACELC, clocks) — each explicitly linked back to an AWS story the candidate already owns, per the baseline's original recommendation. |
@@ -203,7 +210,7 @@ No dedicated folder exists; the discipline is real but scattered across System-D
 
 ## 5. Databases (SQL / Mongo / Redis / OpenSearch)
 
-```
+```text
 Joins/Indexing → Transactions/Isolation → EXPLAIN/Performance Tuning
         ↓
 MongoDB Schema/Aggregation
@@ -218,11 +225,11 @@ OpenSearch (inverted index → analyzers → query DSL → shard sizing → _bul
 | Joins/Indexing (`06-SQL.../01`) | 🔧 | Expert — 3 different "second highest salary" methods with different tie-handling, correct correlated-subquery-vs-JOIN reasoning. The "Consecutive Numbers" solution silently assumes gap-free IDs (LeetCode #180 explicitly allows gaps) — a real production footgun with no caveat. |
 | Transactions/Isolation (`02`) | 🔧 | Expert — correctly hedges REPEATABLE READ's phantom-read prevention ("Possible*... InnoDB prevents via gap locking in most cases," more precise than most prep material). Deadlock example fixed with real, runnable `transferFunds` code. Never names MVCC/undo-logs as the actual mechanism — describes the "what," not the "how." |
 | MongoDB Schema/Aggregation (`03`) | ✅ | Expert — `$graphLookup`, Bucket Pattern, Computed Pattern are genuinely advanced content rare in prep material. Missing the concrete 16MB-limit failure case and the embed-to-avoid-transactions cost motivation. |
-| EXPLAIN/Performance Tuning (`04`) | 🔧 (minor) | Advanced — real before/after `EXPLAIN` output, not just description. Doesn't explain *why* a full index scan beats a full table scan (both touch every row, but one avoids the wider row-data fetch). |
+| EXPLAIN/Performance Tuning (`04`) | 🔧 (minor) | Advanced — real before/after `EXPLAIN` output, not just description. Doesn't explain _why_ a full index scan beats a full table scan (both touch every row, but one avoids the wider row-data fetch). |
 | SQL MNC cram (`05`) | 🔧 | Q15's ESR rule (Equality→Sort→Range for Mongo compound indexes) is genuinely valuable content that exists **only** here, not in the deep-dive file that owns MongoDB indexing — backport it. |
-| DB internals layer (B+Tree mechanics, gap locks, LSM-vs-B-Tree) | ✅ (embedded, uncredited) | Materially better covered than the baseline assumed — `07-System-Design/in-depth/03-databases.md`'s B-Tree walkthrough and `06-SQL.../02`'s deadlock/isolation content together cover most of what the baseline flagged as a standalone "internals" gap. Real remaining gap: WiredTiger internals and Mongo shard-key design depth. |
+| DB internals layer (B+Tree mechanics, gap locks, LSM-vs-B-Tree) | ✅ (embedded, uncredited) | Materially better covered than the baseline assumed — `07-System-Design/05-deep-dives/03-databases.md`'s B-Tree walkthrough and `06-SQL.../02`'s deadlock/isolation content together cover most of what the baseline flagged as a standalone "internals" gap. Real remaining gap: WiredTiger internals and Mongo shard-key design depth. |
 | Redis | 🔧 | **Major correction to the baseline's "near-absent, 1.5/5" score:** `12-Company/recro-cheq-nodejs-prep.md` §6C (Q15–Q20) is genuinely Expert-level — per-role Redis-instance separation (`allkeys-lru` cache instance vs. `noeviction` state instance, "because one instance mixing both silently evicts your locks under memory pressure"), a correct Lua atomic-unlock distributed lock, cache-stampede mitigations, and an honest Redlock critique (Kleppmann's fencing-token argument). The gap is **organizational, not technical** — this content is buried inside one company's prep file, not a canonical topic file, so it isn't discoverable or rehearsed as "the Redis chapter." |
-| OpenSearch | 🔧 P0 | `15-AWS-Services/analytics-search.md` — Advanced, correctly covers inverted indexes, refresh latency, over-sharding. One claim (OpenSearch-vs-Elasticsearch shard-split/reindex divergence) needs verification against current docs before being stated as fact. **This is the single highest-risk node in the entire graph** — see `_meta/SKILL_GAP_ANALYSIS.md` and `_meta/PRODUCT_COMPANY_READINESS.md` for the cross-file OpenSearch-metric contradiction (8+ different "2s→200ms"-equivalent figures across 6 files) discovered this session, which makes the resume-defense risk the baseline flagged even more concrete than originally assessed. |
+| OpenSearch | 🔧 P0 | `15-AWS-Services/08-analytics-search.md` — Advanced, correctly covers inverted indexes, refresh latency, over-sharding. One claim (OpenSearch-vs-Elasticsearch shard-split/reindex divergence) needs verification against current docs before being stated as fact. **This is the single highest-risk node in the entire graph** — see `_meta/SKILL_GAP_ANALYSIS.md` and `_meta/PRODUCT_COMPANY_READINESS.md` for the cross-file OpenSearch-metric contradiction (8+ different "2s→200ms"-equivalent figures across 6 files) discovered this session, which makes the resume-defense risk the baseline flagged even more concrete than originally assessed. |
 | `20-Redis-OpenSearch/redis.md` | ❌ | **Create**, promoting `recro-cheq-nodejs-prep.md` §6C to a canonical, company-agnostic topic file. |
 | `20-Redis-OpenSearch/opensearch-deep.md` | ❌ | **Create** — must resolve the cross-file latency-number contradiction as its first paragraph, then add the `_bulk` API (named as missing — the actual mechanism the UTEC MySQL→SQS→Lambda→OpenSearch CDC pipeline would use) and a worked custom-analyzer example. |
 
@@ -230,7 +237,7 @@ OpenSearch (inverted index → analyzers → query DSL → shard sizing → _bul
 
 ## 6. AWS / Cloud
 
-```
+```text
 README (index) → 00-cheatsheet.md (34-service one-liner table)
         ↓
 compute.md · databases.md · storage.md · networking.md · security.md
