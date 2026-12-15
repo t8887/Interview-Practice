@@ -98,6 +98,25 @@ Lookup: O(log n) — follow tree from root to leaf
 Range scan: Find start in tree, then follow leaf pointers
 ```
 
+The same tree, showing *why* a range scan is cheap once you're at the right leaf — leaf nodes are linked to their neighbor, so `WHERE age BETWEEN 25 AND 60` doesn't re-walk the tree for every value, it walks down once then scans sideways:
+
+```mermaid
+flowchart TD
+    Root["50"] --> L1["20, 35"]
+    Root --> L2["70, 90"]
+    L1 --> A["10"]
+    L1 --> B["25"]
+    L1 --> C["40"]
+    L2 --> D["60"]
+    L2 --> E["80"]
+    L2 --> F["95"]
+    B -.->|"leaf-to-leaf link"| C
+    C -.->|"leaf-to-leaf link"| D
+    D -.->|"leaf-to-leaf link"| E
+```
+
+**Point lookup** (`WHERE age = 40`): root → `[20,35]` → `40` — 3 hops, O(log n). **Range scan** (`WHERE age BETWEEN 25 AND 60`): one descent to `25`, then follow the dotted links rightward through `40` → `60` without touching the root again.
+
 ### Index Types in MySQL
 ```sql
 -- Primary Key (clustered — data physically ordered by this)
@@ -199,6 +218,19 @@ SELECT * FROM (
 ```
 
 ## Common Interview SQL Problems
+
+### 🎥 SQL Interview-Question Video Course
+
+[![Watch: 2nd Highest Salary | Top 20 SQL Interview Questions](https://img.youtube.com/vi/-6v7ctxC7yk/hqdefault.jpg)](https://www.youtube.com/watch?v=-6v7ctxC7yk&list=PLqM7alHXFySGweLxxAdBDK1CcDEgF-Kwx)
+
+**Top 20 SQL Interview Questions** (playlist) — GeeksforGeeks
+**Level:** 🟢 Beginner–🟡 Intermediate
+
+**Recommended episodes for this section:**
+- **Ep-1 — 2nd Highest Salary** (linked above) — same problem as directly below; the video walks the `LIMIT/OFFSET` and correlated-subquery approaches on camera before this file's version compares all three.
+- The rest of the playlist tracks this section's own problem list (duplicates, running totals, self-joins) — skim the playlist index for the episode matching whichever problem you're stuck on rather than watching it end to end.
+
+**Why a playlist reference here, not scattered across every SQL file:** it's a long interview-question series, one problem per episode — pointing at the whole thing from every file that touches SQL would be noise. This is its one canonical home; the deep-dive playground in [`06-SQL-MySQL-MongoDB/playground/`](./playground/README.md) is where you verify your own answer against real data afterward.
 
 ### 1. Second Highest Salary
 ```sql

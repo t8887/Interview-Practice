@@ -134,6 +134,8 @@ http.createServer((req, res) => {
 
 ## Worker Threads
 
+> **Not the same thing as the libuv thread pool.** The thread pool (`UV_THREADPOOL_SIZE`, default 4) runs a fixed set of *native* operations — `fs`, select `crypto`, `zlib`, `dns.lookup()` — and never runs your application's JavaScript. Worker Threads, below, spin up a separate V8 isolate that *does* run your JS, in parallel with the main thread. Full comparison table: [`01-event-loop.md` §16](./01-event-loop.md#16-libuv-thread-pool-vs-worker-threads) — not restated here.
+
 ### When to Use
 - CPU-intensive computation (hashing, image processing, parsing)
 - NOT for I/O (use async I/O instead — it's already non-blocking)

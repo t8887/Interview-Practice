@@ -1,5 +1,14 @@
 # MongoDB — Schema Design, Aggregation & Performance
 
+### 🎥 60-Second Refresher (if MongoDB is rusty)
+
+[![Watch: MongoDB in 100 Seconds](https://img.youtube.com/vi/-bt_y4Loofg/hqdefault.jpg)](https://www.youtube.com/watch?v=-bt_y4Loofg)
+
+**MongoDB in 100 Seconds** — Fireship
+**Level:** 🟢 Beginner · **Duration:** ~100 sec
+
+**Why watch:** Not a substitute for anything below — it's a fast visual reset (database → collection → document → fields) if you're context-switching from SQL and want the shape back in your head before reading the comparison right underneath.
+
 ## Document Model vs Relational
 ```
 Relational (MySQL):
@@ -24,6 +33,16 @@ Document (MongoDB):
     ]
 }
 // Single read — no joins
+```
+
+The containment hierarchy behind that single document:
+
+```mermaid
+flowchart TD
+    DB[("Database")] --> Coll["Collection — e.g. 'users'"]
+    Coll --> Doc["Document — one user"]
+    Doc --> F1["Fields — name, email"]
+    Doc --> F2["Embedded documents/arrays — orders[]"]
 ```
 
 ## Embedding vs Referencing
@@ -105,6 +124,29 @@ db.books.aggregate([
 ```
 
 ## Aggregation Pipeline
+
+The mental model before the code: each stage takes the *previous* stage's output as its own input — a pipe, not a single query with clauses in a fixed order like SQL:
+
+```mermaid
+flowchart LR
+    Coll[("orders collection")] --> M["$match — filter documents"]
+    M --> U["$unwind — flatten the items array"]
+    U --> G["$group — aggregate by category"]
+    G --> S["$sort — highest revenue first"]
+    S --> L["$limit — top 5"]
+    L --> Pr["$project — shape the output"]
+    Pr --> Out["Result"]
+```
+
+### 🎥 Recommended Video — Aggregation Pipeline
+
+[![Watch: Master MongoDB Aggregation Pipelines](https://img.youtube.com/vi/Mpl-dpGitNo/hqdefault.jpg)](https://www.youtube.com/watch?v=Mpl-dpGitNo)
+
+**Master MongoDB Aggregation Pipelines (Complete Beginner's Guide)** — MongoDB for Developers (official)
+**Level:** 🟡 Intermediate · **Watch after:** the diagram above · **Key topics:** `$match` · `$group` · `$unwind` · `$lookup` · `pipeline stages`
+
+**Why watch:** From MongoDB's own developer-relations channel, so the stage semantics and performance guidance are authoritative rather than a third party's interpretation — worth preferring over a generic tutorial for exactly this reason.
+
 ```javascript
 // Pipeline: data flows through stages, each transforms the data
 // $match → $group → $sort → $project → $limit
@@ -194,6 +236,29 @@ const results = await Order.aggregate([
 ```
 
 ## Indexing in MongoDB
+
+What `explain("executionStats")` (below) is actually telling you apart:
+
+```mermaid
+flowchart TD
+    Q["db.collection.find(query)"] --> Idx{"Usable index exists for this query shape?"}
+    Idx -->|"yes"| IX["IXSCAN — walk the index, fetch only matching docs"]
+    Idx -->|"no"| CS["COLLSCAN — read every document in the collection"]
+    IX --> Fast["nReturned ≈ totalDocsExamined — cheap"]
+    CS --> Slow["totalDocsExamined = entire collection — expensive at scale"]
+```
+
+**The number to actually check:** `nReturned` vs. `totalDocsExamined`. Close together means the index (or the absence of one, if scanning is genuinely appropriate) is doing its job; a huge gap means MongoDB is examining far more documents than it's returning — the same "index isn't covering this query" problem as MySQL's leftmost-prefix rule, just phrased with different vocabulary.
+
+### 🎥 Recommended Video — MongoDB Indexing
+
+[![Watch: Master MongoDB Indexing in One Video](https://img.youtube.com/vi/yo6ZXsgsyBA/hqdefault.jpg)](https://www.youtube.com/watch?v=yo6ZXsgsyBA)
+
+**Master MongoDB Indexing in One Video** — Engineering Digest
+**Level:** 🟡 Intermediate · **Watch after:** the code block below · **Key topics:** `single-field indexes` · `compound indexes` · `IXSCAN vs COLLSCAN` · `query performance`
+
+**Why watch:** This section covers a lot of index *types* (single, compound, unique, TTL, text, partial) with one line of code each — the video is useful specifically for seeing `explain()` output change in real time as an index is added, which is the part a static code block can't show.
+
 ```javascript
 // Single field
 db.users.createIndex({ email: 1 });        // ascending
@@ -283,6 +348,15 @@ db.products.updateOne(
 );
 // Read: avgRating = ratingSum / reviewCount (no aggregation needed)
 ```
+
+### 🎥 Optional — Rapid-Fire Interview Q&A Companion
+
+[![Watch: Top 30 MongoDB Interview Questions and Answers](https://img.youtube.com/vi/EKEpVhi-29Q/hqdefault.jpg)](https://www.youtube.com/watch?v=EKEpVhi-29Q)
+
+**Top 30 MongoDB Interview Questions and Answers** — SimpliCode
+**Level:** 🟢 Beginner–🟡 Intermediate
+
+**Why watch (with a caveat):** covers a broad Q&A sweep — CRUD, indexing, replication basics — as a spoken-answer companion to the written questions below. Included because it's genuinely a different format (rapid Q&A vs. this file's worked examples), not because the channel is a top-tier source; the two videos above (Fireship, MongoDB for Developers) are the ones to trust for technical depth. Use this one to rehearse *saying* answers out loud, not to learn new material.
 
 ## Interview Questions
 
