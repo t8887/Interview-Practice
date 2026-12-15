@@ -1,14 +1,27 @@
 {
- "phase": "0-partial",
+ "phase": "2",
  "branch": "restructure-v2",
  "steps": {
+  "3": "pending privacy-scan + scrub",
+  "4": "pending normalize codemods (not yet written)",
+  "5": "pending enrich",
+  "6": "pending docs/CI",
+  "7": "pending",
   "0.1": "done",
   "0.2": "done",
   "0.3": "done",
   "0.4": "done",
   "0.5": "done",
   "0.6": "done",
-  "0.7": "partial: core lib, audit, baseline, fingerprint, outline done; move/normalize/index/ids/cards/privacy/check pending",
-  "0.8": "done (audit matches Part 3, baseline built)"
+  "0.7": "done (core tooling; remaining scripts are built in later phases)",
+  "0.8": "done (audit matches Part 3, baseline built)",
+  "1.1": "done: moves.json built incrementally, no PLAN.md yet",
+  "2.1": "done delete junk",
+  "2.2": "done moves + link rewrite",
+  "2.3": "done JS merge + questions.json",
+  "2.4": "done 5 splits",
+  "2.5": "done 6 conversions",
+  "2.6": "pending: folder READMEs (generate via index tool), prepverse.yml written",
+  "2.7": "pending: gate check (links: folder links + 13 dead TOC anchors remain)"
  }
 }
