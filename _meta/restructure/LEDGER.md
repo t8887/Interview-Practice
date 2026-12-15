@@ -9,3 +9,4 @@ One row per decision. No personal identifiers in this file (public repo).
 | 3 | 0 | No `wip/pre-restructure-*` snapshot branch | Working tree was clean except the excluded `Restructure/` folder |
 | 4 | 2 | JS puzzles merge allowance of 1060 tokens in allowances.json | Duplicate headings/banner from 06-answers.md and the Puzzle/Problem words in converted headings; verified by counting (773+102+54+pointer lines) |
 | 5 | 2 | Baseline is built from tag pre-restructure-v2 and git-ignored | 2.4 MB JSON; reproducible with npm run baseline |
+| 6 | 2 | questions.json: healthsystems 29/45 found (16 appended), setu-health 28/45 (17 appended), teksystems-hsbc 42/45 (3 appended); JSON removed | Part 5.5 verification with 90% token-overlap heuristic; appended items may partly duplicate README questions (kept: nothing lost) |

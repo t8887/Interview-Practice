@@ -1511,3 +1511,149 @@ I want to work in healthcare because the engineering is genuinely hard — you h
 ---
 
 *Generated for interview prep — answers reflect ~5 years production experience in Node.js/TypeScript/AWS/React in healthcare and enterprise SaaS contexts.*
+
+## More questions (from questions.json)
+
+### Q1. Explain closures and give a practical use case in a backend Node.js service. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+A closure is a function that retains access to its lexical scope after the outer function returns. Practical uses: middleware factories with configuration captured in closure (rate limiters, loggers with trace IDs), memoisation, partial application. Example: makeRateLimiter(100) returns a function that closes over count and windowStart.
+
+</details>
+
+### Q2. What is the difference between == and ===? When does type coercion cause bugs? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+=== checks value AND type. == triggers type coercion. Dangerous coercions: null==undefined (true), 0==false (true), []==![] (true). In healthcare, comparing a form-submitted age string '0' to a numeric threshold with == gives a silent clinical bug. Always ===, always parse/validate at trust boundaries.
+
+</details>
+
+### Q3. What are TypeScript decorators and where would you use them? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Decorators wrap classes, methods, properties or parameters at design time (enabled via experimentalDecorators). Healthcare uses: @AuditLog on PHI write methods, @RequireRole('DOCTOR') on endpoints, @ValidateDTO on input handlers. NestJS uses decorators extensively. Example: a method decorator that logs before/after PHI updates with userId and traceId from AsyncLocalStorage context.
+
+</details>
+
+### Q4. Explain Promise.allSettled vs Promise.all and when you'd choose each. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Promise.all — rejects immediately if any promise rejects (fail-fast), returns resolved values array. Promise.allSettled — waits for all regardless of outcome, returns [{status:'fulfilled'|'rejected', value/reason}]. Use Promise.all when all tasks are required (transaction-like). Use allSettled for fan-out where partial success is OK — e.g. sending notifications via email + SMS + push where one failing shouldn't block others.
+
+</details>
+
+### Q5. How do you design an Express middleware for request tracing and PHI audit logging? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Use AsyncLocalStorage to propagate traceId and userId across async boundaries without prop-drilling. Tracing middleware generates UUID traceId, stores in AsyncLocalStorage, sets response header. PHI audit logging happens at the service layer (not just HTTP layer) so background jobs also get logged. Separate audit log stream from application log with 7-year retention for DPDP compliance.
+
+</details>
+
+### Q6. How do you handle database transactions in a Node.js / PostgreSQL service? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Use try/catch/finally pattern: BEGIN → operations → COMMIT; ROLLBACK on error; release() in finally. Always release the connection even on error. In healthcare a partial write is a patient safety issue — e.g. creating a care transfer record and updating current_facility_id must be atomic. For ORMs use $transaction (Prisma) or transaction managers (TypeORM).
+
+</details>
+
+### Q7. How do you prevent N+1 query problems in a REST API returning patient lists with appointments? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+N+1 happens when you fetch N patients then run 1 query per patient. Solutions: (1) JOIN at DB level and reshape in app code; (2) DataLoader pattern — batch + deduplicate child queries by parent ID, all calls batched into one DB query per request; (3) ORM eager loading (Prisma include). DataLoader is the cleanest for GraphQL; JOIN is best for REST with known shape.
+
+</details>
+
+### Q8. How do you implement idempotency in a payment or prescription-creation endpoint? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Client sends Idempotency-Key header. Server checks Redis for key — if found, replay stored response. If not found, set Redis lock (NX flag) to prevent concurrent duplicates, execute the operation, store result in Redis (TTL 24h), return result. On lock exists: return 409. This prevents double-prescriptions or double-charges from retry storms.
+
+</details>
+
+### Q9. Walk me through how you'd use AWS Lambda + SQS for a healthcare notification pipeline. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Booking Lambda → SQS → Notification Lambda (batch=10) → SES/SNS/FCM. Key configs: visibility timeout = Lambda timeout × 1.5; DLQ after 3 failures + CloudWatch alarm; idempotency via Redis messageId check; SQS SSE with CMK for PHI in payloads. FIFO for ordering-critical flows, Standard for idempotent fan-out. Lesson: always set DLQ alarm — silent failures discovered by angry users.
+
+</details>
+
+### Q10. Explain CloudFormation nested stacks and when you'd use them. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Nested stack = CloudFormation stack created as AWS::CloudFormation::Stack resource in a parent. Use when: stack has >500 resources (CF limit); you want to reuse a network/IAM/DB template across environments; different teams own different stacks. Parent passes outputs as parameters to children via !GetAtt NestedStack.Outputs.VpcId. At UTEC: separate stacks for API, DB, notifications, frontend CDN.
+
+</details>
+
+### Q11. How do you optimise re-renders in a React component that displays a large patient list? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+React.memo for list items + useCallback for stable handler references + useMemo for derived/sorted data. Use all three together or none — using only one rarely helps. For 10K+ rows use react-window (FixedSizeList) to virtualise — only render visible items. The triangle: memo stops child re-render only if props are referentially stable (useCallback/useMemo provide that stability).
+
+</details>
+
+### Q12. How do you handle offline-first functionality in a React Native telemedicine app? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Write to local store (WatermelonDB/SQLite) first, sync to server when online. Mark records with syncStatus: 'pending'. NetInfo listener triggers sync on reconnect. Per-record try/catch: mark as 'synced' on success, 'failed' on error. Conflict resolution: last-write-wins for most appointment data; CRDT or merge UI for clinical notes. At Vkonnect: offline symptom capture synced when rural patient regained connectivity.
+
+</details>
+
+### Q13. What is React's Concurrent Mode and how do Suspense boundaries improve UX? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Concurrent Mode lets React pause, interrupt, and resume rendering — no more synchronous blocking renders. Suspense lets you declare loading states: component suspends until data loads, fallback renders in the meantime. Multiple Suspense boundaries let different parts of the UI load independently. useTransition marks non-urgent updates (search input) so React can interrupt them for high-priority work (typing). In clinical UIs: nurse typing a drug name shouldn't lag because a background list re-render is blocking.
+
+</details>
+
+### Q14. How would you handle PHI in logs? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Never log raw patient objects. Implement a PHI scrubber middleware that redacts known PHI fields (name, dob, aadhaar, mobile, email, address, diagnosis) to '[REDACTED]'. Log IDs only, not values. Disable debug-level logging in production or add the scrubber to the logger transport. Treat CloudWatch Logs as a PHI system if any PHI could leak in — apply the same access controls. Audit log is separate from application log with 7-year retention.
+
+</details>
+
+### Q15. Our platform needs to integrate with existing hospital HIS systems that use HL7 v2. How would you approach it? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Stand up a Node.js MLLP listener (TCP server): strip MLLP framing (0x0B prefix, 0x1C 0x0D suffix), parse HL7 segments, send ACK. MLLP listener publishes to SQS; downstream services consume independently. Map HL7 v2 segments to internal canonical model → FHIR R4 via a mapper service (not ad-hoc string parsing everywhere). Monitor: ACK timeouts, parse errors, DLQ depth. Framing: HIS retransmits if no ACK within 30s.
+
+</details>
+
+### Q16. Why do you want to work in healthcare tech specifically? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+Built Vkonnect Health — telemedicine for rural India. Saw patients in tier-3 towns connect with specialists for the first time. A bug in retail is recoverable; a missed medication reminder is not. Healthcare is the right level of stakes for the engineering difficulty. I want to build software where ABDM compliance, offline-first mobile, FHIR interoperability, and DPDP privacy all have to work together — and where getting it right has a direct visible impact on health outcomes.
+
+</details>

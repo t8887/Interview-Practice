@@ -479,5 +479,29 @@
    "01-JavaScript/05-output-puzzles.md",
    "01-JavaScript/06-coding-problems.md"
   ]
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/healthsystems/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/setu-health/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "delete",
+  "from": [
+   "12-Company/teksystems-hsbc/questions.json"
+  ],
+  "to": [],
+  "reason": "verified against README; missing items appended"
  }
 ]

@@ -1038,3 +1038,32 @@ Emphasise the bank-specific parts:
 ---
 
 *Generated for interview prep — TEKsystems vendor model + HSBC's security-first banking bar, with Node.js/TypeScript backend and system-design depth. Frame every answer through security, idempotency/correctness, auditability, and reliability. Full long-form guide: [`nodejs-backend-guide.md`](./nodejs-backend-guide.md).*
+
+## More questions (from questions.json)
+
+### Q1. Predict the output: ordering of setTimeout(0), setImmediate, process.nextTick, and a resolved Promise. `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Sync code runs first (start, end). Then microtasks drain: process.nextTick queue first, then the Promise queue (nextTick, promise). Then macrotasks: setTimeout(0) (timers phase, ~1ms clamp) vs setImmediate (check phase) order is non-deterministic at the top level, but inside an I/O callback setImmediate reliably fires first. Output: start, end, nextTick, promise, then timeout/immediate. nextTick has higher priority than Promise microtasks; overusing it starves the loop.
+
+</details>
+
+### Q2. Implement debounce and explain how it differs from throttle. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+debounce(fn,delay): clearTimeout then setTimeout on each call — runs fn only after a quiet period (search-as-you-type, autosave, resize-end). throttle(fn,limit): run immediately then ignore calls until limit ms elapses — guarantees a steady max rate (scroll, telemetry, rate-limited API calls). Debounce = 'fire after it stops'; throttle = 'fire at most every N ms'. Both are closures over a timer. Classic KARAT/Mettl JS-mechanics question.
+
+</details>
+
+### Q3. What is the satisfies operator in TypeScript and when is it useful? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+satisfies (TS 4.9+) checks a value conforms to a type while keeping the most specific inferred type, instead of widening to the annotation. e.g. const routes = {...} satisfies RouteConfig — validates the shape AND retains literal keys/values so you keep autocomplete and catch unknown keys at compile time. A plain : RouteConfig annotation validates shape but loses the literal keys. Useful for config objects, route maps, enum-like records. Signals you keep current with the language.
+
+</details>

@@ -1743,3 +1743,158 @@ I'm not in a rush for a management track — I want to stay technical and go dee
 ---
 
 *Generated for interview prep — covers Setu's fintech API infrastructure domain with Node.js/TypeScript/AWS depth and India-specific payment/regulatory context.*
+
+## More questions (from questions.json)
+
+### Q1. What are generators and when would you use them in a backend service? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Generators (function*) can pause execution and yield values one at a time. Use async generators for lazy pagination over large datasets (transaction history) without loading everything into memory. Example: async function* paginator(fetchPage) — yields each page, stops when nextCursor is null. Use in fintech for streaming large settlement files, state machines for multi-step payment flows, or infinite event streams from SQS consumers.
+
+</details>
+
+### Q2. What is the Proxy object in JavaScript and give a practical use case? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Proxy wraps an object and intercepts operations via handler traps (get, set, delete, apply). Practical use: validation proxy for transaction objects — set trap throws RangeError for negative amounts, TypeError for unsupported currencies. Other uses: Vue 3 reactivity system, memoisation, access logging, mock objects in tests. Important for a company like Setu that values deep language understanding.
+
+</details>
+
+### Q3. Explain WeakMap and WeakSet. When would you use them? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+WeakMap: keys must be objects, held weakly (GC-able when no other ref). No .size, no iteration. WeakSet: same for sets of objects. Use case: per-request cache without preventing GC — when the request object is GC'd, the cache entry is automatically removed. A regular Map would retain the request indefinitely — memory leak. In long-running Node.js payment servers processing millions of requests, WeakMap caches avoid memory leaks that would require restarts.
+
+</details>
+
+### Q4. How do you design a robust retry mechanism with exponential backoff? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+withRetry function: for each attempt up to maxAttempts, catch error, check retryOn predicate (don't retry 400s), compute delay = min(baseDelay * 2^(attempt-1) + random jitter, maxDelay). Jitter is critical at scale — without it, all failed requests retry simultaneously creating a thundering herd that takes down the upstream again. At NPCI's transaction volume, thundering herd from simultaneous retries after a timeout is a real risk.
+
+</details>
+
+### Q5. How do you implement rate limiting in a Node.js API? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Sliding window counter in Redis: key = rl:{clientId}:{minuteWindow}; INCR + EXPIRE 60s in a pipeline. Return 429 when count exceeds limit. Set X-RateLimit-Remaining header. For distributed Lambda deployments, Redis is shared across all instances — limits are cluster-wide. Use INCR+EXPIRE pipeline for near-atomic operations; Lua script for strict atomicity. Setu must enforce per-client throttles for NPCI/RBI compliance.
+
+</details>
+
+### Q6. How do you prevent memory leaks in a long-running Node.js service? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Common causes: (1) Event listener accumulation — db.on('error', handler) inside request handler adds listener per request; register once outside. (2) Uncleared timers — always clearInterval on SIGTERM. (3) Growing Map/object caches without eviction — use LRUCache with size limit and TTL. (4) Closures holding large objects longer than expected. Detection: --inspect + Chrome DevTools heap snapshots; compare two snapshots 10 min apart. In production: Clinic.js or Datadog Node profiler.
+
+</details>
+
+### Q7. Design a UPI payment collection API for a B2B SaaS platform. `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Merchant POST /payment-links → Payment Lambda → generate UPI intent via bank partner → store in DynamoDB (status: CREATED). Customer pays → Bank → NPCI → Webhook Receiver Lambda (verify HMAC, enqueue to Kinesis/SQS, ACK immediately). Processor Lambda: idempotency check (DynamoDB conditional write on transactionRef), update status, trigger merchant webhook with retry. State machine: CREATED→PENDING→SUCCESS|FAILED|EXPIRED, forward transitions only. All data in ap-south-1 (RBI localisation).
+
+</details>
+
+### Q8. How would you design the system to handle 10,000 UPI webhook callbacks per second? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Ingestion (fast): ALB → Webhook Receiver Lambda (verify HMAC + write to Kinesis + return 200 ACK). Processing: Kinesis (10 shards × 1000/s = 10K/s) → Processor Lambda (one per shard) → DynamoDB on-demand → SNS → per-merchant SQS queue → Merchant Notification Lambda. Key decisions: Kinesis for ordered-per-shard delivery + replay capability; DynamoDB on-demand auto-scales; partial batch responses for Kinesis to avoid reprocessing successful messages; DLQ after 3 retries → S3 for manual investigation.
+
+</details>
+
+### Q9. Explain AWS Lambda cold starts and how you mitigate them. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Cold start = Lambda downloads package + starts runtime + runs init code before first request. Typically 200-800ms for Node.js. Mitigation: (1) Provisioned Concurrency for latency-sensitive paths (payment initiation); (2) Minimize package size with esbuild tree-shaking; (3) Move heavy init outside handler (DB pool, secrets cache at cold start, not per-invocation); (4) EventBridge ping every 5 min to keep warm (free alternative to provisioned concurrency). Not every Lambda needs provisioned concurrency — only the critical P99 paths.
+
+</details>
+
+### Q10. How do you observe and debug a Lambda that is silently failing? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Structured logging: every record processed emits {event:'record_processed', recordId, result} or {event:'record_failed', error}. Never swallow errors — re-throw to trigger DLQ. CloudWatch Logs Insights query for silent failures (processed with non-success result). Custom metrics via aws-embedded-metrics: payment.processed, payment.failed, payment.duration; alarm on success rate drop. X-Ray tracing shows which downstream call returned unexpected response even when Lambda didn't throw.
+
+</details>
+
+### Q11. How do you test React components effectively? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+React Testing Library (RTL): test behaviour not implementation. Query by accessible role/label (not className or testId) — if a screen reader can't find it, the test shouldn't either. Use userEvent over fireEvent (simulates real user interactions). Test: form submission (correct payload, success state), validation errors, loading states, error boundaries. Avoid testing internal state or implementation details — they should be refactorable without breaking tests.
+
+</details>
+
+### Q12. How do you handle deep linking and navigation in React Native? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+React Navigation with Linking config: define prefixes (setu://, https://app.setu.co) and screen patterns (payment/:transactionId, consent/:consentId). Android: Intent filter in AndroidManifest. iOS: URL scheme in Info.plist + Universal Links entitlement. UPI deep links: upi://pay?pa=merchant@upi&pn=Name&am=500&tn=OrderRef — standard format, not custom. After UPI app completes payment, returns to your app via callbackUri. Handle the return link to show payment result.
+
+</details>
+
+### Q13. Explain UPI and NPCI's role in the payment stack. What are UPI's transaction limits? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+UPI = NPCI's real-time interbank payment protocol on IMPS rails with VPA, instant settlement, 24x7. NPCI operates UPI, IMPS, RuPay, NACH, AePS, BBPS, FASTag. Payment flow: Payer App → PSP → NPCI switch → Beneficiary PSP → Bank. Settlement: NPCI net-settles banks T+1. Limits: regular UPI ₹1 lakh/txn; UPI Lite ₹500/txn ₹2K wallet; specific categories (IPO, medical) higher. Key error codes: ZM (declined by remitter), AM (insufficient funds), XB (not permitted), TS (timeout — retry with same TXNID).
+
+</details>
+
+### Q14. How would you improve Setu's developer experience for an API that handles both sync and async callbacks? `Hard`
+
+<details>
+<summary>Answer</summary>
+
+Four improvements: (1) Webhook + polling fallback — GET /payment-links/{id}/status for developers without tunnel setup; (2) Sandbox instant resolution — X-Setu-Simulate: success|failure|timeout header fires webhook synchronously in sandbox; (3) Webhook inspector dashboard — every delivery attempt, payload, response code, retry history, resend button; (4) SDK-level waitForCompletion() that polls internally and resolves when terminal state, hiding the async complexity. Error messages should include action: 'Re-register mandate via /mandates endpoint'.
+
+</details>
+
+### Q15. How would you design Setu's SDK for Node.js? What would the ideal API surface look like? `Medium`
+
+<details>
+<summary>Answer</summary>
+
+SDK design principles: amounts in paise (no float bugs), all timestamps as Date objects, typed discriminated unions for event types (SetuPaymentEvent | SetuRefundEvent), idempotency keys built-in (merchantOrderId = natural idempotency key), auto-retry for network errors but not business logic errors. Include: setu.webhooks.parse(body, signature) for built-in signature verification; setu.payments.waitForCompletion(id, {timeout, pollInterval}) to hide async complexity. Structured errors with code + action fields.
+
+</details>
+
+### Q16. How do you approach code reviews? Give an example of difficult feedback you gave or received. `Medium`
+
+<details>
+<summary>Answer</summary>
+
+Philosophy: correctness first, performance second, readability third. Don't nitpick style (linters handle that). Difficult feedback given at UTEC: junior engineer added feature flag by calling SSM Parameter Store on every request (50ms I/O per API call). Handled it in 4 steps: (1) acknowledged what was right (feature flag approach is correct); (2) explained the specific problem (latency + scale impact); (3) suggested the fix with a link to existing pattern (5-minute cache in module-level variable); (4) offered to pair. Engineer implemented it well; became a team teaching moment.
+
+</details>
+
+### Q17. Where do you see yourself in 3 years? `Easy`
+
+<details>
+<summary>Answer</summary>
+
+The engineer junior engineers come to for hard distributed systems and API design problems — grounded in production experience, not theory. Deep working knowledge of the full India financial stack (UPI, AA, NACH, BBPS) and where it intersects with health data (consent-based sharing, insurance underwriting with health context). Staying technical, going deeper not broader. Concretely: contributing to the core Setu platform — shipping the next SDK version, solving the AA consent edge case blocking enterprise clients. Not rushing toward management; I want to keep doing hard engineering.
+
+</details>
