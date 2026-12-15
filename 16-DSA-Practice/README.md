@@ -7,7 +7,7 @@ The solved-problem layer — distinct from `08-DSA/`'s pattern *notes*. Per `_me
 1. Read the problem. 5 min silent thinking, write the approach in comments *before* code.
 2. Attempt 25 min (easy: 15). Talk aloud from week 3 onward.
 3. Stuck → 1 hint max → 10 more minutes → then study the optimal from the matching `08-DSA/` note.
-4. Save as `<pattern>/<problem>.js` with this header:
+4. Save as `<pattern>/<problem>.md`, starting from `_meta/templates/dsa-solution.md` (fill its metadata table), and put this header at the top of the solution code block:
    ```js
    // LC 239 Sliding Window Maximum | Hard | 2026-08-24
    // Attempt: 31 min | Hints: 1 (monotonic deque) | Result: solved-with-hint

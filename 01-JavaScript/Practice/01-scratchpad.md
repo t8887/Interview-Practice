@@ -1,3 +1,17 @@
+---
+title: JavaScript scratchpad
+description: "Raw practice code kept as written: closures, async and array experiments."
+tags: [javascript, practice]
+level: beginner
+status: draft
+updated: 2026-09-07
+---
+
+# JavaScript scratchpad
+
+What this is: a scratchpad file converted from `1.js`; the code below is the original text, unchanged.
+
+```js
 // // function increment(){
 // //     let initValue = 0;
 // //     return () => {
@@ -451,3 +465,4 @@ console.log(twoSum([2,3,6, 7, 11, 15], 9));  // [0, 1]
 // }, []);
 
 // console.log(newArray);
+```

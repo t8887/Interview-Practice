@@ -1,3 +1,27 @@
+---
+title: LC 146 · LRU cache
+description: Reference LRU cache in two versions (Map-only and doubly linked list), not yet a logged timed attempt.
+tags: [dsa-practice, design, lru-cache, hash-map]
+level: advanced
+status: draft
+updated: 2026-08-19
+---
+
+# LC 146 · LRU cache
+
+| Field | Value |
+| --- | --- |
+| Problem | LeetCode 146 · Medium (asked as Hard in interviews) |
+| Date | — |
+| Attempt | not yet logged (reference implementation) |
+| Result | — |
+| Redo | — |
+
+## Solution
+
+The original file follows unchanged, header comments included (they hold the status, edge cases and redo notes).
+
+```js
 // LC 146 — LRU Cache | Medium (asked as Hard in interviews)
 //
 // STATUS: reference implementation, NOT a logged timed-attempt.
@@ -127,3 +151,4 @@ module.exports = { LRUCache, LRUCacheClassic };
 // Exercises (from _meta/REPOSITORY_ANALYSIS.md):
 // 1. Add TTL-based expiry (evict on capacity AND age).
 // 2. Extend into an LFU Cache (see ./lfu-cache.js in this same folder).
+```

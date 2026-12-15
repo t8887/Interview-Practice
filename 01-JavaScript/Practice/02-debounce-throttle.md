@@ -1,3 +1,17 @@
+---
+title: Debounce and throttle practice
+description: A hand-written debounce and throttle attempt, kept as written.
+tags: [javascript, practice, debounce]
+level: beginner
+status: draft
+updated: 2026-08-19
+---
+
+# Debounce and throttle practice
+
+What this is: a scratchpad file converted from `debounce-throttle.js`; the code below is the original text, unchanged.
+
+```js
 const deBounceFunc = (fn, delay) => {
     let timeoutId;
 
@@ -27,3 +41,4 @@ function throttle(func, delay) {
         }, delay);
     };
 }
+```

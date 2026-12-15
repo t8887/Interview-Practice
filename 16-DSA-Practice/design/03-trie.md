@@ -1,3 +1,27 @@
+---
+title: LC 208 · Implement trie
+description: Reference trie with insert, search, startsWith and delete, not yet a logged timed attempt.
+tags: [dsa-practice, design, trie]
+level: advanced
+status: draft
+updated: 2026-08-19
+---
+
+# LC 208 · Implement trie
+
+| Field | Value |
+| --- | --- |
+| Problem | LeetCode 208 · Medium |
+| Date | — |
+| Attempt | not yet logged (reference implementation) |
+| Result | — |
+| Redo | — |
+
+## Solution
+
+The original file follows unchanged, header comments included (they hold the status, edge cases and redo notes).
+
+```js
 // LC 208 — Implement Trie (Prefix Tree) | Medium
 //
 // STATUS: reference implementation, NOT a logged timed-attempt.
@@ -117,3 +141,4 @@ module.exports = { Trie, TrieNode };
 
 // Related: 08-DSA/07-trees.md (canonical notes/theory home for Trie —
 // insert/search/startsWith/autocomplete, no delete()).
+```

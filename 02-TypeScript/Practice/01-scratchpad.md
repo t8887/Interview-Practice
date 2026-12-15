@@ -1,3 +1,17 @@
+---
+title: TypeScript scratchpad
+description: Raw TypeScript practice code kept as written.
+tags: [typescript, practice]
+level: beginner
+status: draft
+updated: 2026-08-19
+---
+
+# TypeScript scratchpad
+
+What this is: a scratchpad file converted from `Test.ts`; the code below is the original text, unchanged.
+
+```ts
 
 // Reglar Function
 const LogFunc = (name: string): string => {
@@ -31,4 +45,4 @@ console.log(pair(1, "Hey"));
 
 
 // genrics in Interface type
- 
+```

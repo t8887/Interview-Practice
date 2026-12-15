@@ -503,5 +503,59 @@
   ],
   "to": [],
   "reason": "verified against README; missing items appended"
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "01-JavaScript/Practice/1.js"
+  ],
+  "to": [
+   "01-JavaScript/practice/01-scratchpad.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "01-JavaScript/Practice/debounce-throttle.js"
+  ],
+  "to": [
+   "01-JavaScript/practice/02-debounce-throttle.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "02-TypeScript/Practice/Test.ts"
+  ],
+  "to": [
+   "02-TypeScript/practice/01-scratchpad.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/lru-cache.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/01-lru-cache.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/lfu-cache.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/02-lfu-cache.md"
+  ]
+ },
+ {
+  "kind": "convert",
+  "from": [
+   "16-DSA-Practice/design/trie.js"
+  ],
+  "to": [
+   "16-DSA-Practice/design/03-trie.md"
+  ]
  }
 ]

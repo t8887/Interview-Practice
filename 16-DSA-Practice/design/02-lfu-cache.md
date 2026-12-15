@@ -1,3 +1,27 @@
+---
+title: LC 460 · LFU cache
+description: Reference LFU cache tracking minimum frequency, not yet a logged timed attempt.
+tags: [dsa-practice, design, lfu-cache, hash-map]
+level: advanced
+status: draft
+updated: 2026-08-19
+---
+
+# LC 460 · LFU cache
+
+| Field | Value |
+| --- | --- |
+| Problem | LeetCode 460 · Hard |
+| Date | — |
+| Attempt | not yet logged (reference implementation) |
+| Result | — |
+| Redo | — |
+
+## Solution
+
+The original file follows unchanged, header comments included (they hold the status, edge cases and redo notes).
+
+```js
 // LC 460 — LFU Cache | Hard
 //
 // STATUS: reference implementation, NOT a logged timed-attempt.
@@ -87,3 +111,4 @@ module.exports = { LFUCache };
 // 1. Add a delete(key) method (currently only get/put exist).
 // 2. Compare against ./lru-cache.js — explain in one sentence why LFU needs
 //    3 maps where LRU needs only 1 (or 2, for the DLL version).
+```
