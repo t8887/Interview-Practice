@@ -237,7 +237,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/fundamentals/anti-patterns.md`
+### `14-Design-Patterns/01-fundamentals/05-anti-patterns.md`
 
 - **Purpose:** Quick-reference list of common anti-patterns with one-line fixes and an interview-framing note.
 - **Topics covered:** God Object/God Service, Big Ball of Mud, Premature Optimization, Spaghetti Dependencies.
@@ -255,7 +255,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/fundamentals/composition-vs-inheritance.md`
+### `14-Design-Patterns/01-fundamentals/04-composition-vs-inheritance.md`
 
 - **Purpose:** Composition vs. inheritance definitions, when to prefer composition, architecture use cases, a Node/JS tip, and an interview-explanation prompt.
 - **Topics covered:** definitions, flexibility/Liskov-violation avoidance, plugin systems vs. framework extension points, HOCs in React, a "show a refactor" prompt.
@@ -273,7 +273,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/fundamentals/coupling-vs-cohesion.md`
+### `14-Design-Patterns/01-fundamentals/03-coupling-vs-cohesion.md`
 
 - **Purpose:** Coupling/cohesion definitions, a good/bad comparison table, architecture use cases, practical techniques, and one canonical interview Q&A ("how would you split a monolith into services").
 - **Topics covered:** definitions, event-driven microservices reducing coupling, BFF/API Gateway patterns, interfaces/DTOs/versioned APIs, service boundaries aligned to business capability.
@@ -291,7 +291,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/fundamentals/dry-kiss-yagni.md`
+### `14-Design-Patterns/01-fundamentals/02-dry-kiss-yagni.md`
 
 - **Purpose:** DRY/KISS/YAGNI definitions, a benefit/risk-if-over-applied table, one interview tip.
 - **Topics covered:** DRY, KISS, YAGNI definitions; trade-off table (benefit vs. risk of over-application for each).
@@ -309,7 +309,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/fundamentals/solid-principles.md`
+### `14-Design-Patterns/01-fundamentals/01-solid-principles.md`
 
 - **Purpose:** Concise SOLID reference — a 5-principle table with architecture impact, per-domain (backend/frontend/Node) use-case notes, advantages/disadvantages, "when not to use," interview explanation prompt, related patterns.
 - **Topics covered:** SRP, OCP, LSP, ISP, DIP definitions and architecture impact; microservices/library/API use cases; repository+DI backend concept; presentational/container frontend concept; constructor-injection Node concept.
@@ -327,7 +327,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/creational/factory/README.md`
+### `14-Design-Patterns/02-creational/02-factory.md`
 
 - **Purpose:** Complete 20-section deep dive on the Factory pattern — definition, problem, real-world analogy, architecture/backend/frontend/Node/AWS use cases, advantages/disadvantages, performance notes, common mistakes, interview explanation + trick question, real production use case, related patterns, anti-pattern comparison, folder diagram, sequence flow, JS + TypeScript code, Node+DI tip, when NOT to use.
 - **Topics covered:** provider-selection factory (S3 vs local storage) in both plain JS and a typed TypeScript registry version; payment-gateway-selector as a named real-world use case.
@@ -345,7 +345,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `14-Design-Patterns/creational/singleton/README.md`
+### `14-Design-Patterns/02-creational/01-singleton.md`
 
 - **Purpose:** Same 20-section structure as `factory/README.md`, applied to Singleton — definition, problem, analogy, backend/frontend/Node/AWS use cases, advantages/disadvantages, performance, common mistakes, interview explanation + trick question, production use case, related patterns, anti-pattern comparison, diagram, sequence flow, 3 code variants (JS class, TS lazy-init, Node module-cache), testing notes, when-not-to-use, scaling concerns.
 - **Topics covered:** class-based singleton with instance-guard constructor; TypeScript private-constructor + static `getInstance()` lazy init; Node module-cache-as-singleton pattern; explicit AWS Lambda safety warning.
@@ -435,7 +435,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/01-networking-basics.md`
+### `07-System-Design/05-deep-dives/01-networking-basics.md`
 
 - **Purpose:** Deep dive on HTTP/HTTPS, DNS, TCP vs. UDP, REST vs. WebSocket — "Chief Architect Note" framing, real production code, and named client scenarios.
 - **Topics covered:** HTTP request/response cycle with TCP+TLS handshake diagram, HTTP method idempotency/safety table, grouped status codes, TLS 1.2 vs. 1.3 round-trip comparison, HTTP Keep-Alive/pipelining/HTTP-2 multiplexing, **EY Risk.ai connection-pooling scenario with real before/after numbers (3 min → 3 sec)**, DNS hierarchy/lookup flow with latency breakdown, DNS record types, Route 53 routing strategies, a Deloitte DNS-failover scenario, Node.js DNS resolution, TTL trade-offs, TCP vs. UDP characteristics/use cases, head-of-line blocking, TCP MSS/fragmentation, DASH video streaming, REST vs. WebSocket comparison, WebSocket architecture at scale with Redis Pub/Sub, full Node.js WebSocket implementation, a decision tree.
@@ -443,7 +443,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness:** One small factual imprecision: the comment `// All record types` above `dns.resolveSoa('example.com')` is misleading — `resolveSoa` returns only SOA records, not "all record types." Everything else checked (TLS 1.3's 1-RTT vs. TLS 1.2's 2-RTT, status code semantics, TCP/UDP trade-offs) is accurate.
 - **Interview importance: Critical**
 - **Missing knowledge:** HTTP/3 (QUIC) gets only a passing one-line mention despite TLS 1.3 getting a full subsection — arguably deserves similar treatment given its growing relevance. No coverage of connection-pooling gotchas beyond the one correct example (e.g., `maxSockets` set too low causing request queuing).
-- **Overlaps/dependencies:** This file's entire scope (HTTP/HTTPS, DNS, TCP/UDP, REST/WebSocket) is also covered, in a lighter analogy-driven format, by `07-System-Design/in-depth/01-system-design-interview-prep.md §1` — see that file's entry below for the full duplication finding.
+- **Overlaps/dependencies:** This file's entire scope (HTTP/HTTPS, DNS, TCP/UDP, REST/WebSocket) is also covered, in a lighter analogy-driven format, by `07-System-Design/05-deep-dives/README.md §1` — see that file's entry below for the full duplication finding.
 - **Verdict: Keep** — one of the highest-quality files in the repo; the EY Risk.ai scenario should be the template for anchoring future content to real project stories.
 - **Priority: P1** (minor `resolveSoa` fix; otherwise strong)
 - **Exercises:**
@@ -453,7 +453,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/01-system-design-interview-prep.md`
+### `07-System-Design/05-deep-dives/README.md`
 
 - **Purpose:** A single, self-contained "master" system-design cram file covering all 8 topics the other `in-depth/` files *also* cover individually — Networking, Scalability, Databases, Caching, System Architecture, Message Queues, Reliability & Availability, and 8 Classic Design Problems — in a lighter "Explanation + Analogy + Interview Tip" format, closing with a master reference table.
 - **Topics covered:** Identical topic list to files 01(networking)–08(classic problems) combined, section-for-section.
@@ -471,7 +471,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/02-scalability.md`
+### `07-System-Design/05-deep-dives/02-scalability.md`
 
 - **Purpose:** Deep dive on horizontal/vertical scaling, load balancers, CDN, and auto scaling — real AWS pricing/instance-type numbers, production Node.js code, named scenarios.
 - **Topics covered:** vertical-scaling machine progression with real AWS instance types/throughput/cost, horizontal-scaling capacity math, stateless-vs-stateful code comparison (bad: in-memory session; good: Redis session), the scaling equation (linear vs. sublinear), when-to-vertically-scale rules, load-balancer core functions, L4-vs-L7 trade-offs, a 6-algorithm load-balancing table, health-check implementation code, AWS ELB types (NLB/ALB/CLB), multi-region Route 53 + ALB architecture, CDN mechanics, static-vs-dynamic caching, 3 CDN invalidation strategies, Cloudflare Workers edge-compute code (geo-blocking, A/B testing, CORS), a Deloitte-client 50GB global-document-CDN scenario, auto-scaling metrics table, 3 scaling-policy types, complete AWS SDK Auto Scaling Group + Target Tracking Policy code, a concrete cooldown-period before/after walkthrough, predictive/ML scaling.
@@ -489,7 +489,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/03-databases.md`
+### `07-System-Design/05-deep-dives/03-databases.md`
 
 - **Purpose:** Deep dive on SQL vs. NoSQL, indexing, sharding, replication, and ACID vs. BASE — real schema examples, a B-Tree walkthrough, and a Deloitte indexing-strategy scenario.
 - **Topics covered:** SQL table structure + ACID property table, MongoDB document example, an 8-scenario SQL-vs-NoSQL decision matrix, a polyglot-persistence pattern (6-datastore Deloitte example), B-Tree index mechanics with a concrete lookup walkthrough, composite-index column-order rule, a quantified index write-penalty example, covering indexes, a 3-composite-index Deloitte indexing strategy, sharding mechanics + shard-key selection (good vs. bad examples) + hot-shard problem, master-slave replication + replication-lag "read-your-own-write" problem with a correct code fix, a sync/async/semi-sync trade-off table, a Deloitte multi-region replication scenario, ACID walkthrough (bank transaction), BASE walkthrough (social-media like), CAP-to-DB mapping.
@@ -507,7 +507,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/04-caching.md`
+### `07-System-Design/05-deep-dives/04-caching.md`
 
 - **Purpose:** Deep dive on Redis vs. Memcached, eviction policies, write patterns, and cache stampede — real Redis data-type code, a hand-rolled LRU implementation, 3 full stampede-mitigation strategies in code, and a Deloitte document-caching scenario with hit-ratio monitoring.
 - **Topics covered:** Redis data types with code, persistence options, Redis-vs-Memcached table, LRU with a hand-rolled JS class, LFU with a "viral post" motivating example, cache-aside/write-through/write-back with full Express code for each, cache stampede with concrete numbers (1M req/sec collapsing a DB), all 3 mitigation strategies as complete runnable code (mutex lock, probabilistic early expiry, stale-while-revalidate), a Deloitte document-caching endpoint with `X-Cache HIT/MISS` and hit-ratio tracking.
@@ -525,7 +525,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/05-system-architecture.md`
+### `07-System-Design/05-deep-dives/05-system-architecture.md`
 
 - **Purpose:** Deep dive on monolith vs. microservices, API Gateway, event-driven architecture, and CQRS — full working Kafka producer/consumer code for two independent services and a complete CQRS write/read-model example.
 - **Topics covered:** monolith/microservices structure + advantages/disadvantages + decision rules, "distributed monolith" anti-pattern, API Gateway responsibilities + auth-middleware code + rate-limiting-at-gateway code + path/hostname/header-based routing code + horizontal scaling of the gateway itself, event-driven Pub/Sub concept + full Kafka producer (Order Service) + two independent consumers (Inventory, Payment) + eventual-consistency timeline, CQRS traditional-vs-CQRS approach + full write-model/read-model e-commerce-analytics example with an Elasticsearch aggregation query.
@@ -543,7 +543,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/06-message-queues.md`
+### `07-System-Design/05-deep-dives/06-message-queues.md`
 
 - **Purpose:** Deep dive on Kafka, RabbitMQ, Pub/Sub, and DLQ — full working code for each, plus a Kafka+DLQ document-processing pipeline scenario.
 - **Topics covered:** Kafka architecture (topics/partitions/brokers/consumer-groups) with a concrete partition-assignment example, full Kafka producer+consumer code, Kafka pros/cons, RabbitMQ architecture (exchange/queue/ACK) with full working code, a RabbitMQ-vs-Kafka comparison table, Redis Pub/Sub code, an SNS multi-subscriber-type example, a Kafka+Pub/Sub hybrid for 10M-user broadcast, DLQ concept + RabbitMQ DLQ implementation with retry-then-nack logic + monitoring, a Deloitte document-processing pipeline (upload→S3→Kafka→extract→classify→persist, with its own DLQ consumer and alerting).
@@ -561,7 +561,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/07-reliability-and-availability.md`
+### `07-System-Design/05-deep-dives/07-reliability-and-availability.md`
 
 - **Purpose:** Deep dive on CAP theorem, rate limiting, circuit breaker, and consistent hashing — a full token-bucket implementation, a distributed Redis rate limiter, a complete circuit-breaker state machine, and a from-scratch consistent-hashing ring with virtual nodes.
 - **Topics covered:** CAP theorem with a concrete partition walkthrough for both CP and AP outcomes, CA explained as impractical, a CP/AP decision matrix across 5 system types (including a genuinely sophisticated "Hybrid" row — Inventory: AP reads + CP writes), a full token-bucket class, a distributed Redis INCR+EXPIRE rate limiter, a 5-strategy rate-limiting table, a complete circuit-breaker class (CLOSED/OPEN/HALF_OPEN) with fallback usage, a cascading-failure before/after comparison, consistent-hashing concept + a concrete remapping-count comparison (3/3 keys remap traditionally vs. 1/4 with consistent hashing) + a complete from-scratch `ConsistentHash` class with virtual nodes.
@@ -581,7 +581,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `07-System-Design/in-depth/08-classic-design-problems.md`
+### `07-System-Design/05-deep-dives/08-classic-design-problems.md`
 
 - **Purpose:** 5 fully worked classic design problems (URL shortener, Twitter feed, WhatsApp, YouTube, Uber) plus 3 explicitly abbreviated "architecture snippets" (rate limiter, notifications, autocomplete) — an honest, self-aware scoping choice ("Due to space, I'm providing the architecture snippets").
 - **Topics covered:** URL shortener (2 short-code strategies, schema, full implementation with Redis cache + write-back click counting), Twitter feed (fan-out-on-write, celebrity problem + hybrid fan-out, Kafka fan-out consumer), WhatsApp (WebSocket + SQS-for-offline, Cassandra note, full delivery-tracking implementation), YouTube (multi-resolution encoding, HLS adaptive bitrate), Uber (Redis GeoHash matching), condensed rate limiter/notifications/autocomplete snippets.
@@ -681,7 +681,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness — a real teaching gap, not a bug:** `authenticate`/`authorize` both `throw new AppError(...)` directly rather than calling `next(err)` — this is actually **safe** because these are synchronous middleware (JWT verify is sync) and Express auto-catches synchronous throws in middleware. But the file never explains *why* this is safe here while async route handlers elsewhere in the repo (`03-NodeJS/04-error-handling.md`) need the `asyncHandler` wrapper — the real rule (sync throws are auto-caught by Express; async rejections are not, and need explicit handling) is exactly the kind of subtle distinction that trips candidates up, and this repo — which has both patterns sitting right next to each other — is unusually well-positioned to teach it and doesn't.
 - **Interview importance: Critical**
 - **Missing knowledge:** The sync-vs-async error-propagation rule (above) is used but never stated. Helmet's specific default protections (which headers, why) are named but not broken down.
-- **Overlaps/dependencies:** `authenticate`/`authorize` here is close to, but not identical to, the JWT-auth-middleware pattern in `07-System-Design/01-auth-caching-api.md` and `07-System-Design/in-depth/05-system-architecture.md` — **three near-duplicate JWT-auth-middleware implementations exist across the repo** with subtly different error-handling conventions (some `res.status().json()` directly, some throw `AppError`), worth consolidating.
+- **Overlaps/dependencies:** `authenticate`/`authorize` here is close to, but not identical to, the JWT-auth-middleware pattern in `07-System-Design/01-auth-caching-api.md` and `07-System-Design/05-deep-dives/05-system-architecture.md` — **three near-duplicate JWT-auth-middleware implementations exist across the repo** with subtly different error-handling conventions (some `res.status().json()` directly, some throw `AppError`), worth consolidating.
 - **Verdict: Improve** — explicitly teach the sync-throw-vs-async-rejection distinction using this file's own `authenticate` and `04-error-handling.md`'s `asyncHandler`-wrapped routes as the paired contrast — a genuinely missing, teachable moment this repo is well-positioned to deliver.
 - **Priority: P1**
 - **Exercises:**
@@ -716,7 +716,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness:** All code is syntactically and semantically correct. The type-erasure explanation in the Q&A ("generics aren't real at runtime — `Array<number>` is just `Array`") is accurate and a genuinely important, easy-to-get-wrong interview point.
 - **Interview importance: Critical**
 - **Missing knowledge:** No coverage of variance (covariance/contravariance) in generic types — a natural "hard mode" follow-up and a real differentiator question at Google-tier bars. Default generic type parameters are used once (`Result<T, E = Error>`) but never named/explained as their own feature.
-- **Overlaps/dependencies:** The `Repository<T extends { id: string }>` pattern conceptually overlaps with (doesn't duplicate) the typed-registry example in `14-Design-Patterns/creational/factory/README.md` — both show generic/typed abstraction over concrete implementations; worth a cross-link once `/prep-curriculum typescript` runs.
+- **Overlaps/dependencies:** The `Repository<T extends { id: string }>` pattern conceptually overlaps with (doesn't duplicate) the typed-registry example in `14-Design-Patterns/02-creational/02-factory.md` — both show generic/typed abstraction over concrete implementations; worth a cross-link once `/prep-curriculum typescript` runs.
 - **Verdict: Keep** — a strong, genuinely advanced file; add a short section on generic variance and default type parameters as the two natural extensions.
 - **Priority: P2**
 - **Exercises:**
@@ -766,7 +766,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Depth: Advanced.** The comparison table is thorough and accurate. The declaration-merging example for extending Express's `Request` type (`declare module 'express' { interface Request { user?: ... } }`) is genuinely production-relevant and most prep resources skip it entirely.
 - **Correctness:** All content accurate; the table correctly identifies computed properties as type-only.
 - **Interview importance: Critical**
-- **Missing knowledge / high-leverage cross-file finding:** This file's `declare module 'express'` example is **the exact fix** for a gap that runs through 3 other files in the repo — `03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, and `07-System-Design/in-depth/05-system-architecture.md` all write `req.user = decoded` in plain JavaScript auth middleware, with `req.user`'s type never established. This file quietly contains the solution to a problem that recurs three times elsewhere in the repo, and none of those files link to it.
+- **Missing knowledge / high-leverage cross-file finding:** This file's `declare module 'express'` example is **the exact fix** for a gap that runs through 3 other files in the repo — `03-NodeJS/05-express-design.md`, `07-System-Design/01-auth-caching-api.md`, and `07-System-Design/05-deep-dives/05-system-architecture.md` all write `req.user = decoded` in plain JavaScript auth middleware, with `req.user`'s type never established. This file quietly contains the solution to a problem that recurs three times elsewhere in the repo, and none of those files link to it.
 - **Overlaps/dependencies:** Directly relevant to, but currently disconnected from, the 3 JWT-auth-middleware implementations named above.
 - **Verdict: Improve** — add an explicit cross-link from this file's Express `Request` augmentation to the 3 auth-middleware implementations elsewhere that implicitly need it.
 - **Priority: P0** (a genuinely valuable, currently-invisible connection between a TS technique and a real gap repeated 3 times elsewhere — high leverage to surface)
@@ -818,7 +818,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness — real finding:** The "Consecutive Numbers" query joins `logs` on `l1.id = l2.id - 1`, which silently assumes `id` values are gap-free. This is the classic LeetCode #180 problem, which explicitly allows gaps in `id` (from deletions, replication, etc.) — a production table with any gaps would cause this query to under-count/miss valid consecutive triples, with no warning that the technique depends on that assumption.
 - **Interview importance: Critical**
 - **Missing knowledge:** Covering indexes are stated to be faster, but the underlying mechanism — that a non-covering secondary index requires a second "bookmark lookup" back into the clustered index to fetch the remaining columns — is never explained, only asserted.
-- **Overlaps/dependencies:** B-Tree/leftmost-prefix coverage here is consistent with (slightly more detailed than) `07-System-Design/in-depth/03-databases.md` — no conflicts, but also no cross-link.
+- **Overlaps/dependencies:** B-Tree/leftmost-prefix coverage here is consistent with (slightly more detailed than) `07-System-Design/05-deep-dives/03-databases.md` — no conflicts, but also no cross-link.
 - **Verdict: Improve** — caveat the Consecutive Numbers query's gap-free-ID dependency (or replace with a `LAG()`-based approach that doesn't have it), and explain the bookmark-lookup mechanism covering indexes avoid.
 - **Priority: P1**
 - **Exercises:**
@@ -866,7 +866,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 - **Purpose:** A MySQL `EXPLAIN` deep dive (columns, access types best-to-worst, dangerous `Extra` values, before/after optimization examples), 7 MySQL query-optimization tips, MongoDB `explain()` + profiler, connection pooling (MySQL + Mongoose), a Redis cache-aside layer, 4 interview Q&As.
 - **Depth: Advanced.** The before/after `EXPLAIN` examples (showing `type: ALL` → `type: ref` after adding a composite index) are genuinely instructive — actual query-plan output, not just a description of the concept. The `EXISTS`-vs-`IN` correlated-subquery tip and the "`UNION ALL` unless you need dedup" tip are both real, correctly-reasoned, often-missed optimizations.
-- **Correctness:** No bugs found. The Redis cache-aside pattern is consistent with (no conflicts) the correct cache-aside implementations in `07-System-Design/in-depth/04-caching.md` and `07-System-Design/01-auth-caching-api.md`.
+- **Correctness:** No bugs found. The Redis cache-aside pattern is consistent with (no conflicts) the correct cache-aside implementations in `07-System-Design/05-deep-dives/04-caching.md` and `07-System-Design/01-auth-caching-api.md`.
 - **Interview importance: Critical**
 - **Missing knowledge:** The access-types ranking (`const > eq_ref > ref > range > index > ALL`) doesn't explain *why* `index` (full index scan) beats `ALL` (full table scan) despite both touching every row — the narrower index structure avoids the wider row-data fetch a table scan requires. A sharp interviewer could plausibly probe this and the file currently has no answer ready.
 - **Overlaps/dependencies:** A natural, well-sequenced complement to `06-SQL-MySQL-MongoDB/01-joins-indexing.md` (01 teaches indexing concepts, 04 teaches diagnosing them via `EXPLAIN`) — good progression, no conflict. The Redis cache-aside code is functionally similar (not byte-duplicate) to two other cache-aside implementations elsewhere in the repo — a third near-identical version, low-priority to consolidate since each is contextually appropriate.
@@ -1023,7 +1023,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Depth: Advanced.** Includes both the interview-under-time-pressure answer (Map-only LRU) and the "now prove it's O(1)" answer (DLL version) — a genuinely useful pairing most single-version cram sheets skip. LFU correctly tracks `minFreq` across insertions/evictions. Trie includes `delete`, rarely included elsewhere. Rate limiter is wired into real Express middleware, not left as an abstract algorithm.
 - **Correctness:** Hand-traced all five: LRU eviction sequence (48-53), LFU eviction-with-tie-break sequence (190-196), base62 encode round-trip (`_encode(1)` → `'000001'`, matching the test comment at line 392), token-bucket refill math (401-425). No bugs found — one of the cleaner files reviewed so far.
 - **Interview importance: Critical** — LRU Cache is arguably the single most-asked "design a data structure" question industry-wide.
-- **Missing knowledge:** No TTL/expiry variant of LRU (a standard follow-up: "now make entries expire after N seconds"); `getNewsFeed`'s merge-k-sorted-lists scaling optimization is only *named* in a comment (342-346), never implemented — should link to `07-System-Design/in-depth/08-classic-design-problems.md` for the follow-up discussion that likely already covers it.
+- **Missing knowledge:** No TTL/expiry variant of LRU (a standard follow-up: "now make entries expire after N seconds"); `getNewsFeed`'s merge-k-sorted-lists scaling optimization is only *named* in a comment (342-346), never implemented — should link to `07-System-Design/05-deep-dives/08-classic-design-problems.md` for the follow-up discussion that likely already covers it.
 - **Overlaps/dependencies:** The Map-only LRU Cache (15-45) is now a **third copy** in the repo, near byte-identical to `05-answers.md` Problem 100 (1449-1473). Trie needs a duplication check against `08-DSA/07-trees.md` (analyzed in an earlier batch, not re-read this pass — flagging for confirmation, not asserting).
 - **Verdict: Keep** — designate as the canonical LRU/LFU/Trie source; `05-answers.md` Problem 100 should become a link back here instead of re-pasting the weaker Map-only version.
 - **Priority: P1**
@@ -1292,7 +1292,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Purpose:** Folder index — file table, Tier 1 (10 must-know)/Tier 2 (11 nice-to-know) service breakdown, a 5-step study workflow, and a pointer to `07-System-Design/` for design-round practice.
 - **Topics covered:** File-to-service-group mapping table; Tier 1 must-know list (Lambda, API Gateway, DynamoDB, S3, IAM, SQS, RDS/Aurora, VPC, CloudWatch, ECS/Fargate); Tier 2 nice-to-know list (11 more services); study sequencing guidance.
 - **Depth:** Appropriately shallow — this is a navigation/index file, not content.
-- **Correctness:** The file table (5-15) accurately matches all 9 files actually present in the folder, with no stale references — a sharp contrast to `12-Company/INDEX.md`, which the original `_meta/INVENTORY.md` flagged as stale (missing 4 files, one wrong path).
+- **Correctness:** The file table (5-15) accurately matches all 9 files actually present in the folder, with no stale references — a sharp contrast to `12-Company/README.md`, which the original `_meta/INVENTORY.md` flagged as stale (missing 4 files, one wrong path).
 - **Interview importance: High** as a study-planning aid — directly operationalizes CLAUDE.md's "depth over coverage" rule by explicitly sequencing Tier 1 before Tier 2 (19-48) and instructing a 20-minute cheatsheet-only pass immediately before an interview rather than re-reading full files (58).
 - **Missing knowledge:** N/A — index file.
 - **Overlaps/dependencies — now resolvable after reading the full folder:** This README, `00-cheatsheet.md`, and the 8 domain files form a genuinely well-designed **three-layer structure**: README (index + priority tiering + study plan) → cheatsheet (34-service one-liner table) → domain files (5-6 subsection deep reference per service, each following a consistent What-it-is / Interviewers-probe / When-to-use / Rapid-Q&A / Gotchas / Recency template). No redundant content found between the three layers — each earns its place at a distinct point in the study cycle. Notably, this is one of the only folders in the repo where the "-mnc-frequently-asked.md" duplication pattern found repeatedly elsewhere (JS, Redux, Agentic-AI clusters) does **not** occur, because the cheatsheet already serves the condensed-recall role without re-deriving code from the deep files.
@@ -1306,7 +1306,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/compute.md`
+### `15-AWS-Services/01-compute.md`
 
 - **Purpose:** EC2, Lambda, ECS/EKS/Fargate, Auto Scaling deep reference.
 - **Topics covered:** Instance families/pricing models/placement groups/IMDSv2 (EC2); cold starts/concurrency model/event source mappings/execution limits (Lambda); task definitions/launch types/networking modes/sidecars (ECS/EKS/Fargate); scaling policies/lifecycle hooks/ASG (Auto Scaling).
@@ -1324,7 +1324,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/databases.md`
+### `15-AWS-Services/03-databases.md`
 
 - **Purpose:** RDS/Aurora, DynamoDB, ElastiCache/Redis deep reference.
 - **Topics covered:** Multi-AZ vs. read replicas, Aurora storage architecture, Aurora Serverless v2, RDS Proxy (RDS/Aurora); partition/sort keys, GSI/LSI, capacity modes, DynamoDB Streams (DynamoDB); caching patterns, Redis data structures, Cluster mode, eviction policies (ElastiCache/Redis).
@@ -1342,7 +1342,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/iac-devops.md`
+### `15-AWS-Services/06-iac-devops.md`
 
 - **Purpose:** CloudFormation/SAM, CloudWatch, CodePipeline deep reference.
 - **Topics covered:** Stack drift, change sets, nested stacks vs. StackSets, CDK comparison (CF/SAM); metrics/logs/alarms/Logs Insights (CloudWatch); pipeline stages, CodeBuild, CodeDeploy, manual approval gates (CodePipeline).
@@ -1360,25 +1360,25 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/messaging-integration.md`
+### `15-AWS-Services/05-messaging-integration.md`
 
 - **Purpose:** SQS, SNS, EventBridge, Step Functions, Kinesis deep reference — the file most directly and completely aligned with CLAUDE.md, which names "SQS/SNS/EventBridge" verbatim as part of the owner's stack.
 - **Topics covered:** Standard vs. FIFO, visibility timeout, DLQ, long polling (SQS); fan-out pattern, filter policies, FIFO SNS (SNS); event buses, content-based rules, schema registry (EventBridge); Standard vs. Express workflows, state types, Saga pattern (Step Functions); shards, partition keys, consumer types, Firehose (Kinesis).
 - **Depth: Exceptional.** The single most technically dense file in the folder — correctly captures exact numeric limits across all 5 services (FIFO's 300/3000 TPS, the 256 KB size cap repeated correctly and consistently for both SQS messages and EventBridge events, Kinesis's 1 MB/s write / 2 MB/s read per shard) with zero internal contradictions across sections.
 - **Correctness:** Every checkable numeric claim traces to current AWS documented limits — FIFO throughput (8), the SQS 256 KB max message size + Extended Client workaround (15), FIFO's 5-minute dedup window (16), Step Functions' Standard (1 year, auditable) vs. Express (5 min, at-least-once) split (71), and Kinesis's shard throughput/hot-shard mechanics (92-93, 99). No errors found — the cleanest file, by density of checkable facts, reviewed in the project so far.
-- **Interview importance: Critical** — a complete, direct match to CLAUDE.md's named stack, and the Saga-pattern/compensating-transaction framing (74, 78) connects naturally to distributed-transaction content already covered in `07-System-Design/in-depth/06-message-queues.md`.
+- **Interview importance: Critical** — a complete, direct match to CLAUDE.md's named stack, and the Saga-pattern/compensating-transaction framing (74, 78) connects naturally to distributed-transaction content already covered in `07-System-Design/05-deep-dives/06-message-queues.md`.
 - **Missing knowledge:** SQS batch operations (`SendMessageBatch`) are referenced twice — for FIFO's higher batched throughput (8) and for tuning Lambda triggers (20) — but never actually defined or demonstrated.
-- **Overlaps/dependencies:** Conceptually adjacent to `07-System-Design/in-depth/06-message-queues.md` (queue theory, delivery-semantics, DLQs as general patterns) — this file is the AWS-API-specific counterpart; flagging for cross-link confirmation once both are read together in `/prep-gaps`, not asserting duplication.
+- **Overlaps/dependencies:** Conceptually adjacent to `07-System-Design/05-deep-dives/06-message-queues.md` (queue theory, delivery-semantics, DLQs as general patterns) — this file is the AWS-API-specific counterpart; flagging for cross-link confirmation once both are read together in `/prep-gaps`, not asserting duplication.
 - **Verdict: Keep** — best file in this batch.
 - **Priority: P0** — the single highest direct match to CLAUDE.md's named stack of any file reviewed this batch.
 - **Exercises:**
   1. Add a subsection defining `SendMessageBatch`/`SendMessageBatchRequestEntry` and its cost/throughput implications.
-  2. Once `07-System-Design/in-depth/06-message-queues.md` is re-read, add explicit cross-links between the vendor-agnostic patterns there and this file's AWS-specific mechanics.
+  2. Once `07-System-Design/05-deep-dives/06-message-queues.md` is re-read, add explicit cross-links between the vendor-agnostic patterns there and this file's AWS-specific mechanics.
   3. Write a worked Saga-pattern Step Functions state machine (states + Catch/Retry + a compensating-transaction branch) — currently only described in prose (74, 78).
 
 ---
 
-### `15-AWS-Services/networking.md`
+### `15-AWS-Services/04-networking.md`
 
 - **Purpose:** VPC, Route 53, CloudFront, ALB/NLB, API Gateway deep reference.
 - **Topics covered:** Public/private subnets, SG vs. NACL, peering vs. Transit Gateway, VPC endpoints (VPC); routing policies, health checks, Alias vs. CNAME (Route 53); origins, cache behaviors, signed URLs, Lambda@Edge vs. CloudFront Functions (CloudFront); Layer 7 vs. Layer 4, target groups, connection draining (ALB/NLB); REST vs. HTTP vs. WebSocket API, Lambda proxy integration, throttling (API Gateway).
@@ -1396,7 +1396,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/security.md`
+### `15-AWS-Services/07-security.md`
 
 - **Purpose:** IAM, KMS, Secrets Manager, Cognito deep reference.
 - **Topics covered:** Users/groups/roles/policies, policy evaluation order, least privilege, STS AssumeRole (IAM); managed vs. customer-managed keys, envelope encryption, key policies, rotation (KMS); automatic rotation contract, secret versioning labels, Parameter Store comparison (Secrets Manager); User Pools vs. Identity Pools, JWT tokens, triggers, OIDC/SAML federation (Cognito).
@@ -1414,7 +1414,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/storage.md`
+### `15-AWS-Services/02-storage.md`
 
 - **Purpose:** S3, EBS, EFS deep reference.
 - **Topics covered:** Storage classes, presigned URLs, event notifications, versioning/lifecycle/replication (S3); volume types, snapshots, Multi-Attach, encryption (EBS); mount targets, performance/throughput modes, storage tiers (EFS).
@@ -1434,7 +1434,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `15-AWS-Services/analytics-search.md`
+### `15-AWS-Services/08-analytics-search.md`
 
 - **Purpose:** Athena, OpenSearch, Glue deep reference — the file most directly tied to the owner's single biggest project-story anchor (CLAUDE.md: "OpenSearch migration 2s→200ms").
 - **Topics covered:** Columnar formats/partitioning/Glue Catalog/pricing (Athena); index/shards/query types/ingestion paths/Serverless-vs-provisioned (OpenSearch); Data Catalog/Crawlers/ETL jobs/DataBrew (Glue).
@@ -1452,7 +1452,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/EY-HDFC-Ergo-Apigee/interview-prep.md`
+### `12-Company/ey-hdfc-ergo-apigee/README.md`
 
 - **Purpose:** Exhaustive prep for an EY-sourced, HDFC-Ergo-payrolled Node.js/NestJS + Apigee Developer role — payroll/role framing, a JD-to-profile gap-mapping table, a deep Apigee crash course, NestJS bridged from Express, PostgreSQL bridged from DynamoDB, API security, GCP-via-AWS-equivalence, an insurance domain primer, DevOps quick-prep, a 6-story STAR bank, a 30+ question bank by round, a full system-design scenario with a Mermaid diagram, and positioning/HR scripts.
 - **Topics covered:** Apigee (Edge vs X, proxy anatomy, policies, Shared Flows/Flow Hooks, fault handling, API Products, Analytics, versioning, a full AWS↔Apigee equivalence table); NestJS (modules/DI, decorators, the full Guards/Interceptors/Pipes/Filters request lifecycle, TypeORM/Prisma); PostgreSQL (indexing, `EXPLAIN ANALYZE`, isolation levels, connection pooling, N+1); OAuth2/JWT/API-key security; GCP-via-AWS equivalence; insurance policy lifecycle, TPA/garage/hospital integration patterns, IRDAI/Bima Sugam compliance; Docker/K8s/Helm/Terraform/Prometheus-Grafana-ELK.
@@ -1460,17 +1460,17 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness:** Extensively spot-checked across every domain. NestJS's request lifecycle (427-454: Middleware → Guards → Interceptors-before → Pipes → Handler → Interceptors-after) exactly matches NestJS's own documented order. PostgreSQL's isolation-level table (661-666) correctly notes the subtle fact that Postgres's READ UNCOMMITTED behaves identically to READ COMMITTED (Postgres never implements true dirty reads at any level) and correctly frames REPEATABLE READ's phantom-read prevention as snapshot-isolation-based ("mostly"). GCP's VPC-is-global-not-regional gotcha (763) is correctly flagged as a genuine AWS↔GCP mental-model shift. DynamoDB's `TransactWriteItems` 100-item limit (675) is accurate. No factual errors found. **One precision nuance, not an error:** the AWS↔Apigee table's mapping of X-Ray to "Apigee Debug/Trace tool" (347) is directionally useful but imprecise — Debug/Trace is a live, session-based capture for in-flight test requests, not a persistent historical trace store the way X-Ray is; a follow-up like "how would you inspect a trace from last Tuesday" would expose that gap.
 - **Interview importance: Critical** for its stated purpose — built for one specific, real interview loop.
 - **Missing knowledge:** The X-Ray/Debug-Trace precision gap above; no worked example of Apigee's Terraform provider despite naming it (346) as the GCP-native IaC answer.
-- **Overlaps/dependencies — a structural flag for the whole `12-Company/` folder, first observed here:** this file re-derives Node-internals, DSA-debugging-methodology, and OWASP/security content that likely already lives in `03-NodeJS/`, `08-DSA/`, and `15-AWS-Services/security.md`, rather than linking to it — the exact pattern `.claude/commands/prep-company.md` was designed to prevent.
+- **Overlaps/dependencies — a structural flag for the whole `12-Company/` folder, first observed here:** this file re-derives Node-internals, DSA-debugging-methodology, and OWASP/security content that likely already lives in `03-NodeJS/`, `08-DSA/`, and `15-AWS-Services/07-security.md`, rather than linking to it — the exact pattern `.claude/commands/prep-company.md` was designed to prevent.
 - **Verdict: Keep** — close to a model example of *how* a company-prep file should be built (evidence-based, self-scored gap table, sourced facts, honest positioning scripts), even though it doesn't yet follow the repo's own cross-link-don't-restate rule.
 - **Priority: P1**
 - **Exercises:**
   1. Add a note distinguishing Apigee Debug/Trace's live/ephemeral scope from X-Ray's persistent historical tracing, and what to say if asked about auditing a past request.
-  2. Retrofit cross-links to `03-NodeJS/01-event-loop.md`, `08-DSA/`, and `15-AWS-Services/security.md` wherever this file currently re-explains overlapping fundamentals.
+  2. Retrofit cross-links to `03-NodeJS/01-event-loop.md`, `08-DSA/`, and `15-AWS-Services/07-security.md` wherever this file currently re-explains overlapping fundamentals.
   3. Confirm whether this specific interview loop has concluded; if so, move this file to an archived/closed state so it stops inflating the active `12-Company/` prep surface area.
 
 ---
 
-### `12-Company/HCLTech_MERN_Interview_Prep.md`
+### `12-Company/hcltech-mern/README.md`
 
 - **Purpose:** 2-day-sprint prep for an HCLTech (vendor) → Siemens Digital Industries Software (SLM team) Software Engineer (Cloud)/MERN role — company/process intel, a client domain primer (PLM vs SLM, Teamcenter/Xcelerator), 19 real friend-sourced interview questions with answers, a JD-gap map, JD-specific patch sections (multi-tenant SaaS, SOLID/GoF, Docker/K8s, REST API design, IAM), a techno-managerial/tech-lead prep section, STAR stories, and a 2-day battle plan.
 - **Topics covered:** `finally`/shallow-deep-copy/call-apply-bind (+ polyfill)/React Fiber/`useEffect` vs `useLayoutEffect`/cookies-session-JWT/microservice file structure/API gateways/service-to-service auth/large file upload/CORS/monolith-vs-microservices/`cluster`-`fork`-`spawn`-`worker_threads`/uncaught exceptions/`nextTick`-vs-`setImmediate`/call-by-sharing (the 19 friend-sourced questions); multi-tenant SaaS isolation models, SOLID+GoF patterns, Docker/K8s, REST API maturity, OAuth2/OIDC/SAML/SCIM (the JD-gap patches).
@@ -1478,7 +1478,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Correctness:** All 19 friend-sourced Q&A answers checked — `finally` semantics, shallow/deep copy, `call`/`apply`/`bind` + polyfill, React Fiber, `useEffect` vs `useLayoutEffect`, cookie/session/JWT comparison, microservice file structure, API gateways, service-to-service auth options, presigned-URL large-file upload, CORS preflight rules, monolith vs microservices, `cluster`/`fork`/`spawn`/`worker_threads`, uncaught-exception handling, `process.nextTick` vs `setImmediate` (including the correctly-caveated main-module-vs-I/O-callback ordering nuance, 248-251), and call-by-sharing semantics — all technically accurate, no errors found.
 - **Interview importance: Critical** for its stated purpose.
 - **Missing knowledge:** N/A relative to scope — the JD-gap-topic sections (§4B) close their own named gaps thoroughly.
-- **Overlaps/dependencies — a real cross-file finding:** this file's multi-tenant SaaS isolation-model taxonomy (§4B.1: Silo/Pool/Bridge, 339-343) is restated nearly identically in `12-Company/bolttech-multivision-interview-prep.md` §6.K.1 (Silo/pool/bridge, line 300) — same three-way framework, same terminology, independently re-derived for two different companies rather than written once and linked. This is a concrete instance of the exact anti-pattern `.claude/commands/prep-company.md` was designed to prevent.
+- **Overlaps/dependencies — a real cross-file finding:** this file's multi-tenant SaaS isolation-model taxonomy (§4B.1: Silo/Pool/Bridge, 339-343) is restated nearly identically in `12-Company/bolttech-multivision/README.md` §6.K.1 (Silo/pool/bridge, line 300) — same three-way framework, same terminology, independently re-derived for two different companies rather than written once and linked. This is a concrete instance of the exact anti-pattern `.claude/commands/prep-company.md` was designed to prevent.
 - **Verdict: Keep** — strong content, but the multi-tenancy section should become a shared reference the whole `12-Company/` folder links to. **Time-sensitivity note:** the file is dated "Generated 08-Jul-2026 · Revised 09-Jul-2026" for a "2-day sprint" — this loop has very likely already concluded one way or another; its prep-surface value is probably expired.
 - **Priority: P2** — solid content, but likely time-lapsed and contributing to the folder's duplication problem.
 - **Exercises:**
@@ -1488,7 +1488,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/bolttech-multivision-interview-prep.md`
+### `12-Company/bolttech-multivision/README.md`
 
 - **Purpose:** Prep for a Multivision-staffed Senior SWE role at bolttech (insurtech) building an AWS Connect + Bedrock GenAI contact-center platform — company/vendor deep-dive (including explicit "staff-aug watch-outs" on contract entities and rate opacity), a full JD-to-profile fit scorecard (~72% self-scored), a dense technical question bank (Node internals, React, AWS core, AWS Connect/Lex/Polly/Transcribe/Kinesis/AppSync/WebRTC, databases, IaC/CI-CD, Linux, testing, GenAI, security/multi-tenancy), 3 full system-design walkthroughs, a coding round list, and STAR stories.
 - **Topics covered:** As above, with §D/E (AWS Connect + AI voice services) as the file's core differentiator.
@@ -1506,12 +1506,12 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/coforge-tech-lead/coforge-prep.md`
+### `12-Company/coforge-tech-lead/README.md`
 
 - **Purpose:** Prep for a Coforge (services company) Technical Lead role — company/vertical decode (BFSI/Insurance/Travel/Hospitality), an explicit "title-bridge strategy" for interviewing at Lead level without having held the title, a round-by-round battle plan, lead-level Node.js/React/microservices/system-design content, DB/API design, AWS/DevOps, a DSA warm-up, extensive leadership/delivery STAR scenarios, an AI differentiator section, sensitive-framing scripts (a prior 3-month tenure, salary anchoring), and a 5-day study plan with a 50-question active-recall bank.
 - **Topics covered:** As above, with §2 (title-bridge strategy) and §10 (leadership/delivery STARs) as the file's structural core.
 - **Depth: Exceptional**, in a way distinct from the other 3 files in this batch — the only file built around *career-level positioning* (Senior → Lead) rather than purely technical gap-closing. The "language rules for every round" note (72: say "I owned / I drove / I decided," never "I was involved in") and the explicit requirement that every STAR story end on a self-critical lesson (373: "Ending on a self-critical lesson = lead maturity signal. Always include it") are genuinely sharp, non-generic interview coaching.
-- **Correctness:** All technical content cross-checked and consistent. The pattern-judgment table (§6.1: Saga choreography vs orchestration, Circuit breaker, CQRS, Event sourcing, Outbox, Idempotency, DB-per-service, Strangler fig) correctly includes a "NOT when / cost" column for every pattern — avoiding the common cheat-sheet flaw of only explaining when to use something, never when not to. The SQS/SNS/EventBridge/Kafka comparison's FIFO throughput figures (282: "300–3k msg/s") match the independently-verified figures in `15-AWS-Services/messaging-integration.md`. The RDS Proxy / pgbouncer connection-exhaustion explanation (387) matches both `EY-HDFC-Ergo-Apigee/interview-prep.md`'s and `15-AWS-Services/databases.md`'s independent treatments of the same fact. No errors found — the third file in this batch with zero confirmed technical bugs.
+- **Correctness:** All technical content cross-checked and consistent. The pattern-judgment table (§6.1: Saga choreography vs orchestration, Circuit breaker, CQRS, Event sourcing, Outbox, Idempotency, DB-per-service, Strangler fig) correctly includes a "NOT when / cost" column for every pattern — avoiding the common cheat-sheet flaw of only explaining when to use something, never when not to. The SQS/SNS/EventBridge/Kafka comparison's FIFO throughput figures (282: "300–3k msg/s") match the independently-verified figures in `15-AWS-Services/05-messaging-integration.md`. The RDS Proxy / pgbouncer connection-exhaustion explanation (387) matches both `EY-HDFC-Ergo-Apigee/interview-prep.md`'s and `15-AWS-Services/03-databases.md`'s independent treatments of the same fact. No errors found — the third file in this batch with zero confirmed technical bugs.
 - **Interview importance: Critical** for its stated purpose.
 - **Missing knowledge:** N/A relative to scope.
 - **Overlaps/dependencies:** The insurance-claims system-design walkthrough (§6.3) covers substantially the same business-domain content (FNOL intake, TPA-integration idempotency, SLA/audit-trail requirements, circuit-breaking a flaky legacy policy-admin system) as `EY-HDFC-Ergo-Apigee/interview-prep.md`'s §12 "Motor Claim Intimation Flow" — different enough in tech-stack specifics (Step Functions saga vs Apigee/NestJS/Postgres) to not be a literal duplicate, but the underlying insurance-domain knowledge is redundant across the two files. The DSA warm-up (§9) is yet another restatement of the same LeetCode staples (Two Sum, Kadane's, LRU Cache, debounce/throttle) already deeply covered across `01-JavaScript/` and `08-DSA/` — acceptable here as a compressed pattern-recall table, but still adding to the repo-wide DSA-content saturation.
@@ -1529,11 +1529,11 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Purpose:** L2-round prep for a Senior SDE (Node/React/AWS) role at Capgemini — L2-vs-L1 strategy framing, a resume/project-defense deep-dive across 4 projects (UTEC, P&G Olay, EY Risk.ai, Vkonnect Health), then Node.js/React/JS/TypeScript/AWS/DB/system-design/scenario/DSA/behavioral sections.
 - **Coverage note:** At 3,110 lines this is the single largest file in the repo by a wide margin. This review covers Sections 1-8 in full depth (~2,235 lines: strategy, resume/project defense for all 4 projects, cross-questioning prep, Node.js and React deep-dives, JS tricky-output) — the file's own framing correctly identifies project defense as "the #1 section Capgemini L2 evaluates" (156), so this is the highest-value 70% by the file's own priority ordering. Sections 9-19 (TypeScript, AWS, DB, system design, scenario-based, DSA, behavioral, revision plan, cheatsheet, Liberty Mutual client intelligence) were not reviewed in this pass and should be picked up in a follow-up.
 - **Depth: Exceptional** on what was reviewed — the UTEC project narrative is the single most granular project deep-dive found anywhere in the repo: an exact 5-nested-stack Lambda-function breakdown (245+ functions with per-stack counts), named MySQL stored procedures (`getPartnerData`, `sendNotification`, etc.), a specific DocumentDB cost figure ($922.60/month, 4.19B I/Os, 619K reads/214K writes), and a real before/after code fix for a production timeout (looped `updateMany` → `bulkWrite`). This is evidence of genuine hands-on exposure, not a generated cram sheet — exactly what CLAUDE.md rule 1 asks prep content to demonstrate.
-- **Correctness — a confirmed, high-confidence internal self-contradiction:** The UTEC section states "CloudFormation has a **500 resource limit** per stack" (307) as the reason nested stacks were needed. The Vkonnect Health section, later in the *same file*, states "CloudFormation's **200-resource limit**. This was a real blocker... We hit the 200-resource hard limit per stack" (1688-1690) as the reason *that* project needed nested stacks. These are two different numbers for the same AWS limit, asserted as fact in two project narratives within one document. The correct figure is 500 — independently confirmed in this repo's own `15-AWS-Services/iac-devops.md` ("Hard limits: 500 resources per stack... `[VERIFY-2026]`") — so the Vkonnect section's "200" is the error. This is exactly the class of number a sharp interviewer cross-questions ("wait, didn't you say 500 earlier?"), and it sits in two of this file's four flagship project stories.
-- **Two smaller correctness gaps:** (a) The CSV-download story states "AWS Lambda has a **30-second timeout** for API Gateway-triggered functions" (1706) — the actual documented API Gateway integration timeout is **29 seconds**, already correctly stated elsewhere in this repo (`15-AWS-Services/networking.md`: "max timeout for API Gateway? 29 seconds"). (b) Section 6 Q1's event-loop output-prediction example asserts a single deterministic order for a `setImmediate()` vs `setTimeout(0)` race at the top level of the main module (1917-1925: "Output: 1, 6, 4, 5, 3, 2") with no caveat — but this exact ordering is genuinely non-deterministic outside an I/O callback, and multiple sibling files in this same repo (`01-JavaScript/04-mnc-frequently-asked.md` Q22, `HCLTech_MERN_Interview_Prep.md`) correctly caveat this as "non-deterministic in main module." This file states it as fact without the caveat other files in the same repo already get right.
+- **Correctness — a confirmed, high-confidence internal self-contradiction:** The UTEC section states "CloudFormation has a **500 resource limit** per stack" (307) as the reason nested stacks were needed. The Vkonnect Health section, later in the *same file*, states "CloudFormation's **200-resource limit**. This was a real blocker... We hit the 200-resource hard limit per stack" (1688-1690) as the reason *that* project needed nested stacks. These are two different numbers for the same AWS limit, asserted as fact in two project narratives within one document. The correct figure is 500 — independently confirmed in this repo's own `15-AWS-Services/06-iac-devops.md` ("Hard limits: 500 resources per stack... `[VERIFY-2026]`") — so the Vkonnect section's "200" is the error. This is exactly the class of number a sharp interviewer cross-questions ("wait, didn't you say 500 earlier?"), and it sits in two of this file's four flagship project stories.
+- **Two smaller correctness gaps:** (a) The CSV-download story states "AWS Lambda has a **30-second timeout** for API Gateway-triggered functions" (1706) — the actual documented API Gateway integration timeout is **29 seconds**, already correctly stated elsewhere in this repo (`15-AWS-Services/04-networking.md`: "max timeout for API Gateway? 29 seconds"). (b) Section 6 Q1's event-loop output-prediction example asserts a single deterministic order for a `setImmediate()` vs `setTimeout(0)` race at the top level of the main module (1917-1925: "Output: 1, 6, 4, 5, 3, 2") with no caveat — but this exact ordering is genuinely non-deterministic outside an I/O callback, and multiple sibling files in this same repo (`01-JavaScript/04-mnc-frequently-asked.md` Q22, `HCLTech_MERN_Interview_Prep.md`) correctly caveat this as "non-deterministic in main module." This file states it as fact without the caveat other files in the same repo already get right.
 - **Interview importance: Critical** for its stated purpose.
 - **Missing knowledge:** Sections 9-19 unreviewed (see coverage note) — cannot assess.
-- **Overlaps/dependencies — a repo-wide, cross-file finding surfaced here:** This file's self-intro states "over 5 years of experience" (140) — consistent with `citiustech-L1-interview-prep.md`, both `deloitte-*` files, and `HCLTech_MERN_Interview_Prep.md`, all of which independently say "5+ years" / "~5 YoE." But `12-Company/EY-HDFC-Ergo-Apigee/interview-prep.md` (reviewed in the prior batch) explicitly states **"I'm ~6 yrs"** — matching CLAUDE.md's canonical profile line ("~6 YOE") exactly. Reconstructing the timeline from this file's own project dates (Vkonnect Feb 2021 → UTEC Dec 2021-Sept 2024 → [Synechron Dec 2024-Mar 2025, per `12-Company/coforge-tech-lead/coforge-prep.md`] → P&G Olay May 2025-Mar 2026 → EY Risk.ai Mar 2026-Present) gives ~5.5 years as of today, which rounds to "~6 yrs," not "5+." Five of six 12-Company files reviewed so far understate experience by roughly a year relative to both CLAUDE.md's own profile and the one file that gets it right — worth reconciling since years-of-experience is precisely the kind of number an interviewer sanity-checks against a resume.
+- **Overlaps/dependencies — a repo-wide, cross-file finding surfaced here:** This file's self-intro states "over 5 years of experience" (140) — consistent with `citiustech-L1-interview-prep.md`, both `deloitte-*` files, and `HCLTech_MERN_Interview_Prep.md`, all of which independently say "5+ years" / "~5 YoE." But `12-Company/ey-hdfc-ergo-apigee/README.md` (reviewed in the prior batch) explicitly states **"I'm ~6 yrs"** — matching CLAUDE.md's canonical profile line ("~6 YOE") exactly. Reconstructing the timeline from this file's own project dates (Vkonnect Feb 2021 → UTEC Dec 2021-Sept 2024 → [Synechron Dec 2024-Mar 2025, per `12-Company/coforge-tech-lead/README.md`] → P&G Olay May 2025-Mar 2026 → EY Risk.ai Mar 2026-Present) gives ~5.5 years as of today, which rounds to "~6 yrs," not "5+." Five of six 12-Company files reviewed so far understate experience by roughly a year relative to both CLAUDE.md's own profile and the one file that gets it right — worth reconciling since years-of-experience is precisely the kind of number an interviewer sanity-checks against a resume.
 - **Verdict: Improve** — fix the 200-vs-500 CloudFormation self-contradiction before this file is used live; it's the single most concrete, checkable bug found in the `12-Company/` folder so far.
 - **Priority: P0**
 - **Exercises:**
@@ -1543,7 +1543,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/citiustech-L1-interview-prep.md`
+### `12-Company/citiustech-l1/README.md`
 
 - **Purpose:** L1-round prep for a Senior/Full-Stack Engineer role at CitiusTech (healthcare IT) — company/role intelligence with granular Glassdoor/AmbitionBox-sourced salary bands, interview-day logistics, self-intro, project defense reframed for healthcare relevance, then JS/TS, Node.js, React, AWS, databases (including a dedicated OpenSearch subsection), healthcare-specific system design, and DSA sections.
 - **Topics covered:** As above, with the healthcare-domain reframing (FHIR, HIPAA, multi-tenant patient data isolation) woven through nearly every section rather than bolted on at the end.
@@ -1557,11 +1557,11 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 - **Exercises:**
   1. Reconcile the "5+ years" framing with CLAUDE.md's "~6 YOE" per the cross-file finding above.
   2. Add a worked FHIR resource-shape example (Patient, Observation) since FHIR is named repeatedly (§1, §3 checklist) but never actually shown as a JSON structure.
-  3. Cross-link the OpenSearch subsection to `15-AWS-Services/analytics-search.md` rather than fully re-deriving it, once that consolidation pass happens across the folder.
+  3. Cross-link the OpenSearch subsection to `15-AWS-Services/08-analytics-search.md` rather than fully re-deriving it, once that consolidation pass happens across the folder.
 
 ---
 
-### `12-Company/deloitte-cyber-1hour-cram.md`
+### `12-Company/deloitte/cyber-1-hour-cram.md`
 
 - **Purpose:** A tightly time-boxed (60-minute) final cram sheet for a Deloitte Cyber Lead Solution Advisor role — self-intro, most-asked Node/React/TypeScript/AWS/DevOps, databases with a dedicated cyber-framed graph-database section, a full Gen AI/RAG section, system-design patterns with runnable debounce/throttle/retry/circuit-breaker code, OOP/testing, a complete OWASP Top 10 (2021) + web-security section, trick questions, 5 STAR stories, and closers.
 - **Depth: Exceptional**, and structurally the most disciplined file in the `12-Company/` folder: every section carries a timing budget (3-8 minutes) summing to 60, and every claim the candidate can't back with production experience is explicitly tagged 🔶 ("honest bridge answer — don't claim deep hands-on, deliver as written") — Docker, Kubernetes, GitOps, Neo4j/Memgraph, DynamoDB, Cassandra, TensorFlow/PyTorch, JUnit/Mockito are all marked this way. This tagging convention is a genuinely good practice not seen elsewhere in the repo — it operationalizes CLAUDE.md's own "cap any skill score lacking solving/implementation evidence" rule inside the interview material itself, rather than just in the analysis layer.
@@ -1578,7 +1578,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/deloitte-interview-prep.md`
+### `12-Company/deloitte/README.md`
 
 - **Purpose:** The full-length counterpart to `deloitte-cyber-1hour-cram.md` — general Deloitte SSE/Lead Solution Advisor prep with granular Glassdoor/AmbitionBox salary-band research, round-by-round process intelligence (including a real, quoted negative Glassdoor review used to calibrate strategy), project defense, a dedicated high-priority Gen AI/LLM engineering section, LSA-specific consulting-scenario system-design questions, a techno-managerial round section with 4 full STAR stories, HR/salary negotiation scripts, and a 30-question rapid-fire self-test with answer pointers.
 - **Depth: Exceptional**, and the file's own prioritization judgment is a standout: §13 explicitly states "None of the 9 AmbitionBox LSA interview reports mention LeetCode-style DSA... do NOT spend significant prep time here" (777) — a rare, evidence-based instruction to under-invest in a section most cheat sheets over-weight, directly matching CLAUDE.md's "depth over coverage" philosophy applied to the candidate's own study time, not just to file content.
@@ -1595,7 +1595,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/metron-security-doselect-prep.md`
+### `12-Company/metron-security/README.md`
 
 - **Purpose:** Prep for a Senior SWE coding-test round at Metron Security (a security-integration/automation vendor) on the DoSelect platform — confirmed test-format intelligence (2 hours, 2 problems), a predicted problem-flavor list derived from the JD's security/event-driven domain, 6 fully solved Set-2 problems, a 2-hour game plan, an environment checklist, and company intel.
 - **Topics covered:** Top-K frequent elements, log parsing/aggregation, merge intervals, LRU cache, sliding-window rate limiter, and an async-concurrency-pool implementation — each explicitly reframed around Metron's actual domain (attacking IPs, log lines, alert windows) rather than generic LeetCode phrasing.
@@ -1613,11 +1613,11 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/guardian-india/guardian-prep.md`
+### `12-Company/guardian-india/README.md`
 
 - **Purpose:** Prep for a Java Full Stack Developer role (5-8 yrs) at Guardian India (a Guardian Life Insurance GCC) — company/domain intelligence, a fit-gap matrix, an explicit "Node.js Play" positioning strategy for a JD that nominally asks for Java, a full Core Java crash module, a Spring Boot ↔ Express vocabulary module, a SQL deep dive with 10 hand-written exercises, an event-driven/Kafka module taught via SQS/SNS contrast, React/TypeScript senior-level Q&A, CI/CD/testing/AWS mappings, an AI differentiator section, and a STAR bank closing with an insurance domain primer.
 - **Depth: Exceptional.** The Core Java module doesn't just define concepts — it gets internals-level detail right: HashMap's Java-8+ treeification at 8 collisions and 0.75 load factor (146), the precise CompletableFuture-to-Promise method mapping (`thenApply`≈`.then`, `thenCompose`≈flat-mapping `.then`, 121-125), and Java 21 virtual threads correctly framed as "Java's answer to Node-style scalability" (78) — a genuinely current, senior-level observation most Java-bridging cheat sheets miss entirely.
-- **Correctness:** Extensively spot-checked — HashMap internals, checked-vs-unchecked exceptions, the SQL isolation-level table (matches the same correct Postgres-Read-Committed/MySQL-Repeatable-Read-with-gap-locks distinction independently verified in `12-Company/teksystems-hsbc/teksystems-hsbc-nodejs-backend.md` and earlier files), the Kafka partition/consumer-group/offset model, and the ECS-vs-EKS-vs-Lambda decision framework are all accurate and consistent with facts already verified elsewhere in this repo. No errors found.
+- **Correctness:** Extensively spot-checked — HashMap internals, checked-vs-unchecked exceptions, the SQL isolation-level table (matches the same correct Postgres-Read-Committed/MySQL-Repeatable-Read-with-gap-locks distinction independently verified in `12-Company/teksystems-hsbc/nodejs-backend-guide.md` and earlier files), the Kafka partition/consumer-group/offset model, and the ECS-vs-EKS-vs-Lambda decision framework are all accurate and consistent with facts already verified elsewhere in this repo. No errors found.
 - **Interview importance: Critical** for its stated purpose; the "Node.js Play" positioning strategy (§3) — bridge every Java gap by demonstrating the concept in Node terms rather than dodging or overclaiming — is a well-constructed, honest interview strategy, not just content coverage.
 - **Missing knowledge:** N/A relative to scope.
 - **Overlaps/dependencies — a genuine cross-file narrative-consistency finding:** This file's Synechron short-tenure framing (654-656: "the actual project reality didn't match... I made a fast, honest call") is the **third** distinct framing of the same ~3-month Synechron/Asurion-Japan stint found across the `12-Company/` folder — compare `coforge-tech-lead/coforge-prep.md`'s "the role's actual work turned out to be quite different from what was scoped" and `infosys-L2-interview-prep.md`'s "I was in Asurion Japan project where I was onboarding... It was a short engagement." All three are compatible in substance, but `bolttech-multivision-interview-prep.md`'s STAR story #7 frames the *same period* as active, successful contribution ("Contributing within the ramp window") rather than an onboarding-heavy mismatch — a candidate should have one consistent private account of a short stint, not a story that shifts between "I was still onboarding when I left" and "I was already contributing" depending on which company's file it's framed for.
@@ -1631,7 +1631,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/teksystems-hsbc/teksystems-hsbc-nodejs-backend.md`
+### `12-Company/teksystems-hsbc/nodejs-backend-guide.md`
 
 - **Purpose:** A 45-question, collapsible-answer reference for a TEKsystems-vendored Node.js Backend Developer/Architect role at HSBC — organized into 8 buckets (JS/TS, Node internals, REST/Express, security/auth, databases/caching, system design, DevOps/CI-CD, behavioral mapped to HSBC's 4 values), every answer closing with an explicit "What they're really testing" line.
 - **Depth: Exceptional**, and the "banking framing" woven into nearly every technical answer (not just the security section) is what elevates this above a generic Node cheat sheet — e.g., the memory-leak question closes with "memory stability = availability = trust" (364), the retry-with-backoff question explicitly warns never to blindly retry a money debit without an idempotency key (395), and the money-transfer system-design answer (Q32) correctly reasons through double-entry ledger design, per-request idempotency keys, sagas with compensating transactions, the outbox pattern, and explicitly names the money path as CP under CAP (763-779) — this is genuinely sophisticated, correct distributed-systems design, not just pattern-naming.
@@ -1665,7 +1665,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/infosys-L2-interview-prep.md`
+### `12-Company/infosys-l2/README.md`
 
 - **Purpose:** Prep for an Infosys L2 (Senior Software Engineer) interview — with an unusually concrete real-world anchor: a specific candidate ID, interview date/time, and building location, alongside self-intro, resume Q&A, JS/Node/React/TypeScript/AWS/database sections, system design, DSA, and behavioral content.
 - **Depth: Advanced**, standard coverage across all sections with no unique structural innovation beyond what's already been seen in sibling `12-Company/` files, but executed cleanly and correctly throughout.
@@ -1716,7 +1716,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/tcs-L2-hr-preparation.md`
+### `12-Company/tcs-l2-hr/README.md`
 
 - **Purpose:** Prep for a TCS L2 (Senior Engineer/Tech Lead) role — L1-vs-L2 framing, deep project cross-questioning (UTEC/P&G/Vkonnect), advanced AWS, Node.js internals, system design, production-incident debugging, managerial round prep, HR round prep, salary negotiation, a full mock-interview simulation, and a 15-day study plan.
 - **Depth: Advanced**, with a distinctive "Weak L2 Answer vs. Strong L2 Answer" contrastive-example format not used elsewhere in the folder, and a "Red Flags / Green Flags interviewers listen for" framing (105-113) that's a genuinely useful compressed mental model for how senior interviewers actually score answers.
@@ -1734,13 +1734,13 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/encora-L2-backend-engineer.md`
+### `12-Company/encora-l2-backend/README.md`
 
 - **Purpose:** L2 backend-engineer interview prep for Encora (post-Coforge-merger) — Kubernetes/AWS/Azure/CI-CD focused. Header states "Interview Date: May 17, 2026 (TOMORROW)," a live artifact of a specific past interview roughly three months before the current date.
 - **Topics covered:** Kubernetes fundamentals (pods/services/deployments/HPA/manifests, readiness vs. liveness probes), Lambda-vs-K8s tradeoff table, CI/CD pipeline design, connection pooling, async error handling, OpenSearch design for 1M products, notification-system design (SNS/SQS fan-out with priority queues), AWS-vs-Azure comparison, circuit breaker + retry-with-backoff implementations, 2 full system-design walkthroughs (order processing, real-time analytics), 10 STAR behavioral answers, 10 "red flags to avoid," a 30-point revision checklist.
 - **Depth: Advanced.** The Kubernetes deployment manifest (resource limits, both probe types, HPA scaleUp/scaleDown behavior) and the circuit-breaker class are production-grade and correctly explained; the file is honest in Q1 that the candidate has never used Kubernetes directly, framing it via the Lambda-as-stateless-pods analogy rather than overclaiming.
 - **Correctness — two confirmed bugs:**
-  1. Q12's event-loop output-prediction snippet (782-791) asserts a fixed "1, 5, 3, 2, 4" ordering for `setTimeout(fn,0)` vs `setImmediate()` called at the top level of the main module. This ordering is well-documented as **non-deterministic** outside an I/O callback — the correct caveat already exists elsewhere in this repo, in `12-Company/teksystems-hsbc/teksystems-hsbc-nodejs-backend.md`, and was flagged as missing from `capgemini-L2-interview-prep.md` in an earlier batch. This is now the second `12-Company/` file with this exact bug.
+  1. Q12's event-loop output-prediction snippet (782-791) asserts a fixed "1, 5, 3, 2, 4" ordering for `setTimeout(fn,0)` vs `setImmediate()` called at the top level of the main module. This ordering is well-documented as **non-deterministic** outside an I/O callback — the correct caveat already exists elsewhere in this repo, in `12-Company/teksystems-hsbc/nodejs-backend-guide.md`, and was flagged as missing from `capgemini-L2-interview-prep.md` in an earlier batch. This is now the second `12-Company/` file with this exact bug.
   2. **Self-contradicting OpenSearch story within the same file:** Q8 (408) correctly states "Query time improved from 2 seconds (Solr) to 200ms (OpenSearch)" — matching CLAUDE.md's canonical "2s→200ms" — but the STAR-format answer meant for actual interview delivery (§4 Q1, 1609–1630) instead opens with "Our Solr search cluster was hitting **5-second** query latencies" and closes with "Query latency: **5 seconds** → 200ms (25x faster!)." Same file, same project, two different starting latencies for the number that will actually be spoken out loud in the interview room. One instance of a much larger repo-wide pattern — see FINAL SYNTHESIS.
 - **Interview importance: Critical** for its stated purpose (imminent/past real interview).
 - **Missing knowledge:** structurally complete for K8s conceptual fluency; the one gap is that Q1's honest "I haven't used Kubernetes directly" framing isn't reinforced elsewhere in the file, risking overclaiming under a follow-up the candidate hasn't rehearsed a hedge for.
@@ -1754,7 +1754,7 @@ Deep, file-by-file analysis. Appended in batches by `/prep-analyze`. Depth over 
 
 ---
 
-### `12-Company/persistent-aws-backend-developer.md`
+### `12-Company/persistent-aws-backend/README.md`
 
 - **Purpose:** Prep for an AWS Backend Developer (Lambda & Event-Driven Architecture) role at Persistent Systems — company/role research, an L1 technical Q&A set (Lambda, EventBridge, DynamoDB, API Gateway, Node/TS, OpenSearch, microservices, IAM, CI/CD), coding-round patterns, system design, a resume-based mock interview, HR/behavioral prep, salary negotiation, a 30-day study plan, and a final cheat sheet.
 - **Depth: Advanced**, with the broadest single-service AWS event-driven coverage of any `12-Company/` file reviewed (EventBridge-vs-Kinesis-at-100K-events/sec tradeoff, DynamoDB hot-partition/GSI schema redesign, Saga-pattern implementation with compensating transactions).
@@ -1810,7 +1810,7 @@ This is CLAUDE.md's own designated flagship metric ("OpenSearch migration 2s→2
 | File | Section | Stated numbers |
 |---|---|---|
 | `13-Salary-Negotiation/salary-negotiation-mastery.md` | 5 independent restatements | 2s → 200ms (matches CLAUDE.md) |
-| `07-System-Design` / `15-AWS-Services/analytics-search.md` | rehearsal anchors | 2s → 200ms (matches CLAUDE.md) |
+| `07-System-Design` / `15-AWS-Services/08-analytics-search.md` | rehearsal anchors | 2s → 200ms (matches CLAUDE.md) |
 | `10-Interview-Prep/01-stories-behavioral.md` | Story 2 | 5s → ~50ms |
 | `encora-L2-backend-engineer.md` | Q8 | 2s (Solr) → 200ms — **matches canon** |
 | `encora-L2-backend-engineer.md` | STAR Q1, *same file* | 5s → 200ms (25x) — contradicts its own Q8 |
@@ -1835,7 +1835,7 @@ Only two files (`capgemini`, `tcs`) attempt to reconcile the recurring "30%" fig
 
 ### 5. Every other top-10 finding from earlier batches still stands, unchanged by this batch
 
-In descending severity: the TCS 40 LPA salary error (finding #2 above); the Capgemini CloudFormation 200-vs-500 self-contradiction; the AWS ALB "fixed 60-second timeout" error in `15-AWS-Services/networking.md`; the `11-AI-Risk-Assistant-Project/README.md` unbuilt-project-in-past-tense risk; the `05-answers.md` deepClone circular-reference gap; the Synechron/short-tenure narrative now inconsistent across 5 different `12-Company/` files; and the recurring "5+ years" vs. CLAUDE.md's "~6 YOE" phrasing mismatch, present in effectively every company file including all three analyzed this batch.
+In descending severity: the TCS 40 LPA salary error (finding #2 above); the Capgemini CloudFormation 200-vs-500 self-contradiction; the AWS ALB "fixed 60-second timeout" error in `15-AWS-Services/04-networking.md`; the `11-AI-Risk-Assistant-Project/README.md` unbuilt-project-in-past-tense risk; the `05-answers.md` deepClone circular-reference gap; the Synechron/short-tenure narrative now inconsistent across 5 different `12-Company/` files; and the recurring "5+ years" vs. CLAUDE.md's "~6 YOE" phrasing mismatch, present in effectively every company file including all three analyzed this batch.
 
 ### Recommended next command
 

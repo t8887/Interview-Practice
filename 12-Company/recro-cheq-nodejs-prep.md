@@ -27,8 +27,8 @@
 | 11 | [7-Day Plan](#sec11) | 🟢 Track daily |
 
 **Reuse — don't re-read here:**
-- React hooks, VDOM/Fiber, `call/apply/bind`, `reduce` → [HCLTech prep](HCLTech_MERN_Interview_Prep.md)
-- Event loop basics, JWT, Redis basics, Docker/K8s basics, SQS/SNS/DLQ → [Encora prep](encora-L2-backend-engineer.md)
+- React hooks, VDOM/Fiber, `call/apply/bind`, `reduce` → [HCLTech prep](hcltech-mern/README.md)
+- Event loop basics, JWT, Redis basics, Docker/K8s basics, SQS/SNS/DLQ → [Encora prep](encora-l2-backend/README.md)
 
 ---
 
@@ -1863,7 +1863,7 @@ ORDER BY day DESC;
 
 ### 7.1 Pointers into your HCLTech prep (re-read, don't re-learn)
 
-| Topic (in [HCLTech_MERN_Interview_Prep.md](HCLTech_MERN_Interview_Prep.md)) | Why CheQ/Recro may ask it |
+| Topic (in [HCLTech_MERN_Interview_Prep.md](hcltech-mern/README.md)) | Why CheQ/Recro may ask it |
 |---|---|
 | Hooks: `useState`/`useEffect`/`useMemo`/`useCallback` + dependency arrays | OA MCQs + "optimize this component" |
 | Virtual DOM & Fiber reconciliation | Recro loves "how does React update the DOM?" |

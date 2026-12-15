@@ -5,14 +5,14 @@
 | File | Services covered |
 |------|-----------------|
 | [00-cheatsheet.md](00-cheatsheet.md) | All services — rapid-fire table |
-| [compute.md](compute.md) | EC2, Lambda, ECS/EKS/Fargate, Auto Scaling |
-| [storage.md](storage.md) | S3, EBS, EFS |
-| [databases.md](databases.md) | RDS/Aurora, DynamoDB, ElastiCache/Redis |
-| [networking.md](networking.md) | VPC, Route 53, CloudFront, ELB (ALB/NLB), API Gateway |
-| [messaging-integration.md](messaging-integration.md) | SQS, SNS, EventBridge, Step Functions, Kinesis |
-| [iac-devops.md](iac-devops.md) | CloudFormation/SAM, CloudWatch, CodePipeline |
-| [security.md](security.md) | IAM, KMS, Secrets Manager, Cognito |
-| [analytics-search.md](analytics-search.md) | Athena, OpenSearch, Glue |
+| [compute.md](01-compute.md) | EC2, Lambda, ECS/EKS/Fargate, Auto Scaling |
+| [storage.md](02-storage.md) | S3, EBS, EFS |
+| [databases.md](03-databases.md) | RDS/Aurora, DynamoDB, ElastiCache/Redis |
+| [networking.md](04-networking.md) | VPC, Route 53, CloudFront, ELB (ALB/NLB), API Gateway |
+| [messaging-integration.md](05-messaging-integration.md) | SQS, SNS, EventBridge, Step Functions, Kinesis |
+| [iac-devops.md](06-iac-devops.md) | CloudFormation/SAM, CloudWatch, CodePipeline |
+| [security.md](07-security.md) | IAM, KMS, Secrets Manager, Cognito |
+| [analytics-search.md](08-analytics-search.md) | Athena, OpenSearch, Glue |
 
 ---
 

@@ -239,7 +239,7 @@ React + TypeScript (Dashboard)
 
 ### 12 — Company-Specific Prep
 
-**Files:** 20+ (this table lists a representative subset — the folder grew past 8 without this table being kept current; a full, accurate listing needs a fresh `12-Company/INDEX.md` pass, out of scope for this restructure) · **Coverage:** Tailored guides per company
+**Files:** 20+ (this table lists a representative subset — the folder grew past 8 without this table being kept current; a full, accurate listing needs a fresh `12-Company/README.md` pass, out of scope for this restructure) · **Coverage:** Tailored guides per company
 
 | File                                  | Company            | Round Level                             |
 | ------------------------------------- | ------------------ | --------------------------------------- |

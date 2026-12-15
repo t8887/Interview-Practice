@@ -888,7 +888,7 @@ HR Scheduling Call → Technical Round 1 (DSA/Coding) → Technical Round 2 (Sys
 
 **Expected difficulty:** Medium
 
-**Sample questions — full content, unchanged, moved to [`04-React/08-testing.md`](../04-React/08-testing.md)** during `/prep-restructure` (2026-08-19), per `_meta/INVENTORY.md`'s misfiled-content finding: the React.memo example and the RTL testing example.
+**Sample questions — full content, unchanged, moved to [`04-React/08-testing.md`](../../04-React/07-testing.md)** during `/prep-restructure` (2026-08-19), per `_meta/INVENTORY.md`'s misfiled-content finding: the React.memo example and the RTL testing example.
 
 ### Interview Tips for React
 - **Show component thinking:** "I break down the UI into reusable, composable components"

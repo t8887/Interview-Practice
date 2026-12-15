@@ -90,7 +90,7 @@ Legend: **KEEP** = KEEP-MIGRATE (technical, reusable) · **ROUTE** = ROUTE-PRIVA
 | Node Internals (Q9–16) | KEEP | `03-NodeJS/` | libuv thread pool ops list, backpressure, retry+jitter, queue vs pub/sub, rate limiting, ESM vs CJS, memory-leak sources, monorepo structure |
 | System Design (Q17–21) | KEEP | `07-System-Design/` | Genericize away from UPI/NPCI specifics but **keep** the reusable patterns: idempotent webhook design, 10K RPS ingestion (Kinesis+DynamoDB on-demand), blue-green+expand/contract DB migration, OpenTelemetry distributed tracing |
 | AWS/Cloud (Q22–26) | KEEP | `15-AWS-Services/` | Multi-region active-active w/ DynamoDB Global Tables, cold-start mitigation, DLQ strategy, Secrets Manager caching, silent-failure debugging |
-| React (Q27–30) | KEEP | `04-React/` | Reconciliation/Fiber, RTL testing (dedupe vs already-extracted `04-React/08-testing.md`), deep linking, Virtual DOM vs RN's Fabric/JSI |
+| React (Q27–30) | KEEP | `04-React/` | Reconciliation/Fiber, RTL testing (dedupe vs already-extracted `04-React/07-testing.md`), deep linking, Virtual DOM vs RN's Fabric/JSI |
 | Fintech Domain (Q31–35) | DROP | — | AA framework vs screen-scraping, RBI data-storage guidelines, UPI/NPCI limits+failure codes, BBPS, NACH — India-fintech-vertical, not reusable |
 | Setu-Specific (Q36–39) | KEEP | `07-System-Design/` new API-design note | Webhook+polling+sandbox-simulation DX pattern, payment-discrepancy debugging methodology (genericize), SDK API-surface design, P99-regression investigation methodology — all genuinely reusable engineering practice, not Setu-specific |
 | Setu-Specific (Q40) | DROP | — | "Why Setu specifically" |
@@ -197,7 +197,7 @@ Legend: **KEEP** = KEEP-MIGRATE (technical, reusable) · **ROUTE** = ROUTE-PRIVA
 |---|---|---|---|
 | §1–4 (overview, process, logistics, self-intro) | DROP | — | |
 | §5 Resume & Project Defense | ROUTE (dedupe, low priority) | `10-Interview-Prep/salvaged-behavioral.md` | Likely a subset of Capgemini's fuller version |
-| §6–10 (JS/TS, Node, React, AWS, Databases core topics) | KEEP | respective folders | §8 React already partially extracted in the prior restructure (`04-React/08-testing.md`) — dedupe against that first |
+| §6–10 (JS/TS, Node, React, AWS, Databases core topics) | KEEP | respective folders | §8 React already partially extracted in the prior restructure (`04-React/07-testing.md`) — dedupe against that first |
 | §11 System Design for Healthcare | DROP | — | Vertical |
 | §12 DSA & Coding | DROP (dedupe) | — | |
 | §13 Round 2 Deep Dive & Architecture | KEEP (dedupe) | `07-System-Design/` | |
@@ -266,7 +266,7 @@ Legend: **KEEP** = KEEP-MIGRATE (technical, reusable) · **ROUTE** = ROUTE-PRIVA
 | Section | Class | Destination | Note |
 |---|---|---|---|
 | §1–3 (overview, role, process) | DROP | — | |
-| §4 Detailed L1 Technical Qs — **Lambda Deep Dive, EventBridge, DynamoDB Deep Dive, API Gateway, Node/TS, OpenSearch, Microservices, Security/IAM, CI/CD** (§4.1–4.9, ~1,400 lines) | **KEEP — highest AWS value in the folder** | `15-AWS-Services/compute.md`, `messaging-integration.md`, `databases.md`, `networking.md`, `security.md` | Dense, substantial. Dedupe carefully against the existing `15-AWS-Services/` files (which already scored well in the gap analysis) — migrate genuinely new depth, skip restated basics |
+| §4 Detailed L1 Technical Qs — **Lambda Deep Dive, EventBridge, DynamoDB Deep Dive, API Gateway, Node/TS, OpenSearch, Microservices, Security/IAM, CI/CD** (§4.1–4.9, ~1,400 lines) | **KEEP — highest AWS value in the folder** | `15-AWS-Services/01-compute.md`, `messaging-integration.md`, `databases.md`, `networking.md`, `security.md` | Dense, substantial. Dedupe carefully against the existing `15-AWS-Services/` files (which already scored well in the gap analysis) — migrate genuinely new depth, skip restated basics |
 | §5 Coding Round Prep | DROP (dedupe) | — | |
 | §6 System Design (E-commerce order mgmt, event-driven) | KEEP (dedupe) | `07-System-Design/` | Near-identical to TCS's §5 — likely redundant, keep whichever is more complete |
 | §7 Resume-Based Mock (UTEC deep dive, production issues, architectural decision) | ROUTE (dedupe) | `10-Interview-Prep/salvaged-behavioral.md` | |

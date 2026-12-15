@@ -14,7 +14,7 @@
 
 **Likely 2-round split** (confirm with the recruiter): Round 1 = technical deep-dive (Node internals, REST API, SQL+NoSQL, possible KARAT coding); Round 2 = system design / architecture + project walkthrough + behavioural.
 
-*Sources: Glassdoor (TEKsystems & HSBC, incl. Pune/KARAT reports), Naukri/Code360, LeetCode Discuss, GeeksforGeeks, HSBC published values. See the full guide: [`../teksystems-hsbc-nodejs-backend.md`](../teksystems-hsbc-nodejs-backend.md).*
+*Sources: Glassdoor (TEKsystems & HSBC, incl. Pune/KARAT reports), Naukri/Code360, LeetCode Discuss, GeeksforGeeks, HSBC published values. See the full guide: [`nodejs-backend-guide.md`](./nodejs-backend-guide.md).*
 
 ---
 
@@ -1037,4 +1037,4 @@ Emphasise the bank-specific parts:
 
 ---
 
-*Generated for interview prep — TEKsystems vendor model + HSBC's security-first banking bar, with Node.js/TypeScript backend and system-design depth. Frame every answer through security, idempotency/correctness, auditability, and reliability. Full long-form guide: [`../teksystems-hsbc-nodejs-backend.md`](../teksystems-hsbc-nodejs-backend.md).*
+*Generated for interview prep — TEKsystems vendor model + HSBC's security-first banking bar, with Node.js/TypeScript backend and system-design depth. Frame every answer through security, idempotency/correctness, auditability, and reliability. Full long-form guide: [`nodejs-backend-guide.md`](./nodejs-backend-guide.md).*

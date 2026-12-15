@@ -17,7 +17,7 @@ sources_verified: 2026-09-09 (Greenhouse JD + Built In JD fetched live ✅ · pa
 [03-NodeJS/01-event-loop.md](../../03-NodeJS/01-event-loop.md) · [01-JavaScript/01-closures-promises-polyfills.md](../../01-JavaScript/01-closures-promises-polyfills.md) · [04-React/01-hooks-deep-dive.md](../../04-React/01-hooks-deep-dive.md) · [06-SQL-MySQL-MongoDB/01-joins-indexing.md](../../06-SQL-MySQL-MongoDB/01-joins-indexing.md)
 
 **Related company files (high reuse):**
-[coforge-tech-lead](../coforge-tech-lead/coforge-prep.md) (services-model framing, STAR bank, salary script) · [kaiser-permanente](../kaiser-permanente-node-fullstack.md) (Node full-stack, Mongo, "which req am I in" discipline) · [capgemini-L2](../capgemini-L2-interview-prep.md) (**the deepest UTEC project detail in the repo — your project answers live there**) · [teksystems-hsbc](../teksystems-hsbc/teksystems-hsbc-nodejs-backend.md) (Node backend Q bank) · [tcs-L2-hr](../tcs-L2-hr-preparation.md) (HR/salary) · [metron-security-doselect](../metron-security-doselect-prep.md) (timed online-assessment tactics)
+[coforge-tech-lead](../coforge-tech-lead/README.md) (services-model framing, STAR bank, salary script) · [kaiser-permanente](../kaiser-permanente/README.md) (Node full-stack, Mongo, "which req am I in" discipline) · [capgemini-L2](../capgemini-L2-interview-prep.md) (**the deepest UTEC project detail in the repo — your project answers live there**) · [teksystems-hsbc](../teksystems-hsbc/nodejs-backend-guide.md) (Node backend Q bank) · [tcs-L2-hr](../tcs-l2-hr/README.md) (HR/salary) · [metron-security-doselect](../metron-security/README.md) (timed online-assessment tactics)
 
 ---
 
@@ -223,9 +223,9 @@ flowchart TD
 
 ### 3.3 Three things to actually do with this
 
-1. **Salary comes up early.** 🟢 The HR screen reportedly covers salary expectations up front. Have the ₹ anchor loaded *before* round 0, not after round 3 — §35, and the full script in [tcs-L2-hr §9](../tcs-L2-hr-preparation.md).
+1. **Salary comes up early.** 🟢 The HR screen reportedly covers salary expectations up front. Have the ₹ anchor loaded *before* round 0, not after round 3 — §35, and the full script in [tcs-L2-hr §9](../tcs-l2-hr/README.md).
 2. **The team lead round is a real gate, not a formality.** Two independent reports place a lead/team-lead conversation near the decision. Prepare §34 and §39 properly.
-3. **Ask which team and which client.** Particle41 embeds engineers with *customer* teams. "Which client engagement is this role for, and what is that team's actual stack?" is a genuinely differentiating question here (§36) — the same discipline the [Kaiser file §0](../kaiser-permanente-node-fullstack.md) had to learn the hard way.
+3. **Ask which team and which client.** Particle41 embeds engineers with *customer* teams. "Which client engagement is this role for, and what is that team's actual stack?" is a genuinely differentiating question here (§36) — the same discipline the [Kaiser file §0](../kaiser-permanente/README.md) had to learn the hard way.
 
 ---
 
@@ -285,7 +285,7 @@ Rehearse **screen share of a single window**, not the whole desktop. Your deskto
 | Proctored / camera | | Determines whether you can use a second screen at all |
 | Deadline | | Drives which row of §0 you're in |
 
-If it is a **DoSelect-style timed platform**, the tactical playbook you already wrote is in [metron-security-doselect-prep.md](../metron-security-doselect-prep.md) — read its assessment-mechanics section, not its security content.
+If it is a **DoSelect-style timed platform**, the tactical playbook you already wrote is in [metron-security-doselect-prep.md](../metron-security/README.md) — read its assessment-mechanics section, not its security content.
 
 ### 5.2 Probability-ordered assessment prep
 
@@ -379,17 +379,17 @@ Built only from facts about you that exist in this repo. Say it in your own word
 | Tailwind, Bootstrap | None | ⚠️ Low stakes — §16.7 |
 | Node.js ecosystem, server-side | [03-NodeJS/](../../03-NodeJS/01-event-loop.md) — event loop (~1,000 lines, recently audited), async patterns, streams/workers, error handling, Express design | ✅ **Strongest backend area** |
 | **REST APIs** | [03-NodeJS/05-express-design.md](../../03-NodeJS/05-express-design.md) + [07-System-Design/01-auth-caching-api.md](../../07-System-Design/01-auth-caching-api.md) | ✅ Good |
-| **GraphQL APIs** | **3 total mentions repo-wide** — 2 in [07-System-Design/04](../../07-System-Design/04-mnc-frequently-asked.md), 1 in [15-AWS-Services/networking.md](../../15-AWS-Services/networking.md) | ❌ **GAP — JD-named (§22)** |
+| **GraphQL APIs** | **3 total mentions repo-wide** — 2 in [07-System-Design/04](../../07-System-Design/04-mnc-frequently-asked.md), 1 in [15-AWS-Services/networking.md](../../15-AWS-Services/04-networking.md) | ❌ **GAP — JD-named (§22)** |
 | API documentation / OpenAPI | None | ⚠️ Thin — §21.6 |
-| OAuth, JWT | [07-System-Design/01-auth-caching-api.md](../../07-System-Design/01-auth-caching-api.md) + [15-AWS-Services/security.md](../../15-AWS-Services/security.md) | ✅ Adequate |
+| OAuth, JWT | [07-System-Design/01-auth-caching-api.md](../../07-System-Design/01-auth-caching-api.md) + [15-AWS-Services/security.md](../../15-AWS-Services/07-security.md) | ✅ Adequate |
 | SQL — MySQL, PostgreSQL | [06-SQL-MySQL-MongoDB/](../../06-SQL-MySQL-MongoDB/01-joins-indexing.md) — joins/indexing, transactions/isolation, EXPLAIN tuning + a **runnable playground** with seeded schema and 6 reference solutions | ✅ **Strong, and uniquely provable** |
 | NoSQL — MongoDB | [06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md](../../06-SQL-MySQL-MongoDB/03-mongodb-schema-aggregation.md) | ✅ Good |
-| **Unit + integration tests** | [04-React/08-testing.md](../../04-React/08-testing.md) — **72 lines, React-only, salvaged from another company file.** Backend testing: **zero** | ❌ **GAP — JD-named twice (§24)** |
+| **Unit + integration tests** | [04-React/08-testing.md](../../04-React/07-testing.md) — **72 lines, React-only, salvaged from another company file.** Backend testing: **zero** | ❌ **GAP — JD-named twice (§24)** |
 | Performance bottlenecks, code smells | [06-SQL/04-explain-performance-tuning.md](../../06-SQL-MySQL-MongoDB/04-explain-performance-tuning.md), [04-React/03-memoization-performance.md](../../04-React/03-memoization-performance.md), [03-NodeJS/03-streams-workers.md](../../03-NodeJS/03-streams-workers.md) | ✅ Good |
 | Design patterns, best practices | [14-Design-Patterns/](../../14-Design-Patterns/README.md) — SOLID, coupling/cohesion, DRY/KISS/YAGNI, anti-patterns, factory, singleton | ✅ Good |
-| Git, collaborative workflows | Scattered; branching-strategy content is in [kaiser §3.5](../kaiser-permanente-node-fullstack.md) | ⚠️ Adequate to talk about |
+| Git, collaborative workflows | Scattered; branching-strategy content is in [kaiser §3.5](../kaiser-permanente/README.md) | ⚠️ Adequate to talk about |
 | AWS / Azure / GCP | [15-AWS-Services/](../../15-AWS-Services/README.md) — 9 files + cheatsheet. Azure/GCP: comparison only | ✅ AWS strong (§27) |
-| Agile: sprint planning, standups, reviews | [coforge §](../coforge-tech-lead/coforge-prep.md) estimation/WBS material | ✅ Via stories (§34) |
+| Agile: sprint planning, standups, reviews | [coforge §](../coforge-tech-lead/README.md) estimation/WBS material | ✅ Via stories (§34) |
 | Mentoring junior developers | [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) — the Vkonnect async-patterns mentoring story | ✅ One real story (§33) |
 | Min 3 years, CS degree | ~6 yrs — **above the floor** | ✅ |
 
@@ -1297,7 +1297,7 @@ Catastrophic backtracking — nested quantifiers over a crafted input, which is 
 
 🟢 **Reported directly**: React featured in the live-coding round for a Software Developer, together with CSS and frontend architecture. 🔵 React is also named first in the JD's framework list.
 
-**Revision:** [01-hooks-deep-dive](../../04-React/01-hooks-deep-dive.md) · [02-rendering-reconciliation](../../04-React/02-rendering-reconciliation.md) · [03-memoization-performance](../../04-React/03-memoization-performance.md) · [04-state-management](../../04-React/04-state-management.md) · [05-patterns-interview-questions](../../04-React/05-patterns-interview-questions.md) · [06-mnc-frequently-asked](../../04-React/06-mnc-frequently-asked.md) · [08-testing](../../04-React/08-testing.md) · [Redux](../../05-Redux/01-redux-toolkit-fundamentals.md)
+**Revision:** [01-hooks-deep-dive](../../04-React/01-hooks-deep-dive.md) · [02-rendering-reconciliation](../../04-React/02-rendering-reconciliation.md) · [03-memoization-performance](../../04-React/03-memoization-performance.md) · [04-state-management](../../04-React/04-state-management.md) · [05-patterns-interview-questions](../../04-React/05-patterns-interview-questions.md) · [06-mnc-frequently-asked](../../04-React/06-mnc-frequently-asked.md) · [08-testing](../../04-React/07-testing.md) · [Redux](../../05-Redux/01-redux-toolkit-fundamentals.md)
 
 ### 15.1 The five they are most likely to probe
 
@@ -1464,7 +1464,7 @@ Reconstructed from the reported round. Do it there, with your hands.
 
 Both are in the JD. Your repo has neither, and pretending otherwise fails on the first follow-up. Prepare **comparison**, not depth.
 
-**On Next.js** — you have real adjacent experience, and there is a Next.js app in this very repository at [prepverse/](../../prepverse/docs/ARCHITECTURE.md) if you need something concrete to point at:
+**On Next.js** — you have real adjacent experience, and there is a Next.js app in this very repository at `prepverse/` (since removed from this repo) if you need something concrete to point at:
 
 > "I have not shipped a large Next.js application, but I have made the decision it exists to serve. The real question is where rendering happens. Server-rendering earns its keep when first paint and SEO are revenue — a commerce storefront — and costs you a render tier to run and scale. For an authenticated dashboard there is no SEO benefit and the added operational surface is not free. Concretely: the Olay storefront was the SSR case, and UTEC, which is entirely behind a login, was correctly a single-page app behind CloudFront. Same stack, opposite decisions, and the reason is the workload rather than the fashion. On the App Router specifically, the thing I would be learning is the server-component boundary — what can no longer use hooks or browser APIs, and where the serialisation boundary sits."
 
@@ -2464,7 +2464,7 @@ That last paragraph is the senior answer.
 
 ### 19.3 Your real story
 
-You have a genuine one from UTEC, and it is better than a hypothetical: the admin service-request listing ran MySQL queries with 60+ fields, multiple joins and `LIKE` conditions, and the fix was not an index — it was **moving the workload to OpenSearch** with keyword fields and pre-indexed data, which made filtering instant. Tell it as: the query shape was wrong for a relational engine, not merely un-indexed. That is a *choose the right store* story, which is a level above an *add an index* story. Details in [capgemini §Feature 2](../capgemini-L2-interview-prep.md) and [20-Redis-OpenSearch/opensearch](../../20-Redis-OpenSearch/opensearch/README.md).
+You have a genuine one from UTEC, and it is better than a hypothetical: the admin service-request listing ran MySQL queries with 60+ fields, multiple joins and `LIKE` conditions, and the fix was not an index — it was **moving the workload to OpenSearch** with keyword fields and pre-indexed data, which made filtering instant. Tell it as: the query shape was wrong for a relational engine, not merely un-indexed. That is a *choose the right store* story, which is a level above an *add an index* story. Details in [capgemini §Feature 2](../capgemini-L2-interview-prep.md) and [20-Redis-OpenSearch/opensearch](../../20-Redis-OpenSearch/02-opensearch/README.md).
 
 - [ ] Can walk all eleven steps without notes
 - [ ] Can state the cost of each fix, not only the benefit
@@ -2493,7 +2493,7 @@ You have a genuine one from UTEC, and it is better than a hypothetical: the admi
 
 **Say this, because it is the actual principle:** *"You design a Mongo schema from the access patterns, not from the entities. In SQL you normalise first and then optimise reads; in Mongo you decide what a single read has to return and shape the document around that. Which means the schema question is really 'what does the screen need in one query.'"*
 
-**Your real examples, from [coforge-prep](../coforge-tech-lead/coforge-prep.md):** Vkonnect consult records embedded prescription snapshots deliberately — immutability by copy, so a later change to the drug catalogue cannot rewrite history. Vitals used the bucket pattern, one document per patient-day rather than one per reading, because per-reading documents would have produced millions of tiny documents with terrible index locality. Both are real design decisions with reasons, which is exactly what makes them good answers.
+**Your real examples, from [coforge-prep](../coforge-tech-lead/README.md):** Vkonnect consult records embedded prescription snapshots deliberately — immutability by copy, so a later change to the drug catalogue cannot rewrite history. Vitals used the bucket pattern, one document per patient-day rather than one per reading, because per-reading documents would have produced millions of tiny documents with terrible index locality. Both are real design decisions with reasons, which is exactly what makes them good answers.
 
 ### 20.2 Indexes
 
@@ -2797,7 +2797,7 @@ app.use('/graphql', (req, res, next) => { req.loaders = makeLoaders(db); next();
 
 🔵 The JD names OAuth and JWT. **And you have the strongest possible story here**, because the UTEC VAPT work is real security engineering, not a hobby.
 
-**Revision:** [07-System-Design/01-auth-caching-api.md](../../07-System-Design/01-auth-caching-api.md) · [15-AWS-Services/security.md](../../15-AWS-Services/security.md)
+**Revision:** [07-System-Design/01-auth-caching-api.md](../../07-System-Design/01-auth-caching-api.md) · [15-AWS-Services/security.md](../../15-AWS-Services/07-security.md)
 
 ### 23.1 The whiteboard flow
 
@@ -2889,7 +2889,7 @@ sequenceDiagram
 
 ## 24. Testing — JD-required repo gap
 
-> **Repo status: ❌** [04-React/08-testing.md](../../04-React/08-testing.md) is **72 lines, React-only**, and was itself salvaged out of another company's prep file. **There is no backend testing content in this repository at all.** 🔵 The JD names it twice, as a responsibility: *"write unit tests and validate the functionality of developed features, and write integration tests to ensure different elements function as intended."*
+> **Repo status: ❌** [04-React/08-testing.md](../../04-React/07-testing.md) is **72 lines, React-only**, and was itself salvaged out of another company's prep file. **There is no backend testing content in this repository at all.** 🔵 The JD names it twice, as a responsibility: *"write unit tests and validate the functionality of developed features, and write integration tests to ensure different elements function as intended."*
 >
 > **After the interview, create `03-NodeJS/08-testing-jest-supertest.md`** — it is already listed as a planned file in `_meta/state.json` and still unwritten.
 
@@ -3009,7 +3009,7 @@ describe('POST /v1/orders', () => {
 - **Test isolation:** each test sets up its own data and cleans up. Tests that must run in a given order are broken tests. Use a transaction rolled back per test, or truncate between tests.
 - **Test data:** factory functions with overrides, `makeOrder({ status: 'paid' })`, so a schema change is one edit rather than forty.
 - **Coverage:** useful as a *floor* on critical paths, actively harmful as a target — chasing 100% produces tests written to touch lines rather than to assert behaviour. Say that; it reads as experience.
-- **React Testing Library:** query by role and label, the way a user finds things, not by test id or class. `userEvent` over `fireEvent`. Wrap network in `msw`. → [04-React/08-testing.md](../../04-React/08-testing.md)
+- **React Testing Library:** query by role and label, the way a user finds things, not by test id or class. `userEvent` over `fireEvent`. Wrap network in `msw`. → [04-React/08-testing.md](../../04-React/07-testing.md)
 
 - [ ] The philosophy answer, rehearsed aloud
 - [ ] The five tests typed and run against a real Express app ✍️
@@ -3346,7 +3346,7 @@ export function process(data) {
 
 🔵 The JD names AWS, Azure and GCP together, which is services-company phrasing for "some cloud, we will place you." AWS is your strongest platform, so lead with it and be brief and honest about the other two.
 
-**Revision:** [15-AWS-Services/00-cheatsheet.md](../../15-AWS-Services/00-cheatsheet.md) · [compute](../../15-AWS-Services/compute.md) · [databases](../../15-AWS-Services/databases.md) · [messaging-integration](../../15-AWS-Services/messaging-integration.md) · [networking](../../15-AWS-Services/networking.md) · [security](../../15-AWS-Services/security.md) · [storage](../../15-AWS-Services/storage.md) · [iac-devops](../../15-AWS-Services/iac-devops.md)
+**Revision:** [15-AWS-Services/00-cheatsheet.md](../../15-AWS-Services/00-cheatsheet.md) · [compute](../../15-AWS-Services/01-compute.md) · [databases](../../15-AWS-Services/03-databases.md) · [messaging-integration](../../15-AWS-Services/05-messaging-integration.md) · [networking](../../15-AWS-Services/04-networking.md) · [security](../../15-AWS-Services/07-security.md) · [storage](../../15-AWS-Services/02-storage.md) · [iac-devops](../../15-AWS-Services/06-iac-devops.md)
 
 **Your credibility here is unusually high:** UTEC ran 245+ Lambda functions across five nested CloudFormation stacks. Very few candidates at this level have operated serverless at that size. Do not undersell it.
 
@@ -3431,7 +3431,7 @@ That is exactly the right register for a consultancy that places engineers acros
 
 🟡 Reasonable probability in the team-lead round. Scope for a ~6-year engineer is **one service designed well**, not a global platform.
 
-**Revision:** [07-System-Design/01-auth-caching-api](../../07-System-Design/01-auth-caching-api.md) · [02-queues-scaling-observability](../../07-System-Design/02-queues-scaling-observability.md) · [03-architecture-scenarios](../../07-System-Design/03-architecture-scenarios.md) · [in-depth/08-classic-design-problems](../../07-System-Design/in-depth/08-classic-design-problems.md) · [04-caching](../../07-System-Design/in-depth/04-caching.md) · [06-message-queues](../../07-System-Design/in-depth/06-message-queues.md)
+**Revision:** [07-System-Design/01-auth-caching-api](../../07-System-Design/01-auth-caching-api.md) · [02-queues-scaling-observability](../../07-System-Design/02-queues-scaling-observability.md) · [03-architecture-scenarios](../../07-System-Design/03-architecture-scenarios.md) · [in-depth/08-classic-design-problems](../../07-System-Design/05-deep-dives/08-classic-design-problems.md) · [04-caching](../../07-System-Design/05-deep-dives/04-caching.md) · [06-message-queues](../../07-System-Design/05-deep-dives/06-message-queues.md)
 
 **The framework, every time:** requirements and scale → API → data model → architecture → caching → queues → scaling → failure handling → security → observability → trade-offs. **Spend the first five minutes on requirements.** Designing before clarifying is the most common failure, and interviewers score it heavily.
 
@@ -3552,7 +3552,7 @@ If they hand you generated code and say "review this," it is §26 with a differe
 
 ## 30. Project deep dive
 
-**Ground rule: nothing in this section is invented.** Every fact comes from your own repository — [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md), [capgemini-L2](../capgemini-L2-interview-prep.md) which holds the deepest UTEC detail in the repo, and [coforge-prep](../coforge-tech-lead/coforge-prep.md). Where a number is bracketed it is one you should re-verify before saying it aloud.
+**Ground rule: nothing in this section is invented.** Every fact comes from your own repository — [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md), [capgemini-L2](../capgemini-L2-interview-prep.md) which holds the deepest UTEC detail in the repo, and [coforge-prep](../coforge-tech-lead/README.md). Where a number is bracketed it is one you should re-verify before saying it aloud.
 
 ### 30.1 UTEC / UltraTech — your strongest project
 
@@ -3683,7 +3683,7 @@ Use the 60-second version, then add:
 
 🔵 **ELITE is verbatim in the job posting**, so this is not speculation: Empowering, Leadership, Innovation, Teamwork, Excellence.
 
-**All answers below are built from real stories in [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) and [coforge-prep](../coforge-tech-lead/coforge-prep.md). Nothing is invented.** Use STAR, and spend most of your time on Action and Result.
+**All answers below are built from real stories in [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) and [coforge-prep](../coforge-tech-lead/README.md). Nothing is invented.** Use STAR, and spend most of your time on Action and Result.
 
 ### E — Empowering
 **"Tell me about a time you helped someone else succeed."**
@@ -3765,7 +3765,7 @@ That answer is specifically calibrated to an embedded-consultancy model, which i
 | **Why Particle41?** | §6.3. Lead with the embedded-team model matching how you have worked, then the stack, then the AI-delivery angle |
 | **Why are you looking?** | ⚠️ **Sensitive — use your prepared script.** Per your notes, the EY Risk.ai division restructured and your team was affected; it was not performance-related. Keep it to two sentences, no negativity, then pivot forward to what you have been building since. Full script: [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md) |
 | **Current compensation** | Do not volunteer it. "I'd rather anchor on the role — my expectation is [X]. Happy to share current comp during documentation." If pressed, **state it honestly** — background verification and payslips will confirm it, and an inflated number is fatal — then immediately re-anchor on scope and market |
-| **Expected compensation** | ⚠️ **Decide your number before the screen.** Your most recent anchor in this repo is **₹25 LPA** (coforge, lead-scope). Particle41 is a mid-size consultancy rather than a large services firm, and this is a senior individual-contributor role, so calibrate deliberately. Script: *"Based on ~6 years across Node, React and AWS, with serverless architecture and security remediation ownership, I'm targeting ₹[X] LPA. I'm open to discussing the overall package."* Full negotiation material: [tcs-L2-hr §9](../tcs-L2-hr-preparation.md) |
+| **Expected compensation** | ⚠️ **Decide your number before the screen.** Your most recent anchor in this repo is **₹25 LPA** (coforge, lead-scope). Particle41 is a mid-size consultancy rather than a large services firm, and this is a senior individual-contributor role, so calibrate deliberately. Script: *"Based on ~6 years across Node, React and AWS, with serverless architecture and security remediation ownership, I'm targeting ₹[X] LPA. I'm open to discussing the overall package."* Full negotiation material: [tcs-L2-hr §9](../tcs-l2-hr/README.md) |
 | **Notice period** | **Immediate joiner** — a genuine advantage for a consultancy staffing a client engagement. Say it early and unprompted; it is a differentiator, not a footnote |
 | **Location** | Pune. They have a real Pune office and most India roles are listed remote, so this is a fit rather than a problem |
 | **Remote or hybrid?** | Ask rather than assume — the current posting says India Remote, but a hybrid Pune role has also appeared on their board. **Also ask about working-hours overlap**, since the client base is US-centred |
@@ -3788,7 +3788,7 @@ That answer is specifically calibrated to an embedded-consultancy model, which i
 Ask two or three per round. Nothing here is answerable from their homepage, which is the whole test.
 
 ### For the technical interviewer
-- Which client engagement would this role sit on, and what is that team's actual stack? (**The most valuable question you can ask here** — a consultancy's "stack" varies per client, which is the lesson the [Kaiser file §0](../kaiser-permanente-node-fullstack.md) had to learn.)
+- Which client engagement would this role sit on, and what is that team's actual stack? (**The most valuable question you can ask here** — a consultancy's "stack" varies per client, which is the lesson the [Kaiser file §0](../kaiser-permanente/README.md) had to learn.)
 - Is the JavaScript work mostly greenfield builds or modernising existing systems? The posting mentions application modernisation and those are quite different jobs.
 - How much of the role is backend versus frontend in practice? The title says full stack and database, and I want to know where the weight really sits.
 - Where does GraphQL actually appear in your work, versus REST?
@@ -4391,7 +4391,7 @@ The shortlist to type in the last 48 hours. **Type them. Do not read them.**
 | **Reddit** | ❌ **No Particle41 interview discussion surfaced** in any search performed | 2026-09-09 | — | ❌ **No evidence** |
 | **Scoutify aggregator** | ⚠️ Fetched. Claims "20 interview questions" but **states outright that they mix real candidate reports with questions inferred from job postings**, and lists none. Also gives company facts inconsistent with the official site (calls Particle41 "Enterprise SaaS" and puts the HQ in Pune) | 2026-09-09 | — | 🔴 **Low — not used for any claim in this file** |
 | **User-supplied research brief** | The 2026 Data Engineer "expected to open an IDE" report and the older Senior .NET "online coding environment" report came from the task brief, **not from a source I could access**. Used only as directionally corroborating the 🟢 reported live-coding signal | — | Data Engineer, .NET | 🔴 **Unverified — flagged wherever used (§4)** |
-| **This repository** | ✅ All project facts, numbers and STAR stories are read from local files: [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md), [capgemini-L2](../capgemini-L2-interview-prep.md), [coforge-prep](../coforge-tech-lead/coforge-prep.md), `_meta/state.json`. **Nothing about your experience is invented** | 2026-09-09 | Candidate | ✅ Verified — with the ⚠️ number conflict flagged in §30.1 |
+| **This repository** | ✅ All project facts, numbers and STAR stories are read from local files: [10-Interview-Prep/01-stories-behavioral.md](../../10-Interview-Prep/01-stories-behavioral.md), [capgemini-L2](../capgemini-L2-interview-prep.md), [coforge-prep](../coforge-tech-lead/README.md), `_meta/state.json`. **Nothing about your experience is invented** | 2026-09-09 | Candidate | ✅ Verified — with the ⚠️ number conflict flagged in §30.1 |
 
 ### 46.1 What this evidence base does not support
 
@@ -4422,7 +4422,7 @@ Per CLAUDE.md rule 4, durable knowledge belongs in a topic file, not a company f
 2. **`03-NodeJS/07-graphql-apis.md`** — from §22. Currently three mentions repo-wide.
 3. **`03-NodeJS/08-testing-jest-supertest.md`** — from §24. Already listed as planned in `_meta/state.json` and still unwritten.
 
-Then add a row for Particle41 to [12-Company/INDEX.md](../INDEX.md), log every problem you solved into [16-DSA-Practice/LOG.md](../../16-DSA-Practice/LOG.md), and record the actual interview questions here in a new section so the next candidate-you has 🟢 evidence instead of 🟠 predictions.
+Then add a row for Particle41 to [12-Company/INDEX.md](../README.md), log every problem you solved into [16-DSA-Practice/LOG.md](../../16-DSA-Practice/LOG.md), and record the actual interview questions here in a new section so the next candidate-you has 🟢 evidence instead of 🟠 predictions.
 
 ---
 

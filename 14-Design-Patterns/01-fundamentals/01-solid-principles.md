@@ -50,10 +50,10 @@ Related patterns
 - Dependency Injection, Repository, Adapter.
 
 ## Prerequisites
-[`fundamentals/coupling-vs-cohesion.md`](./coupling-vs-cohesion.md), [`fundamentals/composition-vs-inheritance.md`](./composition-vs-inheritance.md) (LSP mention here should cross-link there — not yet linked).
+[`fundamentals/coupling-vs-cohesion.md`](./03-coupling-vs-cohesion.md), [`fundamentals/composition-vs-inheritance.md`](./04-composition-vs-inheritance.md) (LSP mention here should cross-link there — not yet linked).
 
 ## Related
-[`creational/factory/README.md`](../creational/factory/README.md), [`creational/singleton/README.md`](../singleton/README.md) — both Expert-rated, both demonstrate DIP/SRP in real code; **use their 20-section structure as the template this file needs to reach the same depth.** `structural/`, `behavioral/` (❌ not yet created — "Related patterns" below points to Dependency Injection/Repository/Adapter pages that don't exist yet).
+[`02-creational/02-factory.md`](../02-creational/02-factory.md), [`02-creational/01-singleton.md`](../02-creational/01-singleton.md) — both Expert-rated, both demonstrate DIP/SRP in real code; **use their 20-section structure as the template this file needs to reach the same depth.** `structural/`, `behavioral/` (❌ not yet created — "Related patterns" below points to Dependency Injection/Repository/Adapter pages that don't exist yet).
 
 ## Interview Questions (hardest first)
 1. Write a TypeScript `User` class that violates SRP (handles persistence + email-sending + validation), then split it into 3 single-responsibility classes — live, not from memory.

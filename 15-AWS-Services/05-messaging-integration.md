@@ -117,7 +117,7 @@ next_review: 2026-08-20
 [`15-AWS-Services/00-cheatsheet.md`](./00-cheatsheet.md) (one-liner orientation before this file's depth).
 
 ## Related
-[`07-System-Design/in-depth/06-message-queues.md`](../07-System-Design/in-depth/06-message-queues.md) (the vendor-agnostic queue-theory counterpart — Kafka/RabbitMQ patterns vs. this file's AWS-API-specific mechanics; complementary, not duplicative). `19-Distributed-Systems/03-idempotency.md` (❌ not yet created — the DLQ-retry idempotency requirement this file names in its SQS gotchas connects directly to that planned file).
+[`07-System-Design/in-depth/06-message-queues.md`](../07-System-Design/05-deep-dives/06-message-queues.md) (the vendor-agnostic queue-theory counterpart — Kafka/RabbitMQ patterns vs. this file's AWS-API-specific mechanics; complementary, not duplicative). `19-Distributed-Systems/03-idempotency.md` (❌ not yet created — the DLQ-retry idempotency requirement this file names in its SQS gotchas connects directly to that planned file).
 
 ## Interview Questions (hardest first)
 1. Design a system handling 100K events/second — why does EventBridge alone not suffice at that scale, and what does Kinesis add that SQS/SNS don't have?

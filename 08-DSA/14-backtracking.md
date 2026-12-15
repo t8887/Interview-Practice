@@ -125,7 +125,7 @@ function exist(board, word) {
 - Generate Parentheses
 
 ## Related
-[`08-graphs.md`](./08-graphs.md) (DFS is backtracking's graph-shaped cousin) · [`18-greedy.md`](./18-greedy.md) — backtracking is often the "exhaustive" fallback greedy is trying to avoid; a useful contrast once both files exist.
+[`08-graphs.md`](./08-graphs.md) (DFS is backtracking's graph-shaped cousin) · `18-greedy.md` (planned) — backtracking is often the "exhaustive" fallback greedy is trying to avoid; a useful contrast once both files exist.
 
 ## Exercises
 1. Solve N-Queens (LC 51) using this file's own template shape — named in the "applies to" list, not yet worked here.

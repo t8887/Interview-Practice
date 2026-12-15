@@ -636,7 +636,7 @@ A: WebSocket doesn't send — connection is closed. The message is lost locally.
 None — foundational. Read before `02-scalability.md` (load balancers assume you know L4 vs L7).
 
 ## Related
-[`07-System-Design/01-system-design-interview-prep.md`](./01-system-design-interview-prep.md) (this file's full technical depth vs. that file's one-line analogies for the same topics — read together as a warm-up + deep-dive pair). `17-CS-Fundamentals/networking/` (a light-touch pointer folder, not a duplicate — see its README for why this file already covers most of what that folder would otherwise re-derive).
+[`07-System-Design/01-system-design-interview-prep.md`](./README.md) (this file's full technical depth vs. that file's one-line analogies for the same topics — read together as a warm-up + deep-dive pair). `17-CS-Fundamentals/networking/` (a light-touch pointer folder, not a duplicate — see its README for why this file already covers most of what that folder would otherwise re-derive).
 
 ## Interview Questions (hardest first)
 1. Explain why QUIC (HTTP/3) avoids TCP's head-of-line blocking even though it still uses TLS — connect it explicitly to this file's own head-of-line-blocking section.

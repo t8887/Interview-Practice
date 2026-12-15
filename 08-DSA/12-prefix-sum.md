@@ -63,7 +63,7 @@ function productExceptSelf(nums) {
 - "Contiguous subarray" problems with sum constraints
 
 ## Related
-[`01-arrays-strings.md`](./01-arrays-strings.md) (static range queries) · [`19-bit-manipulation.md`](./19-bit-manipulation.md) — Fenwick Tree (dynamic prefix sums, per `_meta/KNOWLEDGE_GRAPH.md` §1's still-open Heap/Fenwick gap) is the harder follow-up to this pattern once ranges need updates, not just queries.
+[`01-arrays-strings.md`](./01-arrays-strings.md) (static range queries) · `19-bit-manipulation.md` (planned) — Fenwick Tree (dynamic prefix sums, per `_meta/KNOWLEDGE_GRAPH.md` §1's still-open Heap/Fenwick gap) is the harder follow-up to this pattern once ranges need updates, not just queries.
 
 ## Exercises
 1. Extend `subarraySum` to return the actual subarray indices for one valid answer, not just the count (per `_meta/REPOSITORY_ANALYSIS.md`'s original exercise for this content).

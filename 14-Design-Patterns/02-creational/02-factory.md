@@ -117,10 +117,10 @@ When NOT to use
 - For trivial object creation that doesn't change or when a DI container already manages lifecycles.
 
 ## Prerequisites
-[`fundamentals/solid-principles.md`](../../fundamentals/solid-principles.md) (Dependency Inversion — factories are one of the standard mechanisms for depending on abstractions, not concretions).
+[`fundamentals/solid-principles.md`](../01-fundamentals/01-solid-principles.md) (Dependency Inversion — factories are one of the standard mechanisms for depending on abstractions, not concretions).
 
 ## Related
-[`creational/singleton/README.md`](../singleton/README.md) (this repo's other Expert-rated pattern page — same 20-section template, use both as the depth bar for every future pattern file). `structural/`, `behavioral/` (❌ not yet created — see `14-Design-Patterns/todo.md`).
+[`creational/singleton/README.md`](01-singleton.md) (this repo's other Expert-rated pattern page — same 20-section template, use both as the depth bar for every future pattern file). `structural/`, `behavioral/` (❌ not yet created — see `14-Design-Patterns/todo.md`).
 
 ## Interview Questions (hardest first)
 1. Factory vs. DI container — what's the actual difference in scope? (This file's own trick question — give the model answer from memory, not by re-reading it.)
